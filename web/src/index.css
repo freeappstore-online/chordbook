@@ -759,27 +759,70 @@
     font-weight: 700;
     min-height: 41px;
   }
-  .scroll-speed {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 7px;
-    letter-spacing: 0.7px;
-    color: var(--cb-muted);
-  }
-  .scroll-speed input {
-    width: 65px;
-    accent-color: var(--cb-orange);
-  }
-  .scroll-speed > span {
-    min-width: 12px;
-  }
-  .tempo-control {
+  .tempo-rate {
     margin-left: auto;
     display: flex;
     align-items: center;
-    border-left: 1px solid var(--cb-border);
-    padding-left: 9px;
+  }
+  .tempo-rate button {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    min-height: 40px;
+    border: 0;
+    background: none;
+    color: var(--cb-muted);
+  }
+  .tempo-rate button:disabled {
+    opacity: 0.35;
+  }
+  .tempo-rate .tempo-readout {
+    min-width: 46px;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .tempo-readout strong {
+    font-size: 14px;
+  }
+  .tempo-readout small {
+    font-size: 9px;
+    color: var(--cb-muted);
+  }
+  .tempo-readout small.changed {
+    color: var(--cb-orange);
+    font-weight: 700;
+  }
+  .play-button:disabled {
+    opacity: 0.4;
+  }
+  .chord-name.active {
+    color: var(--cb-bg);
+    background: var(--cb-orange);
+    border-radius: 4px;
+    padding: 0 0.35em;
+    animation: beat-pulse 0.22s ease-out;
+  }
+  .chord-name.active.downbeat {
+    animation-name: downbeat-pulse;
+  }
+  .diagram.active {
+    color: var(--cb-orange);
+  }
+  @keyframes beat-pulse {
+    from {
+      transform: scale(1.15);
+    }
+  }
+  @keyframes downbeat-pulse {
+    from {
+      transform: scale(1.35);
+      box-shadow: 0 0 0 6px var(--cb-soft);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chord-name.active {
+      animation: none;
+    }
   }
   .metronome {
     background: none;
@@ -805,25 +848,6 @@
     display: block;
     top: 5px;
     left: 12px;
-  }
-  .tempo-control label {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 6px;
-    color: var(--cb-muted);
-  }
-  .tempo-control input {
-    width: 37px;
-    border: 0;
-    background: transparent;
-    color: var(--ink);
-    font-size: 11px;
-    text-align: center;
-    appearance: textfield;
-  }
-  .tempo-control input::-webkit-inner-spin-button {
-    appearance: none;
   }
   .next-song {
     border: 0;
@@ -1290,12 +1314,6 @@
     .transport {
       gap: 6px;
     }
-    .scroll-speed {
-      gap: 4px;
-    }
-    .scroll-speed input {
-      width: 42px;
-    }
     .next-song {
       font-size: 8px;
     }
@@ -1545,16 +1563,6 @@
       font-size: 10px;
       padding: 11px 9px;
     }
-    .scroll-speed {
-      font-size: 6px;
-      gap: 4px;
-    }
-    .scroll-speed input {
-      width: 40px;
-    }
-    .tempo-control {
-      padding-left: 5px;
-    }
     .next-song {
       font-size: 9px;
     }
@@ -1666,12 +1674,6 @@
       gap: 5px;
       padding: 6px;
     }
-    .scroll-speed {
-      font-size: 0;
-    }
-    .scroll-speed > span {
-      font-size: 8px;
-    }
     .reader-actions {
       gap: 2px;
     }
@@ -1748,9 +1750,6 @@
     }
     .song-heading {
       margin: 16px 0 18px;
-    }
-    .scroll-speed {
-      white-space: nowrap;
     }
     .play-button span {
       white-space: nowrap;

@@ -4,12 +4,13 @@ import {
   Download,
   Edit3,
   Maximize,
+  Minus,
   Pause,
   Play,
   Plus,
 } from "lucide-react";
 import { chordsIn, transpose, toChordPro, type Song } from "./music";
-import { ChordDiagram, Sheet } from "./Sheet";
+import { BEATS_PER_CHORD, ChordDiagram, Sheet } from "./Sheet";
 import type { ReaderPrefs } from "./Settings";
 export interface ReaderMemory {
   position: number;
@@ -42,10 +43,18 @@ export default function Reader({
   const shift = song.shift ?? 0,
     capo = song.capo,
     { size, flats, diagrams, wake } = prefs;
-  const [speed, setSpeed] = useState(24),
-    [metro, setMetro] = useState(false),
-    [bpm, setBpm] = useState(song.bpm);
-  const [tempoText, setTempoText] = useState(String(song.bpm));
+  const [metro, setMetro] = useState(false),
+    // Playback speed as a percentage of the song's own tempo.
+    [rate, setRate] = useState(100),
+    // Beats played since the start; each chord lasts one bar.
+    [beat, setBeat] = useState(-1);
+  const bpm = Math.round((song.bpm * rate) / 100);
+  const sequence = [...song.body.matchAll(/\[([^\]]+)\]/g)].map((m) =>
+    transpose(m[1], shift, flats),
+  );
+  const current = beat < 0 ? -1 : Math.floor(beat / BEATS_PER_CHORD);
+  const beatRef = useRef(beat);
+  beatRef.current = beat;
   const scroll = useRef<HTMLDivElement>(null);
   const reader = useRef<HTMLElement>(null);
   const snapshot = useRef<ReaderMemory>({
@@ -64,43 +73,30 @@ export default function Reader({
     };
   }, [memory, song.id]);
   useEffect(() => {
-    setBpm(song.bpm);
-    setTempoText(String(song.bpm));
-  }, [song.bpm]);
-  useEffect(() => {
     if (!active) {
       setPlaying(false);
       setMetro(false);
     }
   }, [active, setPlaying]);
   useEffect(() => {
-    if (!playing || !active) return;
-    let id = 0,
-      last = 0,
-      remainder = 0;
-    const step = (time: number) => {
-      if (last && scroll.current) {
-        remainder += (Math.min(time - last, 100) / 1000) * speed;
-        const whole = Math.floor(remainder);
-        if (whole) {
-          scroll.current.scrollTop += whole;
-          remainder -= whole;
-        }
-        if (
-          scroll.current.scrollHeight > scroll.current.clientHeight &&
-          scroll.current.scrollTop >=
-            scroll.current.scrollHeight - scroll.current.clientHeight - 1
-        ) {
-          setPlaying(false);
-          return;
-        }
-      }
-      last = time;
-      id = requestAnimationFrame(step);
-    };
-    id = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(id);
-  }, [playing, speed, active, setPlaying]);
+    if (current >= sequence.length) {
+      setPlaying(false);
+      setBeat(-1);
+    }
+  }, [current, sequence.length, setPlaying]);
+  useEffect(() => {
+    if (current < 0) return;
+    const box = scroll.current,
+      el = box?.querySelector(".chord-name.active");
+    if (!box || !el) return;
+    const top =
+      el.getBoundingClientRect().top -
+      box.getBoundingClientRect().top +
+      box.scrollTop -
+      box.clientHeight / 3;
+    if (Math.abs(top - box.scrollTop) > 4)
+      box.scrollTo({ top, behavior: "smooth" });
+  }, [current]);
   useEffect(() => {
     if (!active || (!playing && !wake)) return;
     let lock: WakeLockSentinel | undefined;
@@ -131,16 +127,17 @@ export default function Reader({
     };
   }, [playing, wake, active, notify, setPlaying]);
   useEffect(() => {
-    if (!metro || !active) return;
-    const audio = new AudioContext();
-    void audio.resume().catch(() => {
+    if (!active || (!playing && !metro)) return;
+    const audio = metro ? new AudioContext() : undefined;
+    void audio?.resume().catch(() => {
       setMetro(false);
       notify("Audio could not start. Tap the metronome again.");
     });
-    const tick = () => {
+    const click = (accent: boolean) => {
+      if (!audio) return;
       const o = audio.createOscillator(),
         g = audio.createGain();
-      o.frequency.value = 900;
+      o.frequency.value = accent ? 1300 : 900;
       g.gain.setValueAtTime(0.12, audio.currentTime);
       g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.06);
       o.connect(g);
@@ -148,25 +145,26 @@ export default function Reader({
       o.start();
       o.stop(audio.currentTime + 0.07);
     };
-    tick();
-    const timer = setInterval(tick, 60000 / bpm);
-    const hide = () => {
-      if (document.hidden) setMetro(false);
+    let n = playing ? beatRef.current : -1;
+    const tick = () => {
+      n += 1;
+      click(n % BEATS_PER_CHORD === 0);
+      if (playing) setBeat(n);
     };
-    document.addEventListener("visibilitychange", hide);
+    // A fresh start plays its first beat at once; a tempo change keeps time.
+    if (!playing || n < 0) tick();
+    const timer = setInterval(tick, 60000 / bpm);
     return () => {
       clearInterval(timer);
-      void audio.close();
-      document.removeEventListener("visibilitychange", hide);
+      void audio?.close();
     };
-  }, [metro, bpm, active, notify]);
+  }, [metro, playing, bpm, active, notify]);
   const chordList = chordsIn(song.body).map((c) => transpose(c, shift, flats));
   const exportSong = () => {
     const transposed = {
       ...song,
       key: transpose(song.key, shift, flats),
       capo,
-      bpm,
       body: song.body.replace(
         /\[([^\]]+)\]/g,
         (_, c: string) => `[${transpose(c, shift, flats)}]`,
@@ -230,7 +228,7 @@ export default function Reader({
       {diagrams && chordList.length > 0 && (
         <div className="chord-diagrams" aria-label="Guitar chord shapes">
           {chordList.map((c) => (
-            <ChordDiagram key={c} chord={c} />
+            <ChordDiagram key={c} chord={c} active={c === sequence[current]} />
           ))}
         </div>
       )}
@@ -241,7 +239,13 @@ export default function Reader({
         tabIndex={0}
         aria-label="Scrollable chord sheet"
       >
-        <Sheet body={song.body} shift={shift} flats={flats} />
+        <Sheet
+          body={song.body}
+          shift={shift}
+          flats={flats}
+          active={current}
+          beat={beat}
+        />
         {song.kind === "starter" && (
           <div className="starter-note">
             <Edit3 size={20} />
@@ -261,75 +265,59 @@ export default function Reader({
       <div className="transport">
         <button
           className={`play-button ${playing ? "running" : ""}`}
-          onClick={() => {
-            if (
-              !playing &&
-              scroll.current &&
-              scroll.current.scrollTop >=
-                scroll.current.scrollHeight - scroll.current.clientHeight - 1
-            )
-              scroll.current.scrollTop = 0;
-            setPlaying(!playing);
-          }}
-          aria-label={playing ? "Pause autoscroll" : "Start autoscroll"}
+          disabled={!sequence.length}
+          onClick={() => setPlaying(!playing)}
+          aria-label={playing ? "Pause playback" : "Play along"}
         >
           {playing ? (
             <Pause size={19} fill="currentColor" />
           ) : (
             <Play size={19} fill="currentColor" />
           )}
-          <span>{playing ? "Pause" : "Autoscroll"}</span>
+          <span>{playing ? "Pause" : "Play"}</span>
         </button>
-        <label className="scroll-speed">
-          SPEED
-          <input
-            aria-label="Autoscroll speed"
-            type="range"
-            min="8"
-            max="70"
-            value={speed}
-            onChange={(e) => setSpeed(+e.target.value)}
-          />
-          <span>{speed}</span>
-        </label>
-        <div className="tempo-control">
+        <div className="tempo-rate" role="group" aria-label="Playback tempo">
           <button
-            className={metro ? "metronome active" : "metronome"}
-            aria-label={metro ? "Stop metronome" : "Start metronome"}
-            aria-pressed={metro}
-            onClick={() => setMetro((v) => !v)}
+            aria-label="Slower"
+            disabled={rate <= 50}
+            onClick={() => setRate(rate - 5)}
           >
-            <span className="metro-dot" />♩
+            <Minus size={16} />
           </button>
-          <label>
-            <input
-              aria-label="Tempo BPM"
-              type="number"
-              min="30"
-              max="240"
-              value={tempoText}
-              onChange={(e) => setTempoText(e.target.value)}
-              onBlur={() => {
-                const next = Math.min(
-                  240,
-                  Math.max(30, Number(tempoText) || 90),
-                );
-                setBpm(next);
-                setTempoText(String(next));
-                if (next !== song.bpm) update({ ...song, bpm: next });
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") e.currentTarget.blur();
-              }}
-            />
-            <span>BPM</span>
-          </label>
+          <button
+            className="tempo-readout"
+            aria-label={`${bpm} BPM, ${rate === 100 ? "original tempo" : `${Math.abs(rate - 100)}% ${rate < 100 ? "slower" : "faster"} than the original ${song.bpm}`}. Reset to original`}
+            onClick={() => setRate(100)}
+          >
+            <strong>{bpm}</strong>
+            <small className={rate === 100 ? "" : "changed"}>
+              {rate === 100
+                ? "BPM"
+                : `${rate > 100 ? "+" : "−"}${Math.abs(rate - 100)}%`}
+            </small>
+          </button>
+          <button
+            aria-label="Faster"
+            disabled={rate >= 150}
+            onClick={() => setRate(rate + 5)}
+          >
+            <Plus size={16} />
+          </button>
         </div>
+        <button
+          className={metro ? "metronome active" : "metronome"}
+          aria-label={metro ? "Mute beat click" : "Click on the beat"}
+          aria-pressed={metro}
+          onClick={() => setMetro((v) => !v)}
+        >
+          <span className="metro-dot" />♩
+        </button>
         <button
           className="next-song"
           onClick={() => {
             setPlaying(false);
             setMetro(false);
+            setBeat(-1);
             next();
           }}
           aria-label="Next song"

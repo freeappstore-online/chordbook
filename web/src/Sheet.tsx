@@ -1,8 +1,14 @@
 import { VOICINGS, parseLine, transpose } from "./music";
-export function ChordDiagram({ chord }: { chord: string }) {
+export function ChordDiagram({
+  chord,
+  active = false,
+}: {
+  chord: string;
+  active?: boolean;
+}) {
   const frets = VOICINGS[chord];
   return (
-    <div className="diagram">
+    <div className={`diagram ${active ? "active" : ""}`}>
       <strong>{chord}</strong>
       {frets ? (
         <svg
@@ -62,16 +68,23 @@ export function ChordDiagram({ chord }: { chord: string }) {
     </div>
   );
 }
+export const BEATS_PER_CHORD = 4;
 const URL_RE = /(https?:\/\/[^\s<>]*[^\s<>.,;:!?)'"])/;
 export function Sheet({
   body,
   shift = 0,
   flats = false,
+  active = -1,
+  beat = -1,
 }: {
   body: string;
   shift?: number;
   flats?: boolean;
+  // Index of the chord being played, counted in sheet order.
+  active?: number;
+  beat?: number;
 }) {
+  let index = -1;
   return (
     <div className="sheet-lines">
       {body.split("\n").map((line, i) => {
@@ -89,33 +102,40 @@ export function Sheet({
         if (!line.trim()) return <div className="sheet-space" key={i} />;
         return (
           <div className="lyric-line" key={i}>
-            {parseLine(line).map((p, j) => (
-              <span className="lyric-piece" key={j}>
-                {p.chord && (
-                  <span className="chord-name">
-                    {transpose(p.chord, shift, flats)}
+            {parseLine(line).map((p, j) => {
+              const on = p.chord !== "" && ++index === active;
+              return (
+                <span className="lyric-piece" key={j}>
+                  {p.chord && (
+                    <span
+                      // Remounted on each beat so the pulse animation replays.
+                      key={on ? beat : "chord"}
+                      className={`chord-name ${on ? "active" : ""} ${on && beat % BEATS_PER_CHORD === 0 ? "downbeat" : ""}`}
+                    >
+                      {transpose(p.chord, shift, flats)}
+                    </span>
+                  )}
+                  <span className="lyric-text">
+                    {p.text
+                      ? p.text.split(URL_RE).map((part, k) =>
+                          k % 2 ? (
+                            <a
+                              key={k}
+                              href={part}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {part}
+                            </a>
+                          ) : (
+                            part
+                          ),
+                        )
+                      : " "}
                   </span>
-                )}
-                <span className="lyric-text">
-                  {p.text
-                    ? p.text.split(URL_RE).map((part, k) =>
-                        k % 2 ? (
-                          <a
-                            key={k}
-                            href={part}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {part}
-                          </a>
-                        ) : (
-                          part
-                        ),
-                      )
-                    : " "}
                 </span>
-              </span>
-            ))}
+              );
+            })}
           </div>
         );
       })}
