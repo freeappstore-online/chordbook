@@ -13,7 +13,7 @@ The searchable catalog contains **1,131 entries** across classic rock, rock and 
 - **307 traditional lyric selections with practice chords** (not necessarily every verse).
 - **337 practice charts**: the song's sections and chords bar by bar, with only a cue of at most three words per section, for bar-accurate play-along. Written from music knowledge, never copied from chord sites; keys and voicings are practice settings.
 - **87 simplified chord practice starters** for modern songs, without copyrighted lyrics. Key/capo values are practice settings, not verified recording keys; palettes are not full transcriptions.
-- **400 chart references** with external search links and a create-your-own-sheet action. No chords or keys are inferred for these entries.
+- **400 chart references** that open with search links to Ultimate Guitar, Songsterr, Chordify, E-Chords, Chordie and Google, plus two ways to bring the song in: paste the whole page for AI to import (your own Anthropic key) or copy it in yourself. No chords or keys are inferred for these entries.
 
 Browse by genre and availability, sort by artist/title, and search without matching accents or punctuation. Results show 24 entries per page. Existing device-local libraries are preserved; catalog songs are added only when chosen. New installations begin with the traditional collection. Users can enter their own lyrics or import their own ChordPro/plain-text sheets. Library content attribution is in `web/src/library.ts`, `web/src/traditional-extra.ts` and each traditional sheet's note. Modern titles and artists are curated factual references in `web/src/catalog-data.ts`; practice palettes are in `web/src/chord-starters.ts`. No scraped lyric dataset is included.
 

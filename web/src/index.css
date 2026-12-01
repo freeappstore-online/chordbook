@@ -896,6 +896,83 @@
     font-size: 12px;
     font-weight: 700;
   }
+  .find-chords {
+    background: var(--cb-bg);
+    border: 1px dashed var(--cb-border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    color: var(--cb-muted);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .find-chords h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--ink);
+    margin: 0 0 4px;
+  }
+  .chord-sites {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 18px;
+    padding: 0;
+    list-style: none;
+  }
+  .chord-sites a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid var(--cb-border);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .chord-sites a:hover {
+    border-color: var(--cb-orange);
+    color: var(--cb-orange);
+  }
+  .import-ways {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding-left: 20px;
+    list-style: decimal;
+  }
+  .import-ways li::marker {
+    color: var(--cb-orange);
+    font-weight: 700;
+  }
+  .import-ways strong {
+    color: var(--ink);
+  }
+  .import-ways p {
+    margin: 2px 0 8px;
+  }
+  .import-ways code {
+    font-size: 11px;
+  }
+  .import-ways button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid var(--cb-orange);
+    border-radius: 8px;
+    background: none;
+    color: var(--cb-orange);
+    font-weight: 700;
+  }
+  .import-ways li:first-child button {
+    background: var(--cb-orange);
+    color: var(--paper);
+  }
   .empty-state {
     text-align: center;
     padding: 50px 15px;

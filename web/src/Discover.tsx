@@ -177,22 +177,15 @@ export default function Discover({
                 )}
               </div>
               <div className="catalog-card-content">
-                {existing || entry.kind !== "reference" ? (
-                  <button
-                    className="catalog-open"
-                    onClick={() =>
-                      existing ? choose(existing) : open(catalogSong(entry))
-                    }
-                  >
-                    <strong>{entry.title}</strong>
-                    <small>{entry.artist}</small>
-                  </button>
-                ) : (
-                  <>
-                    <strong>{entry.title}</strong>
-                    <small>{entry.artist}</small>
-                  </>
-                )}
+                <button
+                  className="catalog-open"
+                  onClick={() =>
+                    existing ? choose(existing) : open(catalogSong(entry))
+                  }
+                >
+                  <strong>{entry.title}</strong>
+                  <small>{entry.artist}</small>
+                </button>
                 <div className="catalog-tags">
                   <span>{entry.genre}</span>
                   <span className={`availability ${entry.kind}`}>
@@ -205,15 +198,6 @@ export default function Discover({
                   </span>
                 )}
                 <div className="catalog-card-actions">
-                  {entry.kind === "reference" && (
-                    <a
-                      href={`https://www.ultimate-guitar.com/search.php?search_type=title&value=${encodeURIComponent(entry.title + " " + entry.artist)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Find a chart <ExternalLink size={11} />
-                    </a>
-                  )}
                   <button
                     onClick={() => {
                       if (existing) choose(existing);
@@ -273,9 +257,9 @@ export default function Discover({
       <p className="library-footnote">
         Ready-to-play sheets contain traditional lyric selections and simple
         practice chords. Chord starters contain a palette, not a full
-        transcription. Chart references link to external searches; create a
-        sheet to add your own lyrics, chords and key. No song charts are
-        inferred from titles.
+        transcription. Open a chord starter or chart reference to find the song
+        on chord sites and bring it in, by pasting the page for AI to import or
+        by copying it in yourself. No song charts are inferred from titles.
       </p>
     </div>
   );

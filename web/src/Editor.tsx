@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, Check, Edit3, Plus, Trash2, X } from "lucide-react";
-import { CHORD_RE, SHARPS, inlineChords, type Song } from "./music";
+import {
+  CHORD_RE,
+  SHARPS,
+  inlineChords,
+  isEmptyBody,
+  type Song,
+} from "./music";
 import { Sheet } from "./Sheet";
 import CleanupPanel from "./CleanupPanel";
 const KEYS = [
@@ -22,6 +28,7 @@ export default function Editor({
   onClose,
   onDelete,
   existing,
+  paste,
 }: {
   song: Song;
   onChange: (s: Song) => void;
@@ -29,6 +36,8 @@ export default function Editor({
   onClose: () => void;
   onDelete: () => void;
   existing: boolean;
+  // Start with the AI paste box open.
+  paste?: boolean;
 }) {
   const [tempoText, setTempoText] = useState(String(song.bpm));
   const closeRef = useRef(onClose);
@@ -111,8 +120,12 @@ export default function Editor({
           </button>
         </header>
         <div className="editor-body">
-          {(!existing || song.kind === "chart") && (
+          {(!existing ||
+            song.kind === "chart" ||
+            song.kind === "starter" ||
+            isEmptyBody(song.body)) && (
             <CleanupPanel
+              open={paste}
               chart={song.kind === "chart" ? song.body : undefined}
               onResult={(r) => {
                 onChange(
@@ -125,6 +138,8 @@ export default function Editor({
                         artist: r.artist ?? song.artist,
                         key: r.key ?? song.key,
                         body: r.body,
+                        // A starter's palette is replaced by the full song.
+                        kind: song.kind === "starter" ? "original" : song.kind,
                       },
                 );
                 setPreview(false);

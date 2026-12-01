@@ -3,22 +3,51 @@ import { createPortal } from "react-dom";
 import {
   Download,
   Edit3,
+  ExternalLink,
   Maximize,
   Minus,
   Pause,
   Play,
   Plus,
+  Sparkles,
 } from "lucide-react";
 import {
   beatsPerBar,
   chordTimeline,
   chordsIn,
+  isEmptyBody,
   transpose,
   toChordPro,
   type Song,
 } from "./music";
 import { ChordDiagram, Sheet } from "./Sheet";
 import type { ReaderPrefs } from "./Settings";
+// Song search on the popular chord and tab sites.
+const CHORD_SITES: [string, (q: string) => string][] = [
+  [
+    "Ultimate Guitar",
+    (q) =>
+      `https://www.ultimate-guitar.com/search.php?search_type=title&value=${encodeURIComponent(q)}`,
+  ],
+  [
+    "Songsterr",
+    (q) => `https://www.songsterr.com/?pattern=${encodeURIComponent(q)}`,
+  ],
+  ["Chordify", (q) => `https://chordify.net/search/${encodeURIComponent(q)}`],
+  [
+    "E-Chords",
+    (q) => `https://www.e-chords.com/search-all/${encodeURIComponent(q)}`,
+  ],
+  [
+    "Chordie",
+    (q) => `https://www.chordie.com/results.php?q=${encodeURIComponent(q)}`,
+  ],
+  [
+    "Google",
+    (q) =>
+      `https://www.google.com/search?q=${encodeURIComponent(q + " chords")}`,
+  ],
+];
 export interface ReaderMemory {
   position: number;
 }
@@ -40,7 +69,8 @@ export default function Reader({
   active: boolean;
   playing: boolean;
   setPlaying: (v: boolean) => void;
-  edit: () => void;
+  // paste: open the editor with the AI paste box open.
+  edit: (paste?: boolean) => void;
   // Top-bar element that holds this song's actions.
   actionsSlot: HTMLElement | null;
   notify: (s: string) => void;
@@ -269,23 +299,60 @@ export default function Reader({
               Paste the lyrics and AI places this chart's chords on them. The
               lyrics stay on your device.
             </p>
-            <button onClick={edit}>
+            <button onClick={() => edit()}>
               Add lyrics <Plus size={15} />
             </button>
           </div>
         )}
-        {song.kind === "starter" && (
-          <div className="starter-note">
-            <Edit3 size={20} />
-            <strong>Your arrangement starts here.</strong>
+        {(song.kind === "starter" || isEmptyBody(song.body)) && (
+          <section className="find-chords" aria-labelledby="find-chords">
+            <h3 id="find-chords">Find the chords</h3>
             <p>
-              This is a simplified chord palette. Tap Edit song to add your
-              lyrics and place chords exactly where you want them.
+              {song.kind === "starter"
+                ? "This song only has a chord palette so far."
+                : "This song has no chords yet."}{" "}
+              Look it up on a chord site, then bring it into Chordbook.
             </p>
-            <button onClick={edit}>
-              Add lyrics <Plus size={15} />
-            </button>
-          </div>
+            <ul className="chord-sites">
+              {CHORD_SITES.map(([name, url]) => (
+                <li key={name}>
+                  <a
+                    href={url(`${song.title} ${song.artist}`)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {name} <ExternalLink size={12} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <ol className="import-ways">
+              <li>
+                <strong>Paste the whole page, AI imports it.</strong>
+                <p>
+                  On the chord page, select everything (Ctrl+A or ⌘A) and copy
+                  it. Paste it here and AI removes the ads and menus and brings
+                  in the lyrics, chords and sections. Needs your own Anthropic
+                  API key.
+                </p>
+                <button onClick={() => edit(true)}>
+                  <Sparkles size={15} /> Paste with AI
+                </button>
+              </li>
+              <li>
+                <strong>Copy it in yourself.</strong>
+                <p>
+                  Copy just the song and paste it: chords written above the
+                  lyrics are converted for you. Or type it line by line, placing
+                  the cursor and tapping a chord, as{" "}
+                  <code>[G]Amazing [C]grace</code>.
+                </p>
+                <button onClick={() => edit()}>
+                  <Edit3 size={15} /> Write it yourself
+                </button>
+              </li>
+            </ol>
+          </section>
         )}
         <div className="end-mark">◇</div>
         {song.note && <p className="arrangement-note">{song.note}</p>}

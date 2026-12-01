@@ -50,6 +50,11 @@ export default function App() {
     PREFS.ok && PREFS.value ? PREFS.value : DEFAULT_PREFS,
   );
   const [draft, setDraft] = useState<Song | null>(null);
+  // Open the editor with the AI paste box open.
+  const [pasteOpen, setPasteOpen] = useState(false);
+  useEffect(() => {
+    if (!draft) setPasteOpen(false);
+  }, [draft]);
   // A Discover song opened before it is added to the library.
   const [preview, setPreview] = useState<Song | null>(null);
   const [notice, setNotice] = useState(
@@ -485,7 +490,10 @@ export default function App() {
                 active={path !== "/profile" && !draft}
                 playing={playing}
                 setPlaying={setPlaying}
-                edit={() => setDraft({ ...song })}
+                edit={(paste) => {
+                  setPasteOpen(Boolean(paste));
+                  setDraft({ ...song });
+                }}
                 actionsSlot={readerSlot}
                 notify={setNotice}
                 next={() => {
@@ -535,6 +543,7 @@ export default function App() {
               }
             }}
             existing={songs.some((s) => s.id === draft.id)}
+            paste={pasteOpen}
           />
         )}
       </div>

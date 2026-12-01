@@ -13,10 +13,12 @@ import {
 export default function CleanupPanel({
   onResult,
   chart,
+  open,
 }: {
   onResult: (s: CleanSong) => void;
   // The song's chart: the pasted text is then its lyrics, and AI places the chords.
   chart?: string;
+  open?: boolean;
 }) {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -35,7 +37,7 @@ export default function CleanupPanel({
   return (
     <details
       className="rounded-lg border border-[var(--cb-border)] p-3 text-xs"
-      open={Boolean(chart)}
+      open={Boolean(chart || open)}
     >
       <summary className="cursor-pointer font-semibold">
         {chart

@@ -129,6 +129,10 @@ export function chordsIn(body: string): string[] {
     ),
   ];
 }
+// A body with nothing but {directive} lines, such as a new song's empty verse.
+export function isEmptyBody(body: string) {
+  return !body.replace(/^\s*\{[^}]*\}\s*$/gm, "").trim();
+}
 export function newSong(): Song {
   return {
     id: crypto.randomUUID(),

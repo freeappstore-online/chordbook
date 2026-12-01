@@ -9,6 +9,8 @@ import {
   chordsIn,
   chordTimeline,
   beatsPerBar,
+  isEmptyBody,
+  newSong,
 } from "./music";
 import { LIBRARY, POPULAR, popularStarter } from "./library";
 describe("guitar chord sheets", () => {
@@ -78,5 +80,11 @@ describe("guitar chord sheets", () => {
       { chord: "Am", beats: 3 },
       { chord: "F", beats: 3 },
     ]);
+  });
+  it("treats a body of only section headers as empty", () => {
+    expect(isEmptyBody(newSong().body)).toBe(true);
+    expect(isEmptyBody("{section: Verse}\n\n{section: Chorus}\n")).toBe(true);
+    expect(isEmptyBody("{section: Verse}\nHello")).toBe(false);
+    expect(isEmptyBody("| [G] | [C] |")).toBe(false);
   });
 });
