@@ -27,6 +27,17 @@ export function validPrefs(value: unknown): value is ReaderPrefs {
   );
 }
 
+// Song text size presets in px, smallest to largest.
+const TEXT_SIZES = [
+  [14, "XS"],
+  [16, "S"],
+  [19, "M"],
+  [22, "L"],
+  [26, "XL"],
+  [30, "2XL"],
+  [34, "3XL"],
+] as const;
+
 const STEP =
   "flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-sm border border-line bg-transparent font-semibold text-ink disabled:opacity-40";
 
@@ -64,6 +75,12 @@ export default function Settings({
   setPrefs: (p: ReaderPrefs) => void;
   back: () => void;
 }) {
+  // Older saved sizes may sit between presets: select the closest one.
+  const nearestSize = TEXT_SIZES.reduce(
+    (a, [px]) =>
+      Math.abs(px - prefs.size) < Math.abs(a - prefs.size) ? px : a,
+    TEXT_SIZES[0][0] as number,
+  );
   const shift = song?.shift ?? 0;
   const [newLabel, setNewLabel] = useState("");
   const songLabels = song?.labels ?? [];
@@ -195,27 +212,36 @@ export default function Settings({
         </Section>
       )}
       <Section title="Song view">
-        <Label>Song text size</Label>
-        <div className="mb-4 flex gap-2">
-          <button
-            type="button"
-            className={STEP}
-            aria-label="Smaller song text"
-            disabled={prefs.size <= 14}
-            onClick={() => setPrefs({ ...prefs, size: prefs.size - 1 })}
-          >
-            A−
-          </button>
-          <button
-            type="button"
-            className={STEP}
-            aria-label="Larger song text"
-            disabled={prefs.size >= 34}
-            onClick={() => setPrefs({ ...prefs, size: prefs.size + 1 })}
-          >
-            A+
-          </button>
-        </div>
+        <fieldset className="mb-4">
+          <legend className="mb-[0.35rem] text-[0.75rem] font-semibold text-muted">
+            Song text size
+          </legend>
+          <div className="grid grid-cols-7 gap-1">
+            {TEXT_SIZES.map(([px, label]) => (
+              <label
+                key={px}
+                className="flex min-h-[52px] min-w-0 cursor-pointer flex-col items-center justify-end rounded-sm border border-line pb-1 text-ink has-[:checked]:border-[var(--cb-orange)] has-[:checked]:bg-[var(--cb-orange)] has-[:checked]:text-[var(--paper)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--cb-orange)]"
+              >
+                <input
+                  type="radio"
+                  name="song-text-size"
+                  className="sr-only"
+                  aria-label={`${label}, ${px} pixels`}
+                  checked={px === nearestSize}
+                  onChange={() => setPrefs({ ...prefs, size: px })}
+                />
+                <span
+                  aria-hidden="true"
+                  className="font-serif leading-none"
+                  style={{ fontSize: `${Math.round(px * 0.85)}px` }}
+                >
+                  A
+                </span>
+                <span className="text-[0.65rem] font-semibold">{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
         {(
           [
             ["diagrams", "Chord diagrams"],

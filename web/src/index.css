@@ -591,6 +591,10 @@
     color: var(--cb-muted);
     margin: 25px 0 15px;
   }
+  /* The Song text size setting: chart bars and cues scale in em from here. */
+  .sheet-lines {
+    font-size: var(--sheet-size, 1.1875rem);
+  }
   .lyric-line {
     display: flex;
     flex-wrap: wrap;
