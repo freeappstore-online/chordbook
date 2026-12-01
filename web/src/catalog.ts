@@ -65,6 +65,11 @@ for (const starter of POPULAR) {
   }
 }
 const CAROLS = new Set([
+  "o-come-faithful",
+  "hark-herald",
+  "away-manger",
+  "little-town",
+  "good-king-wenceslas",
   "silent-night",
   "jingle-bells",
   "joy-world",
@@ -77,6 +82,8 @@ const CAROLS = new Set([
   "go-tell-mountain",
 ]);
 const CHILDREN = new Set([
+  "mary-lamb",
+  "hush-baby",
   "twinkle-star",
   "row-boat",
   "frere-jacques",
@@ -94,6 +101,12 @@ const SHANTIES = new Set([
   "life-ocean-wave",
 ]);
 const HYMNS = new Set([
+  "gather-river",
+  "what-a-friend",
+  "it-is-well",
+  "battle-hymn",
+  "michael-row",
+  "simple-gifts",
   "amazing-grace",
   "sweet-by-and-by",
   "will-the-circle",
