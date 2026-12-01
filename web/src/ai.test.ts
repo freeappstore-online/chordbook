@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
-import { buildRequest, parseCleanup } from "./ai";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { buildRequest, cleanUpSong, parseCleanup } from "./ai";
+import { fas } from "./App";
 
 const reply = (text: string, stop_reason = "end_turn") => ({
   stop_reason,
@@ -55,5 +56,33 @@ describe("AI clean-up parsing", () => {
     expect(req.messages[0].content).toContain("<pasted_text>\nlyrics");
     expect(req.system).toMatch(/When a <chart> is given/);
     expect(buildRequest("lyrics").system).not.toMatch(/<chart>/);
+  });
+});
+
+describe("AI clean-up errors", () => {
+  afterEach(() => vi.restoreAllMocks());
+  it("doesn't ask for a key when the user is only signed out", async () => {
+    const has = vi.spyOn(fas.keys, "has");
+    vi.spyOn(fas.proxy, "fetch").mockRejectedValue(
+      new Error("proxy.fetch: not signed in. Call fas.auth.signIn() first."),
+    );
+    await expect(cleanUpSong("x")).rejects.toMatchObject({
+      kind: "signed_out",
+    });
+    expect(has).not.toHaveBeenCalled();
+  });
+  it("treats an expired session as signed out", async () => {
+    vi.spyOn(fas.proxy, "fetch").mockRejectedValue(
+      new Error("proxy.fetch: request was unauthorized."),
+    );
+    await expect(cleanUpSong("x")).rejects.toMatchObject({
+      kind: "signed_out",
+    });
+  });
+  it("asks for a key only when the proxy says there is none", async () => {
+    vi.spyOn(fas.proxy, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ error: "no_key" }), { status: 403 }),
+    );
+    await expect(cleanUpSong("x")).rejects.toMatchObject({ kind: "no_key" });
   });
 });

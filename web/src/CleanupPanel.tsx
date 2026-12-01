@@ -9,25 +9,35 @@ import {
   type CleanSong,
   type CleanupFailure,
 } from "./ai";
+import { fas } from "./App";
 
 export default function CleanupPanel({
   onResult,
   chart,
+  chartFirst,
   open,
 }: {
-  onResult: (s: CleanSong) => void;
-  // The song's chart: the pasted text is then its lyrics, and AI places the chords.
+  onResult: (s: CleanSong, usedChart: boolean) => void;
+  // The song's practice chart: with it, the pasted text is the song's lyrics and
+  // AI places the chart's chords on them.
   chart?: string;
+  // Start in chart mode (the song is still a chart).
+  chartFirst?: boolean;
   open?: boolean;
 }) {
   const [text, setText] = useState("");
+  const [useChart, setUseChart] = useState(Boolean(chart && chartFirst));
+  const withChart = Boolean(chart && useChart);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<CleanupFailure | null>(null);
   const run = async () => {
     setBusy(true);
     setFailure(null);
     try {
-      onResult(await cleanUpSong(text, chart));
+      onResult(
+        await cleanUpSong(text, withChart ? chart : undefined),
+        withChart,
+      );
     } catch (e) {
       setFailure(e instanceof CleanupError ? e.kind : "failed");
     } finally {
@@ -37,14 +47,26 @@ export default function CleanupPanel({
   return (
     <details
       className="rounded-lg border border-[var(--cb-border)] p-3 text-xs"
-      open={Boolean(chart || open)}
+      open={Boolean(chartFirst || open)}
     >
       <summary className="cursor-pointer font-semibold">
-        {chart
+        {withChart
           ? "Paste the lyrics and let AI place this chart's chords"
           : "Paste a song from a website and clean it up with AI"}
       </summary>
       <div className="mt-3 flex flex-col gap-2">
+        {chart && (
+          <label className="flex min-h-[44px] items-center gap-2">
+            <input
+              type="checkbox"
+              className="accent-accent"
+              checked={useChart}
+              disabled={busy}
+              onChange={(e) => setUseChart(e.target.checked)}
+            />
+            Use the practice chart's chords: paste only the lyrics
+          </label>
+        )}
         <label htmlFor="cleanup-text">
           {chart ? "Pasted lyrics" : "Pasted song text"}
           <textarea
@@ -58,6 +80,12 @@ export default function CleanupPanel({
             placeholder="Paste everything you copied. Ads and menus are removed for you."
           />
         </label>
+        {!fas.auth.token && (
+          <p className="text-[11px] font-semibold text-ink">
+            You're signed out. Sign in from Profile (top right) to use your
+            saved Anthropic key.
+          </p>
+        )}
         <p className="text-[10px] text-[var(--cb-muted)]">
           Uses your own Anthropic key. The result opens below for you to review.
           Nothing is saved until you tap Save song.
@@ -75,10 +103,10 @@ export default function CleanupPanel({
               <Sparkles size={15} />
             )}
             {busy
-              ? chart
+              ? withChart
                 ? "Placing chords..."
                 : "Cleaning up..."
-              : chart
+              : withChart
                 ? "Place chords with AI"
                 : "Clean up with AI"}
           </button>

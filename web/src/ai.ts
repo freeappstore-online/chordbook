@@ -58,7 +58,8 @@ export const CLEANUP_MESSAGES: Record<CleanupFailure, string> = {
     "This app can't use your AI key yet. Only the app owner can for now.",
   rate_limit: "You have reached today's AI limit. Try again tomorrow.",
   not_enabled: "AI clean-up is not enabled for this app yet.",
-  signed_out: "Sign in from Profile to use AI clean-up.",
+  signed_out:
+    "Sign in to use your saved Anthropic key: open Profile (top right), sign in, then come back. Your key is not lost.",
   invalid:
     "The AI reply could not be turned into a song. Your text is still here, so try again.",
   failed: "AI clean-up failed. Your text is still here, so try again.",
@@ -130,7 +131,9 @@ export async function cleanUpSong(
   chart?: string,
 ): Promise<CleanSong> {
   try {
-    if (!(await fas.keys.has("anthropic"))) throw new CleanupError("no_key");
+    // No key pre-check: keys.has() reads "no keys" when signed out, which sent
+    // signed-out users with a saved key to add it again. The proxy reports a
+    // missing key (403 no_key) and a missing session itself.
     const res = await fas.proxy.fetch("api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -150,7 +153,7 @@ export async function cleanUpSong(
   } catch (e) {
     if (e instanceof CleanupError) throw e;
     if (e instanceof ProxyNoGrantError) throw new CleanupError("no_grant");
-    if (e instanceof Error && /not signed in/i.test(e.message))
+    if (e instanceof Error && /not signed in|unauthorized/i.test(e.message))
       throw new CleanupError("signed_out");
     throw new CleanupError("failed");
   }

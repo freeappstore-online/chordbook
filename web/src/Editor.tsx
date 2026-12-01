@@ -9,6 +9,8 @@ import {
 } from "./music";
 import { Sheet } from "./Sheet";
 import CleanupPanel from "./CleanupPanel";
+import { CHARTS } from "./charts";
+import { identity } from "./catalog";
 const KEYS = [
   ...SHARPS,
   ...SHARPS.map((k) => k + "m"),
@@ -40,6 +42,15 @@ export default function Editor({
   paste?: boolean;
 }) {
   const [tempoText, setTempoText] = useState(String(song.bpm));
+  // The practice chart for this song: its own body, or the catalog chart with
+  // the same title and artist (also after an AI merge made it a plain sheet).
+  const chart =
+    song.kind === "chart"
+      ? song.body
+      : CHARTS.find(
+          (c) =>
+            identity(c.title, c.artist) === identity(song.title, song.artist),
+        )?.body;
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   const area = useRef<HTMLTextAreaElement>(null),
@@ -120,32 +131,28 @@ export default function Editor({
           </button>
         </header>
         <div className="editor-body">
-          {(!existing ||
-            song.kind === "chart" ||
-            song.kind === "starter" ||
-            isEmptyBody(song.body)) && (
-            <CleanupPanel
-              open={paste}
-              chart={song.kind === "chart" ? song.body : undefined}
-              onResult={(r) => {
-                onChange(
-                  song.kind === "chart"
-                    ? // The chart becomes the user's own lyrics-and-chords sheet.
-                      { ...song, body: r.body, kind: "original" }
-                    : {
-                        ...song,
-                        title: r.title,
-                        artist: r.artist ?? song.artist,
-                        key: r.key ?? song.key,
-                        body: r.body,
-                        // A starter's palette is replaced by the full song.
-                        kind: song.kind === "starter" ? "original" : song.kind,
-                      },
-                );
-                setPreview(false);
-              }}
-            />
-          )}
+          <CleanupPanel
+            open={paste}
+            chart={chart}
+            chartFirst={song.kind === "chart"}
+            onResult={(r, usedChart) => {
+              // The AI result is the user's own lyrics-and-chords sheet. A song
+              // that already has a title keeps it, so it still matches its chart.
+              onChange(
+                usedChart
+                  ? { ...song, body: r.body, kind: "original" }
+                  : {
+                      ...song,
+                      title: song.title.trim() || r.title,
+                      artist: song.artist.trim() || (r.artist ?? ""),
+                      key: r.key ?? song.key,
+                      body: r.body,
+                      kind: "original",
+                    },
+              );
+              setPreview(false);
+            }}
+          />
           <div className="editor-fields">
             <label>
               Song title
