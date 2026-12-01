@@ -127,6 +127,8 @@ const CHILDREN = new Set([
   "rock-a-bye",
   "mulberry-bush",
   "hickory-dickory",
+  "three-blind-mice",
+  "frog-courting",
 ]);
 const SHANTIES = new Set([
   "drunken-sailor",
@@ -187,6 +189,15 @@ const HYMNS = new Set([
   "be-thou-my-vision",
   "come-thou-fount",
   "old-rugged-cross",
+  "eternal-father",
+  "i-need-thee",
+  "o-god-our-help",
+  "roll-called-yonder",
+  "soldiers-of-christ",
+  "jesus-lover-soul",
+  "when-i-survey",
+  "pass-me-not",
+  "love-divine",
 ]);
 const TIN_PAN_ALLEY = new Set([
   "after-the-ball",
@@ -212,6 +223,15 @@ const TIN_PAN_ALLEY = new Set([
   "aint-we-got-fun",
   "five-foot-two",
   "bye-bye-blackbird",
+  "for-me-my-gal",
+  "good-bye-ee",
+  "roses-picardy",
+  "moonlight-bay",
+  "wild-irish-rose",
+  "river-shannon",
+  "mother-machree",
+  "killarney",
+  "mary-of-argyle",
 ]);
 const CLASSICAL = new Set([
   "la-donna-mobile",

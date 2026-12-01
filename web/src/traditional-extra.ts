@@ -8628,6 +8628,1164 @@ No one here can [Gm]love and under[A7]stand me,
 [F]Blackbird, [G7]bye [C]bye.`,
     "Words: Mort Dixon (1892–1956). Music: Ray Henderson (1896–1970), 1926. Both verses and chorus. Source: https://en.wikisource.org/wiki/Bye_Bye_Blackbird",
   ],
+  [
+    "eternal-father",
+    "Eternal Father, Strong to Save",
+    "C",
+    76,
+    `{section: Verse 1}
+[C]Eternal Father! [Am]strong to save,
+Whose [F]arm hath bound the [G]restless wave,
+Who [C]bidd'st the mighty [Em]ocean deep
+Its [F]own appointed [G]limits keep:
+Oh, [Am]hear us when we [Em]cry to Thee
+For [F]those in [G]peril [G7]on the [C]sea!
+
+{section: Verse 2}
+[C]O Christ, whose voice the [Am]waters heard,
+And [F]hushed their raging [G]at Thy word,
+Who [C]walkedst on the [Em]foaming deep,
+And [F]calm amid the [G]storm didst sleep:
+Oh, [Am]hear us when we [Em]cry to Thee
+For [F]those in [G]peril [G7]on the [C]sea!
+
+{section: Verse 3}
+[C]O Holy Spirit! [Am]who didst brood
+Up[F]on the waters [G]dark and rude,
+And [C]bid their angry [Em]tumult cease,
+And [F]give, for wild con[G]fusion, peace:
+Oh, [Am]hear us when we [Em]cry to Thee
+For [F]those in [G]peril [G7]on the [C]sea!
+
+{section: Verse 4}
+[C]O Trinity of [Am]love and power!
+Our [F]brethren shield in [G]danger's hour;
+From [C]rock and tempest, [Em]fire and foe,
+Pro[F]tect them where[G]so'er they go;
+Thus [Am]evermore shall [Em]rise to Thee
+Glad [F]hymns of [G]praise from [G7]land and [C]sea.`,
+    "Words: William Whiting (1825–1878), 1860. Music: MELITA, John Bacchus Dykes (1823–1876), 1861. Text as in The Canadian Soldiers' Song Book, 1918, No. 143. All four stanzas of that printing. Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/Eternal_Father_Strong_to_Save",
+  ],
+  [
+    "i-need-thee",
+    "I Need Thee Every Hour",
+    "G",
+    84,
+    `{section: Verse 1}
+I [G]need Thee every hour, most [D]gracious Lord;
+No [G]tender voice like [C]Thine can [G]peace af[D]ford.
+
+{section: Refrain}
+I [G]need Thee, oh, I [C]need Thee; every [G]hour I need [D]Thee;
+Oh, [G]bless me now, my [C]Saviour! I [G]come [D]to [G]Thee.
+
+{section: Verse 2}
+I [G]need Thee every hour, stay [D]Thou near by;
+Temp[G]tations lose their [C]power when [G]Thou art [D]nigh.
+
+{section: Refrain}
+I [G]need Thee, oh, I [C]need Thee; every [G]hour I need [D]Thee;
+Oh, [G]bless me now, my [C]Saviour! I [G]come [D]to [G]Thee.
+
+{section: Verse 3}
+I [G]need Thee every hour, in [D]joy or pain;
+Come [G]quickly and a[C]bide, or [G]life is [D]vain.
+
+{section: Refrain}
+I [G]need Thee, oh, I [C]need Thee; every [G]hour I need [D]Thee;
+Oh, [G]bless me now, my [C]Saviour! I [G]come [D]to [G]Thee.
+
+{section: Verse 4}
+I [G]need Thee every hour, most [D]Holy One:
+Oh, [G]make me Thine in[C]deed, Thou [G]blessed [D]Son.
+
+{section: Refrain}
+I [G]need Thee, oh, I [C]need Thee; every [G]hour I need [D]Thee;
+Oh, [G]bless me now, my [C]Saviour! I [G]come [D]to [G]Thee.`,
+    "Words: Annie Sherwood Hawks (1835–1918), 1872. Music: Robert Lowry (1826–1899), 1872. Text as in The Canadian Soldiers' Song Book, 1918, No. 151. Stanzas 1, 2, 3 and 5 of 5, with the refrain printed after stanza 1. Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/I_Need_Thee_Every_Hour",
+  ],
+  [
+    "o-god-our-help",
+    "O God, Our Help in Ages Past",
+    "G",
+    80,
+    `{section: Verse 1}
+O [G]God, our [Em]help in [C]ages [D]past,
+Our [G]hope for [C]years to [D]come,
+Our [G]shelter [Em]from the [Am]stormy [D]blast,
+And [G]our e[D]ternal [G]home.
+
+{section: Verse 2}
+Under the [G]shadow [Em]of Thy [C]throne [D]
+Thy [G]saints have [C]dwelt se[D]cure;
+Suf[G]ficient [Em]is Thine [Am]arm a[D]lone,
+And [G]our de[D]fence is [G]sure.
+
+{section: Verse 3}
+Be[G]fore the [Em]hills in [C]order [D]stood,
+Or [G]earth re[C]ceived her [D]frame,
+From [G]ever[Em]lasting [Am]Thou art [D]God,
+To [G]endless [D]years the [G]same.
+
+{section: Verse 4}
+A [G]thousand [Em]ages [C]in Thy [D]sight
+Are [G]like an [C]evening [D]gone;
+Short [G]as the [Em]watch that [Am]ends the [D]night
+Be[G]fore the [D]rising [G]sun.
+
+{section: Verse 5}
+Time, [G]like an [Em]ever-[C]rolling [D]stream,
+Bears [G]all its [C]sons a[D]way;
+They [G]fly for[Em]gotten, [Am]as a [D]dream
+Dies [G]at the [D]opening [G]day.
+
+{section: Verse 6}
+O [G]God, our [Em]help in [C]ages [D]past,
+Our [G]hope for [C]years to [D]come,
+Be [G]Thou our [Em]guard while [Am]life shall [D]last,
+And [G]our e[D]ternal [G]home.`,
+    "Words: Isaac Watts (1674–1748), 1719, based on Psalm 90. Music: ST. ANNE, attributed to William Croft (1678–1727), 1708. Text as in The Canadian Soldiers' Song Book, 1918, No. 154. All six stanzas of that printing. Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/O_God,_Our_Help_in_Ages_Past",
+  ],
+  [
+    "roll-called-yonder",
+    "When the Roll Is Called Up Yonder",
+    "G",
+    104,
+    `{section: Verse 1}
+When the [G]trumpet of the Lord shall sound, and time shall be no more,
+And the morning breaks e[A7]ternal, bright and [D]fair;
+When the [G]saved of earth shall gather over [C]on the other shore,
+And the [G]roll is called up [D]yonder, I'll be [G]there.
+
+{section: Chorus}
+When the [G]roll is called up yonder,
+When the roll is called up [D]yonder,
+When the [G]roll is called up yonder,
+When the [C]roll is [G]called up [D]yonder, I'll be [G]there.
+
+{section: Verse 2}
+On that [G]bright and cloudless morning, when the dead in Christ shall rise,
+And the glory of His [A7]resurrection [D]share;
+When His [G]chosen ones shall gather to their [C]home beyond the skies,
+And the [G]roll is called up [D]yonder, I'll be [G]there.
+
+{section: Chorus}
+When the [G]roll is called up yonder,
+When the roll is called up [D]yonder,
+When the [G]roll is called up yonder,
+When the [C]roll is [G]called up [D]yonder, I'll be [G]there.
+
+{section: Verse 3}
+Let me [G]labour for the Master from the dawn till setting sun,
+Let me talk of all His [A7]wondrous love and [D]care;
+Then, when [G]all of life is over, and my [C]work on earth is done,
+And the [G]roll is called up [D]yonder, I'll be [G]there.
+
+{section: Chorus}
+When the [G]roll is called up yonder,
+When the roll is called up [D]yonder,
+When the [G]roll is called up yonder,
+When the [C]roll is [G]called up [D]yonder, I'll be [G]there.`,
+    "Words and music: James Milton Black (1856–1938), 1893. Text as in The Canadian Soldiers' Song Book, 1918, No. 162. All three stanzas with chorus; the printed echo dots in the chorus are left out. Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/When_the_Roll_is_Called_Up_Yonder",
+  ],
+  [
+    "soldiers-of-christ",
+    "Soldiers of Christ, Arise",
+    "D",
+    96,
+    `{section: Verse 1}
+[D]Soldiers of Christ! a[A]rise
+And [D]put your [G]armor [A]on!
+[D]Strong in the strength which [G]God sup[D]plies
+Through [G]His e[A]ternal [D]Son;
+
+{section: Verse 2}
+[D]Strong in the Lord of [A]hosts,
+And [D]in His [G]mighty [A]power:
+[D]Who in the strength of [G]Jesus [D]trusts
+Is [G]more than [A]conquer[D]or.
+
+{section: Verse 3}
+[D]Stand, then, in His great [A]might,
+With [D]all His [G]strength en[A]dued;
+And [D]take, to arm you [G]for the [D]fight,
+The [G]pano[A]ply of [D]God.
+
+{section: Verse 4}
+To [D]keep your armor [A]bright
+At[D]tend with [G]constant [A]care,
+Still [D]walking in your [G]Captain's [D]sight,
+And [G]watching [A]unto [D]prayer.
+
+{section: Verse 5}
+From [D]strength to strength go [A]on;
+Wrestle, and [D]fight, and [G]pray;
+Tread [D]all the powers of [G]darkness [D]down,
+And [G]win the [A]well-fought [D]day;
+
+{section: Verse 6}
+That, [D]having all things [A]done,
+And [D]all your [G]conflicts [A]past,
+Ye [D]may o'ercome through [G]Christ a[D]lone,
+And [G]stand com[A]plete at [D]last.`,
+    "Words: Charles Wesley (1707–1788), 1749. Text as in The Canadian Soldiers' Song Book, 1918, No. 158. All six short stanzas of that printing. Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/Soldiers_of_Christ_Arise!",
+  ],
+  [
+    "jesus-lover-soul",
+    "Jesus, Lover of My Soul",
+    "G",
+    80,
+    `{section: Verse 1}
+[G]Jesus, lover [C]of my [G]soul,
+Let me to thy [D]bosom [G]fly,
+While the nearer [C]waters [G]roll,
+While the tempest [D]still is [G]high:
+[D]Hide me, O my [G]Saviour, hide,
+[D]Till the storm of [G]life be past;
+Safe into the [C]haven [G]guide,
+O receive my [D]soul at [G]last.
+
+{section: Verse 2}
+[G]Other refuge [C]have I [G]none;
+Hangs my helpless [D]soul on [G]thee;
+Leave, ah, leave me [C]not a[G]lone!
+Still support and [D]comfort [G]me:
+[D]All my trust on [G]thee is stayed,
+[D]All my help from [G]thee I bring;
+Cover my de[C]fenceless [G]head
+With the shadow [D]of thy [G]wing.
+
+{section: Verse 3}
+[G]Plenteous grace with [C]thee is [G]found,
+Grace to cover [D]all my [G]sin;
+Let the healing [C]streams a[G]bound,
+Make and keep me [D]pure with[G]in.
+[D]Thou of life the [G]fountain art;
+[D]Freely let me [G]take of thee,
+Spring thou up with[C]in my [G]heart,
+Rise to all e[D]terni[G]ty.`,
+    "Words: Charles Wesley (1707–1788), 1740. Music: MARTYN, Simeon B. Marsh (1798–1875), 1834. Text as in The Army and Navy Hymnal, ed. Henry Augustine Smith, 1920. All three stanzas of that printing. Source: https://en.wikisource.org/wiki/The_Army_and_Navy_Hymnal/Hymns/Jesus,_Lover_of_My_Soul",
+  ],
+  [
+    "when-i-survey",
+    "When I Survey the Wondrous Cross",
+    "G",
+    72,
+    `{section: Verse 1}
+When [G]I survey the [C]wondrous [G]cross
+On which the Prince of [D]glory died,
+My [G]richest gain I [C]count but [G]loss,
+And [C]pour con[G]tempt on [D]all my [G]pride.
+
+{section: Verse 2}
+For[G]bid it, Lord, that [C]I should [G]boast,
+Save in the death of [D]Christ, my God;
+All [G]the vain things that [C]charm me [G]most,
+I [C]sacri[G]fice them [D]to his [G]blood.
+
+{section: Verse 3}
+See, [G]from his head, his [C]hands, his [G]feet,
+Sorrow and love flow [D]mingled down!
+Did [G]e'er such love and [C]sorrow [G]meet,
+Or [C]thorns com[G]pose so [D]rich a [G]crown?
+
+{section: Verse 4}
+Were [G]the whole realm of [C]nature [G]mine,
+That were a present [D]far too small;
+Love [G]so amazing, [C]so di[G]vine,
+De[C]mands my [G]soul, my [D]life, my [G]all.`,
+    "Words: Isaac Watts (1674–1748), 1707. Music: HAMBURG, Lowell Mason (1792–1872), 1824. Text as in The Army and Navy Hymnal, ed. Henry Augustine Smith, 1920. All four stanzas of that printing. Source: https://en.wikisource.org/wiki/The_Army_and_Navy_Hymnal/Hymns/When_I_Survey_the_Wondrous_Cross",
+  ],
+  [
+    "pass-me-not",
+    "Pass Me Not, O Gentle Saviour",
+    "G",
+    80,
+    `{section: Verse 1}
+Pass me [G]not, O gentle [C]Saviour,
+[G]Hear my humble [D]cry;
+While on [G]others thou art [C]smiling,
+[G]Do not [D]pass me [G]by.
+
+{section: Refrain}
+[D]Saviour, [G]Saviour,
+[C]Hear my humble [G]cry;
+While on others thou art [C]calling,
+[G]Do not [D]pass me [G]by.
+
+{section: Verse 2}
+Let me [G]at thy throne of [C]mercy
+[G]Find a sweet re[D]lief;
+Kneeling [G]there in deep con[C]trition,
+[G]Help my [D]unbe[G]lief.
+
+{section: Refrain}
+[D]Saviour, [G]Saviour,
+[C]Hear my humble [G]cry;
+While on others thou art [C]calling,
+[G]Do not [D]pass me [G]by.
+
+{section: Verse 3}
+Trusting [G]only in thy [C]merit,
+[G]Would I seek thy [D]face;
+Heal my [G]wounded, broken [C]spirit,
+[G]Save me [D]by thy [G]grace.
+
+{section: Refrain}
+[D]Saviour, [G]Saviour,
+[C]Hear my humble [G]cry;
+While on others thou art [C]calling,
+[G]Do not [D]pass me [G]by.
+
+{section: Verse 4}
+Thou the [G]Spring of all my [C]comfort,
+[G]More than life to [D]me,
+Whom have [G]I on earth be[C]side thee?
+[G]Whom in [D]heaven but [G]thee?
+
+{section: Refrain}
+[D]Saviour, [G]Saviour,
+[C]Hear my humble [G]cry;
+While on others thou art [C]calling,
+[G]Do not [D]pass me [G]by.`,
+    "Words: Fanny J. Crosby (1820–1915), 1868. Music: PASS ME NOT, William H. Doane (1832–1915), 1868. Text as in The Army and Navy Hymnal, ed. Henry Augustine Smith, 1920, No. 194. All four stanzas with refrain. Source: https://en.wikisource.org/wiki/The_Army_and_Navy_Hymnal/Hymns/Pass_Me_Not,_O_Gentle_Saviour",
+  ],
+  [
+    "love-divine",
+    "Love Divine, All Loves Excelling",
+    "G",
+    84,
+    `{section: Verse 1}
+[G]Love divine, all [C]love ex[G]celling,
+Joy of heaven, to [A7]earth come [D]down;
+[G]Fix in us thy [C]humble [G]dwelling,
+All thy faithful [D]mercies [G]crown:
+[Em]Jesus, thou art [Bm]all com[Em]passion,
+[C]Pure, un[G]bounded [D]love thou art;
+[G]Visit us with [C]thy sal[G]vation,
+Enter [D]every trembling [G]heart.
+
+{section: Verse 2}
+[G]Breathe, O breathe thy [C]loving [G]Spirit
+Into every [A7]troubled [D]breast;
+[G]Let us all in [C]thee in[G]herit,
+Let us find the [D]promised [G]rest;
+[Em]Take away the [Bm]love of [Em]sinning;
+[C]Alpha [G]and O[D]mega be;
+[G]End of faith, as [C]its be[G]ginning,
+Set our [D]hearts at liber[G]ty.
+
+{section: Verse 3}
+[G]Come, Almighty [C]to de[G]liver,
+Let us all thy [A7]life re[D]ceive;
+[G]Suddenly re[C]turn, and [G]never,
+Never more thy [D]temples [G]leave.
+[Em]Thee we would be [Bm]always [Em]blessing,
+[C]Serve thee [G]as thy [D]hosts above,
+[G]Pray, and praise thee [C]without [G]ceasing,
+Glory [D]in thy perfect [G]love.
+
+{section: Verse 4}
+[G]Finish, then, thy [C]new cre[G]ation;
+Pure and spotless [A7]let us [D]be:
+[G]Let us see thy [C]great sal[G]vation
+Perfectly re[D]stored in [G]thee;
+[Em]Changed from glory [Bm]into [Em]glory
+[C]Till in [G]heaven we [D]take our place,
+[G]Till we cast our [C]crown be[G]fore thee,
+Lost in [D]wonder, love and [G]praise.`,
+    'Words: Charles Wesley (1707–1788), 1747. Music: BEECHER, John Zundel (1815–1882), 1870. Text as in The Army and Navy Hymnal, ed. Henry Augustine Smith, 1920 (printed there as "Love Divine, All Love Excelling"). All four stanzas of that printing. Source: https://en.wikisource.org/wiki/The_Army_and_Navy_Hymnal/Hymns/Love_Divine,_All_Love_Excelling',
+  ],
+  [
+    "for-me-my-gal",
+    "For Me and My Gal",
+    "C",
+    120,
+    `{section: Chorus}
+The [C]bells are ringing for [A7]me and my gal,
+The [D7]birds are singing for [G7]me and my gal,
+Ev'ry[C]body's been [C7]knowing,
+To a [F]wedding they're [Fm]going,
+And for [C]weeks they've been [A7]sewing,
+Ev'ry [D7]Susie and [G7]Sal,
+They're [C]congregating for [A7]me and my gal,
+The [D7]Parson's waiting for [G7]me and my gal,
+And [C]sometime, I'm goin' to [E7]build a little [Am]home for two,
+For [D7]three or four, or [G7]more;
+In [C]Loveland, for [G7]me and my [C]gal.`,
+    "Words: Edgar Leslie (1885–1976) and E. Ray Goetz (1886–1954). Music: George W. Meyer (1884–1959), 1917. Chorus only, as printed in The Canadian Soldiers' Song Book, 1918, No. 28. Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/For_Me_and_My_Gal",
+  ],
+  [
+    "good-bye-ee",
+    "Good-Bye-Ee!",
+    "G",
+    112,
+    `{section: Chorus}
+[G]Good-bye-ee! Good-bye-ee!
+Wipe the [D7]tear, baby dear, from your [G]eye-ee,
+Tho' it's [C]hard to part, I [G]know,
+I'll be [A7]tickled to death to [D7]go.
+Don't [G]cry-ee! Don't sigh-ee!
+There's a [D7]silver lining in the [G]sky-ee,
+Bon[C]soir, old thing! [G]Cheerio! Chin-[E7]chin!
+[A7]Nah-poo! Too-dle-[D7]oo! Good-[G]bye-ee! Good-bye-ee.`,
+    "Words and music: R. P. Weston (1878–1936) and Bert Lee (1880–1946), 1917. Chorus only, as printed in The Canadian Soldiers' Song Book, 1918, No. 72. Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/Good-Bye-Ee!",
+  ],
+  [
+    "roses-picardy",
+    "Roses of Picardy",
+    "D",
+    84,
+    `{section: Verse 1}
+She is [D]watching by the poplars, [A]Colinette with the sea-blue [D]eyes,
+She is [D]watching and longing and [G]waiting, Where the [E7]long white roadway [A]lies,
+And a [D]song stirs in the [D7]silence, As the [G]wind in the boughs a[E7]bove,
+She [D]listens and starts and [B7]trembles, 'Tis the [E7]first little [A7]song of love.
+
+{section: Chorus}
+[D]Roses are shining in [G]Picardy,
+In the [A7]hush of the silver [D]dew,
+Roses are flow'ring in [B7]Picardy,
+But there's [E7]never a rose like [A7]you!
+And the [D]roses will die with the [G]summer-time,
+And our [D]roads may be [B7]far apart,
+But there's [Em]one rose that dies not in [G]Picardy,
+'Tis the [D]rose that I [A7]keep in my [D]heart!
+
+{section: Verse 2}
+And the [D]years fly on for ever, [A]Till the shadows veil their [D]skies,
+But he [D]loves to hold her little [G]hands, And [E7]look in her sea-blue [A]eyes.
+And she [D]sees the road by the [D7]poplars, Where they [G]met in the bygone [E7]years,
+For the [D]first little song of the [B7]roses Is the [E7]last little [A7]song she hears.
+
+{section: Chorus}
+[D]Roses are shining in [G]Picardy,
+In the [A7]hush of the silver [D]dew,
+Roses are flow'ring in [B7]Picardy,
+But there's [E7]never a rose like [A7]you!
+And the [D]roses will die with the [G]summer-time,
+And our [D]roads may be [B7]far apart,
+But there's [Em]one rose that dies not in [G]Picardy,
+'Tis the [D]rose that I [A7]keep in my [D]heart!`,
+    'Words: Frederic E. Weatherly (1848–1929). Music: Haydn Wood (1882–1959), 1916. Both verses and chorus as printed in The Canadian Soldiers\' Song Book, 1918, No. 50; the printing\'s "She listen" corrected to "She listens". Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/Roses_of_Picardy',
+  ],
+  [
+    "moonlight-bay",
+    "On Moonlight Bay",
+    "C",
+    104,
+    `{section: Chorus}
+We were [C]sailing along on [G7]Moonlight [C]Bay,
+We could [G7]hear the voices [C]ringing,
+They seem to [D7]say, [G7]
+"You have [C]stolen her [C7]heart, now [F]don't go [Fm]'way,"
+As we [C]sang Love's Old Sweet [G7]Song on Moonlight [C]Bay.`,
+    'Words: Edward Madden (1878–1952). Music: Percy Wenrich (1880–1952), 1912. Chorus only, as printed (as "Moonlight Bay") in The Canadian Soldiers\' Song Book, 1918, No. 66. Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/Moonlight_Bay',
+  ],
+  [
+    "wild-irish-rose",
+    "My Wild Irish Rose",
+    "G",
+    100,
+    `{section: Chorus}
+My wild [G]Irish Rose,
+The [G]sweetest flower that [D7]grows.
+You may [D7]search everywhere,
+But none can com[G]pare
+With my [A7]wild Irish [D7]Rose.
+My wild [G]Irish Rose,
+The [G]dearest flower that [C]blows,
+And some [C]day, for my [A7]sake,
+She may [G]let me [E7]take
+The [A7]bloom from my [D7]wild Irish [G]Rose.`,
+    "Words and music: Chauncey Olcott (1858–1932), 1899, from A Romance of Athlone. Chorus only, as printed in The Canadian Soldiers' Song Book, 1918, No. 88. Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/My_Wild_Irish_Rose",
+  ],
+  [
+    "river-shannon",
+    "Where the River Shannon Flows",
+    "C",
+    96,
+    `{section: Chorus}
+Where dear old [C]Shannon's flowing,
+Where the three-leaved [G7]Shamrock grows,
+Where my heart is, [G7]I am going,
+To my little [C]Irish rose.
+And the moment [C7]that I meet her,
+With a hug and [F]kiss I'll greet her,
+For there's [C]not a colleen [A7]sweeter,
+[D7]Where the river [G7]Shannon [C]flows.`,
+    "Words and music: James I. Russell, 1905. Chorus only, as printed in The Canadian Soldiers' Song Book, 1918, No. 91. Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/Where_the_River_Shannon_Flows",
+  ],
+  [
+    "mother-machree",
+    "Mother Machree",
+    "C",
+    72,
+    `{section: Chorus}
+Sure I [C]love the dear silver that [F]shines in your [C]hair,
+And the [E7]brow that's all furrowed, and [Am]wrinkled with [D7]care,
+I [C]kiss the dear [C7]fingers, so [F]toil-worn for [D7]me,
+Oh! [C]God bless you and [G7]keep you, Mother Ma[C]chree!`,
+    "Words: Rida Johnson Young (1875–1926). Music: Chauncey Olcott (1858–1932) and Ernest R. Ball (1878–1927), 1910, from Barry of Ballymore. Chorus only, as printed in The Canadian Soldiers' Song Book, 1918, No. 94. Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/Mother_Machree",
+  ],
+  [
+    "killarney",
+    "Killarney",
+    "G",
+    90,
+    `{section: Verse}
+By Kil[G]larney's lakes and fells,
+Em'rald [D]isles and winding [G]bays,
+Mountain [G]paths and woodland [C]dells,
+Mem'ry [G]ever [D]fondly [G]strays.
+Bounteous [Em]nature loves all [Bm]lands,
+Beauty [C]wanders every[G]where,
+Footprints [Em]leaves on many [Am]strands,
+But her [D]home is surely [D7]there.
+
+{section: Chorus}
+Angels [G]fold their wings and [C]rest,
+In that [G]Eden [D]of the [G]West,
+Beauty's [C]home, Kil[G]larney,
+Ever [D]fair Kil[G]larney.`,
+    "Words: Edmund O'Rourke (Edmund Falconer, 1814–1879). Music: Michael William Balfe (1808–1870), 1862. Verse and chorus as printed in The Canadian Soldiers' Song Book, 1918, No. 87. Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/Killarney",
+  ],
+  [
+    "mary-of-argyle",
+    "Mary of Argyle",
+    "G",
+    84,
+    `{section: Verse 1}
+I have [G]heard the mavis singing
+His love song [D]to the [G]morn;
+I have seen the dewdrops [C]clinging
+To the [G]rose just [D]newly [G]born;
+But a [G]sweeter song has [C]cheered me
+At the [G]ev'ning gentle [D]close,
+And I've [G]seen an eye still [C]brighter
+Than the [G]dewdrop [D]on the [G]rose;
+'Twas thy [Em]voice, my gentle [Bm]Mary,
+And thine [C]artless winning [D]smile,
+That made [G]this world an [C]Eden,
+Bonnie [G]Mary [D]of Ar[G]gyle.
+
+{section: Verse 2}
+Tho' thy [G]voice may lose its sweetness,
+And thine eye its [D]bright[G]ness too,
+Tho' thy step may lose its [C]fleetness,
+And thy [G]hair its [D]sunny [G]hue,
+Still to [G]me thou wilt be [C]dearer
+Than all the [G]world shall [D]own;
+I have [G]loved thee for thy [C]beauty,
+But not [G]for that a[D]lone[G].
+I have [Em]watch'd thy heart, dear [Bm]Mary,
+And its [C]goodness was the [D]wile
+That has [G]made thee mine for [C]ever,
+Bonnie [G]Mary [D]of Ar[G]gyle.`,
+    'Words: Charles Jefferys (1807–1865). Music: Sidney Nelson (1800–1862), c. 1850. Both verses as printed in The Canadian Soldiers\' Song Book, 1918, No. 106; the printing\'s "they voice" corrected to "thy voice". Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/Mary_of_Argyle',
+  ],
+  [
+    "scots-wha-hae",
+    "Scots Wha Hae",
+    "G",
+    88,
+    `{section: Verse 1}
+[G]Scots, wha ha'e wi' [C]Wallace [G]bled!
+[G]Scots, wham Bruce has [D]aften led!
+[G]Welcome to your [C]gory [G]bed,
+[Em]Or to [D]victo[G]rie!
+[G]Now's the day, and [C]now's the [G]hour:
+[G]See the front of [D]battle lour:
+[G]See approach proud [C]Edward's [G]power—
+[Em]Chains and [D]slave[G]rie!
+
+{section: Verse 2}
+[G]Wha will be a [C]traitor [G]knave?
+[G]Wha will fill a [D]coward's grave?
+[G]Wha sae base as [C]be a [G]slave?
+[Em]Let him [D]turn and [G]flee!
+[G]Wha, for Scotland's [C]king and [G]law,
+[G]Freedom's sword will [D]strongly draw,
+[G]Freeman stand, or [C]freeman [G]fa',
+[Em]Let him [D]follow [G]me!
+
+{section: Verse 3}
+[G]By oppression's [C]woes and [G]pains,
+[G]By your sons in [D]servile chains,
+[G]We will drain our [C]dearest [G]veins,
+[Em]But they [D]shall be [G]free.
+[G]Lay the proud u[C]surpers [G]low!
+[G]Tyrants fall in [D]every foe!
+[G]Liberty's in [C]every [G]blow!
+[Em]Let us [D]do or [G]die!`,
+    'Words: Robert Burns (1759–1796), 1793, to the old tune Hey Tuttie Tatie. Text as printed (as "Bruce\'s Address") in The Book of Scottish Song, ed. Alexander Whitelaw, 1843. All three double stanzas of that printing. Source: https://en.wikisource.org/wiki/The_Book_of_Scottish_Song/Bruce%27s_Address',
+  ],
+  [
+    "ae-fond-kiss",
+    "Ae Fond Kiss",
+    "G",
+    76,
+    `{section: Verse 1}
+[G]Ae fond kiss, and [C]then we [G]sever;
+[Em]Ae fare[C]well, a[D]las! for ever!
+[G]Deep in heart-wrung [C]tears I'll [G]pledge thee,
+[Em]Warring [C]sighs and [D]groans I'll [G]wage thee.
+[G]Who shall say that [C]fortune [G]grieves him
+[Em]While the [C]star of [D]hope she leaves him?
+[G]Me, nae cheerfu' [C]twinkle [G]lights me;
+[Em]Dark de[C]spair a[D]round be[G]nights me.
+
+{section: Verse 2}
+[G]I'll ne'er blame my [C]partial [G]fancy,
+[Em]Naething [C]could re[D]sist my Nancy;
+[G]But to see her, [C]was to [G]love her;
+[Em]Love but [C]her, and [D]love for [G]ever.
+[G]Had we never [C]loved sae [G]kindly,
+[Em]Had we [C]never [D]loved sae blindly,
+[G]Never met— or [C]never [G]parted,
+[Em]We had [C]ne'er been [D]broken-[G]hearted.
+
+{section: Verse 3}
+[G]Fare thee weel, thou [C]first and [G]fairest!
+[Em]Fare thee [C]weel, thou [D]best and dearest!
+[G]Thine be ilka [C]joy and [G]treasure,
+[Em]Peace, en[C]joyment, [D]love, and [G]pleasure!
+[G]Ae fond kiss, and [C]then we [G]sever;
+[Em]Ae fare[C]well, a[D]las! for ever!
+[G]Deep in heart-wrung [C]tears I'll [G]pledge thee,
+[Em]Warring [C]sighs and [D]groans I'll [G]wage thee.`,
+    "Words: Robert Burns (1759–1796), 1791, to the old Highland air Rory Dall's Port. Text as printed in The Book of Scottish Song, ed. Alexander Whitelaw, 1843. All three stanzas of that printing. Source: https://en.wikisource.org/wiki/The_Book_of_Scottish_Song/Ae_fond_kiss",
+  ],
+  [
+    "heart-in-highlands",
+    "My Heart's in the Highlands",
+    "Em",
+    92,
+    `{section: Verse 1}
+My [Em]heart's in the Highlands, my [D]heart is not here;
+My [Em]heart's in the Highlands, a-[B7]chasing the deer;
+[Em]Chasing the wild deer, and [D]following the roe;
+My [Em]heart's in the Highlands, [B7]wherever I [Em]go.
+[G]Farewell to the Highlands, [D]farewell to the north,
+The [G]birth-place of valour, the [B7]country of worth;
+Wher[Em]ever I wander, wher[D]ever I rove,
+The [Em]hills of the Highlands for [B7]ever I [Em]love.
+
+{section: Verse 2}
+[G]Farewell to the mountains high [D]cover'd with snow;
+Fare[G]well to the straths and green [B7]valleys below,
+Fare[Em]well to the forests and [D]wild-hanging woods;
+Fare[Em]well to the torrents and [B7]loud-pouring [Em]floods.
+My [Em]heart's in the Highlands, my [D]heart is not here;
+My [Em]heart's in the Highlands, a-[B7]chasing the deer;
+[Em]Chasing the wild deer, and [D]following the roe,
+My [Em]heart's in the Highlands, [B7]wherever I [Em]go.`,
+    "Words: Robert Burns (1759–1796), 1789; the first four lines from an older stall ballad. Text as printed in The Book of Scottish Song, ed. Alexander Whitelaw, 1843. Both stanzas of that printing. Source: https://en.wikisource.org/wiki/The_Book_of_Scottish_Song/My_heart%27s_in_the_Highlands",
+  ],
+  [
+    "john-peel",
+    "John Peel",
+    "G",
+    112,
+    `{section: Verse 1}
+D'ye [G]ken John Peel, with his [C]coat so gay?
+D'ye [G]ken John Peel at the [D]break of the day?
+D'ye [G]ken John Peel, when he's [C]far, far away,
+With his [G]hounds and his [D]horn in the [G]morning?
+
+{section: Chorus}
+For the [G]sound of his horn brought me [C]from my bed,
+And the [G]cry of the hounds which he [D]oft-times led,
+Peel's [G]view-hol-loo would a[C]waken the dead,
+Or his [G]fox from his [D]lair in the [G]morning.
+
+{section: Verse 2}
+Yes, I [G]ken John Peel, and [C]Ruby too,
+Ranter and [G]Ringwood, Bellman and [D]True,
+From a [G]find to a check, from a [C]check to a view,
+From a [G]view to a [D]death in the [G]morning.
+
+{section: Chorus}
+For the [G]sound of his horn brought me [C]from my bed,
+And the [G]cry of the hounds which he [D]oft-times led,
+Peel's [G]view-hol-loo would a[C]waken the dead,
+Or his [G]fox from his [D]lair in the [G]morning.
+
+{section: Verse 3}
+Then [G]here's to John Peel, from my [C]heart and soul,
+Let's [G]drink to his health, let's [D]finish the bowl,
+We'll [G]follow John Peel thro' [C]fair, thro' foul,
+If we [G]want a good [D]hunt in the [G]morning.
+
+{section: Chorus}
+For the [G]sound of his horn brought me [C]from my bed,
+And the [G]cry of the hounds which he [D]oft-times led,
+Peel's [G]view-hol-loo would a[C]waken the dead,
+Or his [G]fox from his [D]lair in the [G]morning.
+
+{section: Verse 4}
+D'ye [G]ken John Peel, with his [C]coat so gay,
+He [G]lived at Troutbeck [D]once on a day,
+Now [G]he has gone far, [C]far away,
+We shall [G]ne'er hear his [D]voice in the [G]morning.
+
+{section: Chorus}
+For the [G]sound of his horn brought me [C]from my bed,
+And the [G]cry of the hounds which he [D]oft-times led,
+Peel's [G]view-hol-loo would a[C]waken the dead,
+Or his [G]fox from his [D]lair in the [G]morning.`,
+    'Words: John Woodcock Graves (1795–1886), c. 1824, to a Cumberland folk tune. Text as printed (as "John Peel") in The Canadian Soldiers\' Song Book, 1918, No. 84. All four verses with chorus. Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers%27_Song_Book/John_Peel',
+  ],
+  [
+    "cowboys-dream",
+    "The Cowboy's Dream",
+    "G",
+    100,
+    `{section: Verse 1}
+Last [G]night as I lay on the [C]prairie,
+And [G]looked at the stars in the [D]sky,
+I [G]wondered if ever a [C]cowboy
+Would [G]drift to [D]that sweet by and [G]by.
+
+{section: Chorus}
+[G]Roll on, [C]roll on;
+[D]Roll on, little dogies, roll [G]on, roll on,
+[G]Roll on, [C]roll on;
+[D]Roll on, little [D7]dogies, roll [G]on.
+
+{section: Verse 2}
+The [G]road to that bright, happy [C]region
+Is a [G]dim, narrow trail, so they [D]say;
+But the [G]broad one that leads to per[C]dition
+Is [G]posted and [D]blazed all the [G]way.
+
+{section: Verse 3}
+They [G]say there will be a great [C]round-up,
+And [G]cowboys, like dogies, will [D]stand,
+To be [G]marked by the Riders of [C]Judgment
+Who are [G]posted and [D]know every [G]brand.
+
+{section: Verse 4}
+I [G]know there's many a stray [C]cowboy
+Who'll be [G]lost at the great, final [D]sale,
+When he [G]might have gone in the green [C]pastures
+Had he [G]known of the [D]dim, narrow [G]trail.
+
+{section: Chorus}
+[G]Roll on, [C]roll on;
+[D]Roll on, little dogies, roll [G]on, roll on,
+[G]Roll on, [C]roll on;
+[D]Roll on, little [D7]dogies, roll [G]on.`,
+    "Words: traditional American cowboy song, sung to the air of My Bonnie Lies Over the Ocean; as printed in John A. Lomax (1867–1948), Cowboy Songs and Other Frontier Ballads, 1910. Stanzas 1–4 of 9, with the printed chorus repeated at the end. Source: https://archive.org/download/cowboysongsother00loma/cowboysongsother00loma_djvu.txt ; https://aleph.pglaf.org/2/1/3/0/21300/21300.txt",
+  ],
+  [
+    "jesse-james",
+    "Jesse James",
+    "G",
+    112,
+    `{section: Verse 1}
+[G]Jesse James was a lad that [C]killed a-many a [G]man;
+He robbed the [D]Danville train.
+But that [G]dirty little coward that [C]shot Mr. [G]Howard
+Has [D]laid poor Jesse in his [G]grave.
+
+{section: Chorus}
+Poor [G]Jesse had a wife to [C]mourn for his [G]life,
+Three children, they were [D]brave.
+But that [G]dirty little coward that [C]shot Mr. [G]Howard
+Has [D]laid poor Jesse in his [G]grave.
+
+{section: Verse 2}
+It was [G]Robert Ford, that [C]dirty little [G]coward,
+I wonder how he does [D]feel,
+For he [G]ate of Jesse's bread and he [C]slept in Jesse's [G]bed,
+Then [D]laid poor Jesse in his [G]grave.
+
+{section: Verse 3}
+[G]Jesse was a man, a [C]friend to the [G]poor,
+He never would see a man suffer [D]pain;
+And [G]with his brother Frank he [C]robbed the Chicago [G]bank,
+And [D]stopped the Glendale [G]train.
+
+{section: Chorus}
+Poor [G]Jesse had a wife to [C]mourn for his [G]life,
+Three children, they were [D]brave.
+But that [G]dirty little coward that [C]shot Mr. [G]Howard
+Has [D]laid poor Jesse in his [G]grave.
+
+{section: Verse 4}
+It was on [G]Saturday night, Jesse [C]was at [G]home
+Talking with his family [D]brave,
+Robert [G]Ford came along like a [C]thief in the [G]night
+And [D]laid poor Jesse in his [G]grave.
+
+{section: Verse 5}
+This [G]song was made by [C]Billy Ga[G]shade,
+As soon as the news did ar[D]rive;
+He said there [G]was no man with the [C]law in his [G]hand
+Who could [D]take Jesse James when a[G]live.
+
+{section: Chorus}
+Poor [G]Jesse had a wife to [C]mourn for his [G]life,
+Three children, they were [D]brave.
+But that [G]dirty little coward that [C]shot Mr. [G]Howard
+Has [D]laid poor Jesse in his [G]grave.`,
+    "Words: traditional American ballad, after the death of Jesse James in 1882 (credited in the song to Billy Gashade); as printed in John A. Lomax (1867–1948), Cowboy Songs and Other Frontier Ballads, 1910. Stanzas 1, 3, 4, 8 and 11 of 11, with the indented second stanza used as the chorus. Source: https://archive.org/download/cowboysongsother00loma/cowboysongsother00loma_djvu.txt ; https://aleph.pglaf.org/2/1/3/0/21300/21300.txt",
+  ],
+  [
+    "night-herding-song",
+    "Night-Herding Song",
+    "D",
+    72,
+    `{section: Verse 1}
+Oh, [D]slow up, dogies, quit your [G]roving round,
+You have [D]wandered and tramped all [A]over the ground;
+Oh, [D]graze along, dogies, and [G]feed kinda slow,
+And [D]don't forever [A]be on the go,—
+Oh, [D]move slow, [A]dogies, move [D]slow.
+[D]Hi-oo, [G]hi-oo, [A]oo-[D]oo.
+
+{section: Verse 2}
+I have [D]circle-herded, trail-herded, night-herded, and [G]cross-herded, too,
+But to [D]keep you together, that's [A]what I can't do;
+My [D]horse is leg weary and [G]I'm awful tired,
+But if [D]I let you get away I'm [A]sure to get fired,—
+[D]Bunch up, little [A]dogies, bunch [D]up.
+[D]Hi-oo, [G]hi-oo, [A]oo-[D]oo.
+
+{section: Verse 3}
+O [D]say, little dogies, when you [G]goin' to lay down
+And [D]quit this forever [A]siftin' around?
+My [D]limbs are weary, my [G]seat is sore;
+Oh, [D]lay down, dogies, like [A]you've laid before,—
+[D]Lay down, little [A]dogies, lay [D]down.
+[D]Hi-oo, [G]hi-oo, [A]oo-[D]oo.
+
+{section: Verse 4}
+Oh, [D]lay still, dogies, since you [G]have laid down,
+Stretch a[D]way out on the [A]big open ground;
+Snore [D]loud, little dogies, and [G]drown the wild sound
+That will [D]all go away when the [A]day rolls round,—
+[D]Lay still, little [A]dogies, lay [D]still.
+[D]Hi-oo, [G]hi-oo, [A]oo-[D]oo.`,
+    "Words: Harry Stephens, as printed in John A. Lomax (1867–1948), Cowboy Songs and Other Frontier Ballads, 1910. All four stanzas. Source: https://archive.org/download/cowboysongsother00loma/cowboysongsother00loma_djvu.txt ; https://aleph.pglaf.org/2/1/3/0/21300/21300.txt",
+  ],
+  [
+    "old-paint",
+    "Goodbye, Old Paint",
+    "G",
+    96,
+    `{section: Refrain}
+Good[G]bye, Old Paint, I'm a-[C]leavin' Chey[G]enne,
+Good[G]bye, Old Paint, I'm a-[D]leavin' Chey[G]enne.
+
+{section: Verses}
+My [G]foot in the stirrup, my [C]pony won't [G]stand;
+Good[G]bye, Old Paint, I'm a-[D]leavin' Chey[G]enne.
+I'm a-[G]leavin' Cheyenne, I'm [C]off for Mon[G]tan';
+Good[G]bye, Old Paint, I'm a-[D]leavin' Chey[G]enne.
+I'm a [G]ridin' Old Paint, I'm a-[C]leadin' old [G]Fan;
+Good[G]bye, Old Paint, I'm a-[D]leavin' Chey[G]enne.
+With my [G]feet in the stirrups, my [C]bridle in my [G]hand;
+Good[G]bye, Old Paint, I'm a-[D]leavin' Chey[G]enne.
+Old [G]Paint's a good pony, he [C]paces when he [G]can;
+Good[G]bye, little Annie, I'm [D]off for Chey[G]enne.
+
+{section: Verses}
+Oh, [G]hitch up your horses and [C]feed 'em some [G]hay,
+And [G]seat yourself by me so [D]long as you [G]stay.
+My [G]horses ain't hungry, they'll [C]not eat your [G]hay;
+My [G]wagon is loaded and [D]rolling a[G]way.
+My [G]foot in my stirrup, my [C]reins in my [G]hand;
+Good-[G]morning, young lady, my [D]horses won't [G]stand.
+
+{section: Refrain}
+Good[G]bye, Old Paint, I'm a-[C]leavin' Chey[G]enne,
+Good[G]bye, Old Paint, I'm a-[D]leavin' Chey[G]enne.`,
+    'Words: traditional American cowboy dance song, sung to waltz time at the end of a cowboy ball; as printed (as "Old Paint") in John A. Lomax (1867–1948), Cowboy Songs and Other Frontier Ballads, new edition with additions, 1916. All verses of that printing. Source: https://aleph.pglaf.org/2/1/3/0/21300/21300.txt',
+  ],
+  [
+    "sod-shanty",
+    "The Little Old Sod Shanty",
+    "G",
+    108,
+    `{section: Verse 1}
+I am [G]looking rather seedy now while [C]holding down my [G]claim,
+And my victuals are not [A7]always served the [D7]best;
+And the [G]mice play shyly round me as I [C]nestle down to [G]rest
+In my [G]little old sod [D7]shanty on my [G]claim.
+
+{section: Chorus}
+The [G]hinges are of leather and the [C]windows have no [G]glass,
+While the board roof lets the [A7]howling blizzards [D7]in,
+And I [G]hear the hungry coyote as he [C]slinks up through the [G]grass
+Round the [G]little old sod [D7]shanty on my [G]claim.
+
+{section: Verse 2}
+Yet, I [G]rather like the novelty of [C]living in this [G]way,
+Though my bill of fare is [A7]always rather [D7]tame,
+But I'm [G]happy as a clam on the [C]land of Uncle [G]Sam
+In the [G]little old sod [D7]shanty on my [G]claim.
+
+{section: Verse 3}
+But when I [G]left my Eastern home, a [C]bachelor so [G]gay,
+To try and win my [A7]way to wealth and [D7]fame,
+I [G]little thought I'd come down to [C]burning twisted [G]hay
+In the [G]little old sod [D7]shanty on my [G]claim.
+
+{section: Chorus}
+The [G]hinges are of leather and the [C]windows have no [G]glass,
+While the board roof lets the [A7]howling blizzards [D7]in,
+And I [G]hear the hungry coyote as he [C]slinks up through the [G]grass
+Round the [G]little old sod [D7]shanty on my [G]claim.
+
+{section: Verse 4}
+Still, I [G]wish that some kind-hearted girl would [C]pity on me [G]take
+And relieve me from the [A7]mess that I am [D7]in;
+The [G]angel, how I'd bless her if [C]this her home she'd [G]make
+In the [G]little old sod [D7]shanty on my [G]claim.
+
+{section: Verse 5}
+And we [G]would make our fortunes on the [C]prairies of the [G]West,
+Just as happy as two [A7]lovers we'd re[D7]main;
+We'd for[G]get the trials and troubles we en[C]dured at the [G]first
+In the [G]little old sod [D7]shanty on my [G]claim.
+
+{section: Chorus}
+The [G]hinges are of leather and the [C]windows have no [G]glass,
+While the board roof lets the [A7]howling blizzards [D7]in,
+And I [G]hear the hungry coyote as he [C]slinks up through the [G]grass
+Round the [G]little old sod [D7]shanty on my [G]claim.`,
+    'Words: American homesteader song of the 1880s, as printed in John A. Lomax (1867–1948), Cowboy Songs and Other Frontier Ballads, 1910. Stanzas 1, 3, 4, 6 and 7 of 9, with the indented second stanza used as the chorus; "cayote" modernised to "coyote". Source: https://archive.org/download/cowboysongsother00loma/cowboysongsother00loma_djvu.txt ; https://aleph.pglaf.org/2/1/3/0/21300/21300.txt',
+  ],
+  [
+    "golden-vanity",
+    "The Golden Vanity",
+    "Em",
+    100,
+    `{section: Verse 1}
+There [Em]was a little ship in the [D]South Amerikee,
+That [Em]went by the name of the [G]Weeping Willow [D]Tree,
+As she [Em]sailed upon the [D]low-de-lands [Em]deep.
+
+{section: Verse 2}
+There [Em]was another ship in the [D]North Amerikee,
+She [Em]went by the name of the [G]Golden Silver[D]ee,
+As she [Em]sailed upon the [D]low-de-lands [Em]deep.
+
+{section: Verse 3}
+O [Em]captain, O captain, what'll [D]you give to me,
+If I'll [Em]go and sink the ship of the [G]Weeping Willow [D]Tree,
+As she [Em]sailed upon the [D]low-de-lands [Em]deep?
+
+{section: Verse 4}
+I will [Em]give you gold and I'll [D]give to you a fee,
+Give to [Em]you my daughter and [G]married you shall [D]be,
+As we [Em]sailed upon the [D]low-de-lands [Em]deep.
+
+{section: Verse 5}
+He [Em]bent to his breast and a[D]way swum he,
+He swum and he [Em]sunk the ship of the [G]Weeping Willow [D]Tree,
+As they [Em]sailed upon the [D]low-de-lands [Em]deep.
+
+{section: Verse 6}
+He [Em]bent to his breast and [D]back swum he,
+Back [Em]to the ship of the [G]Golden Silver[D]ee,
+As they [Em]sailed upon the [D]low-de-lands [Em]deep.
+
+{section: Verse 7}
+O [Em]captain, O captain, pray [D]take me on my board,
+For [Em]I have been just as [G]good as my [D]word,
+I [Em]sunk her in the [D]low-de-lands [Em]deep.
+
+{section: Verse 8}
+I [Em]know that you've been just as [D]good as your word,
+But [Em]never more will I [G]take you on [D]board,
+As we [Em]sailed upon the [D]low-de-lands [Em]deep.
+
+{section: Verse 9}
+If it [Em]wasn't for the love that I [D]have for your girl,
+I'd [Em]do unto you as I [G]did unto [D]them,
+I'd [Em]sink you in the [D]low-de-lands [Em]deep.
+
+{section: Verse 10}
+But he [Em]turned upon his back and [D]down went he,
+Down, [Em]down, down to the [G]bottom of the [D]sea,
+As they [Em]sailed upon the [D]low-de-lands [Em]deep.`,
+    "Words: traditional ballad (Child 286), sung by Mrs. Jane Gentry, Hot Springs, N.C., 1916; printed in Olive Dame Campbell (1882–1954) and Cecil J. Sharp (1859–1924), English Folk Songs from the Southern Appalachians, 1917 (No. 35, version A). All ten verses; verse 1 checked against the page scan. Source: https://archive.org/details/englishfolksongs00camp/page/142 ; https://archive.org/download/englishfolksongs00camp/englishfolksongs00camp_djvu.txt",
+  ],
+  [
+    "fair-tender-ladies",
+    "Come All You Fair and Tender Ladies",
+    "G",
+    88,
+    `{section: Verse 1}
+O don't you re[G]member on yon green [C]mountain,
+Where I and [G]you first fell in [D]love,
+Where the little [G]birds was sweetly [C]singing,
+And even, [G]too, the [D]little [G]doves?
+
+{section: Verse 2}
+Come all ye [G]fair and tender [C]ladies,
+Be careful [G]how you court young [D]men;
+They're like a [G]star of a summer's [C]morning,
+They'll first ap[G]pear and [D]then they're [G]gone.
+
+{section: Verse 3}
+They'll tell to [G]you some pleasing [C]story,
+They'll declare to [G]you they are your [D]own;
+Straightway they'll [G]go and court some [C]other
+And leave you [G]here in [D]tears to [G]mourn.
+
+{section: Verse 4}
+I wish I [G]were a little [C]swallow
+And I had [G]wings and I could [D]fly;
+Straight after my [G]true love I would [C]follow,
+When they'd be [G]talking [D]I'd be [G]by.
+
+{section: Verse 5}
+But I am [G]no little [C]swallow,
+I have no [G]wings, nor I can't [D]fly,
+And after my [G]true love I can't [C]follow,
+And when they're [G]talking I'll [D]set and [G]cry.`,
+    "Words: traditional Appalachian song, sung by Mrs. Rosie Hensley, Carmen, N.C., 1916; printed in Olive Dame Campbell (1882–1954) and Cecil J. Sharp (1859–1924), English Folk Songs from the Southern Appalachians, 1917 (No. 65, version A). Verses 1–5; the fragmentary sixth verse is left out. Source: https://archive.org/details/englishfolksongs00camp/page/220 ; https://archive.org/download/englishfolksongs00camp/englishfolksongs00camp_djvu.txt",
+  ],
+  [
+    "lord-lovel",
+    "Lord Lovel",
+    "D",
+    96,
+    `{section: Verse 1}
+Lord [D]Lovel was at his [G]gate-side,
+A-[D]currying his milk-white [A]steed;
+Miss [D]Nancy Bell come [G]riding by,
+A-[D]wishing Lord Lovel good [A]speed, good [D]speed,
+A-[G]wishing Lord [A]Lovel good [D]speed.
+
+{section: Verse 2}
+Where are you [D]going, Lord Lovel? she [G]says,
+Where [D]are you going? says [A]she.
+I'm [D]going to ride my [G]milk-white steed
+Some [D]foreign country to [A]see, to [D]see,
+Some [G]foreign [A]country to [D]see.
+
+{section: Verse 3}
+How long will you [D]be gone, Lord Lovel? she [G]says,
+How [D]long will you be gone? says [A]she.
+One [D]year, or two, or [G]two, or three,
+Then [D]'turn to my Lady Nan[A]cy, Nan[D]cy,
+Then [G]'turn to my [A]Lady Nan[D]cy.
+
+{section: Verse 4}
+He had not been gone but [D]one year and one [G]day,
+Strange [D]thoughts rolled through his [A]mind
+A[D]bout his Lady Nan[A]cy, Nan[D]cy,
+A[G]bout his [A]Lady Nan[D]cy.
+
+{section: Verse 5}
+And [D]so he mounted his [G]milk-white steed
+And [D]rode to London [A]town,
+And [D]there he heard the [G]death-bells ringing
+And the [D]people a-mourning all [A]round, all [D]round,
+And the [G]people a-[A]mourning all [D]round.
+
+{section: Verse 6}
+Who is [D]dead? Lord Lovel he [G]said,
+Who [D]is dead? says [A]he.
+Miss [D]Nancy Bell from [G]London town
+That is [D]called your Lady Nan[A]cy, Nan[D]cy,
+That is [G]called your [A]Lady Nan[D]cy.
+
+{section: Verse 7}
+Go open her [D]coffin, Lord Lovel he [G]said,
+Pull [D]down her shroud, says [A]he,
+And [D]let me kiss her [G]cold, cold lips—
+And the [D]tears come trinkling [A]down, [D]down,
+And the [G]tears come [A]trinkling [D]down.
+
+{section: Verse 8}
+Go dig my [D]grave, Lord Lovel he [G]said,
+Go [D]dig my grave, says [A]he,
+For I [D]have no longer in this [G]world to stay
+For the [D]loss of my Lady Nan[A]cy, Nan[D]cy,
+For the [G]loss of my [A]Lady Nan[D]cy.`,
+    "Words: traditional ballad (Child 75), sung by Mrs. Mary Sands, Allanstand, N.C., 1916; printed in Olive Dame Campbell (1882–1954) and Cecil J. Sharp (1859–1924), English Folk Songs from the Southern Appalachians, 1917 (No. 18). All eight verses; the last line of each is repeated as in the printed tune for verse 1. Source: https://archive.org/download/englishfolksongs00camp/englishfolksongs00camp_djvu.txt",
+  ],
+  [
+    "three-blind-mice",
+    "Three Blind Mice",
+    "G",
+    120,
+    `{section: Round}
+[G]Three blind [D]mice, [G]
+[G]See how they [D]run! [G]
+They [G]all ran after the [D]farmer's wife,
+Who [G]cut off their tails with a [D]carving knife;
+Did [G]ever you hear such a [D]thing in your life?
+[G]Three blind [D]mice. [G]`,
+    "Traditional English round, first printed in Thomas Ravenscroft's Deuteromelia, 1609. Text as printed in The Baby's Opera, illustrated by Walter Crane (1845–1915) and engraved by Edmund Evans, 1900 edition. Sing as a round: each voice enters as the previous one reaches the second line. Source: https://en.wikisource.org/wiki/The_Baby%27s_Opera_(1900)/Three_Blind_Mice",
+  ],
+  [
+    "frog-courting",
+    "A Frog Went A-Courting",
+    "G",
+    112,
+    `{section: Verse 1}
+The [G]frog went a-courting, he did ride, h'm, h'm,
+The frog went a-courting, he did [D]ride,
+With the [G]sword and pistol [C]by his side, h'm, [D]h'm. [G]
+
+{section: Verse 2}
+He [G]rode up to Miss Mouse's door, h'm, h'm,
+He rode up to Miss Mouse's [D]door,
+Where [G]he had never [C]been before, h'm, [D]h'm. [G]
+
+{section: Verse 3}
+He [G]says: Miss Mouse, won't you marry me? h'm, h'm,
+Miss Mouse, won't you marry [D]me?
+No, [G]not without Uncle [C]Rat will agree, h'm, [D]h'm. [G]
+
+{section: Verse 4}
+Uncle [G]Rat went a-running down to town, h'm, h'm,
+Uncle Rat went a-running down to [D]town
+To [G]get his niece a [C]wedding gown, h'm, [D]h'm. [G]
+
+{section: Verse 5}
+The [G]frog would laugh and shake his fat sides, h'm, h'm,
+The frog would laugh and shake his fat [D]sides
+To [G]think that mouse would [C]be his bride, h'm, [D]h'm. [G]
+
+{section: Verse 6}
+O [G]where will the wedding supper be? h'm, h'm,
+O where will the wedding supper [D]be?
+A[G]way down yonder in the [C]hollow tree, h'm, [D]h'm. [G]
+
+{section: Verse 7}
+O [G]what will the wedding supper be? h'm, h'm,
+O what will the wedding supper [D]be?
+Three [G]green beans and a [C]black-eyed pea, h'm, [D]h'm. [G]
+
+{section: Verse 8}
+The [G]first come in was a bumble bee, h'm, h'm,
+The first come in was a bumble [D]bee
+With his [G]fiddle on [C]his knee, h'm, [D]h'm. [G]
+
+{section: Verse 9}
+The [G]next come in was an old fat goose, h'm, h'm,
+The next come in was an old fat [D]goose,
+He be[G]gan to fiddle and [C]she got loose, h'm, [D]h'm. [G]
+
+{section: Verse 10}
+The [G]next come in was the old tom cat, h'm, h'm,
+The next come in was the old tom [D]cat,
+He says: [G]I'll put a [C]stop to that, h'm, [D]h'm. [G]
+
+{section: Verse 11}
+The [G]goose she then flew up on the wall, h'm, h'm,
+The goose she then flew up on the [D]wall,
+And old [G]tom cat put a [C]stop to it all, h'm, [D]h'm. [G]`,
+    "Words: traditional, sung by Mrs. Jane Gentry, Hot Springs, N.C., 1916; printed in Olive Dame Campbell (1882–1954) and Cecil J. Sharp (1859–1924), English Folk Songs from the Southern Appalachians, 1917 (No. 119, version B). Verses 1–10 and 12 of 12 (verse 11 nearly repeats 12); each first line is repeated and the h'm refrain added as in the printed tune for verse 1. Source: https://archive.org/download/englishfolksongs00camp/englishfolksongs00camp_djvu.txt",
+  ],
 ];
 export const EXTRA_TRADITIONAL: Song[] = DATA.map(
   ([id, title, key, bpm, body, note]) => ({
