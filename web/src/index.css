@@ -215,11 +215,34 @@
     flex-shrink: 0;
   }
   .header-song {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 60vw;
+  }
+  .header-song strong {
     font-size: 14px;
-    max-width: 46vw;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .header-add {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--cb-orange);
+    color: var(--paper);
+    cursor: pointer;
+  }
+  .header-add:focus-visible {
+    outline: 2px solid var(--cb-orange);
+    outline-offset: 2px;
   }
   .status-dot {
     width: 6px;
@@ -1465,6 +1488,13 @@
     .header-song.list-view {
       display: none;
     }
+    /* With a song open, the title and its actions take the app name's place. */
+    header:has(.header-song:not(.list-view)) > div:first-child {
+      display: none;
+    }
+    header:has(.header-song) {
+      flex-wrap: nowrap;
+    }
     .mobile-back {
       display: flex;
       align-items: center;
@@ -1851,18 +1881,6 @@
   }
   .catalog-open:hover strong {
     color: var(--cb-orange);
-  }
-  .preview-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
-    padding: 10px 14px;
-    border-radius: 7px;
-    background: var(--cb-soft);
-    color: var(--cb-orange);
-    font-size: 12px;
   }
   .catalog-card-content > strong,
   .catalog-open strong {

@@ -170,9 +170,19 @@ export default function App() {
       headerActions={
         song &&
         path !== "/profile" && (
-          <strong className={`header-song ${mobileSheet ? "" : "list-view"}`}>
-            {song.title}
-          </strong>
+          <span className={`header-song ${mobileSheet ? "" : "list-view"}`}>
+            <strong>{song.title}</strong>
+            {preview && (
+              <button
+                className="header-add"
+                aria-label={`Add ${song.title} to library`}
+                title="Add to library"
+                onClick={() => add(preview)}
+              >
+                <Plus size={20} />
+              </button>
+            )}
+          </span>
         )
       }
     >
@@ -463,14 +473,6 @@ export default function App() {
             )}
           </section>
           <div className="reader-pane">
-            {preview && (
-              <div className="preview-bar" role="status">
-                <span>Preview · not in your library yet</span>
-                <button className="primary" onClick={() => add(preview)}>
-                  <Plus size={16} /> Add to library
-                </button>
-              </div>
-            )}
             {song ? (
               <Reader
                 memory={readerMemory.current}
