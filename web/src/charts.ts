@@ -9070,4 +9070,1342 @@ I could make…
 | [C] | [G/B] | [Bb] | [F/A] |
 | [Fm] | [C] | [D7] [G7] | [C] |`,
   },
+  {
+    title: "Watermelon Sugar",
+    artist: "Harry Styles",
+    key: "Dm",
+    capo: 0,
+    bpm: 95,
+    body: `{time: 4/4}
+{section: Intro}
+| [Dm] | [Am] | [C] | [G] |
+
+{section: Verse 1}
+Tastes like strawberries…
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+
+{section: Chorus}
+Watermelon sugar high…
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+
+{section: Verse 2}
+Strawberries on a…
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+
+{section: Chorus}
+Watermelon sugar high…
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+
+{section: Bridge}
+I just wanna…
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+
+{section: Chorus}
+Watermelon sugar high…
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+
+{section: Outro}
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] | [Am] | [C] | [G] |
+| [Dm] |`,
+  },
+  {
+    title: "As It Was",
+    artist: "Harry Styles",
+    key: "G",
+    capo: 2,
+    bpm: 174,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+
+{section: Verse 1}
+Holdin' me back…
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+
+{section: Chorus}
+In this world…
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+
+{section: Interlude}
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+
+{section: Verse 2}
+Answer the phone…
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+
+{section: Chorus}
+In this world…
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+
+{section: Bridge}
+Go home, get…
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+
+{section: Chorus}
+In this world…
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+
+{section: Outro}
+| [C] | [D] | [Bm] | [Em] |
+| [C] | [D] | [Bm] | [Em] |
+| [C] |`,
+  },
+  {
+    title: "Clocks",
+    artist: "Coldplay",
+    key: "D",
+    capo: 1,
+    bpm: 131,
+    body: `{time: 4/4}
+{section: Intro}
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+
+{section: Verse 1}
+The lights go…
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+
+{section: Pre-chorus}
+Confusion never stops…
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+
+{section: Chorus}
+Come out upon…
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+
+{section: Interlude}
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+
+{section: Verse 2}
+And nothing else…
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+
+{section: Pre-chorus}
+Confusion never stops…
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+
+{section: Chorus}
+Come out upon…
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+
+{section: Interlude}
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+
+{section: Bridge}
+Home, home, where…
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+
+{section: Outro}
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+| [D] | [Am] | [Am] | [Em] |
+| [D] |`,
+  },
+  {
+    title: "Paradise",
+    artist: "Coldplay",
+    key: "Em",
+    capo: 1,
+    bpm: 70,
+    body: `{time: 4/4}
+{section: Intro}
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+
+{section: Verse 1}
+When she was…
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+
+{section: Chorus}
+Para-para-paradise…
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+
+{section: Verse 2}
+When she was…
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+
+{section: Chorus}
+Para-para-paradise…
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+
+{section: Interlude}
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+
+{section: Bridge}
+So lying underneath…
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+
+{section: Chorus}
+Para-para-paradise…
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+
+{section: Outro}
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+| [Em] |`,
+  },
+  {
+    title: "Free Fallin'",
+    artist: "John Mayer",
+    key: "D",
+    capo: 3,
+    bpm: 84,
+    body: `{time: 4/4}
+{section: Intro}
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+
+{section: Verse 1}
+She's a good…
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+
+{section: Verse 2}
+It's a long…
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+
+{section: Chorus}
+And I'm free…
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+
+{section: Verse 3}
+All the vampires…
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+
+{section: Verse 4}
+And I'm gonna…
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+
+{section: Chorus}
+And I'm free…
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+
+{section: Bridge}
+I wanna glide…
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+
+{section: Chorus}
+And I'm free…
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+
+{section: Outro}
+| [D] [Dsus4] | [D] [Asus4] | [D] [Dsus4] | [D] [Asus4] |
+| [D] |`,
+  },
+  {
+    title: "Señorita",
+    artist: "Shawn Mendes",
+    key: "Am",
+    capo: 0,
+    bpm: 117,
+    body: `{time: 4/4}
+{section: Intro}
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+
+{section: Chorus}
+I love it…
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+
+{section: Verse 1}
+Land in Miami…
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+
+{section: Pre-chorus}
+Sapphire moonlight, we…
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+
+{section: Chorus}
+I love it…
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+
+{section: Verse 2}
+Locked in the…
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+
+{section: Pre-chorus}
+It's true, la…
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+
+{section: Chorus}
+I love it…
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+
+{section: Bridge}
+All along I've…
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+
+{section: Chorus}
+I love it…
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+| [Am] | [C] | [G] | [E] |
+
+{section: Outro}
+| [Am] | [C] | [G] | [E] |
+| [Am] |`,
+  },
+  {
+    title: "Umbrella",
+    artist: "Rihanna",
+    key: "G",
+    capo: 0,
+    bpm: 87,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [G] | [D] | [Em] |
+
+{section: Verse 1}
+You had my…
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+
+{section: Chorus}
+Because when the…
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+
+{section: Verse 2}
+These fancy things…
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+
+{section: Chorus}
+Because when the…
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+
+{section: Bridge}
+You can run…
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+
+{section: Chorus}
+Because when the…
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+
+{section: Outro}
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] |`,
+  },
+  {
+    title: "Love on the Brain",
+    artist: "Rihanna",
+    key: "G",
+    capo: 0,
+    bpm: 57,
+    body: `{time: 4/4}
+{section: Intro}
+| [G] | [Em] | [C] | [D] |
+
+{section: Verse 1}
+And you got…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Pre-chorus}
+It beats me…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Chorus}
+Must be love…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Verse 2}
+Baby keep loving…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Pre-chorus}
+It beats me…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Chorus}
+Must be love…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Bridge}
+What love at…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Chorus}
+Must be love…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Outro}
+| [G] | [Em] | [C] | [D] |
+| [G] |`,
+  },
+  {
+    title: "If I Were a Boy",
+    artist: "Beyoncé",
+    key: "Em",
+    capo: 0,
+    bpm: 90,
+    body: `{time: 4/4}
+{section: Intro}
+| [Em] | [C] | [G] | [D] |
+
+{section: Verse 1}
+If I were…
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+
+{section: Verse 2}
+If I were…
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+
+{section: Chorus}
+It's a little…
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+
+{section: Verse 3}
+If I were…
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+
+{section: Chorus}
+It's a little…
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+
+{section: Bridge}
+But you're just…
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+
+{section: Chorus}
+It's a little…
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+| [Em] | [C] | [G] | [D] |
+
+{section: Outro}
+| [Em] | [C] | [G] | [D] |
+| [Em] |`,
+  },
+  {
+    title: "Stand by Me",
+    artist: "Oasis",
+    key: "G",
+    capo: 0,
+    bpm: 84,
+    body: `{time: 4/4}
+{section: Intro}
+| [G] | [D] | [Am] | [C] |
+
+{section: Verse 1}
+Made a meal…
+| [G] | [D] | [Am] | [C] |
+| [G] | [D] | [Am] | [C] |
+
+{section: Pre-chorus}
+So what's the…
+| [Em] | [D] | [C] | [D] |
+| [Em] | [D] | [C] | [D] |
+
+{section: Chorus}
+Stand by me…
+| [G] | [D] | [Am] | [C] |
+| [G] | [D] | [Am] | [C] |
+
+{section: Verse 2}
+Times are hard…
+| [G] | [D] | [Am] | [C] |
+| [G] | [D] | [Am] | [C] |
+
+{section: Pre-chorus}
+So what's the…
+| [Em] | [D] | [C] | [D] |
+| [Em] | [D] | [C] | [D] |
+
+{section: Chorus}
+Stand by me…
+| [G] | [D] | [Am] | [C] |
+| [G] | [D] | [Am] | [C] |
+
+{section: Solo}
+| [G] | [D] | [Am] | [C] |
+| [G] | [D] | [Am] | [C] |
+
+{section: Pre-chorus}
+So what's the…
+| [Em] | [D] | [C] | [D] |
+| [Em] | [D] | [C] | [D] |
+
+{section: Chorus}
+Stand by me…
+| [G] | [D] | [Am] | [C] |
+| [G] | [D] | [Am] | [C] |
+
+{section: Outro}
+| [G] | [D] | [Am] | [C] |
+| [G] | [D] | [Am] | [C] |
+| [G] |`,
+  },
+  {
+    title: "Street Spirit (Fade Out)",
+    artist: "Radiohead",
+    key: "Am",
+    capo: 0,
+    bpm: 136,
+    body: `{time: 4/4}
+{section: Intro}
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] | [Am] | [Em] | [Em] |
+
+{section: Verse 1}
+Rows of houses…
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] | [Am] | [Em] | [Em] |
+
+{section: Chorus}
+This machine will…
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] | [Am] | [Em] | [Em] |
+
+{section: Verse 2}
+Cracked eggs, dead…
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] | [Am] | [Em] | [Em] |
+
+{section: Chorus}
+This machine will…
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] | [Am] | [Em] | [Em] |
+
+{section: Interlude}
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] | [Am] | [Em] | [Em] |
+
+{section: Verse 3}
+Rows of houses…
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] | [Am] | [Em] | [Em] |
+
+{section: Outro}
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] | [Am] | [Em] | [Em] |
+| [Am] |`,
+  },
+  {
+    title: "Get Rhythm",
+    artist: "Johnny Cash",
+    key: "A",
+    capo: 0,
+    bpm: 160,
+    body: `{time: 4/4}
+{section: Intro}
+| [A] | [A] | [A] | [A] |
+
+{section: Chorus}
+Hey, get rhythm…
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [A] | [A] |
+| [D] | [D] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 1}
+A little shoeshine…
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [E] | [E] |
+| [A] | [A] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Chorus}
+Hey, get rhythm…
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [A] | [A] |
+| [D] | [D] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 2}
+Well, I sat…
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [E] | [E] |
+| [A] | [A] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Chorus}
+Hey, get rhythm…
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [A] | [A] |
+| [D] | [D] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Solo}
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [A] | [A] |
+| [D] | [D] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 3}
+The old man…
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [E] | [E] |
+| [A] | [A] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Chorus}
+Hey, get rhythm…
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [A] | [A] |
+| [D] | [D] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Outro}
+| [A] | [A] | [A] | [A] |`,
+  },
+  {
+    title: "A Boy Named Sue",
+    artist: "Johnny Cash",
+    key: "A",
+    capo: 0,
+    bpm: 110,
+    body: `{time: 4/4}
+{section: Intro}
+| [A] | [A] | [E] | [A] |
+
+{section: Verse 1}
+Well, my daddy…
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [E] | [E] |
+| [E] | [E] | [E] | [E] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 2}
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [E] | [E] |
+| [E] | [E] | [E] | [E] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 3}
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [E] | [E] |
+| [E] | [E] | [E] | [E] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 4}
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [E] | [E] |
+| [E] | [E] | [E] | [E] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 5}
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [E] | [E] |
+| [E] | [E] | [E] | [E] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 6}
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [E] | [E] |
+| [E] | [E] | [E] | [E] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 7}
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [E] | [E] |
+| [E] | [E] | [E] | [E] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 8}
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [E] | [E] |
+| [E] | [E] | [E] | [E] |
+| [E] | [E] | [A] | [A] |
+
+{section: Outro}
+| [A] | [A] | [E] | [A] |`,
+  },
+  {
+    title: "Big River",
+    artist: "Johnny Cash",
+    key: "A",
+    capo: 0,
+    bpm: 120,
+    body: `{time: 4/4}
+{section: Intro}
+| [A] | [A] | [E] | [A] |
+
+{section: Verse 1}
+Now I taught…
+| [A] | [A] | [A] | [A] |
+| [D] | [D] | [A] | [A] |
+| [A] | [A] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 2}
+I met her…
+| [A] | [A] | [A] | [A] |
+| [D] | [D] | [A] | [A] |
+| [A] | [A] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Solo}
+| [A] | [A] | [A] | [A] |
+| [D] | [D] | [A] | [A] |
+| [A] | [A] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 3}
+Now, won't you…
+| [A] | [A] | [A] | [A] |
+| [D] | [D] | [A] | [A] |
+| [A] | [A] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 4}
+I followed you…
+| [A] | [A] | [A] | [A] |
+| [D] | [D] | [A] | [A] |
+| [A] | [A] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Solo}
+| [A] | [A] | [A] | [A] |
+| [D] | [D] | [A] | [A] |
+| [A] | [A] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 5}
+Then you took…
+| [A] | [A] | [A] | [A] |
+| [D] | [D] | [A] | [A] |
+| [A] | [A] | [A] | [A] |
+| [E] | [E] | [A] | [A] |
+
+{section: Outro}
+| [A] | [A] | [E] | [A] |`,
+  },
+  {
+    title: "Jackson",
+    artist: "Johnny Cash",
+    key: "C",
+    capo: 0,
+    bpm: 112,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [C] | [C] | [C] |
+
+{section: Verse 1}
+We got married…
+| [C] | [C] | [C] | [C] |
+| [C] | [C] | [C7] | [C7] |
+| [F] | [F] | [C] | [C] |
+| [G] | [G] | [C] | [C] |
+
+{section: Chorus}
+I'm goin' to…
+| [C] | [C] | [C7] | [C7] |
+| [F] | [F] | [C] | [C] |
+| [G] | [G] | [C] | [C] |
+
+{section: Verse 2}
+Well, go on…
+| [C] | [C] | [C] | [C] |
+| [C] | [C] | [C7] | [C7] |
+| [F] | [F] | [C] | [C] |
+| [G] | [G] | [C] | [C] |
+
+{section: Chorus}
+Go on down…
+| [C] | [C] | [C7] | [C7] |
+| [F] | [F] | [C] | [C] |
+| [G] | [G] | [C] | [C] |
+
+{section: Verse 3}
+When I breeze…
+| [C] | [C] | [C] | [C] |
+| [C] | [C] | [C7] | [C7] |
+| [F] | [F] | [C] | [C] |
+| [G] | [G] | [C] | [C] |
+
+{section: Verse 4}
+They'll laugh at…
+| [C] | [C] | [C] | [C] |
+| [C] | [C] | [C7] | [C7] |
+| [F] | [F] | [C] | [C] |
+| [G] | [G] | [C] | [C] |
+
+{section: Chorus}
+We're goin' to…
+| [C] | [C] | [C7] | [C7] |
+| [F] | [F] | [C] | [C] |
+| [G] | [G] | [C] | [C] |
+
+{section: Outro}
+| [C] | [C] | [C] | [C] |`,
+  },
+  {
+    title: "Sunday Mornin' Comin' Down",
+    artist: "Johnny Cash",
+    key: "G",
+    capo: 0,
+    bpm: 84,
+    body: `{time: 4/4}
+{section: Intro}
+| [G] | [G] | [D] | [G] |
+
+{section: Verse 1}
+Well, I woke…
+| [G] | [G] | [C] | [C] |
+| [D] | [D] | [G] | [G] |
+| [G] | [G] | [C] | [C] |
+| [D] | [D] | [G] | [G] |
+
+{section: Verse 2}
+I'd smoked my…
+| [G] | [G] | [C] | [C] |
+| [D] | [D] | [G] | [G] |
+| [G] | [G] | [C] | [C] |
+| [D] | [D] | [G] | [G] |
+
+{section: Chorus}
+On a Sunday…
+| [C] | [C] | [G] | [G] |
+| [D] | [D] | [G] | [G] |
+| [C] | [C] | [G] | [G] |
+| [D] | [D] | [G] | [G] |
+
+{section: Verse 3}
+In the park…
+| [G] | [G] | [C] | [C] |
+| [D] | [D] | [G] | [G] |
+| [G] | [G] | [C] | [C] |
+| [D] | [D] | [G] | [G] |
+
+{section: Chorus}
+On a Sunday…
+| [C] | [C] | [G] | [G] |
+| [D] | [D] | [G] | [G] |
+| [C] | [C] | [G] | [G] |
+| [D] | [D] | [G] | [G] |
+
+{section: Outro}
+| [D] | [D] | [G] | [G] |`,
+  },
+  {
+    title: "Rocky Mountain High",
+    artist: "John Denver",
+    key: "D",
+    capo: 2,
+    bpm: 118,
+    body: `{time: 4/4}
+{section: Intro}
+| [D] | [Em] | [G] | [A] |
+
+{section: Verse 1}
+He was born…
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+
+{section: Verse 2}
+When he first…
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+
+{section: Chorus}
+And the Colorado…
+| [G] | [A] | [D] | [D] |
+| [G] | [A] | [D] | [D] |
+| [G] | [A] | [D] | [D] |
+| [G] | [A] | [D] | [D] |
+
+{section: Verse 3}
+He climbed cathedral…
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+
+{section: Verse 4}
+Now he walks…
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+
+{section: Chorus}
+And the Colorado…
+| [G] | [A] | [D] | [D] |
+| [G] | [A] | [D] | [D] |
+| [G] | [A] | [D] | [D] |
+| [G] | [A] | [D] | [D] |
+
+{section: Verse 5}
+Now his life…
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+
+{section: Verse 6}
+Why they try…
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+| [D] | [Em] | [G] | [A] |
+
+{section: Chorus}
+And the Colorado…
+| [G] | [A] | [D] | [D] |
+| [G] | [A] | [D] | [D] |
+| [G] | [A] | [D] | [D] |
+| [G] | [A] | [D] | [D] |
+
+{section: Outro}
+| [G] | [A] | [D] | [D] |`,
+  },
+  {
+    title: "Thank God I'm a Country Boy",
+    artist: "John Denver",
+    key: "G",
+    capo: 0,
+    bpm: 140,
+    body: `{time: 4/4}
+{section: Intro}
+| [G] | [G] | [D] | [G] |
+
+{section: Verse 1}
+Well, life on…
+| [G] | [G] | [G] | [G] |
+| [G] | [G] | [D] | [D] |
+| [G] | [G] | [C] | [C] |
+| [G] | [D] | [G] | [G] |
+
+{section: Chorus}
+Well, I got…
+| [G] | [G] | [G] | [G] |
+| [G] | [G] | [D] | [D] |
+| [G] | [G] | [C] | [C] |
+| [G] | [D] | [G] | [G] |
+
+{section: Verse 2}
+When the work's…
+| [G] | [G] | [G] | [G] |
+| [G] | [G] | [D] | [D] |
+| [G] | [G] | [C] | [C] |
+| [G] | [D] | [G] | [G] |
+
+{section: Chorus}
+Well, I got…
+| [G] | [G] | [G] | [G] |
+| [G] | [G] | [D] | [D] |
+| [G] | [G] | [C] | [C] |
+| [G] | [D] | [G] | [G] |
+
+{section: Verse 3}
+I wouldn't trade…
+| [G] | [G] | [G] | [G] |
+| [G] | [G] | [D] | [D] |
+| [G] | [G] | [C] | [C] |
+| [G] | [D] | [G] | [G] |
+
+{section: Chorus}
+Well, I got…
+| [G] | [G] | [G] | [G] |
+| [G] | [G] | [D] | [D] |
+| [G] | [G] | [C] | [C] |
+| [G] | [D] | [G] | [G] |
+
+{section: Outro}
+| [G] | [D] | [G] | [G] |`,
+  },
+  {
+    title: "9 to 5",
+    artist: "Dolly Parton",
+    key: "D",
+    capo: 0,
+    bpm: 108,
+    body: `{time: 4/4}
+{section: Intro}
+| [D] | [D] | [D] | [D] |
+
+{section: Verse 1}
+Tumble outta bed…
+| [D] | [D] | [D] | [D] |
+| [G] | [G] | [D] | [D] |
+| [D] | [D] | [D] | [D] |
+| [G] | [G] | [A] | [A] |
+
+{section: Chorus}
+Workin' 9 to…
+| [G] | [G] | [D] | [D] |
+| [G] | [G] | [D] | [D] |
+| [Bm] | [Bm] | [E] | [E] |
+| [A] | [A] | [A] | [A] |
+| [G] | [G] | [D] | [D] |
+| [G] | [G] | [D] | [D] |
+| [Bm] | [Bm] | [E] | [E] |
+| [A] | [A] | [A] | [A] |
+
+{section: Verse 2}
+They let you…
+| [D] | [D] | [D] | [D] |
+| [G] | [G] | [D] | [D] |
+| [D] | [D] | [D] | [D] |
+| [G] | [G] | [A] | [A] |
+
+{section: Bridge}
+In the same…
+| [Bm] | [Bm] | [A] | [A] |
+| [Bm] | [Bm] | [A] | [A] |
+| [G] | [G] | [A] | [A] |
+| [A] | [A] | [A] | [A] |
+
+{section: Chorus}
+Workin' 9 to…
+| [G] | [G] | [D] | [D] |
+| [G] | [G] | [D] | [D] |
+| [Bm] | [Bm] | [E] | [E] |
+| [A] | [A] | [A] | [A] |
+| [G] | [G] | [D] | [D] |
+| [G] | [G] | [D] | [D] |
+| [Bm] | [Bm] | [E] | [E] |
+| [A] | [A] | [A] | [A] |
+
+{section: Bridge}
+In the same…
+| [Bm] | [Bm] | [A] | [A] |
+| [Bm] | [Bm] | [A] | [A] |
+| [G] | [G] | [A] | [A] |
+| [A] | [A] | [A] | [A] |
+
+{section: Chorus}
+Workin' 9 to…
+| [G] | [G] | [D] | [D] |
+| [G] | [G] | [D] | [D] |
+| [Bm] | [Bm] | [E] | [E] |
+| [A] | [A] | [A] | [A] |
+| [G] | [G] | [D] | [D] |
+| [G] | [G] | [D] | [D] |
+| [Bm] | [Bm] | [E] | [E] |
+| [A] | [A] | [A] | [A] |
+
+{section: Outro}
+| [D] | [D] | [D] | [D] |`,
+  },
+  {
+    title: "Always on My Mind",
+    artist: "Willie Nelson",
+    key: "G",
+    capo: 0,
+    bpm: 72,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [D] | [G] | [G] |
+
+{section: Verse 1}
+Maybe I didn't…
+| [G] | [D] | [Em] | [C] [D] |
+| [G] | [D] | [Em] | [A7] [D] |
+| [G] | [G7] | [C] | [D] |
+| [G] | [Em] | [A7] | [D] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [G] |
+
+{section: Verse 2}
+Maybe I didn't…
+| [G] | [D] | [Em] | [C] [D] |
+| [G] | [D] | [Em] | [A7] [D] |
+| [G] | [G7] | [C] | [D] |
+| [G] | [Em] | [A7] | [D] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [G] |
+
+{section: Bridge}
+Tell me, tell…
+| [G] | [D] | [Em] | [C] [D] |
+| [G] | [D] | [Em] | [A7] [D] |
+
+{section: Solo}
+| [G] | [D] | [Em] | [C] [D] |
+| [G] | [D] | [Em] | [A7] [D] |
+| [G] | [G7] | [C] | [D] |
+| [G] | [Em] | [A7] | [D] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [G] |
+
+{section: Bridge}
+Tell me, tell…
+| [G] | [D] | [Em] | [C] [D] |
+| [G] | [D] | [Em] | [A7] [D] |
+
+{section: Outro}
+| [C] | [D] | [G] | [G] |`,
+  },
+  {
+    title: "Crazy",
+    artist: "Willie Nelson",
+    key: "C",
+    capo: 0,
+    bpm: 80,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [C] | [Dm] [G7] | [C] |
+
+{section: Verse 1}
+Crazy…
+| [C] | [A7] | [Dm] | [Dm] |
+| [G7] | [G7] | [C] | [Dm] [G7] |
+| [C] | [A7] | [Dm] | [Dm] |
+| [G7] | [G7] | [C] | [C7] |
+
+{section: Bridge}
+Worry…
+| [F] | [F] | [C] | [C] |
+| [D7] | [D7] | [G] | [G7] |
+
+{section: Verse 2}
+Crazy for thinking…
+| [C] | [A7] | [Dm] | [Dm] |
+| [G7] | [C] [A7] | [Dm] [G7] | [C] |
+
+{section: Solo}
+| [C] | [A7] | [Dm] | [Dm] |
+| [G7] | [G7] | [C] | [Dm] [G7] |
+| [C] | [A7] | [Dm] | [Dm] |
+| [G7] | [G7] | [C] | [C7] |
+
+{section: Bridge}
+Worry…
+| [F] | [F] | [C] | [C] |
+| [D7] | [D7] | [G] | [G7] |
+
+{section: Verse 3}
+Crazy for thinking…
+| [C] | [A7] | [Dm] | [Dm] |
+| [G7] | [C] [A7] | [Dm] [G7] | [C] |
+
+{section: Outro}
+| [C] | [C] |`,
+  },
+  {
+    title: "One Love",
+    artist: "Bob Marley & The Wailers",
+    key: "A",
+    capo: 0,
+    bpm: 76,
+    body: `{time: 4/4}
+{section: Intro}
+| [A] | [D] | [A] | [E] |
+
+{section: Chorus}
+One love…
+| [A] | [D] | [A] | [E] |
+| [A] | [D] | [A] [E] | [A] |
+
+{section: Verse 1}
+Let them all…
+| [F#m] | [D] | [A] | [E] |
+| [F#m] | [D] | [A] | [E] |
+
+{section: Chorus}
+One love…
+| [A] | [D] | [A] | [E] |
+| [A] | [D] | [A] [E] | [A] |
+
+{section: Verse 2}
+Let's get together…
+| [F#m] | [D] | [A] | [E] |
+| [F#m] | [D] | [A] | [E] |
+
+{section: Chorus}
+One love…
+| [A] | [D] | [A] | [E] |
+| [A] | [D] | [A] [E] | [A] |
+
+{section: Outro}
+| [A] | [D] | [A] | [E] |
+| [A] | [D] | [A] [E] | [A] |`,
+  },
+  {
+    title: "Stir It Up",
+    artist: "Bob Marley & The Wailers",
+    key: "A",
+    capo: 0,
+    bpm: 80,
+    body: `{time: 4/4}
+{section: Intro}
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+
+{section: Chorus}
+Stir it up…
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+
+{section: Verse 1}
+I'll push the…
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+
+{section: Chorus}
+Stir it up…
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+
+{section: Verse 2}
+Quench me when…
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+
+{section: Chorus}
+Stir it up…
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+
+{section: Verse 3}
+I'll push the…
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+
+{section: Chorus}
+Stir it up…
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+
+{section: Outro}
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |
+| [A] | [D] | [E] | [D] |`,
+  },
 ];
