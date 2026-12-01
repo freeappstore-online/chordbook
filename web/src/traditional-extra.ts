@@ -4277,6 +4277,949 @@ She [Bm]bid me take life [G]easy, as the [D]grass grows on the [A]weirs;
 But [D]I was young and [G]foolish, and [D]now am [A]full of [D]tears.`,
     "Words: William Butler Yeats (1865–1939), The Wanderings of Oisin and Other Poems, 1889; music: traditional Irish air. Both stanzas. Source: https://en.wikisource.org/wiki/The_Wanderings_of_Oisin_and_Other_Poems/Down_by_the_Salley_Gardens",
   ],
+  [
+    "streets-laredo",
+    "The Streets of Laredo (The Cowboy's Lament)",
+    "G",
+    100,
+    `{section: Verse 1}
+[G]As I walked out in the [D]streets of La[G]redo,
+[G]As I walked out in La[D]redo one [G]day,
+I [G]spied a poor cowboy [D]wrapped up in white [G]linen,
+Wrapped [C]up in white [G]linen as [D]cold as the [G]clay.
+
+{section: Chorus}
+"Oh, [G]beat the drum slowly and [D]play the fife [G]lowly,
+[G]Play the Dead March as you [D]carry me a[G]long;
+Take me [G]to the green valley, there [D]lay the sod [G]o'er me,
+For [C]I'm a young [G]cowboy and I [D]know I've done [G]wrong.
+
+{section: Verse 2}
+"I [G]see by your outfit that [D]you are a [G]cowboy,"
+These [G]words he did say as I [D]boldly stepped [G]by.
+"Come [G]sit down beside me and [D]hear my sad [G]story;
+I was [C]shot in the [G]breast and I [D]know I must [G]die.
+
+{section: Chorus}
+"Let [G]sixteen gamblers come [D]handle my [G]coffin,
+Let [G]sixteen cowboys come [D]sing me a [G]song,
+Take me [G]to the graveyard and [D]lay the sod [G]o'er me,
+For [C]I'm a poor [G]cowboy and I [D]know I've done [G]wrong.
+
+{section: Verse 3}
+"Go [G]write a letter to my [D]gray-haired [G]mother,
+And [G]carry the same to my [D]sister so [G]dear;
+But [G]not a word of this [D]shall you [G]mention
+When a [C]crowd gathers [G]round you my [D]story to [G]hear.
+
+{section: Chorus}
+"Then [G]beat your drum lowly and [D]play your fife [G]slowly,
+[G]Beat the Dead March as you [D]carry me a[G]long;
+We [G]all love our cowboys so [D]young and so [G]handsome,
+We [C]all love our [G]cowboys al[D]though they've done [G]wrong.`,
+    'Words: traditional American cowboy ballad, as printed in John A. Lomax (1867–1948), Cowboy Songs and Other Frontier Ballads, 1910 (as "The Cowboy\'s Lament"). Stanzas 1, 2 and 4 with three of the printed choruses. Source: https://aleph.pglaf.org/2/1/3/0/21300/21300.txt',
+  ],
+  [
+    "git-along-dogies",
+    "Whoopee Ti Yi Yo, Git Along Little Dogies",
+    "D",
+    110,
+    `{section: Verse 1}
+As [D]I walked out one morning for [G]pleasure,
+I [D]spied a cow-puncher all [A]riding a[D]lone;
+His [D]hat was throwed back and his [G]spurs was a jingling,
+As [D]he approached me a-[A]singin' this [D]song,
+
+{section: Chorus}
+[D]Whoopee ti yi yo, git a[G]long little [D]dogies,
+It's your mis[D]fortune, and none of my [A]own.
+[D]Whoopee ti yi yo, git a[G]long little [D]dogies,
+For you know Wy[A]oming will be your new [D]home.
+
+{section: Verse 2}
+[D]Early in the spring we round [G]up the dogies,
+[D]Mark and brand and bob [A]off their [D]tails;
+[D]Round up our horses, load [G]up the chuck-wagon,
+[D]Then throw the dogies up[A]on the [D]trail.
+
+{section: Chorus}
+[D]Whoopee ti yi yo, git a[G]long little [D]dogies,
+It's your mis[D]fortune, and none of my [A]own.
+[D]Whoopee ti yi yo, git a[G]long little [D]dogies,
+For you know Wy[A]oming will be your new [D]home.
+
+{section: Verse 3}
+[D]Some boys goes up the trail for [G]pleasure,
+But [D]that's where you get it most [A]awfully [D]wrong;
+For you [D]haven't any idea the [G]trouble they give us
+While [D]we go driving them [A]all a[D]long.
+
+{section: Verse 4}
+Your [D]mother she was raised way [G]down in Texas,
+Where the [D]jimson weed and [A]sand-burrs [D]grow;
+Now we'll [D]fill you up on prickly [G]pear and cholla
+Till [D]you are ready for the [A]trail to Ida[D]ho.
+
+{section: Chorus}
+[D]Whoopee ti yi yo, git a[G]long little [D]dogies,
+It's your mis[D]fortune, and none of my [A]own.
+[D]Whoopee ti yi yo, git a[G]long little [D]dogies,
+For you know Wy[A]oming will be your new [D]home.`,
+    "Words: traditional American cowboy song, as printed in John A. Lomax (1867–1948), Cowboy Songs and Other Frontier Ballads, 1910. Stanzas 1, 2, 4 and 6 with chorus. Source: https://aleph.pglaf.org/2/1/3/0/21300/21300.txt",
+  ],
+  [
+    "chisholm-trail",
+    "The Old Chisholm Trail",
+    "G",
+    120,
+    `{section: Verse 1}
+[G]Come along, boys, and [D]listen to my [G]tale,
+I'll [G]tell you of my troubles on the [D]old Chisholm [G]trail.
+
+{section: Refrain}
+[G]Coma ti yi youpy, youpy [C]ya, youpy [G]ya,
+[G]Coma ti yi youpy, [D]youpy [G]ya.
+
+{section: Verse 2}
+I [G]started up the trail Oc[D]tober twenty-[G]third,
+I [G]started up the trail with the [D]2-U [G]herd.
+Oh, a [G]ten dollar hoss and a [D]forty dollar [G]saddle,
+And I'm [G]goin' to punchin' [D]Texas [G]cattle.
+
+{section: Refrain}
+[G]Coma ti yi youpy, youpy [C]ya, youpy [G]ya,
+[G]Coma ti yi youpy, [D]youpy [G]ya.
+
+{section: Verse 3}
+I [G]woke up one morning on the [D]old Chisholm [G]trail,
+[G]Rope in my hand and a [D]cow by the [G]tail.
+[G]Feet in the stirrups and [D]seat in the [G]saddle,
+I [G]hung and rattled with them [D]long-horn [G]cattle.
+
+{section: Refrain}
+[G]Coma ti yi youpy, youpy [C]ya, youpy [G]ya,
+[G]Coma ti yi youpy, [D]youpy [G]ya.
+
+{section: Verse 4}
+Oh it's [G]bacon and beans most [D]every [G]day,
+I'd as [G]soon be a-eatin' [D]prairie [G]hay.
+With my [G]knees in the saddle and my [D]seat in the [G]sky,
+I'll quit [G]punching cows in the [D]sweet by and [G]by.
+
+{section: Refrain}
+[G]Coma ti yi youpy, youpy [C]ya, youpy [G]ya,
+[G]Coma ti yi youpy, [D]youpy [G]ya.`,
+    "Words: traditional American cowboy song, as printed in John A. Lomax (1867–1948), Cowboy Songs and Other Frontier Ballads, 1910. Lyric selection of eight couplets with refrain. Source: https://aleph.pglaf.org/2/1/3/0/21300/21300.txt",
+  ],
+  [
+    "bury-me-not",
+    "Bury Me Not on the Lone Prairie (The Dying Cowboy)",
+    "G",
+    84,
+    `{section: Verse 1}
+"O [G]bury me not on the [C]lone prai[G]rie,"
+These words came [D]low and mourn[G]fully
+From the pallid [C]lips of a [G]youth who lay
+On his [D]dying bed at the close of [G]day.
+
+{section: Verse 2}
+He had [G]wailed in pain till [C]o'er his [G]brow
+Death's shadows [D]fast were gathering [G]now;
+He thought of his [C]home and his [G]loved ones nigh
+As the [D]cowboys gathered to see him [G]die.
+
+{section: Chorus}
+"O [G]bury me not on the [C]lone prai[G]rie
+Where the wild coy[D]otes will howl o'er [G]me,
+In a narrow [C]grave just [G]six by three,
+O [D]bury me not on the lone prai[G]rie.
+
+{section: Verse 3}
+"It [G]matters not, I've [C]oft been [G]told,
+Where the body [D]lies when the heart grows [G]cold;
+Yet grant, Oh [C]grant this [G]wish to me,
+O [D]bury me not on the lone prai[G]rie.
+
+{section: Chorus}
+"O then [G]bury me not on the [C]lone prai[G]rie,
+In a narrow [D]grave six foot by [G]three,
+Where the buffalo [C]paws o'er a [G]prairie sea,
+O [D]bury me not on the lone prai[G]rie.
+
+{section: Verse 4}
+"O [G]bury me not," and his [C]voice failed [G]there,
+But we took no [D]heed of his dying [G]prayer;
+In a narrow [C]grave just [G]six by three
+We [D]buried him there on the lone prai[G]rie.`,
+    'Words: traditional American cowboy ballad, as printed (as "The Dying Cowboy") in John A. Lomax (1867–1948), Cowboy Songs and Other Frontier Ballads, 1910. Stanzas 1, 2, 4 and 12 with two of the printed choruses; "cayotes" modernised to "coyotes". Source: https://aleph.pglaf.org/2/1/3/0/21300/21300.txt',
+  ],
+  [
+    "erie-canal",
+    "Low Bridge, Everybody Down (The Erie Canal)",
+    "Em",
+    112,
+    `{section: Verse 1}
+[Em]I've got an old mule, and her [Am]name is [Em]Sal,
+[Em]Fifteen years on the [B7]Erie Ca[Em]nal.
+She's a [Em]good old worker and a [Am]good old [Em]pal,
+[Em]Fifteen years on the [B7]Erie Ca[Em]nal.
+We've [G]hauled some barges [D]in our [G]day,
+Filled with [Em]lumber, [Am]coal and [B7]hay,
+And [Em]every inch of the [Am]way I [Em]know,
+From [Am]Albany [B7]to Buffa[Em]lo.
+
+{section: Chorus}
+[G]Low bridge, every[C]body [G]down,
+[G]Low bridge, we must be [D]getting near a [G]town.
+You can [G]always tell your [C]neighbor; you can [G]always tell your [Em]pal,
+If he's [Am]ever navi[D]gated on the [G]Erie Canal.
+
+{section: Verse 2}
+We'd [Em]better look 'round for a [Am]job, old [Em]gal,
+[Em]Fifteen years on the [B7]Erie Ca[Em]nal.
+You [Em]bet your life I wouldn't [Am]part with [Em]Sal,
+[Em]Fifteen years on the [B7]Erie Ca[Em]nal.
+Gid[G]dyap there gal, we've [D]passed that [G]lock,
+We'll make [Em]Rome 'fore [Am]six o'[B7]clock,
+So [Em]one more trip and [Am]then we'll [Em]go,
+Right [Am]straight back [B7]to Buffa[Em]lo.
+
+{section: Chorus}
+[G]Low bridge, every[C]body [G]down,
+[G]Low bridge, I've got the [D]finest mule in [G]town.
+Once a [G]man named Mike Mc[C]Ginty tried to [G]put it over [Em]Sal,
+Now he's [Am]way down at the [D]bottom of the [G]Erie Canal.
+
+{section: Verse 3}
+Oh, [Em]where would I be if I [Am]lost my [Em]pal?
+[Em]Fifteen years on the [B7]Erie Ca[Em]nal.
+Oh, I'd [Em]like to see a mule as [Am]good as [Em]Sal,
+[Em]Fifteen years on the [B7]Erie Ca[Em]nal.
+A [G]friend of mine once [D]got her [G]sore,
+Now, he's [Em]got a [Am]broken [B7]jaw,
+'Cause she [Em]let fly with her [Am]iron [Em]toe
+And [Am]kicked him [B7]into Buffa[Em]lo.
+
+{section: Chorus}
+[G]Low bridge, every[C]body [G]down,
+[G]Low bridge, I've got the [D]finest mule in [G]town.
+If you're [G]looking 'round for [C]trouble, better [G]stay away from [Em]Sal,
+She's the [Am]only fighting [D]donkey on the [G]Erie Canal.`,
+    'Words and music: Thomas S. Allen (1876–1919), published 1913 by F. B. Haviland (first recorded 1912). Verses 1–3 with their choruses, from the original "fifteen years" text. Source: https://en.wikipedia.org/wiki/Low_Bridge_(song)',
+  ],
+  [
+    "pretty-saro",
+    "Pretty Saro",
+    "G",
+    96,
+    `{section: Verse 1}
+I [G]came to this country in [C]eighteen forty-[G]nine,
+I saw so many [Em]lovers, but [D]never saw [G]mine.
+I [G]viewed all around me and [C]saw I was a[G]lone;
+And me a poor [Em]soldier and [D]far from my [G]home.
+
+{section: Verse 2}
+It [G]is not the long journey I'm [C]dreading to [G]go,
+Nor leaving the [Em]country for the [D]debts that I [G]owe;
+There's [G]nothing that grieves me nor [C]troubles my [G]mind
+Like leaving pretty [Em]Sarah, my [D]darling, be[G]hind.
+
+{section: Verse 3}
+I [G]wish I was a poet that could [C]write a fine [G]hand,
+I'd write my love a [Em]letter that [D]she might under[G]stand.
+I'd [G]send it by the waters, where the [C]island over[G]flows,
+And think on pretty [Em]Sarah wher[D]ever I [G]go.
+
+{section: Verse 4}
+And I [G]wish I was a little dove, had [C]wings and could [G]fly;
+Right to my love's [Em]dwelling this [D]night I would [G]fly.
+And [G]in her lily-white arms all [C]night I would [G]lie,
+And out some little [Em]window next [D]morning I would [G]fly.`,
+    "Words: traditional Appalachian song, sung by Miss Mackinney, Habersham Co., Ga., 1910; printed in Olive Dame Campbell (1882–1954) and Cecil J. Sharp (1859–1924), English Folk Songs from the Southern Appalachians, 1917 (version B). Verses 1–4 of 5. Source: https://archive.org/download/englishfolksongs00camp/englishfolksongs00camp_djvu.txt",
+  ],
+  [
+    "black-is-color",
+    "Black Is the Colour",
+    "Am",
+    80,
+    `{section: Verse 1}
+[Am]But black is the colour of [G]my true love's [Am]hair,
+His [C]face is like some [G]rosy [Am]fair;
+The [Am]prettiest face and the [C]neatest [G]hands,
+I [Am]love the ground [E7]whereon he [Am]stands.
+
+{section: Verse 2}
+I [Am]love my love and [G]well he [Am]knows
+I [C]love the ground where[G]on he [Am]goes.
+If [Am]you no more on [C]earth I [G]see,
+I [Am]can't serve you as [E7]you have [Am]me.
+
+{section: Verse 3}
+The [Am]winter's passed and the [G]leaves are [Am]green,
+The [C]time is passed that [G]we have [Am]seen.
+But [Am]still I hope the [C]time will [G]come
+When [Am]you and I shall [E7]be as [Am]one.
+
+{section: Verse 4}
+So [Am]fare you well, my [G]own true [Am]love,
+The [C]time has passed, but I [G]wish you [Am]well;
+But [Am]still I hope the [C]time will [G]come
+When [Am]you and I will [E7]be as [Am]one.`,
+    "Words: traditional, sung by Mrs. Lizzie Roberts, Hot Springs, N.C., 1916; printed in Olive Dame Campbell (1882–1954) and Cecil J. Sharp (1859–1924), English Folk Songs from the Southern Appalachians, 1917 (No. 85). Verses 1, 2, 3 and 5 of 6. Source: https://archive.org/download/englishfolksongs00camp/englishfolksongs00camp_djvu.txt",
+  ],
+  [
+    "sweet-betsy",
+    "Sweet Betsy from Pike",
+    "D",
+    110,
+    `{section: Verse 1}
+Oh, [D]don't you remember sweet Betsy from [A]Pike,
+Who [D]crossed the big mountains with [G]her lover [A]Ike,
+And [D]two yoke of cattle, a [G]large yellow [D]dog,
+A [D]tall shanghai rooster, and [A]one spotted [D]hog?
+
+{section: Chorus}
+Saying, [D]good-bye, Pike [A]County,
+Farewell for a [D]while;
+We'll come back a[G]gain
+When we've [A]panned out our [D]pile.
+
+{section: Verse 2}
+One [D]evening quite early they camped on the [A]Platte,
+'Twas [D]near by the road on a [G]green shady [A]flat;
+Where [D]Betsy, quite tired, lay [G]down to re[D]pose,
+While with [D]wonder Ike gazed on his [A]Pike County [D]rose.
+
+{section: Verse 3}
+They [D]soon reached the desert, where Betsy gave [A]out,
+And [D]down in the sand she lay [G]rolling a[A]bout;
+While [D]Ike in great terror looked [G]on in sur[D]prise,
+Saying "[D]Betsy, get up, you'll get [A]sand in your [D]eyes."
+
+{section: Chorus}
+Saying, [D]good-bye, Pike [A]County,
+Farewell for a [D]while;
+I'd go back to-[G]night
+If it [A]was but a [D]mile.
+
+{section: Verse 4}
+One [D]morning they climbed up a very high [A]hill,
+And with [D]wonder looked down into [G]old Placer[A]ville;
+Ike [D]shouted and said, as he [G]cast his eyes [D]down,
+"Sweet [D]Betsy, my darling, we've [A]got to Hang[D]town."`,
+    'Words: California gold-rush song, attributed to John A. Stone ("Old Put", died 1863), Put\'s Golden Songster, 1858; text as printed in John A. Lomax (1867–1948), Cowboy Songs and Other Frontier Ballads, 1910. Stanzas 1, 2, 3 and 7 with the printed choruses. Source: https://aleph.pglaf.org/2/1/3/0/21300/21300.txt',
+  ],
+  [
+    "wild-colonial-boy",
+    "The Wild Colonial Boy",
+    "G",
+    112,
+    `{section: Verse 1}
+'Tis [G]of a wild Colonial boy, Jack [C]Doolan was his [G]name,
+Of poor but honest [Em]parents he was [A7]born in Castle[D]maine.
+He [G]was his father's only hope, his [C]mother's only [G]joy,
+And dearly did his [C]parents love the [D]wild Colonial [G]boy.
+
+{section: Chorus}
+Come, [G]all my hearties, we'll [C]roam the mountains [G]high,
+Together we will plunder, to[A7]gether we will [D]die.
+We'll [G]wander over valleys, and [C]gallop over [G]plains,
+And we'll scorn to live in [C]slavery, bound [D]down with iron [G]chains.
+
+{section: Verse 2}
+He was [G]scarcely sixteen years of age when he [C]left his father's [G]home,
+And through Australia's [Em]sunny clime a [A7]bushranger did [D]roam.
+He [G]robbed those wealthy squatters, their [C]stock he did de[G]stroy,
+And a terror to Aus[C]tralia was the [D]wild Colonial [G]boy.
+
+{section: Verse 3}
+In [G]sixty-one this daring youth com[C]menced his wild ca[G]reer,
+With a heart that knew no [Em]danger, no [A7]foeman did he [D]fear.
+He [G]stuck up the Beechworth mail coach, and [C]robbed Judge MacE[G]voy,
+Who trembled, and gave up his [C]gold to the [D]wild Colonial [G]boy.
+
+{section: Chorus}
+Come, [G]all my hearties, we'll [C]roam the mountains [G]high,
+Together we will plunder, to[A7]gether we will [D]die.
+We'll [G]wander over valleys, and [C]gallop over [G]plains,
+And we'll scorn to live in [C]slavery, bound [D]down with iron [G]chains.
+
+{section: Verse 4}
+"Sur[G]render now, Jack Doolan, you [C]see there's three to [G]one.
+Surrender now, Jack [Em]Doolan, you [A7]daring highway[D]man."
+He [G]drew a pistol from his belt, and [C]shook the little [G]toy.
+"I'll fight, but not sur[C]render," said the [D]wild Colonial [G]boy.`,
+    'Words: traditional Australian bushranger ballad, as printed in A. B. "Banjo" Paterson (1864–1941), ed., The Old Bush Songs, 1905. Verses 1, 2, 3 and 6 with chorus. Source: https://aleph.pglaf.org/1/0/4/9/10493/10493-0.txt',
+  ],
+  [
+    "botany-bay",
+    "Botany Bay",
+    "G",
+    104,
+    `{section: Verse 1}
+[G]Farewell to old [C]England for[G]ever,
+Fare[G]well to my rum culls as [D]well,
+Fare[G]well to the well known Old [C]Bai[G]lee,
+Where I [G]used for to [D]cut such a [G]swell.
+
+{section: Refrain}
+Singing [G]too-ral, li-oor-al, li-[C]ad-di[G]ty,
+Singing too-ral, li-oor-al, li-[D]ay,
+Singing [G]too-ral, li-oor-al, li-[C]ad-di[G]ty,
+Singing [G]too-ral, li-[D]oor-al, li-[G]ay.
+
+{section: Verse 2}
+There's the [G]captain as is our com[C]man[G]dier,
+There's the [G]bo'sun and all the ship's [D]crew,
+There's the [G]first and the second class [C]pas-sen[G]gers
+Knows what [G]we poor con[D]victs go [G]through.
+
+{section: Refrain}
+Singing [G]too-ral, li-oor-al, li-[C]ad-di[G]ty,
+Singing too-ral, li-oor-al, li-[D]ay,
+Singing [G]too-ral, li-oor-al, li-[C]ad-di[G]ty,
+Singing [G]too-ral, li-[D]oor-al, li-[G]ay.
+
+{section: Verse 3}
+'Taint [G]leaving Old England we [C]cares a[G]bout,
+'Taint cos we [G]mis-spells wot we [D]knows,
+But be[G]cos all we light finger'd [C]gen[G]try
+Hops a[G]round with a [D]log on our [G]toes.
+
+{section: Verse 4}
+Oh, [G]had I the wings of a [C]turtle-[G]dove!
+I'd [G]soar on my pinions so [D]high;
+Slap [G]bang to the arms of my [C]Polly [G]love,
+And in [G]her sweet pres[D]ence I'd [G]die.
+
+{section: Refrain}
+Singing [G]too-ral, li-oor-al, li-[C]ad-di[G]ty,
+Singing too-ral, li-oor-al, li-[D]ay,
+Singing [G]too-ral, li-oor-al, li-[C]ad-di[G]ty,
+Singing [G]too-ral, li-[D]oor-al, li-[G]ay.`,
+    "Words: Henry Pottinger Stephens (1851–1903) and William Yardley (1849–1900), from the burlesque Little Jack Sheppard (Gaiety Theatre, London, 1885), published in Selection of Words and Music from Little Jack Sheppard, 1886; music arranged by Meyer Lutz (1829–1903) and others. Verses 1–4 of 5 with refrain. Source: https://www.australianculture.org/botany-bay-1885/",
+  ],
+  [
+    "click-go-shears",
+    "Click Go the Shears (The Bare Belled Ewe)",
+    "G",
+    120,
+    `{section: Verse 1}
+Oh, [G]down at the catching pen an [C]old shearer [G]stands,
+[G]Grasping his shears in his [A7]long bony [D]hands;
+[G]Fixed is his gaze on a [C]bare belled [G]ewe,
+Saying "If I can only [D]get her, won't I make the ringer [G]go."
+
+{section: Chorus}
+[G]Click goes his shears; click, [C]click, [G]click.
+Wide are the blows, and his [A7]hand is moving [D]quick,
+The [G]ringer looks round, for he [C]lost it by a [G]blow,
+And he curses that old [D]shearer with the bare belled [G]ewe.
+
+{section: Verse 2}
+At the [G]end of the board, in a [C]cane-bottomed [G]chair,
+The [G]boss remains seated with his [A7]eyes every[D]where;
+He [G]marks well each fleece as it [C]comes to the [G]screen,
+And he watches where it comes from if [D]not taken off [G]clean.
+
+{section: Verse 3}
+The [G]shearers now are scattered [C]many miles and [G]far;
+Some in [G]other sheds perhaps, [A7]singing out for "[D]tar."
+[G]Down at the bar, there the [C]old shearer [G]stands,
+[G]Grasping his glass in his [D]long bony [G]hands.`,
+    'Words: anonymous, signed "C. C.", Eynesbury, 20 Nov. 1891; first printed as "The Bare Belled Ewe" in The Bacchus Marsh Express, 5 December 1891 (tune: Ring the Bell, Watchman). Lyric selection: opening stanza, the boss stanza, and the closing lines of the shearing\'s-over stanza. Source: https://australianculture.org/the-bare-belled-ewe-1891/',
+  ],
+  [
+    "deep-river",
+    "Deep River",
+    "D",
+    60,
+    `{section: Refrain}
+Deep [D]river, my [Bm]home is over [G]Jor[D]dan,
+Deep [D]river, Lord, I want to cross [Em]over [A7]in to camp [D]ground.
+Deep [D]river, my [Bm]home is over [G]Jor[D]dan,
+Deep [D]river, Lord, I want to cross [A7]over in to camp [D]ground.
+
+{section: Verse}
+Oh [G]don't you want to go to that [D]gospel feast,
+That [G]promis'd land where [D]all is [A]peace?
+Oh deep [D]river, Lord, I want to cross [A7]over in to camp [D]ground.`,
+    "Words: traditional African-American spiritual; arranged by Harry Thacker Burleigh (1866–1949), published by G. Ricordi & Co., New York, 1917. Complete text as printed in the 1917 edition. Source: https://digitalcommons.conncoll.edu/sheetmusic/261/",
+  ],
+  [
+    "the-cuckoo",
+    "The Cuckoo",
+    "Am",
+    84,
+    `{section: Verse 1}
+The [Am]cuckoo is a [C]merry bird, she [G]sings as she [Am]flies,
+She [Am]brings us good [C]tidings and [G]tells us no [Am]lies;
+She [C]sucks the sweet [G]flowers to make her sing [Am]clear,
+And she [Am]never sings "cuckoo" till [E7]summer is [Am]near.
+
+{section: Verse 2}
+O [Am]meeting is a [C]pleasure, but [G]parting a [Am]grief,
+An in[Am]constant lover is [C]worse than a [G]thief[Am];
+For a [C]thief will but rob you and [G]take all you [Am]have,
+But an in[Am]constant lover will [E7]bring you to the [Am]grave.
+
+{section: Verse 3}
+Come [Am]all you young [C]women wher[G]ever you [Am]be,
+Build [Am]never your [C]nest in the [G]top of a [Am]tree;
+For the [C]leaves they will [G]wither, the branches de[Am]cay,
+And the [Am]beauty of fair maids will [E7]soon fade a[Am]way.`,
+    "Words: traditional English, as printed in George Butterworth (1885–1916), Folk Songs from Sussex, 1913 (No. 6). Verses 1, 2 and 4 of 4. Source: https://www.lieder.net/lieder/get_text.html?TextId=16692",
+  ],
+  [
+    "sur-le-pont",
+    "Sur le pont d'Avignon",
+    "G",
+    120,
+    `{section: Refrain}
+[G]Sur le pont [D]d'Avignon,
+[G]L'on y passe, [D]l'on y danse,
+[G]Sur le pont [D]d'Avignon,
+[G]L'on y danse [D7]tout en [G]rond.
+
+{section: Couplet 1}
+[G]Les messieurs [C]font comm' [G]ça,
+[G]Les dames [C]font comm' [G]ça.
+
+{section: Refrain}
+[G]Sur le pont [D]d'Avignon,
+[G]L'on y passe, [D]l'on y danse,
+[G]Sur le pont [D]d'Avignon,
+[G]L'on y danse [D7]tout en [G]rond.
+
+{section: Couplet 2}
+[G]Les abbés [C]font comm' [G]ça,
+[G]Les soldats [C]font comm' [G]ça.
+
+{section: Refrain}
+[G]Sur le pont [D]d'Avignon,
+[G]L'on y passe, [D]l'on y danse,
+[G]Sur le pont [D]d'Avignon,
+[G]L'on y danse [D7]tout en [G]rond.
+
+{section: Couplet 3}
+[G]Les buveurs [C]font comm' [G]ça,
+[G]Les gamins [C]font comm' [G]ça.
+
+{section: Refrain}
+[G]Sur le pont [D]d'Avignon,
+[G]L'on y passe, [D]l'on y danse,
+[G]Sur le pont [D]d'Avignon,
+[G]L'on y danse [D7]tout en [G]rond.`,
+    "Words and music: traditional French (anonymous), as printed in Jean-Baptiste Weckerlin (1821–1910), Chansons et rondes enfantines, Garnier, Paris, 1870. Refrain and first couplet from Weckerlin; couplets 2 and 3 built from the variant lines he lists. Source: https://fr.wikisource.org/wiki/Sur_le_pont_d%E2%80%99Avignon_(Weckerlin_1870)",
+  ],
+  [
+    "alouette",
+    "Alouette",
+    "G",
+    110,
+    `{section: Refrain}
+[G]Alouette, gentille a[D]louette,
+[G]Alouette, [D]je te plume[G]rai.
+
+{section: Verse 1}
+[G]Je te plumerai la [D]tête,
+[G]Je te plumerai la [D]tête,
+Et la tête, et la tête,
+[D7]Oh!
+
+{section: Refrain}
+[G]Alouette, gentille a[D]louette,
+[G]Alouette, [D]je te plume[G]rai.
+
+{section: Verse 2}
+[G]Je te plumerai le [D]bec,
+[G]Je te plumerai le [D]bec,
+Et le bec, et le bec,
+Et la tête, et la tête,
+[D7]Oh!
+
+{section: Refrain}
+[G]Alouette, gentille a[D]louette,
+[G]Alouette, [D]je te plume[G]rai.
+
+{section: Verse 3}
+[G]Je te plumerai les [D]pattes,
+[G]Je te plumerai les [D]pattes,
+Et les pattes, et les pattes,
+Et le bec, et le bec,
+Et la tête, et la tête,
+[D7]Oh!
+
+{section: Refrain}
+[G]Alouette, gentille a[D]louette,
+[G]Alouette, [D]je te plume[G]rai.`,
+    "Words and music: traditional French-Canadian (anonymous); first printed in A Pocket Song Book for the Use of Students and Graduates of McGill College, Montreal, 1879. Text as in R. P. Jameson and A. E. Heacox, Chants de France, D. C. Heath, 1922. Refrain and verses 1–3. Source: https://fr.wikisource.org/wiki/Alouette ; https://en.wikipedia.org/wiki/Alouette_(song)",
+  ],
+  [
+    "claire-fontaine",
+    "À la claire fontaine",
+    "G",
+    80,
+    `{section: Verse 1}
+[G]À la claire fon[D]taine
+M'en allant prome[G]ner,
+J'ai trouvé l'eau si [C]belle
+Que je [D]m'y suis bai[G]gné.
+
+{section: Refrain}
+Lui ya longtemps que je [D]t'aime,
+Jamais je ne t'ou[D7]blie[G]rai.
+
+{section: Verse 2}
+[G]Sous les feuilles d'un [D]chêne
+Je me suis fait sé[G]cher;
+Sur la plus haute [C]branche
+Le ros[D]signol chan[G]tait.
+
+{section: Refrain}
+Lui ya longtemps que je [D]t'aime,
+Jamais je ne t'ou[D7]blie[G]rai.
+
+{section: Verse 3}
+[G]Chante, rossignol, [D]chante,
+Toi qui as le cœur [G]gai;
+Tu as le cœur à [C]rire,
+Moi je [D]l'ai à pleu[G]rer.
+
+{section: Refrain}
+Lui ya longtemps que je [D]t'aime,
+Jamais je ne t'ou[D7]blie[G]rai.
+
+{section: Verse 4}
+[G]Je voudrais que la [D]rose
+Fût encore au ro[G]sier,
+Et moi et ma maî[C]tresse
+Dans les [D]mêm's ami[G]tiés.
+
+{section: Refrain}
+Lui ya longtemps que je [D]t'aime,
+Jamais je ne t'ou[D7]blie[G]rai.`,
+    'Words and music: traditional French (anonymous), sung in France and French Canada since the 18th century; printed in James Huston, Répertoire national, Montreal, 1848. Text as in R. P. Jameson and A. E. Heacox, Chants de France, D. C. Heath, 1922 ("Lui ya" = il y a). Verses 1, 2, 3 and 5 with refrain. Source: https://fr.wikisource.org/wiki/%C3%80_la_claire_fontaine',
+  ],
+  [
+    "il-etait-une-bergere",
+    "Il était une bergère",
+    "G",
+    110,
+    `{section: Verse 1}
+[G]Il était une ber[D]gère,
+Et ron, ron, ron, petit pata[G]pon;
+Il était une ber[D]gère,
+Qui gardait ses mou[G]tons,
+Ron, [D]ron,
+Qui gardait ses mou[G]tons.
+
+{section: Verse 2}
+[G]Elle fit un fro[D]mage,
+Et ron, ron, ron, petit pata[G]pon;
+Elle fit un fro[D]mage
+Du lait de ses mou[G]tons,
+Ron, [D]ron,
+Du lait de ses mou[G]tons.
+
+{section: Verse 3}
+[G]Le chat qui la re[D]garde,
+Et ron, ron, ron, petit pata[G]pon;
+Le chat qui la re[D]garde
+D'un petit air fri[G]pon,
+Ron, [D]ron,
+D'un petit air fri[G]pon.
+
+{section: Verse 4}
+[G]Si tu y mets la [D]patte,
+Et ron, ron, ron, petit pata[G]pon;
+Si tu y mets la [D]patte,
+Tu auras du bâ[G]ton,
+Ron, [D]ron,
+Tu auras du bâ[G]ton.`,
+    "Words and music: traditional French ronde (anonymous, 17th century); printed in Henri Plon, Chants et chansons populaires de la France, 1858, and Jean-Baptiste Weckerlin (1821–1910), Chansons et rondes enfantines, Garnier, Paris, 1870. Verses 1–4 of the original. Source: https://fr.wikisource.org/wiki/Chansons_et_rondes_enfantines/Il_%C3%A9tait_une_berg%C3%A8re ; https://fr.wikipedia.org/wiki/Il_%C3%A9tait_une_berg%C3%A8re",
+  ],
+  [
+    "cadet-rousselle",
+    "Cadet Rousselle",
+    "G",
+    100,
+    `{section: Verse 1}
+[G]Cadet Rousselle a trois ha[D]bits,
+[G]Cadet Rousselle a trois ha[D]bits,
+[G]Deux jaunes, l'autre en papier [D]gris;
+[G]Deux jaunes, l'autre en papier [D]gris;
+Il [D]met celui-là quand il [G]gèle,
+Ou [D]quand il pleut, ou quand il [G]grêle:
+
+{section: Refrain}
+[G]Ah! ah! ah! [D]mais vraiment,
+[G]Cadet Rousselle est [D7]bon en[G]fant!
+
+{section: Verse 2}
+[G]Cadet Rousselle a trois beaux [D]yeux,
+[G]Cadet Rousselle a trois beaux [D]yeux,
+[G]L'un r'garde à Caen, l'autre à Ba[D]yeux;
+[G]L'un r'garde à Caen, l'autre à Ba[D]yeux;
+Comme [D]il n'a pas la vu' bien [G]nette,
+Le [D]troisième c'est sa lor[G]gnette:
+
+{section: Refrain}
+[G]Ah! ah! ah! [D]mais vraiment,
+[G]Cadet Rousselle est [D7]bon en[G]fant!
+
+{section: Verse 3}
+[G]Cadet Rousselle a trois gar[D]çons,
+[G]Cadet Rousselle a trois gar[D]çons,
+[G]L'un est voleur, l'autre est fri[D]pon;
+[G]L'un est voleur, l'autre est fri[D]pon;
+Le [D]troisième est un peu fi[G]celle,
+Il [D]ressemble à Cadet Rous[G]selle:
+
+{section: Refrain}
+[G]Ah! ah! ah! [D]mais vraiment,
+[G]Cadet Rousselle est [D7]bon en[G]fant!
+
+{section: Verse 4}
+[G]Cadet Rousselle a trois gros [D]chiens,
+[G]Cadet Rousselle a trois gros [D]chiens,
+[G]L'un court au lièvr', l'autre au la[D]pin;
+[G]L'un court au lièvr', l'autre au la[D]pin;
+L' [D]troisièm' s'enfuit quand on l'ap[G]pelle,
+Comm' [D]le chien de Jean de Ni[G]velle:
+
+{section: Refrain}
+[G]Ah! ah! ah! [D]mais vraiment,
+[G]Cadet Rousselle est [D7]bon en[G]fant!`,
+    "Words: attributed to Gaspard de Chenu (b. 1717), Auxerre, 1792, on the old air of Jean de Nivelle; text as printed in Jean-Baptiste Weckerlin (1821–1910), Chansons et rondes enfantines, Garnier, Paris, 1870. Four of Weckerlin's couplets with refrain. Source: https://fr.wikisource.org/wiki/Chansons_et_rondes_enfantines/Cadet_Rousselle ; https://fr.wikipedia.org/wiki/Cadet_Rousselle_(chanson)",
+  ],
+  [
+    "muss-i-denn",
+    "Muss i denn",
+    "G",
+    100,
+    `{section: Verse 1}
+[G]Muss i denn, muss i denn
+zum [D]Städtele hinaus, Städtele hinaus,
+Und du, mein Schatz, bleibst [G]hier?
+Wenn i komm', wenn i komm',
+wenn i [C]wiedrum komm', wiedrum komm',
+[G]Kehr' i ein, mein [D7]Schatz, bei [G]dir.
+Kann i glei net [D]allweil bei dir sein,
+Han i doch mei Freud' an [G]dir!
+Wenn i komm', wenn i komm',
+wenn i [C]wiedrum komm', wiedrum komm',
+[G]Kehr' i ein, mein [D7]Schatz, bei [G]dir.
+
+{section: Verse 2}
+[G]Wie du weinst, wie du weinst,
+Dass i [D]wandere muss, wandere muss,
+Wie wenn d' Lieb' jetzt wär' vor[G]bei!
+Sind au drauß, sind au drauß
+Der [C]Mädele viel, Mädele viel,
+[G]Lieber Schatz, i [D7]bleib dir [G]treu.
+Denk du net, wenn i [D]'ne Andre seh',
+No sei mein' Lieb' vor[G]bei;
+Sind au drauß, sind au drauß
+Der [C]Mädele viel, Mädele viel,
+[G]Lieber Schatz, i [D7]bleib dir [G]treu.
+
+{section: Verse 3}
+[G]Über's Jahr, über's Jahr,
+Wenn me [D]Träubele schneid't, Träubele schneid't,
+Stell' i hier mi wiedrum [G]ein;
+Bin i dann, bin i dann
+Dein [C]Schätzele noch, Schätzele noch,
+[G]So soll die [D7]Hochzeit [G]sein.
+Über's Jahr, do ist [D]mein' Zeit vorbei,
+Da g'hör' i mein und [G]dein;
+Bin i dann, bin i dann
+Dein [C]Schätzele noch, Schätzele noch,
+[G]So soll die [D7]Hochzeit [G]sein.`,
+    "Words: first stanza anonymous (Swabian); stanzas 2 and 3 by Christian Ludwig Heinrich Wagner (1783–1863), 1824; first published in Friedrich Silcher's (1789–1860) Volkslieder, Heft 2, op. 8, 1827; music: traditional Württemberg melody arranged by Friedrich Silcher. Complete three-stanza text. Source: https://de.wikipedia.org/wiki/Muss_i_denn,_muss_i_denn_zum_St%C3%A4dtele_hinaus",
+  ],
+  [
+    "gedanken-frei",
+    "Die Gedanken sind frei",
+    "G",
+    110,
+    `{section: Verse 1}
+[G]Die Gedanken sind [D]frei,
+wer kann sie er[G]raten,
+sie fliehen vor[D]bei
+wie nächtliche [G]Schatten.
+Kein [C]Mensch kann sie [G]wissen,
+kein [D]Jäger er[G]schießen,
+es [C]bleibet da[G]bei:
+die Ge[D7]danken sind [G]frei.
+
+{section: Verse 2}
+[G]Ich denke, was ich [D]will,
+und was mich be[G]glücket,
+doch alles in der [D]Still,
+und wie es sich [G]schicket.
+Mein [C]Wunsch und Be[G]gehren
+kann [D]niemand ver[G]wehren,
+es [C]bleibet da[G]bei:
+die Ge[D7]danken sind [G]frei.
+
+{section: Verse 3}
+[G]Und sperrt man mich [D]ein
+im finsteren [G]Kerker,
+das alles sind [D]rein
+vergebliche [G]Werke;
+denn [C]meine Ge[G]danken
+zer[D]reißen die [G]Schranken
+und [C]Mauern ent[G]zwei:
+die Ge[D7]danken sind [G]frei.`,
+    "Words and music: German folk song (anonymous), from broadsides c. 1780–1800; printed in Hoffmann von Fallersleben and Ernst Richter, Schlesische Volkslieder, 1842. Text as in Hans Breuer, Der Zupfgeigenhansl, 1920. Verses 1, 2 and 4 of the original. Source: https://de.wikipedia.org/wiki/Die_Gedanken_sind_frei",
+  ],
+  [
+    "alle-vogel",
+    "Alle Vögel sind schon da",
+    "G",
+    110,
+    `{section: Verse 1}
+[G]Alle Vögel sind schon [D]da,
+[D7]alle Vögel, [G]alle.
+[G]Welch ein Singen, [D]Musiziern,
+[G]Pfeifen, Zwitschern, [D]Tiriliern!
+[G]Frühling will nun [D]einmarschiern,
+[D7]kommt mit Sang und [G]Schalle.
+
+{section: Verse 2}
+[G]Wie sie alle lustig [D]sind,
+[D7]flink und froh sich [G]regen!
+[G]Amsel, Drossel, [D]Fink und Star
+[G]und die ganze [D]Vogelschar
+[G]wünschen dir ein [D]frohes Jahr,
+[D7]lauter Heil und [G]Segen.
+
+{section: Verse 3}
+[G]Was sie uns verkünden [D]nun,
+[D7]nehmen wir zu [G]Herzen:
+[G]Wir auch wollen [D]lustig sein,
+[G]lustig wie die [D]Vögelein,
+[G]hier und dort, feld[D]aus, feldein,
+[D7]singen, springen, [G]scherzen.`,
+    "Words: August Heinrich Hoffmann von Fallersleben (1798–1874), written 1835, published 1837; music: anonymous 18th-century melody, first set to these words in the Liederbuch des Rauhen Hauses, Hamburg, 1844. Complete three-stanza text. Source: https://de.wikipedia.org/wiki/Alle_V%C3%B6gel_sind_schon_da",
+  ],
+  [
+    "lavenders-blue",
+    "Lavender's Blue",
+    "G",
+    100,
+    `{section: Verse 1}
+[G]Lavender's blue, diddle, diddle!
+[C]Lavender's [G]green;
+[G]When I am king, diddle, diddle!
+You [D]shall be [G]queen.
+
+{section: Verse 2}
+[G]Call up your men, diddle, diddle!
+[C]Set them to [G]work;
+[G]Some to the plough, diddle, diddle!
+Some [D]to the [G]cart.
+
+{section: Verse 3}
+[G]Some to make hay, diddle, diddle!
+[C]Some to cut [G]corn;
+[G]While you and I, diddle, diddle!
+Keep [D]ourselves [G]warm.`,
+    "Words and music: traditional English (anonymous; a 17th-century broadside names the tune Lavender Green). Text as in The Baby's Opera, illustrated by Walter Crane (1845–1915), engraved by Edmund Evans, 1877 (1900 edition). Complete three-verse text of that edition. Source: https://en.wikisource.org/wiki/The_Baby%27s_Opera_(1900)/Lavender%27s_Blue ; https://en.wikipedia.org/wiki/Lavender%27s_Blue",
+  ],
+  [
+    "oranges-lemons",
+    "Oranges and Lemons",
+    "G",
+    120,
+    `{section: Verse}
+[G]Oranges and lemons, says the [D]bells of St. [G]Clement's;
+[G]You owe me five farthings, says the [D]bells of St. [G]Martin's;
+[D]When will you pay me, says the bells of Old [G]Bailey;
+[D]When I grow rich, says the bells of Shore[G]ditch;
+[C]When will that be? says the [G]bells of [D]Stepney;
+[G]I do not know, says the [D7]great bell of [G]Bow.
+
+{section: Ending}
+[G]Here comes a [C]candle to [G]light you to [D]bed,
+[G]And here comes a [C]chopper to [D7]chop off your [G]head.`,
+    "Words and music: traditional English (anonymous); earliest printed version c. 1744 in Tommy Thumb's Pretty Song Book. Text as in The Baby's Opera, illustrated by Walter Crane (1845–1915), engraved by Edmund Evans, 1877 (1900 edition). Complete text of that edition. Source: https://en.wikisource.org/wiki/The_Baby%27s_Opera_(1900)/Oranges_and_Lemons ; https://en.wikipedia.org/wiki/Oranges_and_Lemons",
+  ],
+  [
+    "rock-a-bye",
+    "Rock-a-bye Baby",
+    "G",
+    90,
+    `{section: Verse}
+[G]Rock-a-bye, baby, on the [D7]tree top,
+When the wind blows the cradle will [G]rock,
+When the wind lulls, the [C]cradle will fall,
+[G]Down will come [D7]baby and cradle and [G]all.
+
+{section: Verse (repeat)}
+[G]Rock-a-bye, baby, on the [D7]tree top,
+When the wind blows the cradle will [G]rock,
+When the wind lulls, the [C]cradle will fall,
+[G]Down will come [D7]baby and cradle and [G]all.`,
+    "Words: traditional English nursery rhyme (anonymous), first printed in Mother Goose's Melody, London, c. 1765; text as in Sabine Baring-Gould (1834–1924), A Book of Nursery Songs and Rhymes, 1895. Music: the familiar 19th-century lullaby tune, sometimes credited to Effie Crockett or Charles Dupee Blake. Complete rhyme. Source: https://en.wikisource.org/wiki/A_Book_of_Nursery_Songs_and_Rhymes/Rock-a-bye,_baby,_on_the_tree_top ; https://en.wikisource.org/wiki/Rock-a-bye_Baby",
+  ],
+  [
+    "mulberry-bush",
+    "Here We Go Round the Mulberry Bush",
+    "G",
+    110,
+    `{section: Chorus}
+[G]Here we go round the mulberry bush,
+The [D]mulberry bush, the [G]mulberry bush;
+[G]Here we go round the mulberry bush,
+[D7]On a cold and frosty [G]morning.
+
+{section: Verse 1}
+[G]This is the way we wash our hands,
+[D]Wash our hands, [G]wash our hands;
+[G]This is the way we wash our hands,
+[D7]On a cold and frosty [G]morning.
+
+{section: Verse 2}
+[G]This is the way we wash our clothes,
+[D]Wash our clothes, [G]wash our clothes;
+[G]This is the way we wash our clothes,
+[D7]On a cold and frosty [G]morning.
+
+{section: Verse 3}
+[G]This is the way we go to school,
+[D]Go to school, [G]go to school;
+[G]This is the way we go to school,
+[D7]On a cold and frosty [G]morning.
+
+{section: Chorus}
+[G]Here we go round the mulberry bush,
+The [D]mulberry bush, the [G]mulberry bush;
+[G]Here we go round the mulberry bush,
+[D7]On a cold and frosty [G]morning.`,
+    'Words and music: traditional English singing game (anonymous), first recorded by James Orchard Halliwell in 1849. Text as in "The Nursery Rhymes of Mother Goose", illustrated by Arthur Rackham (1867–1939), St. Nicholas, vol. 40, 1913. Opening verse and three action verses. Source: https://en.wikisource.org/wiki/St._Nicholas/Volume_40/Number_12/Mother_Goose ; https://en.wikipedia.org/wiki/Here_We_Go_Round_the_Mulberry_Bush',
+  ],
+  [
+    "hickory-dickory",
+    "Hickory Dickory Dock",
+    "G",
+    100,
+    `{section: Verse}
+[G]Hickory, dickory, [D]dock!
+The [G]mouse ran up the [D]clock;
+The [G]clock struck [C]one,
+And [G]down he [D]run,
+[D7]Hickory, dickory, [G]dock!
+
+{section: Verse (repeat)}
+[G]Hickory, dickory, [D]dock!
+The [G]mouse ran up the [D]clock;
+The [G]clock struck [C]one,
+And [G]down he [D]run,
+[D7]Hickory, dickory, [G]dock!`,
+    "Words: traditional English nursery rhyme (anonymous), earliest version in Tommy Thumb's Pretty Song Book, London, 1744; text as in Blanche Fisher Wright, The Real Mother Goose, Rand McNally, 1916. Complete rhyme. Source: https://en.wikisource.org/wiki/The_Real_Mother_Goose/The_Mouse_and_the_Clock ; https://en.wikipedia.org/wiki/Hickory_Dickory_Dock",
+  ],
 ];
 export const EXTRA_TRADITIONAL: Song[] = DATA.map(
   ([id, title, key, bpm, body, note]) => ({

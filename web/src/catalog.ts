@@ -91,6 +91,16 @@ const CHILDREN = new Set([
   "old-macdonald",
   "skip-lou",
   "shortnin-bread",
+  "sur-le-pont",
+  "alouette",
+  "il-etait-une-bergere",
+  "cadet-rousselle",
+  "alle-vogel",
+  "lavenders-blue",
+  "oranges-lemons",
+  "rock-a-bye",
+  "mulberry-bush",
+  "hickory-dickory",
 ]);
 const SHANTIES = new Set([
   "drunken-sailor",
@@ -116,6 +126,7 @@ const HYMNS = new Set([
   "abide-with-me",
   "holy-holy",
   "when-the-saints",
+  "deep-river",
 ]);
 const CLASSICAL = new Set([
   "la-donna-mobile",
