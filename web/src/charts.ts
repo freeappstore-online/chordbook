@@ -3258,4 +3258,3294 @@ If you could…
 | [D] | [A] | [Em] | [G] |
 | [D] |`,
   },
+  {
+    title: "Rolling in the Deep",
+    artist: "Adele",
+    key: "Am",
+    capo: 3,
+    bpm: 105,
+    body: `{time: 4/4}
+{section: Verse 1}
+There's a fire…
+| [Am] | [Am] | [Em] | [Em] |
+| [G] | [G] | [Em] | [G] |
+| [Am] | [Am] | [Em] | [Em] |
+| [G] | [G] | [Em] | [G] |
+
+{section: Pre-chorus}
+The scars of…
+| [F] | [G] | [Em] | [F] |
+| [F] | [G] | [Em] | [G] |
+
+{section: Chorus}
+We could have…
+| [Am] [G] | [F] [G] | [Am] [G] | [F] [G] |
+| [Am] [G] | [F] [G] | [Am] [G] | [F] [G] |
+
+{section: Verse 2}
+Baby I have…
+| [Am] | [Am] | [Em] | [Em] |
+| [G] | [G] | [Em] | [G] |
+| [Am] | [Am] | [Em] | [Em] |
+| [G] | [G] | [Em] | [G] |
+
+{section: Pre-chorus 2}
+The scars of…
+| [F] | [G] | [Em] | [F] |
+| [F] | [G] | [Em] | [G] |
+
+{section: Chorus 2}
+We could have…
+| [Am] [G] | [F] [G] | [Am] [G] | [F] [G] |
+| [Am] [G] | [F] [G] | [Am] [G] | [F] [G] |
+
+{section: Bridge}
+Throw your soul…
+| [Am] | [Am] | [G] | [G] |
+| [F] | [F] | [G] | [G] |
+
+{section: Chorus 3}
+We could have…
+| [Am] [G] | [F] [G] | [Am] [G] | [F] [G] |
+| [Am] [G] | [F] [G] | [Am] [G] | [F] [G] |
+| [Am] [G] | [F] [G] | [Am] [G] | [F] [G] |
+| [Am] [G] | [F] [G] | [Am] [G] | [F] [G] |
+
+{section: Outro}
+| [Am] |`,
+  },
+  {
+    title: "Hello",
+    artist: "Adele",
+    key: "Em",
+    capo: 1,
+    bpm: 79,
+    body: `{time: 4/4}
+{section: Intro}
+| [Em] | [G] | [D] | [C] |
+
+{section: Verse 1}
+Hello it's me…
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+
+{section: Verse 2}
+Hello can you…
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+
+{section: Pre-chorus}
+There's such a…
+| [Em] | [D] | [C] | [C] |
+| [Em] | [D] | [C] | [C] |
+
+{section: Chorus}
+Hello from the…
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+
+{section: Verse 3}
+Hello how are…
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+
+{section: Pre-chorus 2}
+There's such a…
+| [Em] | [D] | [C] | [C] |
+| [Em] | [D] | [C] | [C] |
+
+{section: Chorus 2}
+Hello from the…
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+
+{section: Bridge}
+Ooh anymore…
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+
+{section: Chorus 3}
+Hello from the…
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+| [Em] | [G] | [D] | [C] |
+
+{section: Outro}
+| [Em] |`,
+  },
+  {
+    title: "Just the Way You Are",
+    artist: "Bruno Mars",
+    key: "D",
+    capo: 3,
+    bpm: 109,
+    body: `{time: 4/4}
+{section: Intro}
+| [D] | [D] | [Bm] | [Bm] |
+
+{section: Verse 1}
+Oh her eyes…
+| [D] | [D] | [Bm] | [Bm] |
+| [G] | [G] | [D] | [D] |
+| [D] | [D] | [Bm] | [Bm] |
+| [G] | [G] | [D] | [D] |
+
+{section: Pre-chorus}
+Yeah I know…
+| [D] | [D] | [Bm] | [Bm] |
+| [G] | [G] | [D] | [D] |
+
+{section: Chorus}
+When I see…
+| [D] | [D] | [Bm] | [Bm] |
+| [G] | [G] | [D] | [D] |
+| [D] | [D] | [Bm] | [Bm] |
+| [G] | [G] | [D] | [D] |
+
+{section: Verse 2}
+Her lips her…
+| [D] | [D] | [Bm] | [Bm] |
+| [G] | [G] | [D] | [D] |
+| [D] | [D] | [Bm] | [Bm] |
+| [G] | [G] | [D] | [D] |
+
+{section: Pre-chorus 2}
+I know I…
+| [D] | [D] | [Bm] | [Bm] |
+| [G] | [G] | [D] | [D] |
+
+{section: Chorus 2}
+When I see…
+| [D] | [D] | [Bm] | [Bm] |
+| [G] | [G] | [D] | [D] |
+| [D] | [D] | [Bm] | [Bm] |
+| [G] | [G] | [D] | [D] |
+
+{section: Bridge}
+The way you…
+| [D] | [D] | [Bm] | [Bm] |
+| [G] | [G] | [D] | [D] |
+
+{section: Chorus 3}
+When I see…
+| [D] | [D] | [Bm] | [Bm] |
+| [G] | [G] | [D] | [D] |
+| [D] | [D] | [Bm] | [Bm] |
+| [G] | [G] | [D] | [D] |
+
+{section: Outro}
+| [D] | [D] | [Bm] | [Bm] |
+| [G] | [G] | [D] | [D] |`,
+  },
+  {
+    title: "Count on Me",
+    artist: "Bruno Mars",
+    key: "C",
+    capo: 0,
+    bpm: 89,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [Em] | [Am] [G] | [F] |
+
+{section: Verse 1}
+If you ever…
+| [C] | [Em] | [Am] [G] | [F] |
+| [C] | [Em] | [Am] [G] | [F] |
+
+{section: Pre-chorus}
+Find out what…
+| [Dm] | [Em] | [F] | [G] |
+
+{section: Chorus}
+You can count…
+| [F] | [G] | [C] | [Am] |
+| [F] | [G] | [C] | [Am] |
+| [F] | [G] | [C] | [C] |
+
+{section: Verse 2}
+If you're tossin'…
+| [C] | [Em] | [Am] [G] | [F] |
+| [C] | [Em] | [Am] [G] | [F] |
+
+{section: Pre-chorus 2}
+Find out what…
+| [Dm] | [Em] | [F] | [G] |
+
+{section: Chorus 2}
+You can count…
+| [F] | [G] | [C] | [Am] |
+| [F] | [G] | [C] | [Am] |
+| [F] | [G] | [C] | [C] |
+
+{section: Bridge}
+You'll always have…
+| [Dm] | [Em] | [F] | [G] |
+| [Dm] | [Em] | [F] | [G] |
+
+{section: Chorus 3}
+You can count…
+| [F] | [G] | [C] | [Am] |
+| [F] | [G] | [C] | [Am] |
+| [F] | [G] | [C] | [C] |
+
+{section: Outro}
+| [C] | [Em] | [Am] [G] | [F] |
+| [C] |`,
+  },
+  {
+    title: "The Scientist",
+    artist: "Coldplay",
+    key: "Dm",
+    capo: 0,
+    bpm: 74,
+    body: `{time: 4/4}
+{section: Intro}
+| [Dm] | [Bb] | [F] | [F] |
+| [Dm] | [Bb] | [F] | [F] |
+
+{section: Verse 1}
+Come up to…
+| [Dm] | [Bb] | [F] | [F] |
+| [Dm] | [Bb] | [F] | [F] |
+| [Dm] | [Bb] | [F] | [F] |
+| [Dm] | [Bb] | [F] | [F] |
+
+{section: Chorus}
+Nobody said it…
+| [Bb] | [F] | [Bb] | [F] |
+| [Bb] | [F] | [C] | [C] |
+| [Dm] | [Bb] | [F] | [F] |
+
+{section: Verse 2}
+I was just…
+| [Dm] | [Bb] | [F] | [F] |
+| [Dm] | [Bb] | [F] | [F] |
+| [Dm] | [Bb] | [F] | [F] |
+| [Dm] | [Bb] | [F] | [F] |
+
+{section: Chorus 2}
+Nobody said it…
+| [Bb] | [F] | [Bb] | [F] |
+| [Bb] | [F] | [C] | [C] |
+| [Dm] | [Bb] | [F] | [F] |
+
+{section: Interlude}
+| [Dm] | [Bb] | [F] | [F] |
+| [Dm] | [Bb] | [F] | [F] |
+
+{section: Coda}
+Running in circles…
+| [Dm] | [Bb] | [F] | [F] |
+| [Dm] | [Bb] | [F] | [F] |
+| [Dm] | [Bb] | [F] | [F] |
+| [Dm] | [Bb] | [F] | [F] |
+| [F] |`,
+  },
+  {
+    title: "Fix You",
+    artist: "Coldplay",
+    key: "C",
+    capo: 3,
+    bpm: 69,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [Em] | [Am] | [G] |
+
+{section: Verse 1}
+When you try…
+| [C] | [Em] | [Am] | [G] |
+| [C] | [Em] | [Am] | [G] |
+| [C] | [Em] | [Am] | [G] |
+| [F] | [F] |
+
+{section: Chorus}
+Lights will guide…
+| [F] | [C] | [G] | [G] |
+| [F] | [C] | [G] | [G] |
+| [F] | [G] | [C] | [C] |
+
+{section: Verse 2}
+And the tears…
+| [C] | [Em] | [Am] | [G] |
+| [C] | [Em] | [Am] | [G] |
+| [C] | [Em] | [Am] | [G] |
+| [F] | [F] |
+
+{section: Chorus 2}
+Lights will guide…
+| [F] | [C] | [G] | [G] |
+| [F] | [C] | [G] | [G] |
+| [F] | [G] | [C] | [C] |
+
+{section: Interlude}
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Bridge}
+Tears stream down…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Chorus 3}
+Lights will guide…
+| [F] | [C] | [G] | [G] |
+| [F] | [C] | [G] | [G] |
+| [F] | [G] | [C] | [C] |
+
+{section: Outro}
+| [C] |`,
+  },
+  {
+    title: "Viva la Vida",
+    artist: "Coldplay",
+    key: "G",
+    capo: 1,
+    bpm: 138,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+
+{section: Verse 1}
+I used to…
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+
+{section: Pre-chorus}
+One minute I…
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+
+{section: Chorus}
+I hear Jerusalem…
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [B7] | [Em] |
+| [C] | [D] | [G] | [Em] |
+
+{section: Interlude}
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+
+{section: Verse 2}
+It was the…
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+
+{section: Pre-chorus 2}
+Shattered windows and…
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+
+{section: Chorus 2}
+I hear Jerusalem…
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [B7] | [Em] |
+| [C] | [D] | [G] | [Em] |
+
+{section: Interlude 2}
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+
+{section: Chorus 3}
+I hear Jerusalem…
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [B7] | [Em] |
+| [C] | [D] | [G] | [Em] |
+
+{section: Outro}
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [G] |`,
+  },
+  {
+    title: "I Won't Give Up",
+    artist: "Jason Mraz",
+    key: "C",
+    capo: 4,
+    bpm: 70,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [G] | [Am] | [F] |
+
+{section: Verse 1}
+When I look…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Chorus}
+I won't give…
+| [F] | [G] | [C] | [Am] |
+| [F] | [G] | [C] | [C] |
+
+{section: Verse 2}
+And when you're…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Chorus 2}
+I won't give…
+| [F] | [G] | [C] | [Am] |
+| [F] | [G] | [C] | [C] |
+
+{section: Bridge}
+I don't wanna…
+| [Am] | [G] | [F] | [C] |
+| [Am] | [G] | [F] | [G] |
+
+{section: Chorus 3}
+I won't give…
+| [F] | [G] | [C] | [Am] |
+| [F] | [G] | [C] | [C] |
+| [F] | [G] | [C] | [Am] |
+| [F] | [G] | [C] | [C] |
+
+{section: Outro}
+| [C] | [G] | [Am] | [F] |
+| [C] |`,
+  },
+  {
+    title: "Slow Dancing in a Burning Room",
+    artist: "John Mayer",
+    key: "Am",
+    capo: 4,
+    bpm: 70,
+    body: `{time: 4/4}
+{section: Intro}
+| [Am] | [F] | [C] | [G] |
+| [Am] | [F] | [C] | [G] |
+
+{section: Verse 1}
+It's not a…
+| [Am] | [F] | [C] | [G] |
+| [Am] | [F] | [C] | [G] |
+
+{section: Verse 2}
+We're going down…
+| [Am] | [F] | [C] | [G] |
+| [Am] | [F] | [C] | [G] |
+
+{section: Chorus}
+Don't you think…
+| [Am] | [F] | [C] | [G] |
+| [Am] | [F] | [C] | [G] |
+
+{section: Verse 3}
+We're going down…
+| [Am] | [F] | [C] | [G] |
+| [Am] | [F] | [C] | [G] |
+
+{section: Solo}
+| [Am] | [F] | [C] | [G] |
+| [Am] | [F] | [C] | [G] |
+| [Am] | [F] | [C] | [G] |
+| [Am] | [F] | [C] | [G] |
+
+{section: Chorus 2}
+Don't you think…
+| [Am] | [F] | [C] | [G] |
+| [Am] | [F] | [C] | [G] |
+
+{section: Outro}
+| [Am] | [F] | [C] | [G] |
+| [Am] | [F] | [C] | [G] |
+| [Am] |`,
+  },
+  {
+    title: "Someone You Loved",
+    artist: "Lewis Capaldi",
+    key: "C",
+    capo: 1,
+    bpm: 110,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [G] | [Am] | [F] |
+
+{section: Verse 1}
+I'm going under…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Chorus}
+Now the day…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Verse 2}
+I'm going under…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Chorus 2}
+Now the day…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Bridge}
+And I tend…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Chorus 3}
+Now the day…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Outro}
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] |`,
+  },
+  {
+    title: "Diamonds",
+    artist: "Rihanna",
+    key: "Bm",
+    capo: 0,
+    bpm: 92,
+    body: `{time: 4/4}
+{section: Intro}
+| [Bm] | [G] | [D] | [A] |
+| [Bm] | [G] | [D] | [A] |
+
+{section: Verse 1}
+Find light in…
+| [Bm] | [G] | [D] | [A] |
+| [Bm] | [G] | [D] | [A] |
+
+{section: Pre-chorus}
+You're a shooting…
+| [Bm] | [G] | [D] | [A] |
+| [Bm] | [G] | [D] | [A] |
+
+{section: Chorus}
+Shine bright like…
+| [Bm] | [G] | [D] | [A] |
+| [Bm] | [G] | [D] | [A] |
+| [Bm] | [G] | [D] | [A] |
+| [Bm] | [G] | [D] | [A] |
+
+{section: Verse 2}
+Palms rise to…
+| [Bm] | [G] | [D] | [A] |
+| [Bm] | [G] | [D] | [A] |
+
+{section: Pre-chorus 2}
+You're a shooting…
+| [Bm] | [G] | [D] | [A] |
+| [Bm] | [G] | [D] | [A] |
+
+{section: Chorus 2}
+Shine bright like…
+| [Bm] | [G] | [D] | [A] |
+| [Bm] | [G] | [D] | [A] |
+| [Bm] | [G] | [D] | [A] |
+| [Bm] | [G] | [D] | [A] |
+
+{section: Outro}
+| [Bm] | [G] | [D] | [A] |
+| [Bm] | [G] | [D] | [A] |
+| [Bm] |`,
+  },
+  {
+    title: "Halo",
+    artist: "Beyoncé",
+    key: "A",
+    capo: 0,
+    bpm: 80,
+    body: `{time: 4/4}
+{section: Intro}
+| [A] | [Bm] | [F#m] | [D] |
+
+{section: Verse 1}
+Remember those walls…
+| [A] | [Bm] | [F#m] | [D] |
+| [A] | [Bm] | [F#m] | [D] |
+
+{section: Pre-chorus}
+It's like I've…
+| [A] | [Bm] | [F#m] | [D] |
+| [A] | [Bm] | [F#m] | [D] |
+
+{section: Chorus}
+Everywhere I'm looking…
+| [A] | [Bm] | [F#m] | [D] |
+| [A] | [Bm] | [F#m] | [D] |
+| [A] | [Bm] | [F#m] | [D] |
+| [A] | [Bm] | [F#m] | [D] |
+
+{section: Verse 2}
+Hit me like…
+| [A] | [Bm] | [F#m] | [D] |
+| [A] | [Bm] | [F#m] | [D] |
+
+{section: Pre-chorus 2}
+It's like I've…
+| [A] | [Bm] | [F#m] | [D] |
+| [A] | [Bm] | [F#m] | [D] |
+
+{section: Chorus 2}
+Everywhere I'm looking…
+| [A] | [Bm] | [F#m] | [D] |
+| [A] | [Bm] | [F#m] | [D] |
+| [A] | [Bm] | [F#m] | [D] |
+| [A] | [Bm] | [F#m] | [D] |
+
+{section: Outro}
+| [A] | [Bm] | [F#m] | [D] |
+| [A] | [Bm] | [F#m] | [D] |
+| [A] | [Bm] | [F#m] | [D] |
+| [A] | [Bm] | [F#m] | [D] |
+| [A] |`,
+  },
+  {
+    title: "Don't Look Back in Anger",
+    artist: "Oasis",
+    key: "C",
+    capo: 0,
+    bpm: 82,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [F] | [C] | [F] |
+
+{section: Verse 1}
+Slip inside the…
+| [C] | [G] | [Am] | [E] |
+| [F] | [G] | [C] | [Am] [G] |
+| [C] | [G] | [Am] | [E] |
+| [F] | [G] | [C] | [Am] [G] |
+
+{section: Pre-chorus}
+So I start…
+| [F] | [Fm] | [C] | [C] |
+| [F] | [Fm] | [C] | [C] |
+| [F] | [Fm] | [C] | [C] |
+| [G] | [E] | [Am] | [G] |
+
+{section: Chorus}
+So Sally can…
+| [C] | [G] | [Am] | [E] |
+| [F] | [G] | [C] | [Am] [G] |
+| [C] | [G] | [Am] | [E] |
+| [F] | [G] | [C] | [Am] [G] |
+
+{section: Verse 2}
+Take me to…
+| [C] | [G] | [Am] | [E] |
+| [F] | [G] | [C] | [Am] [G] |
+| [C] | [G] | [Am] | [E] |
+| [F] | [G] | [C] | [Am] [G] |
+
+{section: Pre-chorus 2}
+So I start…
+| [F] | [Fm] | [C] | [C] |
+| [F] | [Fm] | [C] | [C] |
+| [F] | [Fm] | [C] | [C] |
+| [G] | [E] | [Am] | [G] |
+
+{section: Chorus 2}
+So Sally can…
+| [C] | [G] | [Am] | [E] |
+| [F] | [G] | [C] | [Am] [G] |
+| [C] | [G] | [Am] | [E] |
+| [F] | [G] | [C] | [Am] [G] |
+
+{section: Solo}
+| [C] | [G] | [Am] | [E] |
+| [F] | [G] | [C] | [Am] [G] |
+| [C] | [G] | [Am] | [E] |
+| [F] | [G] | [C] | [Am] [G] |
+
+{section: Pre-chorus 3}
+So I start…
+| [F] | [Fm] | [C] | [C] |
+| [F] | [Fm] | [C] | [C] |
+| [F] | [Fm] | [C] | [C] |
+| [G] | [E] | [Am] | [G] |
+
+{section: Chorus 3}
+So Sally can…
+| [C] | [G] | [Am] | [E] |
+| [F] | [G] | [C] | [Am] [G] |
+| [C] | [G] | [Am] | [E] |
+| [F] | [G] | [C] | [Am] [G] |
+| [C] | [G] | [Am] | [E] |
+| [F] | [G] | [C] | [Am] [G] |
+| [C] | [G] | [Am] | [E] |
+| [F] | [G] | [C] | [Am] [G] |
+
+{section: Outro}
+| [F] | [Fm] | [C] | [C] |
+| [F] | [Fm] | [C] | [C] |`,
+  },
+  {
+    title: "Creep",
+    artist: "Radiohead",
+    key: "G",
+    capo: 0,
+    bpm: 92,
+    body: `{time: 4/4}
+{section: Intro}
+| [G] | [B] | [C] | [Cm] |
+
+{section: Verse 1}
+When you were…
+| [G] | [B] | [C] | [Cm] |
+| [G] | [B] | [C] | [Cm] |
+| [G] | [B] | [C] | [Cm] |
+| [G] | [B] | [C] | [Cm] |
+
+{section: Chorus}
+But I'm a…
+| [G] | [B] | [C] | [Cm] |
+| [G] | [B] | [C] | [Cm] |
+
+{section: Verse 2}
+I don't care…
+| [G] | [B] | [C] | [Cm] |
+| [G] | [B] | [C] | [Cm] |
+| [G] | [B] | [C] | [Cm] |
+| [G] | [B] | [C] | [Cm] |
+
+{section: Chorus 2}
+But I'm a…
+| [G] | [B] | [C] | [Cm] |
+| [G] | [B] | [C] | [Cm] |
+
+{section: Bridge}
+She's running out…
+| [G] | [B] | [C] | [Cm] |
+| [G] | [B] | [C] | [Cm] |
+
+{section: Verse 3}
+Whatever makes you…
+| [G] | [B] | [C] | [Cm] |
+| [G] | [B] | [C] | [Cm] |
+
+{section: Chorus 3}
+But I'm a…
+| [G] | [B] | [C] | [Cm] |
+| [G] | [B] | [C] | [Cm] |
+
+{section: Outro}
+| [G] | [B] | [C] | [Cm] |
+| [G] |`,
+  },
+  {
+    title: "Mr. Brightside",
+    artist: "The Killers",
+    key: "D",
+    capo: 0,
+    bpm: 148,
+    body: `{time: 4/4}
+{section: Intro}
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+
+{section: Verse 1}
+Coming out of…
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+
+{section: Chorus}
+Jealousy turning saints…
+| [G] | [D] | [Bm] | [A] |
+| [G] | [D] | [Bm] | [A] |
+| [G] | [D] | [Bm] | [A] |
+| [G] | [D] | [Bm] | [A] |
+
+{section: Interlude}
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+
+{section: Verse 2}
+Coming out of…
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+| [D] | [Dmaj7] | [G] | [G] |
+
+{section: Chorus 2}
+Jealousy turning saints…
+| [G] | [D] | [Bm] | [A] |
+| [G] | [D] | [Bm] | [A] |
+| [G] | [D] | [Bm] | [A] |
+| [G] | [D] | [Bm] | [A] |
+
+{section: Coda}
+I never…
+| [G] | [D] | [Bm] | [A] |
+| [G] | [D] | [Bm] | [A] |
+| [G] | [D] |`,
+  },
+  {
+    title: "Skinny Love",
+    artist: "Bon Iver",
+    key: "Am",
+    capo: 0,
+    bpm: 76,
+    body: `{time: 4/4}
+{section: Intro}
+| [Am] | [C] | [G] | [G] |
+
+{section: Verse 1}
+Come on skinny…
+| [Am] | [C] | [G] | [G] |
+| [Am] | [C] | [G] | [G] |
+| [Am] | [C] | [G] | [G] |
+| [Am] | [C] | [G] | [G] |
+
+{section: Verse 2}
+I tell my…
+| [Am] | [C] | [G] | [G] |
+| [Am] | [C] | [G] | [G] |
+| [Am] | [C] | [G] | [G] |
+| [Am] | [C] | [G] | [G] |
+
+{section: Chorus}
+And I told…
+| [F] | [G] | [C] | [C] |
+| [F] | [G] | [C] | [C] |
+| [F] | [G] | [C] | [C] |
+| [F] | [G] | [C] | [C] |
+
+{section: Verse 3}
+Come on skinny…
+| [Am] | [C] | [G] | [G] |
+| [Am] | [C] | [G] | [G] |
+| [Am] | [C] | [G] | [G] |
+| [Am] | [C] | [G] | [G] |
+
+{section: Verse 4}
+Sullen load is…
+| [Am] | [C] | [G] | [G] |
+| [Am] | [C] | [G] | [G] |
+| [Am] | [C] | [G] | [G] |
+| [Am] | [C] | [G] | [G] |
+
+{section: Chorus 2}
+And I told…
+| [F] | [G] | [C] | [C] |
+| [F] | [G] | [C] | [C] |
+| [F] | [G] | [C] | [C] |
+| [F] | [G] | [C] | [C] |
+
+{section: Outro}
+| [F] | [G] | [C] | [C] |
+| [F] | [G] | [C] | [C] |
+| [Am] | [C] | [G] | [G] |`,
+  },
+  {
+    title: "Ho Hey",
+    artist: "The Lumineers",
+    key: "C",
+    capo: 0,
+    bpm: 80,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [C] | [C] | [C] |
+
+{section: Verse 1}
+I've been trying…
+| [C] | [C] | [C] | [C] |
+| [C] | [C] | [C] | [C] |
+| [C] | [C] | [F] | [C] |
+
+{section: Pre-chorus}
+So show me…
+| [F] | [F] | [C] | [C] |
+| [F] | [F] | [C] | [C] |
+
+{section: Chorus}
+I belong with…
+| [Am] | [G] | [C] | [C] |
+| [Am] | [G] | [F] | [F] |
+
+{section: Verse 2}
+I've been sleeping…
+| [C] | [C] | [C] | [C] |
+| [C] | [C] | [C] | [C] |
+| [C] | [C] | [F] | [C] |
+
+{section: Pre-chorus 2}
+So show me…
+| [F] | [F] | [C] | [C] |
+| [F] | [F] | [C] | [C] |
+
+{section: Chorus 2}
+I belong with…
+| [Am] | [G] | [C] | [C] |
+| [Am] | [G] | [F] | [F] |
+
+{section: Bridge}
+Love we need…
+| [F] | [F] | [C] | [C] |
+| [F] | [F] | [C] | [C] |
+
+{section: Chorus 3}
+I belong with…
+| [Am] | [G] | [C] | [C] |
+| [Am] | [G] | [F] | [F] |
+| [Am] | [G] | [C] | [C] |
+| [Am] | [G] | [F] | [F] |
+
+{section: Outro}
+| [C] | [C] | [C] | [C] |`,
+  },
+  {
+    title: "Last Kiss",
+    artist: "Pearl Jam",
+    key: "G",
+    capo: 0,
+    bpm: 62,
+    body: `{time: 4/4}
+{section: Intro}
+| [G] | [Em] | [C] | [D] |
+
+{section: Refrain}
+Oh where oh…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Verse 1}
+We were out…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Verse 2}
+I couldn't stop…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Refrain 2}
+Oh where oh…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Verse 3}
+When I woke…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Verse 4}
+Well I lifted…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Verse 5}
+Well now she's…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Refrain 3}
+Oh where oh…
+| [G] | [Em] | [C] | [D] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Outro}
+| [G] | [Em] | [C] | [D] |
+| [G] |`,
+  },
+  {
+    title: "Good Riddance (Time of Your Life)",
+    artist: "Green Day",
+    key: "G",
+    capo: 0,
+    bpm: 95,
+    body: `{time: 4/4}
+{section: Intro}
+| [G] | [G] | [Cadd9] | [D] |
+| [G] | [G] | [Cadd9] | [D] |
+
+{section: Verse 1}
+Another turning point…
+| [G] | [G] | [Cadd9] | [D] |
+| [G] | [G] | [Cadd9] | [D] |
+| [Em] | [D] | [Cadd9] | [G] |
+| [Em] | [D] | [Cadd9] | [G] |
+
+{section: Chorus}
+It's something unpredictable…
+| [Em] | [G] | [Em] | [G] |
+| [Em] | [D] | [G] | [G] |
+
+{section: Interlude}
+| [G] | [G] | [Cadd9] | [D] |
+| [G] | [G] | [Cadd9] | [D] |
+
+{section: Verse 2}
+So take the…
+| [G] | [G] | [Cadd9] | [D] |
+| [G] | [G] | [Cadd9] | [D] |
+| [Em] | [D] | [Cadd9] | [G] |
+| [Em] | [D] | [Cadd9] | [G] |
+
+{section: Chorus 2}
+It's something unpredictable…
+| [Em] | [G] | [Em] | [G] |
+| [Em] | [D] | [G] | [G] |
+
+{section: Solo}
+| [G] | [G] | [Cadd9] | [D] |
+| [G] | [G] | [Cadd9] | [D] |
+| [Em] | [D] | [Cadd9] | [G] |
+| [Em] | [D] | [Cadd9] | [G] |
+
+{section: Chorus 3}
+It's something unpredictable…
+| [Em] | [G] | [Em] | [G] |
+| [Em] | [D] | [G] | [G] |
+| [Em] | [G] | [Em] | [G] |
+| [Em] | [D] | [G] | [G] |
+
+{section: Outro}
+| [G] | [G] | [Cadd9] | [D] |
+| [G] | [G] | [Cadd9] | [D] |
+| [G] |`,
+  },
+  {
+    title: "Boulevard of Broken Dreams",
+    artist: "Green Day",
+    key: "Em",
+    capo: 1,
+    bpm: 84,
+    body: `{time: 4/4}
+{section: Intro}
+| [Em] | [G] | [D] | [A] |
+| [Em] | [G] | [D] | [A] |
+
+{section: Verse 1}
+I walk a…
+| [Em] | [G] | [D] | [A] |
+| [Em] | [G] | [D] | [A] |
+| [Em] | [G] | [D] | [A] |
+| [Em] | [G] | [D] | [A] |
+
+{section: Chorus}
+My shadow's the…
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+
+{section: Interlude}
+| [Em] | [G] | [D] | [A] |
+| [Em] | [G] | [D] | [A] |
+
+{section: Verse 2}
+I'm walking down…
+| [Em] | [G] | [D] | [A] |
+| [Em] | [G] | [D] | [A] |
+| [Em] | [G] | [D] | [A] |
+| [Em] | [G] | [D] | [A] |
+
+{section: Chorus 2}
+My shadow's the…
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+
+{section: Solo}
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+
+{section: Verse 3}
+I walk this…
+| [Em] | [G] | [D] | [A] |
+| [Em] | [G] | [D] | [A] |
+
+{section: Chorus 3}
+My shadow's the…
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+| [C] | [G] | [D] | [Em] |
+
+{section: Outro}
+| [Em] | [G] | [D] | [A] |
+| [Em] | [G] | [D] | [A] |
+| [Em] |`,
+  },
+  {
+    title: "Wake Me Up When September Ends",
+    artist: "Green Day",
+    key: "G",
+    capo: 0,
+    bpm: 105,
+    body: `{time: 4/4}
+{section: Intro}
+| [G] | [Bm] | [Em] | [D] |
+| [C] | [Cm] | [G] | [G] |
+
+{section: Verse 1}
+Summer has come…
+| [G] | [Bm] | [Em] | [D] |
+| [C] | [Cm] | [G] | [G] |
+| [G] | [Bm] | [Em] | [D] |
+| [C] | [Cm] | [G] | [G] |
+
+{section: Verse 2}
+Seven years has…
+| [G] | [Bm] | [Em] | [D] |
+| [C] | [Cm] | [G] | [G] |
+| [G] | [Bm] | [Em] | [D] |
+| [C] | [Cm] | [G] | [G] |
+
+{section: Chorus}
+Here comes the…
+| [Em] | [Bm] | [C] | [G] |
+| [Em] | [Bm] | [C] | [D] |
+| [C] | [Cm] | [G] | [G] |
+
+{section: Verse 3}
+Summer has come…
+| [G] | [Bm] | [Em] | [D] |
+| [C] | [Cm] | [G] | [G] |
+| [G] | [Bm] | [Em] | [D] |
+| [C] | [Cm] | [G] | [G] |
+
+{section: Chorus 2}
+Here comes the…
+| [Em] | [Bm] | [C] | [G] |
+| [Em] | [Bm] | [C] | [D] |
+| [C] | [Cm] | [G] | [G] |
+
+{section: Solo}
+| [G] | [Bm] | [Em] | [D] |
+| [C] | [Cm] | [G] | [G] |
+| [G] | [Bm] | [Em] | [D] |
+| [C] | [Cm] | [G] | [G] |
+
+{section: Verse 4}
+Summer has come…
+| [G] | [Bm] | [Em] | [D] |
+| [C] | [Cm] | [G] | [G] |
+| [G] | [Bm] | [Em] | [D] |
+| [C] | [Cm] | [G] | [G] |
+
+{section: Outro}
+| [G] | [Bm] | [Em] | [D] |
+| [C] | [Cm] | [G] | [G] |`,
+  },
+  {
+    title: "Basket Case",
+    artist: "Green Day",
+    key: "E",
+    capo: 0,
+    bpm: 175,
+    body: `{time: 4/4}
+{section: Intro}
+| [E] | [B] | [C#m] | [G#m] |
+| [A] | [E] | [B] | [B] |
+
+{section: Verse 1}
+Do you have…
+| [E] | [B] | [C#m] | [G#m] |
+| [A] | [E] | [B] | [B] |
+| [E] | [B] | [C#m] | [G#m] |
+| [A] | [E] | [B] | [B] |
+
+{section: Chorus}
+Sometimes I give…
+| [A] | [B] | [E] | [E] |
+| [A] | [B] | [E] | [E] |
+| [A] | [B] | [E] | [C#m] |
+| [A] | [A] | [B] | [B] |
+
+{section: Verse 2}
+I went to…
+| [E] | [B] | [C#m] | [G#m] |
+| [A] | [E] | [B] | [B] |
+| [E] | [B] | [C#m] | [G#m] |
+| [A] | [E] | [B] | [B] |
+
+{section: Chorus 2}
+Sometimes I give…
+| [A] | [B] | [E] | [E] |
+| [A] | [B] | [E] | [E] |
+| [A] | [B] | [E] | [C#m] |
+| [A] | [A] | [B] | [B] |
+
+{section: Solo}
+| [E] | [B] | [C#m] | [G#m] |
+| [A] | [E] | [B] | [B] |
+| [E] | [B] | [C#m] | [G#m] |
+| [A] | [E] | [B] | [B] |
+
+{section: Verse 3}
+Grasping to control…
+| [E] | [B] | [C#m] | [G#m] |
+| [A] | [E] | [B] | [B] |
+| [E] | [B] | [C#m] | [G#m] |
+| [A] | [E] | [B] | [B] |
+
+{section: Chorus 3}
+Sometimes I give…
+| [A] | [B] | [E] | [E] |
+| [A] | [B] | [E] | [E] |
+| [A] | [B] | [E] | [C#m] |
+| [A] | [A] | [B] | [B] |
+| [A] | [B] | [E] | [E] |
+| [A] | [B] | [E] | [E] |
+| [A] | [B] | [E] | [C#m] |
+| [A] | [A] | [B] | [B] |
+
+{section: Outro}
+| [E] | [E] | [E] | [E] |`,
+  },
+  {
+    title: "Californication",
+    artist: "Red Hot Chili Peppers",
+    key: "Am",
+    capo: 0,
+    bpm: 96,
+    body: `{time: 4/4}
+{section: Intro}
+| [Am] | [F] | [Am] | [F] |
+
+{section: Verse 1}
+Psychic spies from…
+| [Am] | [F] | [Am] | [F] |
+| [Am] | [F] | [Am] | [F] |
+
+{section: Verse 2}
+It's the edge…
+| [Am] | [F] | [Am] | [F] |
+| [Am] | [F] | [Am] | [F] |
+
+{section: Chorus}
+Dream of californication…
+| [C] | [G] | [Dm] | [Am] |
+| [C] | [G] | [Dm] | [Am] |
+
+{section: Verse 3}
+Marry me girl…
+| [Am] | [F] | [Am] | [F] |
+| [Am] | [F] | [Am] | [F] |
+
+{section: Verse 4}
+Pay your surgeon…
+| [Am] | [F] | [Am] | [F] |
+| [Am] | [F] | [Am] | [F] |
+
+{section: Chorus 2}
+Dream of californication…
+| [C] | [G] | [Dm] | [Am] |
+| [C] | [G] | [Dm] | [Am] |
+
+{section: Solo}
+| [Am] | [F] | [Am] | [F] |
+| [Am] | [F] | [Am] | [F] |
+
+{section: Verse 5}
+Space may be…
+| [Am] | [F] | [Am] | [F] |
+| [Am] | [F] | [Am] | [F] |
+
+{section: Verse 6}
+Born and raised…
+| [Am] | [F] | [Am] | [F] |
+| [Am] | [F] | [Am] | [F] |
+
+{section: Chorus 3}
+Dream of californication…
+| [C] | [G] | [Dm] | [Am] |
+| [C] | [G] | [Dm] | [Am] |
+
+{section: Bridge}
+Destruction leads to…
+| [F] | [C] | [Dm] | [Am] |
+| [F] | [C] | [Dm] | [Am] |
+
+{section: Chorus 4}
+Dream of californication…
+| [C] | [G] | [Dm] | [Am] |
+| [C] | [G] | [Dm] | [Am] |
+| [C] | [G] | [Dm] | [Am] |
+| [C] | [G] | [Dm] | [Am] |
+
+{section: Outro}
+| [Am] | [F] | [Am] | [F] |
+| [Am] |`,
+  },
+  {
+    title: "Ain't No Sunshine",
+    artist: "Bill Withers",
+    key: "Am",
+    capo: 0,
+    bpm: 78,
+    body: `{time: 4/4}
+{section: Intro}
+| [Am] | [Am] |
+
+{section: Verse 1}
+Ain't no sunshine…
+| [Am] | [Em] [G] | [Am] | [Am] |
+| [Am] | [Em] [G] | [Am] | [Am] |
+| [Em] | [Dm] | [Em] | [Dm] |
+| [Am] | [Em] [G] | [Am] | [Am] |
+
+{section: Verse 2}
+Wonder this time…
+| [Am] | [Em] [G] | [Am] | [Am] |
+| [Am] | [Em] [G] | [Am] | [Am] |
+| [Em] | [Dm] | [Em] | [Dm] |
+| [Am] | [Em] [G] | [Am] | [Am] |
+
+{section: Bridge}
+And I know…
+| [Am] | [Am] | [Am] | [Am] |
+| [Am] | [Am] | [Am] | [Am] |
+
+{section: Verse 3}
+Ain't no sunshine…
+| [Am] | [Em] [G] | [Am] | [Am] |
+| [Am] | [Em] [G] | [Am] | [Am] |
+| [Em] | [Dm] | [Em] | [Dm] |
+| [Am] | [Em] [G] | [Am] | [Am] |
+
+{section: Verse 4}
+Ain't no sunshine…
+| [Am] | [Em] [G] | [Am] | [Am] |
+| [Am] | [Em] [G] | [Am] | [Am] |
+| [Em] | [Dm] | [Em] | [Dm] |
+| [Am] | [Em] [G] | [Am] | [Am] |
+
+{section: Outro}
+| [Am] | [Am] |`,
+  },
+  {
+    title: "Lean on Me",
+    artist: "Bill Withers",
+    key: "C",
+    capo: 0,
+    bpm: 76,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [C] | [C] | [C] |
+
+{section: Verse 1}
+Sometimes in our…
+| [C] | [C] [Dm] | [Em] [F] | [F] |
+| [F] | [F] [Em] | [Dm] [C] | [C] |
+| [C] | [C] [Dm] | [Em] [G] | [G] |
+| [C] | [C] [Dm] | [Em] [Dm] | [C] |
+
+{section: Chorus}
+Lean on me…
+| [C] | [C] [Dm] | [Em] [F] | [F] |
+| [F] | [F] [Em] | [Dm] [C] | [C] |
+| [C] | [C] [Dm] | [Em] [G] | [G] |
+| [C] | [C] [Dm] | [Em] [Dm] | [C] |
+
+{section: Verse 2}
+Please swallow your…
+| [C] | [C] [Dm] | [Em] [F] | [F] |
+| [F] | [F] [Em] | [Dm] [C] | [C] |
+| [C] | [C] [Dm] | [Em] [G] | [G] |
+| [C] | [C] [Dm] | [Em] [Dm] | [C] |
+
+{section: Chorus 2}
+Lean on me…
+| [C] | [C] [Dm] | [Em] [F] | [F] |
+| [F] | [F] [Em] | [Dm] [C] | [C] |
+| [C] | [C] [Dm] | [Em] [G] | [G] |
+| [C] | [C] [Dm] | [Em] [Dm] | [C] |
+
+{section: Bridge}
+You just call…
+| [C] | [C] | [C] | [C] |
+| [C] | [C] | [G] | [G] |
+| [C] | [C] | [C] | [C] |
+| [C] | [C] | [G] | [G] |
+
+{section: Verse 3}
+If there is…
+| [C] | [C] [Dm] | [Em] [F] | [F] |
+| [F] | [F] [Em] | [Dm] [C] | [C] |
+| [C] | [C] [Dm] | [Em] [G] | [G] |
+| [C] | [C] [Dm] | [Em] [Dm] | [C] |
+
+{section: Bridge 2}
+You just call…
+| [C] | [C] | [C] | [C] |
+| [C] | [C] | [G] | [G] |
+| [C] | [C] | [C] | [C] |
+| [C] | [C] | [G] | [G] |
+
+{section: Chorus 3}
+Lean on me…
+| [C] | [C] [Dm] | [Em] [F] | [F] |
+| [F] | [F] [Em] | [Dm] [C] | [C] |
+| [C] | [C] [Dm] | [Em] [G] | [G] |
+| [C] | [C] [Dm] | [Em] [Dm] | [C] |
+
+{section: Outro}
+| [C] | [C] | [C] | [C] |`,
+  },
+  {
+    title: "Sittin' On the Dock of the Bay",
+    artist: "Otis Redding",
+    key: "G",
+    capo: 0,
+    bpm: 104,
+    body: `{time: 4/4}
+{section: Intro}
+| [G] | [B] | [C] | [A] |
+
+{section: Verse 1}
+Sittin' in the…
+| [G] | [B] | [C] | [A] |
+| [G] | [B] | [C] | [A] |
+
+{section: Chorus}
+I'm sittin' on…
+| [G] | [E] | [G] | [E] |
+| [G] | [A] | [G] | [E] |
+
+{section: Verse 2}
+I left my…
+| [G] | [B] | [C] | [A] |
+| [G] | [B] | [C] | [A] |
+
+{section: Chorus 2}
+I'm just sittin'…
+| [G] | [E] | [G] | [E] |
+| [G] | [A] | [G] | [E] |
+
+{section: Bridge}
+Looks like nothing's…
+| [G] | [D] | [C] | [C] |
+| [G] | [D] | [C] | [C] |
+| [G] | [D] | [C] | [C] |
+| [G] | [F] | [D] | [D] |
+
+{section: Verse 3}
+Sittin' here resting…
+| [G] | [B] | [C] | [A] |
+| [G] | [B] | [C] | [A] |
+
+{section: Chorus 3}
+Now I'm just…
+| [G] | [E] | [G] | [E] |
+| [G] | [A] | [G] | [E] |
+
+{section: Outro}
+| [G] | [E] | [G] | [E] |
+| [G] | [E] | [G] | [E] |`,
+  },
+  {
+    title: "Redemption Song",
+    artist: "Bob Marley & The Wailers",
+    key: "G",
+    capo: 0,
+    bpm: 90,
+    body: `{time: 4/4}
+{section: Intro}
+| [G] | [Em] | [C] [G] | [Am] |
+| [G] | [Em] | [C] | [D] |
+
+{section: Verse 1}
+Old pirates yes…
+| [G] | [Em] | [C] [G] | [Am] |
+| [G] | [Em] | [C] [G] | [Am] |
+| [G] | [Em] | [C] [G] | [Am] |
+| [C] | [D] | [D] | [D] |
+
+{section: Chorus}
+Won't you help…
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [G] |
+
+{section: Verse 2}
+Emancipate yourselves from…
+| [G] | [Em] | [C] [G] | [Am] |
+| [G] | [Em] | [C] [G] | [Am] |
+| [G] | [Em] | [C] [G] | [Am] |
+| [C] | [D] | [D] | [D] |
+
+{section: Chorus 2}
+Won't you help…
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [G] |
+
+{section: Verse 3}
+Emancipate yourselves from…
+| [G] | [Em] | [C] [G] | [Am] |
+| [G] | [Em] | [C] [G] | [Am] |
+| [G] | [Em] | [C] [G] | [Am] |
+| [C] | [D] | [D] | [D] |
+
+{section: Chorus 3}
+Won't you help…
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [G] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [G] |
+
+{section: Outro}
+| [G] | [G] |`,
+  },
+  {
+    title: "Three Little Birds",
+    artist: "Bob Marley & The Wailers",
+    key: "A",
+    capo: 0,
+    bpm: 74,
+    body: `{time: 4/4}
+{section: Intro}
+| [A] | [A] | [D] | [A] |
+
+{section: Chorus}
+Don't worry about…
+| [A] | [A] | [D] | [A] |
+| [A] | [A] | [D] | [A] |
+| [A] | [A] | [D] | [A] |
+| [A] | [A] | [D] | [A] |
+
+{section: Verse 1}
+Rise up this…
+| [A] | [E] | [A] | [D] |
+| [A] | [E] | [D] | [A] |
+
+{section: Chorus 2}
+Don't worry about…
+| [A] | [A] | [D] | [A] |
+| [A] | [A] | [D] | [A] |
+| [A] | [A] | [D] | [A] |
+| [A] | [A] | [D] | [A] |
+
+{section: Verse 2}
+Rise up this…
+| [A] | [E] | [A] | [D] |
+| [A] | [E] | [D] | [A] |
+
+{section: Chorus 3}
+Don't worry about…
+| [A] | [A] | [D] | [A] |
+| [A] | [A] | [D] | [A] |
+| [A] | [A] | [D] | [A] |
+| [A] | [A] | [D] | [A] |
+
+{section: Outro}
+| [A] | [A] | [D] | [A] |
+| [A] | [A] | [D] | [A] |`,
+  },
+  {
+    title: "No Woman, No Cry",
+    artist: "Bob Marley & The Wailers",
+    key: "C",
+    capo: 0,
+    bpm: 78,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Chorus}
+No woman no…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [F] | [C] | [G] |
+
+{section: Verse 1}
+Said I remember…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Chorus 2}
+No woman no…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [F] | [C] | [G] |
+
+{section: Verse 2}
+Said said said…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Bridge}
+Everything's gonna be…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Chorus 3}
+No woman no…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [F] | [C] | [G] |
+
+{section: Solo}
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+
+{section: Chorus 4}
+No woman no…
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [F] | [C] | [G] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [G] | [Am] | [F] |
+| [C] | [F] | [C] | [G] |
+
+{section: Outro}
+| [C] | [G] | [Am] | [F] |
+| [C] |`,
+  },
+  {
+    title: "Tears in Heaven",
+    artist: "Eric Clapton",
+    key: "A",
+    capo: 0,
+    bpm: 80,
+    body: `{time: 4/4}
+{section: Intro}
+| [A] | [E] | [F#m] | [A] |
+| [D] | [A] | [E7] | [A] |
+
+{section: Verse 1}
+Would you know…
+| [A] | [E] | [F#m] | [A] |
+| [D] | [A] | [E7] | [A] |
+| [A] | [E] | [F#m] | [A] |
+| [D] | [A] | [E7] | [A] |
+
+{section: Refrain}
+I must be…
+| [F#m] | [C#] | [F#m] | [F#m] |
+| [D] | [E7] | [A] | [A] |
+
+{section: Verse 2}
+Would you hold…
+| [A] | [E] | [F#m] | [A] |
+| [D] | [A] | [E7] | [A] |
+| [A] | [E] | [F#m] | [A] |
+| [D] | [A] | [E7] | [A] |
+
+{section: Refrain 2}
+I'll find my…
+| [F#m] | [C#] | [F#m] | [F#m] |
+| [D] | [E7] | [A] | [A] |
+
+{section: Bridge}
+Time can bring…
+| [C] | [G] | [Am] | [D] |
+| [G] | [D] | [Em] | [E7] |
+
+{section: Solo}
+| [A] | [E] | [F#m] | [A] |
+| [D] | [A] | [E7] | [A] |
+
+{section: Refrain 3}
+Beyond the door…
+| [F#m] | [C#] | [F#m] | [F#m] |
+| [D] | [E7] | [A] | [A] |
+
+{section: Verse 3}
+Would you know…
+| [A] | [E] | [F#m] | [A] |
+| [D] | [A] | [E7] | [A] |
+| [A] | [E] | [F#m] | [A] |
+| [D] | [A] | [E7] | [A] |
+
+{section: Refrain 4}
+I must be…
+| [F#m] | [C#] | [F#m] | [F#m] |
+| [D] | [E7] | [A] | [A] |
+
+{section: Outro}
+| [A] | [E] | [F#m] | [A] |
+| [D] | [A] | [E7] | [A] |`,
+  },
+  {
+    title: "Wonderful Tonight",
+    artist: "Eric Clapton",
+    key: "G",
+    capo: 0,
+    bpm: 95,
+    body: `{time: 4/4}
+{section: Intro}
+| [G] | [D] | [C] | [D] |
+| [G] | [D] | [C] | [D] |
+
+{section: Verse 1}
+It's late in…
+| [G] | [D] | [C] | [D] |
+| [G] | [D] | [C] | [D] |
+
+{section: Refrain}
+And then she…
+| [C] | [D] | [G] [D/F#] | [Em] |
+| [C] | [D] | [G] | [G] |
+
+{section: Interlude}
+| [G] | [D] | [C] | [D] |
+| [G] | [D] | [C] | [D] |
+
+{section: Verse 2}
+We go to…
+| [G] | [D] | [C] | [D] |
+| [G] | [D] | [C] | [D] |
+
+{section: Refrain 2}
+And then she…
+| [C] | [D] | [G] [D/F#] | [Em] |
+| [C] | [D] | [G] | [G] |
+
+{section: Bridge}
+I feel wonderful…
+| [C] | [D] | [G] [D/F#] | [Em] |
+| [C] | [D] | [G] [D/F#] | [Em] |
+| [C] | [D] | [C] | [D] |
+
+{section: Interlude 2}
+| [G] | [D] | [C] | [D] |
+| [G] | [D] | [C] | [D] |
+
+{section: Verse 3}
+It's time to…
+| [G] | [D] | [C] | [D] |
+| [G] | [D] | [C] | [D] |
+
+{section: Refrain 3}
+And then I…
+| [C] | [D] | [G] [D/F#] | [Em] |
+| [C] | [D] | [G] | [G] |
+
+{section: Outro}
+| [G] | [D] | [C] | [D] |
+| [G] | [D] | [C] | [D] |
+| [G] |`,
+  },
+  {
+    title: "Free Fallin'",
+    artist: "Tom Petty",
+    key: "D",
+    capo: 3,
+    bpm: 84,
+    body: `{time: 4/4}
+{section: Intro}
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+
+{section: Verse 1}
+She's a good…
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+
+{section: Verse 2}
+It's a long…
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+
+{section: Chorus}
+And I'm free…
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+
+{section: Verse 3}
+All the vampires…
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+
+{section: Chorus 2}
+And I'm free…
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+
+{section: Interlude}
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+
+{section: Bridge}
+I wanna glide…
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+
+{section: Chorus 3}
+And I'm free…
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+
+{section: Outro}
+| [D] [G] | [D] [A] | [D] [G] | [D] [A] |
+| [D] |`,
+  },
+  {
+    title: "I Won't Back Down",
+    artist: "Tom Petty",
+    key: "Em",
+    capo: 0,
+    bpm: 115,
+    body: `{time: 4/4}
+{section: Intro}
+| [Em] [D] | [G] | [Em] [D] | [G] |
+
+{section: Verse 1}
+Well I won't…
+| [Em] [D] | [G] | [Em] [D] | [G] |
+| [Em] [D] | [G] | [Em] [D] | [G] |
+
+{section: Verse 2}
+No I'll stand…
+| [Em] [D] | [G] | [Em] [D] | [G] |
+| [Em] [D] | [G] | [Em] [D] | [G] |
+
+{section: Chorus}
+Hey baby there…
+| [C] | [D] | [G] | [G] |
+| [C] | [D] | [G] | [G] |
+| [Em] [D] | [G] | [Em] [D] | [G] |
+
+{section: Verse 3}
+Well I know…
+| [Em] [D] | [G] | [Em] [D] | [G] |
+| [Em] [D] | [G] | [Em] [D] | [G] |
+
+{section: Chorus 2}
+Hey baby there…
+| [C] | [D] | [G] | [G] |
+| [C] | [D] | [G] | [G] |
+| [Em] [D] | [G] | [Em] [D] | [G] |
+
+{section: Solo}
+| [Em] [D] | [G] | [Em] [D] | [G] |
+| [Em] [D] | [G] | [Em] [D] | [G] |
+
+{section: Chorus 3}
+Hey baby there…
+| [C] | [D] | [G] | [G] |
+| [C] | [D] | [G] | [G] |
+| [Em] [D] | [G] | [Em] [D] | [G] |
+
+{section: Outro}
+| [Em] [D] | [G] | [Em] [D] | [G] |
+| [Em] |`,
+  },
+  {
+    title: "Learning to Fly",
+    artist: "Tom Petty",
+    key: "C",
+    capo: 0,
+    bpm: 118,
+    body: `{time: 4/4}
+{section: Intro}
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+
+{section: Verse 1}
+Well I started…
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+
+{section: Chorus}
+I'm learning to…
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+
+{section: Verse 2}
+Well the good…
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+
+{section: Chorus 2}
+I'm learning to…
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+
+{section: Solo}
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+
+{section: Verse 3}
+Well some say…
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+
+{section: Chorus 3}
+I'm learning to…
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+
+{section: Outro}
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [F] | [C] | [Am] | [G] |
+| [C] |`,
+  },
+  {
+    title: "With or Without You",
+    artist: "U2",
+    key: "D",
+    capo: 0,
+    bpm: 110,
+    body: `{time: 4/4}
+{section: Intro}
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+
+{section: Verse 1}
+See the stone…
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+
+{section: Verse 2}
+Sleight of hand…
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+
+{section: Chorus}
+With or without…
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+
+{section: Refrain}
+And you give…
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+
+{section: Verse 3}
+My hands are…
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+
+{section: Refrain 2}
+And you give…
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+
+{section: Chorus 2}
+With or without…
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+
+{section: Interlude}
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+
+{section: Chorus 3}
+With or without…
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+
+{section: Outro}
+| [D] | [A] | [Bm] | [G] |
+| [D] | [A] | [Bm] | [G] |
+| [D] |`,
+  },
+  {
+    title: "One",
+    artist: "U2",
+    key: "Am",
+    capo: 0,
+    bpm: 91,
+    body: `{time: 4/4}
+{section: Intro}
+| [Am] | [D] | [Fmaj7] | [G] |
+| [Am] | [D] | [Fmaj7] | [G] |
+
+{section: Verse 1}
+Is it getting…
+| [Am] | [D] | [Fmaj7] | [G] |
+| [Am] | [D] | [Fmaj7] | [G] |
+
+{section: Chorus}
+You say one…
+| [C] | [Am] | [Fmaj7] | [C] |
+| [C] | [Am] | [Fmaj7] | [C] |
+
+{section: Verse 2}
+Did I disappoint…
+| [Am] | [D] | [Fmaj7] | [G] |
+| [Am] | [D] | [Fmaj7] | [G] |
+
+{section: Chorus 2}
+Well it's too…
+| [C] | [Am] | [Fmaj7] | [C] |
+| [C] | [Am] | [Fmaj7] | [C] |
+
+{section: Verse 3}
+Have you come…
+| [Am] | [D] | [Fmaj7] | [G] |
+| [Am] | [D] | [Fmaj7] | [G] |
+
+{section: Chorus 3}
+Did I ask…
+| [C] | [Am] | [Fmaj7] | [C] |
+| [C] | [Am] | [Fmaj7] | [C] |
+
+{section: Bridge}
+Love is a…
+| [C] | [Am] | [Fmaj7] | [C] |
+| [C] | [Am] | [Fmaj7] | [C] |
+
+{section: Chorus 4}
+One love one…
+| [C] | [Am] | [Fmaj7] | [C] |
+| [C] | [Am] | [Fmaj7] | [C] |
+| [C] | [Am] | [Fmaj7] | [C] |
+| [C] | [Am] | [Fmaj7] | [C] |
+
+{section: Outro}
+| [Am] | [D] | [Fmaj7] | [G] |
+| [Am] | [D] | [Fmaj7] | [G] |
+| [Am] |`,
+  },
+  {
+    title: "I Still Haven't Found What I'm Looking For",
+    artist: "U2",
+    key: "C",
+    capo: 1,
+    bpm: 101,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [C] | [F] | [C] |
+| [C] | [C] | [F] | [C] |
+
+{section: Verse 1}
+I have climbed…
+| [C] | [C] | [F] | [C] |
+| [C] | [C] | [F] | [C] |
+| [C] | [C] | [F] | [C] |
+| [C] | [C] | [F] | [C] |
+
+{section: Chorus}
+But I still…
+| [G] | [F] | [C] | [C] |
+| [G] | [F] | [C] | [C] |
+
+{section: Verse 2}
+I have kissed…
+| [C] | [C] | [F] | [C] |
+| [C] | [C] | [F] | [C] |
+| [C] | [C] | [F] | [C] |
+| [C] | [C] | [F] | [C] |
+
+{section: Chorus 2}
+But I still…
+| [G] | [F] | [C] | [C] |
+| [G] | [F] | [C] | [C] |
+
+{section: Verse 3}
+I have spoke…
+| [C] | [C] | [F] | [C] |
+| [C] | [C] | [F] | [C] |
+| [C] | [C] | [F] | [C] |
+| [C] | [C] | [F] | [C] |
+
+{section: Chorus 3}
+But I still…
+| [G] | [F] | [C] | [C] |
+| [G] | [F] | [C] | [C] |
+
+{section: Verse 4}
+I believe in…
+| [C] | [C] | [F] | [C] |
+| [C] | [C] | [F] | [C] |
+| [C] | [C] | [F] | [C] |
+| [C] | [C] | [F] | [C] |
+
+{section: Chorus 4}
+But I still…
+| [G] | [F] | [C] | [C] |
+| [G] | [F] | [C] | [C] |
+| [G] | [F] | [C] | [C] |
+| [G] | [F] | [C] | [C] |
+
+{section: Outro}
+| [C] | [C] | [F] | [C] |
+| [C] | [C] | [F] | [C] |
+| [C] |`,
+  },
+  {
+    title: "Sweet Child o' Mine",
+    artist: "Guns N' Roses",
+    key: "D",
+    capo: 0,
+    bpm: 125,
+    body: `{time: 4/4}
+{section: Intro}
+| [D] | [D] | [C] | [C] |
+| [G] | [G] | [D] | [D] |
+| [D] | [D] | [C] | [C] |
+| [G] | [G] | [D] | [D] |
+
+{section: Verse 1}
+She's got a…
+| [D] | [D] | [C] | [C] |
+| [G] | [G] | [D] | [D] |
+| [D] | [D] | [C] | [C] |
+| [G] | [G] | [D] | [D] |
+
+{section: Chorus}
+Sweet child o'…
+| [A] | [A] | [C] | [C] |
+| [D] | [D] | [D] | [D] |
+| [A] | [A] | [C] | [C] |
+| [D] | [D] | [D] | [D] |
+
+{section: Verse 2}
+She's got eyes…
+| [D] | [D] | [C] | [C] |
+| [G] | [G] | [D] | [D] |
+| [D] | [D] | [C] | [C] |
+| [G] | [G] | [D] | [D] |
+
+{section: Chorus 2}
+Sweet child o'…
+| [A] | [A] | [C] | [C] |
+| [D] | [D] | [D] | [D] |
+| [A] | [A] | [C] | [C] |
+| [D] | [D] | [D] | [D] |
+
+{section: Solo}
+| [D] | [D] | [C] | [C] |
+| [G] | [G] | [D] | [D] |
+| [D] | [D] | [C] | [C] |
+| [G] | [G] | [D] | [D] |
+
+{section: Bridge}
+Where do we…
+| [Em] | [G] | [A] | [C] |
+| [D] | [D] | [D] | [D] |
+| [Em] | [G] | [A] | [C] |
+| [D] | [D] | [D] | [D] |
+
+{section: Outro}
+| [Em] | [G] | [A] | [C] |
+| [D] | [D] | [D] | [D] |
+| [Em] | [G] | [A] | [C] |
+| [D] | [D] | [D] | [D] |
+| [Em] |`,
+  },
+  {
+    title: "Livin' on a Prayer",
+    artist: "Bon Jovi",
+    key: "Em",
+    capo: 0,
+    bpm: 123,
+    body: `{time: 4/4}
+{section: Intro}
+| [Em] | [Em] | [C] [D] | [Em] |
+| [Em] | [Em] | [C] [D] | [Em] |
+
+{section: Verse 1}
+Tommy used to…
+| [Em] | [Em] | [C] [D] | [Em] |
+| [Em] | [Em] | [C] [D] | [Em] |
+| [Em] | [Em] | [C] [D] | [Em] |
+| [Em] | [Em] | [C] [D] | [Em] |
+
+{section: Pre-chorus}
+She says we've…
+| [C] | [D] | [Em] | [Em] |
+| [C] | [D] | [Em] | [Em] |
+
+{section: Chorus}
+Whoa we're half…
+| [Em] | [C] | [D] | [G] |
+| [C] | [D] | [Em] | [Em] |
+| [Em] | [C] | [D] | [G] |
+| [C] | [D] | [Em] | [Em] |
+
+{section: Verse 2}
+Tommy's got his…
+| [Em] | [Em] | [C] [D] | [Em] |
+| [Em] | [Em] | [C] [D] | [Em] |
+| [Em] | [Em] | [C] [D] | [Em] |
+| [Em] | [Em] | [C] [D] | [Em] |
+
+{section: Pre-chorus 2}
+She says we've…
+| [C] | [D] | [Em] | [Em] |
+| [C] | [D] | [Em] | [Em] |
+
+{section: Chorus 2}
+Whoa we're half…
+| [Em] | [C] | [D] | [G] |
+| [C] | [D] | [Em] | [Em] |
+| [Em] | [C] | [D] | [G] |
+| [C] | [D] | [Em] | [Em] |
+
+{section: Solo}
+| [Em] | [Em] | [C] [D] | [Em] |
+| [Em] | [Em] | [C] [D] | [Em] |
+
+{section: Pre-chorus 3}
+We've gotta hold…
+| [C] | [D] | [Em] | [Em] |
+| [C] | [D] | [Em] | [Em] |
+
+{section: Chorus 3}
+Whoa we're half…
+| [F#m] | [D] | [E] | [A] |
+| [D] | [E] | [F#m] | [F#m] |
+| [F#m] | [D] | [E] | [A] |
+| [D] | [E] | [F#m] | [F#m] |
+
+{section: Outro}
+| [F#m] | [F#m] |`,
+  },
+  {
+    title: "Come Together",
+    artist: "The Beatles",
+    key: "Dm",
+    capo: 0,
+    bpm: 82,
+    body: `{time: 4/4}
+{section: Intro}
+| [Dm] | [Dm] | [Dm] | [Dm] |
+
+{section: Verse 1}
+Here come old…
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [A] | [A] | [G] | [G] |
+
+{section: Verse 2}
+He wear no…
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [A] | [A] | [G] | [G] |
+
+{section: Chorus}
+Come together…
+| [Bm] | [Bm] [A] | [G] | [A] |
+| [Dm] | [Dm] | [Dm] | [Dm] |
+
+{section: Verse 3}
+He bag production…
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [A] | [A] | [G] | [G] |
+
+{section: Verse 4}
+He roller coaster…
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [A] | [A] | [G] | [G] |
+
+{section: Chorus}
+Come together…
+| [Bm] | [Bm] [A] | [G] | [A] |
+| [Dm] | [Dm] | [Dm] | [Dm] |
+
+{section: Solo}
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [A] | [A] | [G] | [G] |
+
+{section: Verse 5}
+He got feet…
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [A] | [A] | [G] | [G] |
+
+{section: Chorus}
+Come together…
+| [Bm] | [Bm] [A] | [G] | [A] |
+| [Dm] | [Dm] | [Dm] | [Dm] |
+
+{section: Outro}
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [Dm] | [Dm] | [Dm] | [Dm] |`,
+  },
+  {
+    title: "Help!",
+    artist: "The Beatles",
+    key: "A",
+    capo: 0,
+    bpm: 95,
+    body: `{time: 4/4}
+{section: Intro}
+| [Bm] | [Bm] | [G] | [G] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 1}
+When I was…
+| [A] | [A] | [C#m] | [C#m] |
+| [F#m] | [F#m] | [D] [G] | [A] |
+| [A] | [A] | [C#m] | [C#m] |
+| [F#m] | [F#m] | [D] [G] | [A] |
+
+{section: Chorus}
+Help me if…
+| [Bm] | [Bm] | [G] | [G] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 2}
+And now my…
+| [A] | [A] | [C#m] | [C#m] |
+| [F#m] | [F#m] | [D] [G] | [A] |
+| [A] | [A] | [C#m] | [C#m] |
+| [F#m] | [F#m] | [D] [G] | [A] |
+
+{section: Chorus}
+Help me if…
+| [Bm] | [Bm] | [G] | [G] |
+| [E] | [E] | [A] | [A] |
+
+{section: Verse 3}
+When I was…
+| [A] | [A] | [C#m] | [C#m] |
+| [F#m] | [F#m] | [D] [G] | [A] |
+| [A] | [A] | [C#m] | [C#m] |
+| [F#m] | [F#m] | [D] [G] | [A] |
+
+{section: Chorus}
+Help me if…
+| [Bm] | [Bm] | [G] | [G] |
+| [E] | [E] | [A] | [A] |
+
+{section: Outro}
+| [A] | [A] |`,
+  },
+  {
+    title: "While My Guitar Gently Weeps",
+    artist: "The Beatles",
+    key: "Am",
+    capo: 0,
+    bpm: 116,
+    body: `{time: 4/4}
+{section: Intro}
+| [Am] [Am/G] | [D/F#] [F] | [Am] [G] | [D] [E] |
+
+{section: Verse 1}
+I look at…
+| [Am] [Am/G] | [D/F#] [F] | [Am] [G] | [D] [E] |
+| [Am] [Am/G] | [D/F#] [F] | [Am] [G] | [C] [E] |
+
+{section: Verse 2}
+I look at…
+| [Am] [Am/G] | [D/F#] [F] | [Am] [G] | [D] [E] |
+| [Am] [Am/G] | [D/F#] [F] | [Am] [G] | [C] [E] |
+
+{section: Bridge}
+I don't know…
+| [A] | [A] | [C#m] | [C#m] |
+| [F#m] | [F#m] | [C#m] | [C#m] |
+| [Bm] | [Bm] | [E] | [E] |
+
+{section: Verse 3}
+I look at…
+| [Am] [Am/G] | [D/F#] [F] | [Am] [G] | [D] [E] |
+| [Am] [Am/G] | [D/F#] [F] | [Am] [G] | [C] [E] |
+
+{section: Solo}
+| [Am] [Am/G] | [D/F#] [F] | [Am] [G] | [D] [E] |
+| [Am] [Am/G] | [D/F#] [F] | [Am] [G] | [C] [E] |
+
+{section: Bridge}
+I don't know…
+| [A] | [A] | [C#m] | [C#m] |
+| [F#m] | [F#m] | [C#m] | [C#m] |
+| [Bm] | [Bm] | [E] | [E] |
+
+{section: Verse 4}
+I look at…
+| [Am] [Am/G] | [D/F#] [F] | [Am] [G] | [D] [E] |
+| [Am] [Am/G] | [D/F#] [F] | [Am] [G] | [C] [E] |
+
+{section: Outro}
+| [Am] [Am/G] | [D/F#] [F] | [Am] [G] | [D] [E] |
+| [Am] [Am/G] | [D/F#] [F] | [Am] [G] | [C] [E] |`,
+  },
+  {
+    title: "Eleanor Rigby",
+    artist: "The Beatles",
+    key: "Em",
+    capo: 0,
+    bpm: 136,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [C] | [Em] | [Em] |
+| [C] | [C] | [Em] | [Em] |
+
+{section: Verse 1}
+Eleanor Rigby…
+| [Em] | [Em] | [Em] | [C] |
+| [Em] | [Em] | [Em] | [Em] |
+| [C] | [Em] |
+
+{section: Chorus}
+All the lonely…
+| [Em] | [Em] | [C] | [Em] |
+| [Em] | [Em] | [C] | [Em] |
+
+{section: Verse 2}
+Father McKenzie…
+| [Em] | [Em] | [Em] | [C] |
+| [Em] | [Em] | [Em] | [Em] |
+| [C] | [Em] |
+
+{section: Chorus}
+All the lonely…
+| [Em] | [Em] | [C] | [Em] |
+| [Em] | [Em] | [C] | [Em] |
+
+{section: Interlude}
+| [C] | [C] | [Em] | [Em] |
+| [C] | [C] | [Em] | [Em] |
+
+{section: Verse 3}
+Eleanor Rigby…
+| [Em] | [Em] | [Em] | [C] |
+| [Em] | [Em] | [Em] | [Em] |
+| [C] | [Em] |
+
+{section: Chorus}
+All the lonely…
+| [Em] | [Em] | [C] | [Em] |
+| [Em] | [Em] | [C] | [Em] |`,
+  },
+  {
+    title: "Michelle",
+    artist: "The Beatles",
+    key: "F",
+    capo: 0,
+    bpm: 120,
+    body: `{time: 4/4}
+{section: Intro}
+| [Fm] | [Fm/E] | [Fm/Eb] | [Fm/D] |
+| [Db] | [C] | [C] | [C] |
+
+{section: Verse 1}
+Michelle ma belle…
+| [F] | [Bbm7] | [Eb6] | [Ddim7] |
+| [C] | [C] | [Bbm] | [C] |
+
+{section: Verse 2}
+Michelle ma belle…
+| [F] | [Bbm7] | [Eb6] | [Ddim7] |
+| [C] | [C] | [Bbm] | [C] |
+
+{section: Bridge}
+I love you…
+| [Fm] | [Fm] | [Ab7] | [Ab7] |
+| [Db] | [C7] | [Fm] | [Fm] |
+| [Fm] | [Fm/Eb] | [Fm/D] | [Db] |
+| [C] | [C] | [Fm] | [Fm] |
+
+{section: Verse 3}
+Michelle ma belle…
+| [F] | [Bbm7] | [Eb6] | [Ddim7] |
+| [C] | [C] | [Bbm] | [C] |
+
+{section: Bridge}
+I need to…
+| [Fm] | [Fm] | [Ab7] | [Ab7] |
+| [Db] | [C7] | [Fm] | [Fm] |
+| [Fm] | [Fm/Eb] | [Fm/D] | [Db] |
+| [C] | [C] | [Fm] | [Fm] |
+
+{section: Solo}
+| [F] | [Bbm7] | [Eb6] | [Ddim7] |
+| [C] | [C] | [Bbm] | [C] |
+
+{section: Bridge}
+I want you…
+| [Fm] | [Fm] | [Ab7] | [Ab7] |
+| [Db] | [C7] | [Fm] | [Fm] |
+| [Fm] | [Fm/Eb] | [Fm/D] | [Db] |
+| [C] | [C] | [Fm] | [Fm] |
+
+{section: Verse 4}
+Michelle ma belle…
+| [F] | [Bbm7] | [Eb6] | [Ddim7] |
+| [C] | [C] | [Bbm] | [C] |
+
+{section: Outro}
+| [Fm] | [Fm/Eb] | [Fm/D] | [Db] |
+| [C] | [C] | [F] | [F] |`,
+  },
+  {
+    title: "Eight Days a Week",
+    artist: "The Beatles",
+    key: "D",
+    capo: 0,
+    bpm: 138,
+    body: `{time: 4/4}
+{section: Intro}
+| [D] | [E7] | [G] | [D] |
+
+{section: Verse 1}
+Ooh I need…
+| [D] | [E7] | [G] | [D] |
+| [D] | [E7] | [G] | [D] |
+| [Bm] | [G] | [Bm] | [E7] |
+| [D] | [E7] | [G] | [D] |
+| [D] | [E7] | [G] | [D] |
+
+{section: Verse 2}
+Love you every…
+| [D] | [E7] | [G] | [D] |
+| [D] | [E7] | [G] | [D] |
+| [Bm] | [G] | [Bm] | [E7] |
+| [D] | [E7] | [G] | [D] |
+| [D] | [E7] | [G] | [D] |
+
+{section: Bridge}
+Eight days a…
+| [A] | [A] | [Bm] | [Bm] |
+| [E] | [E] | [G] | [A] |
+
+{section: Verse 3}
+Ooh I need…
+| [D] | [E7] | [G] | [D] |
+| [D] | [E7] | [G] | [D] |
+| [Bm] | [G] | [Bm] | [E7] |
+| [D] | [E7] | [G] | [D] |
+| [D] | [E7] | [G] | [D] |
+
+{section: Bridge}
+Eight days a…
+| [A] | [A] | [Bm] | [Bm] |
+| [E] | [E] | [G] | [A] |
+
+{section: Verse 4}
+Love you every…
+| [D] | [E7] | [G] | [D] |
+| [D] | [E7] | [G] | [D] |
+| [Bm] | [G] | [Bm] | [E7] |
+| [D] | [E7] | [G] | [D] |
+| [D] | [E7] | [G] | [D] |
+
+{section: Outro}
+| [G] | [D] | [G] | [D] |
+| [D] | [E7] | [G] | [D] |`,
+  },
+  {
+    title: "Ticket to Ride",
+    artist: "The Beatles",
+    key: "A",
+    capo: 0,
+    bpm: 123,
+    body: `{time: 4/4}
+{section: Intro}
+| [A] | [A] | [A] | [A] |
+
+{section: Verse 1}
+I think I'm…
+| [A] | [A] | [A] | [A] |
+| [Bm] | [Bm] | [E] | [E] |
+
+{section: Chorus}
+She's got a…
+| [F#m] | [F#m] | [D] | [D] |
+| [F#m] | [F#m] | [G] | [G] |
+| [F#m] | [F#m] | [E] | [E] |
+| [A] | [A] | [A] | [A] |
+
+{section: Verse 2}
+She said that…
+| [A] | [A] | [A] | [A] |
+| [Bm] | [Bm] | [E] | [E] |
+
+{section: Chorus}
+She's got a…
+| [F#m] | [F#m] | [D] | [D] |
+| [F#m] | [F#m] | [G] | [G] |
+| [F#m] | [F#m] | [E] | [E] |
+| [A] | [A] | [A] | [A] |
+
+{section: Bridge}
+I don't know…
+| [D7] | [D7] | [D7] | [D7] |
+| [E] | [E] | [E] | [E] |
+| [D7] | [D7] | [D7] | [D7] |
+| [E] | [E] | [E] | [E] |
+
+{section: Verse 3}
+I think I'm…
+| [A] | [A] | [A] | [A] |
+| [Bm] | [Bm] | [E] | [E] |
+
+{section: Chorus}
+She's got a…
+| [F#m] | [F#m] | [D] | [D] |
+| [F#m] | [F#m] | [G] | [G] |
+| [F#m] | [F#m] | [E] | [E] |
+| [A] | [A] | [A] | [A] |
+
+{section: Bridge}
+I don't know…
+| [D7] | [D7] | [D7] | [D7] |
+| [E] | [E] | [E] | [E] |
+| [D7] | [D7] | [D7] | [D7] |
+| [E] | [E] | [E] | [E] |
+
+{section: Verse 4}
+She said that…
+| [A] | [A] | [A] | [A] |
+| [Bm] | [Bm] | [E] | [E] |
+
+{section: Chorus}
+She's got a…
+| [F#m] | [F#m] | [D] | [D] |
+| [F#m] | [F#m] | [G] | [G] |
+| [F#m] | [F#m] | [E] | [E] |
+| [A] | [A] | [A] | [A] |
+
+{section: Outro}
+| [A] | [A] | [A] | [A] |
+| [A] | [A] | [A] | [A] |`,
+  },
+  {
+    title: "I Want to Hold Your Hand",
+    artist: "The Beatles",
+    key: "G",
+    capo: 0,
+    bpm: 131,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] [D] | [C] [D] | [C] [D] | [D] |
+
+{section: Verse 1}
+Oh yeah I'll…
+| [G] | [D] | [Em] | [B7] |
+| [G] | [D] | [Em] | [B7] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [G] |
+
+{section: Verse 2}
+Oh please say…
+| [G] | [D] | [Em] | [B7] |
+| [G] | [D] | [Em] | [B7] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [G] |
+
+{section: Bridge}
+And when I…
+| [Dm] | [G] | [C] | [Am] |
+| [Dm] | [G] | [C] | [C] |
+| [Dm] | [G] | [C] | [Am] |
+| [Dm] | [G] | [C] [D] | [C] [D] |
+| [C] [D] | [D] |
+
+{section: Verse 3}
+Yeah you got…
+| [G] | [D] | [Em] | [B7] |
+| [G] | [D] | [Em] | [B7] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [G] |
+
+{section: Bridge}
+And when I…
+| [Dm] | [G] | [C] | [Am] |
+| [Dm] | [G] | [C] | [C] |
+| [Dm] | [G] | [C] | [Am] |
+| [Dm] | [G] | [C] [D] | [C] [D] |
+| [C] [D] | [D] |
+
+{section: Verse 4}
+Yeah you got…
+| [G] | [D] | [Em] | [B7] |
+| [G] | [D] | [Em] | [B7] |
+| [C] | [D] | [G] | [Em] |
+| [C] | [D] | [G] | [G] |
+
+{section: Outro}
+| [C] | [D] | [C] | [D] |
+| [C] | [D] | [B] | [B] |`,
+  },
+  {
+    title: "The Long and Winding Road",
+    artist: "The Beatles",
+    key: "C",
+    capo: 3,
+    bpm: 66,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [C] |
+
+{section: Verse 1}
+The long and…
+| [Am] | [Dm] | [G] | [C] |
+| [F] | [Em] [Am] | [Dm] [G] | [C] |
+
+{section: Verse 2}
+The wild and…
+| [Am] | [Dm] | [G] | [C] |
+| [F] | [Em] [Am] | [Dm] [G] | [C] |
+
+{section: Bridge}
+Many times I've…
+| [F] | [C] | [F] | [C] |
+| [F] | [C] | [Dm] | [G] |
+
+{section: Verse 3}
+But still they…
+| [Am] | [Dm] | [G] | [C] |
+| [F] | [Em] [Am] | [Dm] [G] | [C] |
+
+{section: Solo}
+| [Am] | [Dm] | [G] | [C] |
+| [F] | [Em] [Am] | [Dm] [G] | [C] |
+
+{section: Bridge}
+Many times I've…
+| [F] | [C] | [F] | [C] |
+| [F] | [C] | [Dm] | [G] |
+
+{section: Verse 4}
+But still they…
+| [Am] | [Dm] | [G] | [C] |
+| [F] | [Em] [Am] | [Dm] [G] | [C] |
+
+{section: Outro}
+| [Dm] | [G] | [C] | [C] |`,
+  },
+  {
+    title: "Paint It Black",
+    artist: "The Rolling Stones",
+    key: "Em",
+    capo: 0,
+    bpm: 160,
+    body: `{time: 4/4}
+{section: Intro}
+| [Em] | [Em] | [B7] | [B7] |
+| [Em] | [Em] | [B7] | [B7] |
+
+{section: Verse 1}
+I see a…
+| [Em] | [Em] | [B7] | [B7] |
+| [Em] | [Em] | [B7] | [B7] |
+| [Em] [D] | [G] [D] | [Em] | [Em] |
+| [Em] [D] | [G] [D] | [A] | [B7] |
+
+{section: Verse 2}
+I see a…
+| [Em] | [Em] | [B7] | [B7] |
+| [Em] | [Em] | [B7] | [B7] |
+| [Em] [D] | [G] [D] | [Em] | [Em] |
+| [Em] [D] | [G] [D] | [A] | [B7] |
+
+{section: Verse 3}
+I look inside…
+| [Em] | [Em] | [B7] | [B7] |
+| [Em] | [Em] | [B7] | [B7] |
+| [Em] [D] | [G] [D] | [Em] | [Em] |
+| [Em] [D] | [G] [D] | [A] | [B7] |
+
+{section: Verse 4}
+No more will…
+| [Em] | [Em] | [B7] | [B7] |
+| [Em] | [Em] | [B7] | [B7] |
+| [Em] [D] | [G] [D] | [Em] | [Em] |
+| [Em] [D] | [G] [D] | [A] | [B7] |
+
+{section: Verse 5}
+If I look…
+| [Em] | [Em] | [B7] | [B7] |
+| [Em] | [Em] | [B7] | [B7] |
+| [Em] [D] | [G] [D] | [Em] | [Em] |
+| [Em] [D] | [G] [D] | [A] | [B7] |
+
+{section: Outro}
+| [Em] | [Em] | [B7] | [B7] |
+| [Em] | [Em] | [Em] | [Em] |`,
+  },
+  {
+    title: "Gimme Shelter",
+    artist: "The Rolling Stones",
+    key: "C#",
+    capo: 0,
+    bpm: 118,
+    body: `{time: 4/4}
+{section: Intro}
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+
+{section: Verse 1}
+Oh a storm…
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+
+{section: Chorus}
+War children…
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+
+{section: Verse 2}
+Ooh see the…
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+
+{section: Chorus}
+War children…
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+
+{section: Solo}
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+
+{section: Bridge}
+Rape murder…
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+
+{section: Verse 3}
+The floods is…
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+
+{section: Chorus}
+I tell you…
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+
+{section: Outro}
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |
+| [C#] | [C#] | [B] [A] | [B] [A] |`,
+  },
+  {
+    title: "Sympathy for the Devil",
+    artist: "The Rolling Stones",
+    key: "E",
+    capo: 0,
+    bpm: 116,
+    body: `{time: 4/4}
+{section: Intro}
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+
+{section: Verse 1}
+Please allow me…
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+
+{section: Verse 2}
+I stuck around…
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+
+{section: Chorus}
+Pleased to meet…
+| [B] | [B] | [E] | [E] |
+| [B] | [B] | [E] | [E] |
+
+{section: Verse 3}
+I watched with…
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+
+{section: Chorus}
+Pleased to meet…
+| [B] | [B] | [E] | [E] |
+| [B] | [B] | [E] | [E] |
+
+{section: Solo}
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+
+{section: Verse 4}
+I shouted out…
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+
+{section: Chorus}
+Pleased to meet…
+| [B] | [B] | [E] | [E] |
+| [B] | [B] | [E] | [E] |
+
+{section: Verse 5}
+Just as every…
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+
+{section: Verse 6}
+So if you…
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+
+{section: Chorus}
+Pleased to meet…
+| [B] | [B] | [E] | [E] |
+| [B] | [B] | [E] | [E] |
+
+{section: Outro}
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |`,
+  },
+  {
+    title: "You Can't Always Get What You Want",
+    artist: "The Rolling Stones",
+    key: "C",
+    capo: 0,
+    bpm: 104,
+    body: `{time: 4/4}
+{section: Intro}
+| [C] | [F] | [C] | [F] |
+| [C] | [F] | [C] | [F] |
+
+{section: Verse 1}
+I saw her…
+| [C] | [F] | [C] | [F] |
+| [C] | [F] | [C] | [F] |
+
+{section: Chorus}
+You can't always…
+| [C] | [F] | [C] | [F] |
+| [C] | [F] | [C] | [F] |
+| [C] | [F] | [C] | [F] |
+
+{section: Verse 2}
+I went down…
+| [C] | [F] | [C] | [F] |
+| [C] | [F] | [C] | [F] |
+
+{section: Chorus}
+You can't always…
+| [C] | [F] | [C] | [F] |
+| [C] | [F] | [C] | [F] |
+| [C] | [F] | [C] | [F] |
+
+{section: Verse 3}
+I went down…
+| [C] | [F] | [C] | [F] |
+| [C] | [F] | [C] | [F] |
+
+{section: Chorus}
+You can't always…
+| [C] | [F] | [C] | [F] |
+| [C] | [F] | [C] | [F] |
+| [C] | [F] | [C] | [F] |
+
+{section: Verse 4}
+I saw her…
+| [C] | [F] | [C] | [F] |
+| [C] | [F] | [C] | [F] |
+
+{section: Chorus}
+You can't always…
+| [C] | [F] | [C] | [F] |
+| [C] | [F] | [C] | [F] |
+| [C] | [F] | [C] | [F] |
+
+{section: Outro}
+| [C] | [F] | [C] | [F] |
+| [C] | [F] | [C] | [F] |
+| [C] |`,
+  },
+  {
+    title: "Another Brick in the Wall, Part 2",
+    artist: "Pink Floyd",
+    key: "Dm",
+    capo: 0,
+    bpm: 104,
+    body: `{time: 4/4}
+{section: Intro}
+| [Dm] | [Dm] | [Dm] | [Dm] |
+
+{section: Verse 1}
+We don't need…
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [G] | [G] | [Dm] | [Dm] |
+| [F] | [C] | [Dm] | [Dm] |
+
+{section: Verse 2}
+We don't need…
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [G] | [G] | [Dm] | [Dm] |
+| [F] | [C] | [Dm] | [Dm] |
+
+{section: Solo}
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [G] | [G] | [Dm] | [Dm] |
+| [F] | [C] | [Dm] | [Dm] |
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [Dm] | [Dm] | [Dm] | [Dm] |
+| [G] | [G] | [Dm] | [Dm] |
+| [F] | [C] | [Dm] | [Dm] |
+
+{section: Outro}
+| [Dm] | [Dm] | [Dm] | [Dm] |`,
+  },
+  {
+    title: "Whole Lotta Love",
+    artist: "Led Zeppelin",
+    key: "E",
+    capo: 0,
+    bpm: 90,
+    body: `{time: 4/4}
+{section: Intro}
+| [E] | [E] | [E] | [E] |
+
+{section: Verse 1}
+You need coolin'…
+| [E] | [E] | [E] | [E] |
+| [E] | [E] | [E] | [E] |
+
+{section: Chorus}
+Wanna whole lotta…
+| [E] | [E] | [E] | [E] |
+
+{section: Verse 2}
+You've been learnin'…
+| [E] | [E] | [E] | [E] |
+| [E] | [E] | [E] | [E] |
+
+{section: Chorus}
+Wanna whole lotta…
+| [E] | [E] | [E] | [E] |
+
+{section: Interlude}
+| [E] | [E] | [E] | [E] |
+| [E] | [E] | [E] | [E] |
+
+{section: Solo}
+| [E] | [E] | [E] | [E] |
+
+{section: Verse 3}
+You've been coolin'…
+| [E] | [E] | [E] | [E] |
+| [E] | [E] | [E] | [E] |
+
+{section: Chorus}
+Wanna whole lotta…
+| [E] | [E] | [E] | [E] |
+
+{section: Outro}
+| [E] | [E] | [E] | [E] |`,
+  },
+  {
+    title: "Don't Stop",
+    artist: "Fleetwood Mac",
+    key: "E",
+    capo: 0,
+    bpm: 118,
+    body: `{time: 4/4}
+{section: Intro}
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+
+{section: Verse 1}
+If you wake…
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+
+{section: Chorus}
+Don't stop thinking…
+| [D] | [A] | [E] | [E] |
+| [D] | [A] | [E] | [E] |
+| [D] | [A] | [E] | [E] |
+| [A] | [A] | [B] | [B] |
+
+{section: Verse 2}
+Why not think…
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+
+{section: Chorus}
+Don't stop thinking…
+| [D] | [A] | [E] | [E] |
+| [D] | [A] | [E] | [E] |
+| [D] | [A] | [E] | [E] |
+| [A] | [A] | [B] | [B] |
+
+{section: Solo}
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+
+{section: Verse 3}
+All I want…
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+| [E] | [D] | [A] | [E] |
+
+{section: Chorus}
+Don't stop thinking…
+| [D] | [A] | [E] | [E] |
+| [D] | [A] | [E] | [E] |
+| [D] | [A] | [E] | [E] |
+| [A] | [A] | [B] | [B] |
+
+{section: Outro}
+| [D] | [A] | [E] | [E] |
+| [D] | [A] | [E] | [E] |
+| [D] | [A] | [E] | [E] |
+| [A] | [A] | [B] | [B] |
+| [E] |`,
+  },
+  {
+    title: "Crocodile Rock",
+    artist: "Elton John",
+    key: "G",
+    capo: 0,
+    bpm: 150,
+    body: `{time: 4/4}
+{section: Intro}
+| [G] | [G] | [Em] | [Em] |
+| [C] | [C] | [D] | [D] |
+
+{section: Verse 1}
+I remember when…
+| [G] | [G] | [Bm] | [Bm] |
+| [C] | [C] | [D] | [D] |
+| [G] | [G] | [Bm] | [Bm] |
+| [C] | [C] | [D] | [D] |
+
+{section: Chorus}
+Well Crocodile Rockin'…
+| [Em] | [Em] | [A7] | [A7] |
+| [D] | [D] | [G] | [G] |
+| [E] | [E] | [A7] | [A7] |
+| [D] | [D] | [D] | [D] |
+
+{section: Interlude}
+| [G] | [G] | [Em] | [Em] |
+| [C] | [C] | [D] | [D] |
+| [G] | [G] | [Em] | [Em] |
+| [C] | [C] | [D] | [D] |
+
+{section: Verse 2}
+But the years…
+| [G] | [G] | [Bm] | [Bm] |
+| [C] | [C] | [D] | [D] |
+| [G] | [G] | [Bm] | [Bm] |
+| [C] | [C] | [D] | [D] |
+
+{section: Chorus}
+Well Crocodile Rockin'…
+| [Em] | [Em] | [A7] | [A7] |
+| [D] | [D] | [G] | [G] |
+| [E] | [E] | [A7] | [A7] |
+| [D] | [D] | [D] | [D] |
+
+{section: Interlude}
+| [G] | [G] | [Em] | [Em] |
+| [C] | [C] | [D] | [D] |
+| [G] | [G] | [Em] | [Em] |
+| [C] | [C] | [D] | [D] |
+
+{section: Verse 3}
+I remember when…
+| [G] | [G] | [Bm] | [Bm] |
+| [C] | [C] | [D] | [D] |
+| [G] | [G] | [Bm] | [Bm] |
+| [C] | [C] | [D] | [D] |
+
+{section: Chorus}
+Well Crocodile Rockin'…
+| [Em] | [Em] | [A7] | [A7] |
+| [D] | [D] | [G] | [G] |
+| [E] | [E] | [A7] | [A7] |
+| [D] | [D] | [D] | [D] |
+
+{section: Outro}
+| [G] | [G] | [Em] | [Em] |
+| [C] | [C] | [D] | [D] |
+| [G] | [G] | [Em] | [Em] |
+| [C] | [C] | [D] | [D] |`,
+  },
 ];
