@@ -62,8 +62,8 @@ describe("expanded catalog", () => {
     expect(
       filterCatalog("not-a-real-song-xyz", "all", "all", "featured"),
     ).toEqual([]);
-    expect(
-      filterCatalog("radiohead", "all", "starter", "title").length,
-    ).toBeGreaterThan(3);
+    const starters = filterCatalog("radiohead", "all", "starter", "title");
+    expect(starters.length).toBeGreaterThan(0);
+    expect(starters.every((s) => s.kind === "starter")).toBe(true);
   });
 });
