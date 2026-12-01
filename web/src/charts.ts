@@ -165,7 +165,9 @@ I said maybe…
 
 {section: Verse 1}
 When I find…
-| [C] [G] | [Am] [F] | [C] [G] | [F] [C] |
+| [C] [G] | [Am] [F] |
+Mother…
+| [C] [G] | [F] [C] |
 | [C] [G] | [Am] [F] | [C] [G] | [F] [C] |
 
 {section: Chorus}
@@ -174,7 +176,9 @@ Let it be…
 
 {section: Verse 2}
 And when the…
-| [C] [G] | [Am] [F] | [C] [G] | [F] [C] |
+| [C] [G] | [Am] [F] |
+Living…
+| [C] [G] | [F] [C] |
 | [C] [G] | [Am] [F] | [C] [G] | [F] [C] |
 
 {section: Chorus}
@@ -198,7 +202,9 @@ Let it be…
 
 {section: Verse 3}
 And when the…
-| [C] [G] | [Am] [F] | [C] [G] | [F] [C] |
+| [C] [G] | [Am] [F] |
+There…
+| [C] [G] | [F] [C] |
 | [C] [G] | [Am] [F] | [C] [G] | [F] [C] |
 
 {section: Chorus}
