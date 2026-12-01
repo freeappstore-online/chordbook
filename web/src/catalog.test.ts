@@ -7,9 +7,10 @@ describe("expanded catalog", () => {
     expect(CATALOG.filter((s) => s.kind === "sheet").length).toBeGreaterThan(
       50,
     );
-    expect(CATALOG.filter((s) => s.kind === "starter").length).toBeGreaterThan(
-      200,
-    );
+    // Charted songs turn from starters into charts.
+    expect(
+      CATALOG.filter((s) => s.kind === "starter" || s.kind === "chart").length,
+    ).toBeGreaterThan(200);
     expect(new Set(CATALOG.map((s) => s.id)).size).toBe(CATALOG.length);
     console.log(
       "Catalog:",
