@@ -3417,6 +3417,866 @@ oi[D]ré tus cantos, [A7]tierna golon[D]drina,
 recorda[G]ré mi patria y [A7]llora[D]ré.`,
     "Words: attributed to Niceto de Zamacois (1820–1885), after a poem ascribed to Aben Humeya; music: Narciso Serradell Sevilla (1843–1910), 1862. Complete text as attributed to Serradell. Source: https://es.wikipedia.org/wiki/La_golondrina_(canción)",
   ],
+  [
+    "barbara-allen",
+    "Barbara Allen",
+    "G",
+    100,
+    `{section: Verse 1}
+It [G]was in and about the [C]Martinmas [G]time,
+When the [Em]green leaves [D]were a [G]falling,
+That Sir [G]John Græme, in the [C]West [G]Country,
+Fell in [Em]love with [D]Barbara [G]Allan.
+He [G]sent his men down [C]through the [G]town,
+To the [Em]place where [D]she was [G]dwelling:
+'O [G]haste and come to my [C]master [G]dear,
+Gin [Em]ye be [D]Barbara [G]Allan.'
+
+{section: Verse 2}
+O [G]hooly, hooly [C]rose she [G]up,
+To the [Em]place where [D]he was [G]lying,
+And [G]when she drew the [C]curtain [G]by,
+'Young [Em]man, I [D]think you're [G]dying.'
+'O it's [G]I'm sick, and very, [C]very [G]sick,
+And 'tis [Em]a' for [D]Barbara [G]Allan:'
+'O the [G]better for me ye's [C]never [G]be,
+Tho your [Em]heart's blood [D]were a [G]spilling.'
+
+{section: Verse 3}
+'O [G]dinna ye mind, young [C]man,' said [G]she,
+'When ye [Em]was in the [D]tavern a [G]drinking,
+That ye [G]made the healths gae [C]round and [G]round,
+And [Em]slighted [D]Barbara [G]Allan?'
+He [G]turnd his face [C]unto the [G]wall,
+And [Em]death was [D]with him [G]dealing:
+'A[G]dieu, adieu, my [C]dear friends [G]all,
+And be [Em]kind to [D]Barbara [G]Allan.'
+
+{section: Verse 4}
+She [G]had not gane a [C]mile but [G]twa,
+When she [Em]heard the [D]dead-bell [G]ringing,
+And [G]every jow that the [C]dead-bell [G]geid,
+It cry'd, [Em]Woe to [D]Barbara [G]Allan!
+'O [G]mother, mother, [C]make my [G]bed!
+O [Em]make it [D]saft and [G]narrow!
+Since [G]my love died for [C]me to-[G]day,
+I'll [Em]die for [D]him to-[G]morrow.'`,
+    "Traditional Scottish ballad (Child 84A), printed in Allan Ramsay's Tea-Table Miscellany (1740) and in Francis James Child (1825–1896), The English and Scottish Popular Ballads, 1882–98. Stanzas 1–6, 8 and 9 of version A. Source: https://en.wikisource.org/wiki/The_English_and_Scottish_Popular_Ballads/Part_4/Chapter_84",
+  ],
+  [
+    "early-one-morning",
+    "Early One Morning",
+    "G",
+    100,
+    `{section: Verse 1}
+[G]Early one morning,
+[D7]Just as the sun was [G]rising,
+I [G]heard a maiden [C]sing,
+[G]In the [D7]valley be[G]low.
+
+{section: Refrain}
+O, [G]don't de[C]ceive me,
+O, [G]never [D]leave me,
+How [G]could you [C]use
+A [G]poor [D7]maiden [G]so?
+
+{section: Verse 2}
+Re[G]member the vows,
+[D7]That you made to your [G]Mary,
+Re[G]member the [C]bower,
+[G]Where you [D7]vowed to be [G]true,
+
+{section: Refrain}
+O, [G]don't de[C]ceive me,
+O, [G]never [D]leave me,
+How [G]could you [C]use
+A [G]poor [D7]maiden [G]so?
+
+{section: Verse 3}
+[G]Gay is the garland,
+And [D7]fresh are the [G]roses,
+I've [G]culled from the [C]garden,
+To [G]place up[D7]on thy [G]brow.
+
+{section: Refrain}
+O, [G]don't de[C]ceive me,
+O, [G]never [D]leave me,
+How [G]could you [C]use
+A [G]poor [D7]maiden [G]so?
+
+{section: Verse 4}
+[G]Thus sang the poor maiden,
+Her [D7]sorrows be[G]wailing,
+Thus [G]sang the poor [C]maid,
+[G]In the [D7]valley be[G]low.
+
+{section: Refrain}
+O, [G]don't de[C]ceive me,
+O, [G]never [D]leave me,
+How [G]could you [C]use
+A [G]poor [D7]maiden [G]so?`,
+    "Traditional English song, words anonymous, in print from 1787; melody first printed by William Chappell (1809–1888) in National English Airs, c. 1855–59. Four stanzas and refrain. Source: https://en.wikisource.org/wiki/Early_One_Morning_(Anonymous) ; https://en.wikipedia.org/wiki/Early_One_Morning",
+  ],
+  [
+    "last-rose-summer",
+    "The Last Rose of Summer",
+    "C",
+    72,
+    `{section: Verse 1}
+'Tis the [C]last rose of [F]summer, left [C]blooming a[G7]lone;
+All her [C]lovely com[F]panions are [C]faded [G7]and [C]gone;
+No [C]flower of her [F]kindred, no [C]rose-bud is [Am]nigh,
+To re[F]flect back her [C]blushes, or [G7]give sigh for [C]sigh.
+
+{section: Verse 2}
+I'll not [C]leave thee, thou [F]lone one! to [C]pine on the [G7]stem;
+Since the [C]lovely are [F]sleeping, go, [C]sleep thou [G7]with [C]them.
+Thus [C]kindly I [F]scatter thy [C]leaves o'er the [Am]bed
+Where thy [F]mates of the [C]garden lie [G7]scentless and [C]dead.
+
+{section: Verse 3}
+So [C]soon may I [F]follow, when [C]friendships de[G7]cay,
+And from [C]Love's shining [F]circle the [C]gems drop [G7]a[C]way.
+When [C]true hearts lie [F]withered, and [C]fond ones are [Am]flown,
+O! who [F]would in[C]habit this [G7]bleak world a[C]lone?`,
+    "Words: Thomas Moore (1779–1852), written 1805, published 1813 in A Selection of Irish Melodies, vol. 5; air: Aisling an Óigfhear (The Young Man's Dream), arranged by John Andrew Stevenson (1761–1833). Complete three stanzas. Source: https://en.wikisource.org/wiki/Poems_That_Every_Child_Should_Know/The_Last_Rose_of_Summer",
+  ],
+  [
+    "believe-me",
+    "Believe Me, If All Those Endearing Young Charms",
+    "D",
+    90,
+    `{section: Verse 1}
+Be[D]lieve me, if all those en[G]dearing young [D]charms,
+Which I gaze on so [Em]fondly to-[A7]day,
+Were to [D]change by to-morrow, and [G]fleet in my [D]arms,
+Like [G]fairy-gifts, [A7]fading a[D]way!
+Thou wouldst [A7]still be ador'd, as this [D]moment thou art,
+Let thy [Em]loveliness [A7]fade as it [D]will,
+And, a[D]round the dear ruin, each [G]wish of my [D]heart
+Would en[G]twine itself [A7]verdantly [D]still!
+
+{section: Verse 2}
+It is [D]not, while beauty and [G]youth are thine [D]own,
+And thy cheeks unpro[Em]fan'd by a [A7]tear,
+That the [D]fervour and faith of a [G]soul can be [D]known,
+To [G]which time will but [A7]make thee more [D]dear!
+Oh! the [A7]heart that has truly lov'd, [D]never forgets,
+But as [Em]truly loves [A7]on to the [D]close,
+As the [D]sun-flower turns on her [G]god, when he [D]sets,
+The same [G]look which she [A7]turn'd when he [D]rose!`,
+    "Words: Thomas Moore (1779–1852), A Selection of Irish Melodies, 1808; air: traditional (My Lodging Is on the Cold Ground), arranged by John Andrew Stevenson (1761–1833). Complete two stanzas (scan's OCR 'riot' corrected to 'not'). Source: https://en.wikisource.org/wiki/Irish_Melodies/Believe_me,_if_all_those_endearing_young_charms",
+  ],
+  [
+    "oft-stilly-night",
+    "Oft, in the Stilly Night",
+    "G",
+    70,
+    `{section: Verse 1}
+Oft [G]in the stilly [D]night
+Ere [G]slumber's chain has [D]bound me,
+Fond [G]Memory brings the [C]light
+Of [G]other days a[D7]round [G]me:
+The [Em]smiles, the [C]tears
+Of [G]boyhood's [D]years,
+The [G]words of love then [D]spoken;
+The [Em]eyes that [C]shone,
+Now [G]dimmed and [D]gone,
+The [G]cheerful hearts now [D]broken!
+
+{section: Refrain}
+Thus [G]in the stilly [D]night
+Ere [G]slumber's chain has [D]bound me,
+Sad [G]Memory brings the [C]light
+Of [G]other days a[D7]round [G]me.
+
+{section: Verse 2}
+When [G]I remember [D]all
+The [G]friends so link'd to[D]gether
+I've [G]seen around me [C]fall
+Like [G]leaves in [D7]wintry [G]weather,
+I [Em]feel like [C]one
+Who [G]treads a[D]lone
+Some [G]banquet-hall de[D]serted,
+Whose [Em]lights are [C]fled,
+Whose [G]garlands [D]dead,
+And [G]all but he de[D]parted!
+
+{section: Refrain}
+Thus [G]in the stilly [D]night
+Ere [G]slumber's chain has [D]bound me,
+Sad [G]Memory brings the [C]light
+Of [G]other days a[D7]round [G]me.`,
+    "Words: Thomas Moore (1779–1852), National Airs, 1818 (also known as The Light of Other Days); air: Scottish, arranged by John Andrew Stevenson (1761–1833). Complete two stanzas. Source: https://en.wikisource.org/wiki/Poems_That_Every_Child_Should_Know/The_Light_of_Other_Days",
+  ],
+  [
+    "harp-tara",
+    "The Harp That Once Through Tara's Halls",
+    "G",
+    80,
+    `{section: Verse 1}
+The [G]harp that once, through [C]Tara's [G]halls,
+The [Em]soul of [Am]music [D]shed,
+Now [G]hangs as mute on [C]Tara's [G]walls
+As [C]if that [D7]soul were [G]fled.
+So [G]sleeps the pride of [Em]former [D]days,
+So [G]glory's thrill is [D]o'er,
+And [G]hearts, that once beat [C]high for [G]praise,
+Now [C]feel that [D7]pulse no [G]more!
+
+{section: Verse 2}
+No [G]more to chiefs and [C]ladies [G]bright
+The [Em]harp of [Am]Tara [D]swells;
+The [G]chord, alone, that [C]breaks at [G]night,
+Its [C]tale of [D7]ruin [G]tells.
+Thus [G]Freedom now so [Em]seldom [D]wakes,
+The [G]only throb she [D]gives,
+Is [G]when some heart in[C]dignant [G]breaks,
+To [C]shew that [D7]still she [G]lives!`,
+    "Words: Thomas Moore (1779–1852), A Selection of Irish Melodies, 1808; air: Gramachree, arranged by John Andrew Stevenson (1761–1833). Complete two stanzas (scan's OCR 'Arid' corrected to 'And'). Source: https://en.wikisource.org/wiki/Irish_Melodies/The_harp_that_once_through_Tara%27s_halls",
+  ],
+  [
+    "ye-banks-braes",
+    "Ye Banks and Braes o' Bonnie Doon",
+    "G",
+    90,
+    `{section: Verse 1}
+Ye [G]banks and braes o' [C]bonnie [G]Doon,
+How [G]can ye bloom sae [Em]fresh and [D]fair!
+How [G]can ye chant, ye [C]little [G]birds,
+And [Em]I sae [C]weary, [D7]fu' o' [G]care.
+Ye'll [G]break my heart, ye [Em]little [D]birds,
+That [G]wanton thro' the [Em]flow'ry [D]thorn;
+Ye [G]mind me o' de[C]parted [G]joys,
+De[Em]parted [C]never [D7]to re[G]turn.
+
+{section: Verse 2}
+Oft [G]hae I roam'd by [C]bonnie [G]Doon,
+To [G]see the rose and [Em]woodbine [D]twine;
+Whar [G]ilka bird sang [C]o' its [G]love,
+And [Em]fondly [C]sae did [D7]I o' [G]mine.
+Wi' [G]lightsome heart I [Em]pu'd a [D]rose,
+Fu' [G]sweet upon its [Em]thorny [D]tree;
+And [G]my fause love has [C]stown the [G]rose,
+But [Em]ah! he [C]left the [D7]thorn wi' [G]me.`,
+    "Words: Robert Burns (1759–1796), third version of The Banks o' Doon, 1791, published in The Scots Musical Museum; air: The Caledonian Hunt's Delight. Complete text, as printed in the chapbook My Bonnie Mary (1815–25). Source: https://en.wikisource.org/wiki/My_Bonnie_Mary_(1815-1825)/Ye_Banks_and_Braes",
+  ],
+  [
+    "red-red-rose",
+    "A Red, Red Rose",
+    "G",
+    84,
+    `{section: Verse 1}
+O, my [G]luve's like a [C]red, red [G]rose,
+That's [Em]newly [Am]sprung in [D]June:
+O, my [G]luve's like the [C]melo[G]die
+That's [Em]sweetly [D7]play'd in [G]tune.
+
+{section: Verse 2}
+As [G]fair art thou, my [C]bonie [G]lass,
+So [Em]deep in [Am]luve am [D]I:
+And [G]I will luve thee [C]still, my [G]dear,
+Till [Em]a' the [D7]seas gang [G]dry.
+
+{section: Verse 3}
+Till [G]a' the seas gang [C]dry, my [G]dear,
+And the [Em]rocks melt [Am]wi' the [D]sun:
+I will [G]luve thee still, my [C]dear,
+While the [Em]sands o' [D7]life shall [G]run.
+
+{section: Verse 4}
+And [G]fare thee weel, my [C]only [G]luve,
+And [Em]fare thee [Am]weel a[D]while!
+And [G]I will come a[C]gain, my [G]luve,
+Tho' it [Em]were ten [D7]thousand [G]mile.`,
+    "Words: Robert Burns (1759–1796), 1794, after traditional sources; air: Wishaw's Favourite (now usually sung to Low Down in the Broom). Complete four stanzas. Source: https://en.wikisource.org/wiki/The_Poetical_Works_of_Robert_Burns/A_red,_red_Rose",
+  ],
+  [
+    "comin-thro-rye",
+    "Comin' Thro' the Rye",
+    "G",
+    100,
+    `{section: Verse 1}
+[G]Gin a body meet a body
+[D7]Comin' through the [G]rye,
+[G]Gin a body kiss a body,
+[D7]Need a body [G]cry?
+
+{section: Refrain}
+[C]Every lassie has her [G]laddie,
+[Em]Nane, they say, ha'e [D]I!
+Yet [G]a' the lads they [C]smile at me,
+When [G]comin' [D7]through the [G]rye.
+
+{section: Verse 2}
+A[G]mang the train there [D7]is a swain
+I [G]dearly lo'e my[C]sell;
+But [G]whaur his hame, or [D7]what his name,
+I [G]dinna [D7]care to [G]tell.
+
+{section: Verse 3}
+[G]Gin a body meet a body,
+[D7]Comin' frae the [G]town,
+[G]Gin a body greet a body,
+[D7]Need a body [G]frown?
+
+{section: Refrain}
+[C]Every lassie has her [G]laddie,
+[Em]Nane, they say, ha'e [D]I!
+Yet [G]a' the lads they [C]smile at me,
+When [G]comin' [D7]through the [G]rye.`,
+    "Words: anonymous, attributed to Robert Burns (1759–1796) after a traditional song; this is the 'modern theatrical version' printed in The Book of Scottish Song, ed. Alexander Whitelaw, 1843. Complete text (repeated stanza omitted). Source: https://en.wikisource.org/wiki/The_Book_of_Scottish_Song/Comin%27_thro%27_the_rye_2",
+  ],
+  [
+    "afton-water",
+    "Flow Gently, Sweet Afton",
+    "G",
+    96,
+    `{section: Verse 1}
+Flow [G]gently, sweet [C]Afton, a[G]mong thy green [D]braes,
+Flow [G]gently, I'll [C]sing thee a [G]song [D7]in thy [G]praise;
+My [Em]Mary's a[C]sleep by thy [G]murmuring [D]stream,
+Flow [G]gently, sweet [C]Afton, dis[G]turb [D7]not her [G]dream.
+
+{section: Verse 2}
+Thou [G]stock-dove whose [C]echo re[G]sounds thro' the [D]glen,
+Ye [G]wild whistling [C]blackbirds in [G]yon [D7]thorny [G]den,
+Thou [Em]green-crested [C]lapwing, thy [G]screaming for[D]bear,
+I [G]charge you dis[C]turb not my [G]slum[D7]bering [G]fair.
+
+{section: Verse 3}
+How [G]pleasant thy [C]banks and green [G]valleys be[D]low,
+Where [G]wild in the [C]woodlands the [G]prim[D7]roses [G]blow;
+There [Em]oft as mild [C]ev'ning weeps [G]over the [D]lea,
+The [G]sweet-scented [C]birk shades my [G]Mary [D7]and [G]me.
+
+{section: Verse 4}
+Flow [G]gently, sweet [C]Afton, a[G]mong thy green [D]braes,
+Flow [G]gently, sweet [C]river, the [G]theme [D7]of my [G]lays;
+My [Em]Mary's a[C]sleep by thy [G]murmuring [D]stream,
+Flow [G]gently, sweet [C]Afton, dis[G]turb [D7]not her [G]dream.`,
+    "Words: Robert Burns (1759–1796), Afton Water, 1791, published in The Scots Musical Museum, 1792; air: traditional (usually sung to a 19th-century melody). Stanzas 1, 2, 4 and 6 of the original. Source: https://en.wikisource.org/wiki/The_Poetical_Works_of_Robert_Burns/Afton_Water",
+  ],
+  [
+    "bonnie-dundee",
+    "Bonnie Dundee",
+    "G",
+    112,
+    `{section: Verse 1}
+To the [G]Lords of Convention 'twas [C]Clavers who [G]spoke,
+'Ere the [Em]King's crown shall fall there are [A7]crowns to be [D]broke;
+So let [G]each Cavalier who loves [C]honour and [G]me,
+Come [C]follow the [G]bonnet of [D7]Bonnie Dun[G]dee.
+
+{section: Chorus}
+Come [G]fill up my cup, come [C]fill up my [G]can,
+Come [Em]saddle your horses, and [A7]call up your [D]men;
+Come [G]open the West Port and [C]let me gae [G]free,
+And it's [C]room for the [G]bonnets of [D7]Bonnie Dun[G]dee!
+
+{section: Verse 2}
+Dun[G]dee he is mounted, he [C]rides up the [G]street,
+The [Em]bells are rung backward, the [A7]drums they are [D]beat;
+But the [G]Provost, douce man, said, "Just [C]e'en let him [G]be,
+The [C]Gude Town is [G]weel quit of [D7]that De'il Dun[G]dee."
+
+{section: Chorus}
+Come [G]fill up my cup, come [C]fill up my [G]can,
+Come [Em]saddle your horses, and [A7]call up your [D]men;
+Come [G]open the West Port and [C]let me gae [G]free,
+And it's [C]room for the [G]bonnets of [D7]Bonnie Dun[G]dee!
+
+{section: Verse 3}
+"There are [G]hills beyond Pentland and [C]lands beyond [G]Forth,
+If there's [Em]lords in the Lowlands, there's [A7]chiefs in the [D]North;
+There are [G]wild Duniwassals three [C]thousand times [G]three,
+Will cry [C]high! for the [G]bonnet of [D7]Bonnie Dun[G]dee.
+
+{section: Chorus}
+Come [G]fill up my cup, come [C]fill up my [G]can,
+Come [Em]saddle your horses, and [A7]call up your [D]men;
+Come [G]open the West Port and [C]let me gae [G]free,
+And it's [C]room for the [G]bonnets of [D7]Bonnie Dun[G]dee!
+
+{section: Verse 4}
+"A[G]way to the hills, to the [C]caves, to the [G]rocks
+Ere I [Em]own an usurper, I'll [A7]couch with the [D]fox;
+And [G]tremble, false Whigs, in the [C]midst of your [G]glee,
+You have [C]not seen the [G]last of my [D7]bonnet and [G]me!"
+
+{section: Chorus}
+Come [G]fill up my cup, come [C]fill up my [G]can,
+Come [Em]saddle your horses, and [A7]call up your [D]men;
+Come [G]open the West Port and [C]let me gae [G]free,
+And it's [C]room for the [G]bonnets of [D7]Bonnie Dun[G]dee!`,
+    "Words: Sir Walter Scott (1771–1832), written 1825, first published in The Christmas Box (1828–29) and in The Doom of Devorgoil (1830); text from Lockhart's edition of Scott's Poetical Works (1833–34); air: traditional Scots. Stanzas 1, 2, 8 and 10 with refrain, the usual sung selection. Source: https://en.wikipedia.org/wiki/Bonnie_Dundee",
+  ],
+  [
+    "blue-bells-scotland",
+    "The Blue Bells of Scotland",
+    "G",
+    92,
+    `{section: Verse 1}
+Oh [G]where! and oh [D]where! is your [G]Highland laddie [C]gone?
+He's [G]gone to fight the [Em]French for King [D]George upon the [G]throne;
+And it's [C]oh! in my [G]heart how I [D7]wish him safe at [G]home.
+
+{section: Verse 2}
+Oh [G]where! and oh [D]where! does your [G]Highland laddie [C]dwell?
+He [G]dwells in merry [Em]Scotland at the [D]sign of the Blue[G]bell;
+And it's [C]oh! in my [G]heart that I [D7]love my laddie [G]well.`,
+    "Words: Dorothea (Dora) Jordan (1761–1816), c. 1800, to a traditional Scottish air. Both stanzas as printed in Poems That Every Child Should Know, ed. Mary E. Burt, 1904. Source: https://en.wikisource.org/wiki/Poems_That_Every_Child_Should_Know/The_Bluebell_of_Scotland",
+  ],
+  [
+    "will-ye-no-come-back",
+    "Will Ye No Come Back Again?",
+    "G",
+    80,
+    `{section: Verse 1}
+[G]Bonnie Charlie's [C]now a[G]wa',
+Safely owre the [D]friendly [G]main;
+[G]Mony a heart will [C]break in [G]twa,
+Should he no' come [D7]back a[G]gain.
+
+{section: Chorus}
+Will ye [C]no come back a[G]gain?
+Will ye [Em]no come [D]back a[G]gain?
+Better [C]lo'ed ye [G]canna be,
+Will ye [Em]no come [D7]back a[G]gain?
+
+{section: Verse 2}
+[G]Ye trusted in your [C]Hieland [G]men,
+They trusted you, dear [D]Char[G]lie;
+They [G]kent you hiding [C]in the [G]glen,
+Your cleadin' was but [D7]bare[G]ly.
+
+{section: Chorus}
+Will ye [C]no come back a[G]gain?
+Will ye [Em]no come [D]back a[G]gain?
+Better [C]lo'ed ye [G]canna be,
+Will ye [Em]no come [D7]back a[G]gain?
+
+{section: Verse 3}
+We [G]watched you in the [C]gloamin' [G]hour,
+We watched thee in the [D]mornin' [G]grey;
+Tho' [G]thirty thousand [C]pounds they'd [G]gie,
+Oh, there was nane that [D7]wad be[G]tray.
+
+{section: Chorus}
+Will ye [C]no come back a[G]gain?
+Will ye [Em]no come [D]back a[G]gain?
+Better [C]lo'ed ye [G]canna be,
+Will ye [Em]no come [D7]back a[G]gain?`,
+    "Words: Carolina Oliphant, Lady Nairne (1766–1845), published posthumously in the 19th century; air: traditional Scots. Verses 1–3 and chorus. Source: https://musicanet.org/robokopp/scottish/bonniech.htm",
+  ],
+  [
+    "kathleen-mavourneen",
+    "Kathleen Mavourneen",
+    "G",
+    72,
+    `{section: Verse 1}
+Kathleen ma[G]vourneen! the gray dawn is [C]break[G]ing,
+The horn of the [Em]hunter is [A7]heard on the [D]hill,
+The [G]lark from her light wing the [C]bright dew is [G]shaking,
+Kathleen ma[Em]vourneen, what [D7]slumbering [G]still?
+
+{section: Chorus}
+Oh! hast thou for[C]gotten how [G]soon we must sever?
+Oh! hast thou for[Em]gotten this [A7]day we must [D]part,
+It may [G]be for years, and it [C]may be for[G]ever,
+Oh! [C]why art thou [G]silent thou [D7]voice of my [G]heart?
+It may [G]be for years, and it [C]may be for[G]ever,
+Then [C]why art thou [G]silent Kathleen [D7]ma[G]vourneen?
+
+{section: Verse 2}
+Kathleen ma[G]vourneen, awake from thy [C]slum[G]bers,
+The blue mountains [Em]glow in the [A7]sun's golden [D]light,
+Ah! [G]where is the spell that once [C]hung on thy [G]numbers,
+Arise in thy [Em]beauty, Thou [D7]star of my [G]night,
+Arise in thy [Em]beauty, Thou [D7]star of my [G]night.
+
+{section: Chorus}
+Ma[G]vourneen, mavourneen, my [C]sad tears are [G]falling,
+To think that from [Em]Erin and [A7]thee I must [D]part,
+It may [G]be for years, and it [C]may be for[G]ever,
+Then [C]why art thou [G]silent, thou [D7]voice of my [G]heart?
+It may [G]be for years, and it [C]may be for[G]ever,
+Then [C]why art thou [G]silent, thou [D7]voice of my [G]heart?`,
+    "Words: Mrs Crawford (first name variously given as Julia, Louisa or Marion; active 1830s), 1837; music: Frederick Nicholls Crouch (1808–1896), 1837. Complete two verses with their choruses. Source: https://en.wikisource.org/wiki/Kathleen_Mavourneen ; https://en.wikipedia.org/wiki/Kathleen_Mavourneen",
+  ],
+  [
+    "charlie-darling",
+    "Charlie Is My Darling",
+    "Em",
+    108,
+    `{section: Chorus}
+O! [Em]Charlie is my darling, my [D]darling, my [Em]darling;
+O! [Em]Charlie is my [G]darling, the [D]young cheva[Em]lier.
+
+{section: Verse 1}
+'Twas [Em]on a Monday morning, right [D]early in the [Em]year,
+When [Em]Charlie came to [G]our town, the [D]young cheva[Em]lier.
+
+{section: Chorus}
+O! [Em]Charlie is my darling, my [D]darling, my [Em]darling;
+O! [Em]Charlie is my [G]darling, the [D]young cheva[Em]lier.
+
+{section: Verse 2}
+As [Em]he came marching up the street, the [D]pipes played loud and [Em]clear,
+And [Em]a' the folk came [G]running out to [D]meet the cheva[Em]lier.
+
+{section: Chorus}
+O! [Em]Charlie is my darling, my [D]darling, my [Em]darling;
+O! [Em]Charlie is my [G]darling, the [D]young cheva[Em]lier.
+
+{section: Verse 3}
+Wi' [Em]Highland bonnets on their heads, and [D]claymores bright and [Em]clear,
+They [Em]came to fight for [G]Scotland's right, and the [D]young cheva[Em]lier.
+
+{section: Chorus}
+O! [Em]Charlie is my darling, my [D]darling, my [Em]darling;
+O! [Em]Charlie is my [G]darling, the [D]young cheva[Em]lier.`,
+    "Words: Carolina Oliphant, Lady Nairne (1766–1845) (also attributed to James Hogg, 1770–1835), early 19th century; music: traditional Scottish air. Chorus and verses 1–3 of five. Source: https://en.wikisource.org/wiki/Fugitive_Poetry._1600%E2%80%931878/Charlie_is_my_Darling ; https://en.wikipedia.org/wiki/Charlie_Is_My_Darling_(song)",
+  ],
+  [
+    "john-anderson",
+    "John Anderson, My Jo",
+    "Am",
+    72,
+    `{section: Verse 1}
+[Am]John Anderson, my [G]jo, John,
+When [Am]we were first ac[E7]quent;
+Your [Am]locks were like the [C]raven,
+Your [G]bonnie brow was [E7]brent;
+But [Am]now your brow is [C]bald, John,
+Your [G]locks are like the [Em]snow;
+But [Am]blessings on your [C]frosty pow,
+[Am]John [E7]Anderson, my [Am]jo.
+
+{section: Verse 2}
+[Am]John Anderson, my [G]jo, John,
+We [Am]clamb the hill the[E7]gither,
+And [Am]mony a canty [C]day, John,
+We've [G]had wi' ane an[E7]ither;
+Now [Am]we maun totter [C]down, John,
+But [G]hand in hand we'll [Em]go,
+And [Am]sleep thegither [C]at the foot,
+[Am]John [E7]Anderson, my [Am]jo.`,
+    "Words: Robert Burns (1759–1796), written 1789 for The Scots Musical Museum; music: traditional Scottish air. Both stanzas of Burns's song. Source: https://en.wikisource.org/wiki/Poems_That_Every_Child_Should_Know/John_Anderson ; https://en.wikisource.org/wiki/John_Anderson_My_Jo_(Burns)",
+  ],
+  [
+    "rowan-tree",
+    "The Rowan Tree",
+    "G",
+    84,
+    `{section: Verse 1}
+Oh, [G]Rowan tree! Oh, [C]Rowan tree! thou'lt [G]aye be dear to [D]me,
+In[G]twined thou art wi' [C]mony ties, o' [G]hame and [D]in[G]fancy;
+Thy [G]leaves were aye the [C]first o' spring, thy [G]flow'rs the simmer's [D]pride,
+There [G]was nae sic a [C]bonnie tree, in [G]a' the [D]countrie [G]side.
+Oh, [G]Rowan tree! Oh, [C]Rowan [D]tree!
+
+{section: Verse 2}
+How [G]fair wert thou in [C]simmer time, wi' [G]a' thy clusters [D]white,
+How [G]rich and gay thy [C]autumn dress, wi' [G]berries [D]red and [G]bright,
+We [G]sat aneath thy [C]spreading shade, the [G]bairnies round thee [D]ran;
+They [G]pu'd thy bonnie [C]berries red, and [G]necklaces [D]they [G]strang.
+Oh, [G]Rowan tree! Oh, [C]Rowan [D]tree!
+
+{section: Verse 3}
+On [G]thy fair stem were [C]mony names, which [G]now nae mair I [D]see,
+But [G]they're engraven [C]on my heart, for[G]got they [D]ne'er can [G]be!
+My [G]mother! oh! I [C]see her still, she [G]smil'd our sports to [D]see;
+Wi' [G]little Jeanie [C]on her lap, wi' [G]Jamie [D]at her [G]knee!
+Oh, [G]Rowan tree! Oh, [C]Rowan [D]tree!`,
+    "Words: Carolina Oliphant, Lady Nairne (1766–1845); music: traditional Scottish air. Printed in The Book of Scottish Song (1843), ed. Alexander Whitelaw. Verses 1–3 of four. Source: https://en.wikisource.org/wiki/The_Book_of_Scottish_Song/The_Rowan_Tree ; https://en.wikipedia.org/wiki/The_Rowan_Tree",
+  ],
+  [
+    "lark-clear-air",
+    "The Lark in the Clear Air",
+    "D",
+    80,
+    `{section: Verse 1}
+[D]Dear thoughts are in my [G]mind, and my [D]soul soars en[A]chanted
+As I [D]hear the sweet lark [G]sing in the [A]clear air of the [D]day,
+For a [D]tender beaming [G]smile to my [D]hope has been [A]granted,
+And to[D]morrow she shall [G]hear all my [A]fond heart would [D]say.
+
+{section: Verse 2}
+I shall [D]tell her all my [G]love, all my [D]soul's ado[A]ration,
+And I [D]think she will hear and [G]will not [A]say me [D]nay.
+It is [D]this that gives my [G]soul all its [D]joyous e[A]lation,
+As I [D]hear the sweet lark [G]sing in the [A]clear air of the [D]day.`,
+    "Words: Sir Samuel Ferguson (1810–1886), mid-19th century; music: traditional Irish air. Both stanzas. Source: https://www.lieder.net/lieder/get_text.html?TextId=5571",
+  ],
+  [
+    "rising-moon",
+    "The Rising of the Moon",
+    "G",
+    104,
+    `{section: Verse 1}
+"Oh, [G]then! tell me, Shawn O'[C]Ferrall,
+Tell me [G]why you hurry [D]so?"
+"Hush, ma [G]bouchal, hush and [C]listen;"
+And his [G]cheeks were [D]all a[G]glow.
+"I bear [G]ordhers from the [C]captain:
+Get you [G]ready, quick and [D]soon;
+For the [G]pikes must be to[C]gether
+At the [G]risin' [D]of the [G]moon."
+
+{section: Verse 2}
+"Oh, [G]then! tell me, Shawn O'[C]Ferrall,
+Where the [G]gatherin' is to [D]be?"
+"In the [G]ould spot by the [C]river,
+Right well [G]known to [D]you and [G]me.
+One word [G]more—for signal [C]token,
+Whistle [G]up the marchin' [D]tune,
+With your [G]pike upon your [C]shoulder
+By the [G]risin' [D]of the [G]moon."
+
+{section: Verse 3}
+Out from [G]many a mud-wall [C]cabin,
+Eyes were [G]watching through that [D]night:
+Many a [G]manly chest was [C]throbbing
+For the [G]blessed [D]warning [G]light.
+Murmurs [G]passed along the [C]valley,
+Like the [G]banshee's lonely [D]croon,
+And a [G]thousand blades were [C]flashing,
+At the [G]risin' [D]of the [G]moon.
+
+{section: Verse 4}
+Well, they [G]fought for poor old [C]Ireland,
+And full [G]bitter was their [D]fate.
+(Oh! what [G]glorious pride and [C]sorrow
+Fill the [G]name of [D]Ninety-[G]eight!)
+Yet, thank [G]God, e'en still are [C]beating
+Hearts in [G]manhood's burning [D]moon,
+Who would [G]follow in their [C]footsteps
+At the [G]risin' [D]of the [G]moon!`,
+    'Words: John Keegan Casey ("Leo", 1846–1870), A Wreath of Shamrocks, 1866–67; air: The Wearing of the Green (traditional Irish). Verses 1, 2, 3 and 5 of the original. Source: https://en.wikisource.org/wiki/Pieces_People_Ask_For/At_the_Rising_of_the_Moon ; https://en.wikipedia.org/wiki/The_Rising_of_the_Moon',
+  ],
+  [
+    "wearing-green",
+    "The Wearing of the Green",
+    "G",
+    100,
+    `{section: Verse 1}
+O [G]Paddy dear, and [C]did you hear the [G]news that's going [D]round?
+The [G]shamrock is for[C]bid by law to [G]grow on [D]Irish [G]ground;
+St [G]Patrick's Day no [C]more we'll keep, his [G]colours can't be [D]seen,
+For [G]there's a bloody [C]law again the [G]wearing [D]of the [G]green.
+I [G]met with Napper [C]Tandy, and he [G]took me by the [D]hand,
+And he [G]said, "How's poor old [C]Ireland, and [G]how does [D]she [G]stand?"
+She's the [G]most distressful [C]country that [G]ever yet was [D]seen,
+They are [G]hanging men and [C]women for the [G]wearing [D]of the [G]green.
+
+{section: Verse 2}
+O [G]if the colour [C]we must wear is [G]England's cruel [D]red,
+Sure [G]Ireland's sons will [C]ne'er forget the [G]blood that [D]they have [G]shed.
+You may [G]take the shamrock [C]from your hat and [G]cast it on the [D]sod,
+But 'twill [G]take root and [C]flourish there, though [G]under [D]foot 'tis [G]trod.
+When [G]law can stop the [C]blades of grass from [G]growing as they [D]grow,
+And when the [G]leaves in summer-[C]time their verdure [G]dare not [D]show,
+Then [G]I will change the [C]colour that I [G]wear in my cau[D]been,
+But [G]till that day, please [C]God, I'll stick to [G]wearing [D]of the [G]green.
+
+{section: Verse 3}
+But [G]if at last our [C]colour should be [G]torn from Ireland's [D]heart,
+Her [G]sons with shame and [C]sorrow from the [G]dear old [D]isle will [G]part;
+I've [G]heard a whisper [C]of a country that [G]lies beyond the [D]sea,
+Where [G]rich and poor stand [C]equal in the [G]light of [D]freedom's [G]day.
+O [G]Erin, must we [C]leave you, driven [G]by a tyrant's [D]hand?
+Must we [G]ask a mother's [C]blessing from a [G]strange and [D]distant [G]land?
+Where the [G]cruel cross of [C]England shall [G]nevermore be [D]seen,
+And [G]where, please God, we'll [C]live and die still [G]wearing [D]of the [G]green.`,
+    "Words: Dion Boucicault (1820–1890), from the play Arrah-na-Pogue, 1864, after a Dublin street ballad of c. 1798; music: traditional Irish air. All three of Boucicault's verses, as printed in H. Halliday Sparling, Irish Minstrelsy (1888). Source: https://archive.org/download/irishminstrelsyb00spar/irishminstrelsyb00spar_djvu.txt ; https://en.wikisource.org/wiki/Wearing_of_the_Green",
+  ],
+  [
+    "men-of-harlech",
+    "Men of Harlech",
+    "G",
+    112,
+    `{section: Verse 1}
+[G]Hark! I hear the [D]foe ad[G]vancing,
+[G]Barbed steeds are [D]proudly [G]prancing,
+[G]Helmets in the [C]sunbeams [G]glancing
+[Am]Glitter [D7]through the [G]trees.
+[G]Men of Harlech, [D]lie ye [G]dreaming?
+[G]See ye not their [D]falchions [G]gleaming,
+[G]While their pennons [C]gaily [G]streaming
+[Am]Flutter [D7]in the [G]breeze?
+[Em]From the rocks re[B7]bounding,
+[Em]Let the war cry [B7]sounding
+[Em]Summon all at [Am]Cambria's call,
+The [D]haughty foe sur[D7]rounding,
+[G]Men of Harlech, [D]on to [G]glory!
+[G]See, your banner [D]famed in [G]story
+[C]Waves these burning [G]words be[Em]fore ye
+"[Am]Britain [D7]scorns to [G]yield!"
+
+{section: Verse 2}
+[G]'Mid the fray, see [D]dead and [G]dying,
+[G]Friend and foe to[D]gether [G]lying;
+[G]All around, the [C]arrows [G]flying,
+[Am]Scatter [D7]sudden [G]death!
+[G]Frighten'd steeds are [D]wildly [G]neighing,
+[G]Brazen trumpets [D]hoarsely [G]braying,
+[G]Wounded men for [C]mercy [G]praying
+[Am]With their [D7]parting [G]breath!
+[Em]See! they're in dis[B7]order!
+[Em]Comrades, keep close [B7]order!
+[Em]Ever they shall [Am]rue the day
+They [D]ventured o'er the [D7]border!
+[G]Now the Saxon [D]flies be[G]fore us!
+[G]Vict'ry's banner [D]floateth [G]o'er us!
+[C]Raise the loud ex[G]ulting [Em]chorus
+"[Am]Britain [D7]wins the [G]field!"`,
+    "English words: Thomas Oliphant (1799–1880), 1862; music: traditional Welsh air, first printed in Edward Jones, Musical and Poetical Relicks of the Welsh Bards (1794). Both verses of Oliphant's text. Source: https://en.wikisource.org/wiki/Men_of_Harlech_(Oliphant,_1862)",
+  ],
+  [
+    "all-through-night",
+    "All Through the Night",
+    "G",
+    72,
+    `{section: Verse 1}
+[G]Sleep, my child, and [D7]peace at[G]tend thee,
+[C]All through the [D7]night; [G]
+[G]Guardian angels [D7]God will [G]send thee,
+[C]All through the [D7]night; [G]
+[C]Soft the drowsy [G]hours are creeping,
+[C]Hill and vale in [D]slumber sleeping,
+[G]I my loving [D7]vigil [G]keeping,
+[C]All through the [D7]night. [G]
+
+{section: Verse 2}
+[G]While the moon her [D7]watch is [G]keeping,
+[C]All through the [D7]night; [G]
+[G]While the weary [D7]world is [G]sleeping,
+[C]All through the [D7]night; [G]
+[C]O'er thy spirit [G]gently stealing,
+[C]Visions of de[D]light revealing,
+[G]Breathes a pure and [D7]holy [G]feeling,
+[C]All through the [D7]night. [G]
+
+{section: Verse 3}
+[G]Hark, a solemn [D7]bell is [G]ringing,
+[C]Clear through the [D7]night; [G]
+[G]You, my love, are [D7]heav'nward [G]winging,
+[C]Home through the [D7]night. [G]
+[C]Earthly dust from [G]off thee shaken,
+[C]By good angels [D]art thou taken;
+[G]Soul immortal [D7]shalt thou [G]waken,
+[C]Home through the [D7]night. [G]`,
+    "English words: Sir Harold Boulton (1859–1935), 1884; music: traditional Welsh air Ar Hyd y Nos, first printed in Edward Jones, Musical and Poetical Relicks of the Welsh Bards (1784). All three verses, as printed in Famous Songs, ed. H. E. Krehbiel. Source: https://en.wikisource.org/wiki/Famous_Songs/All_through_the_Night ; https://en.wikisource.org/wiki/Ar_Hyd_y_Nos",
+  ],
+  [
+    "lord-randal",
+    "Lord Randal",
+    "Am",
+    84,
+    `{section: Verse 1}
+"O [Am]where ha you been, Lord [C]Randal, my [G]son?
+And [Am]where ha you been, my [C]handsome young [E7]man?"
+"I ha [Am]been at the greenwood; [C]mother, mak my bed [G]soon,
+For I'm [Am]wearied wi hunting, and [E7]fain wad lie [Am]down."
+
+{section: Verse 2}
+"And [Am]what did she give you, Lord [C]Randal, my [G]son?
+And [Am]what did she give you, my [C]handsome young [E7]man?"
+"Eels [Am]fried in a pan; [C]mother, mak my bed [G]soon,
+For I'm [Am]wearied wi huntin, and [E7]fain wad lie [Am]down."
+
+{section: Verse 3}
+"O I [Am]fear you are poisoned, Lord [C]Randal, my [G]son!
+I [Am]fear you are poisoned, my [C]handsome young [E7]man!"
+"O [Am]yes, I am poisoned; [C]mother, mak my bed [G]soon,
+For I'm [Am]sick at the heart, and I [E7]fain wad lie [Am]down."
+
+{section: Verse 4}
+"What d'ye [Am]leave to your true-love, Lord [C]Randal, my [G]son?
+What d'ye [Am]leave to your true-love, my [C]handsome young [E7]man?"
+"I [Am]leave her hell and fire; [C]mother, mak my bed [G]soon,
+For I'm [Am]sick at the heart, and I [E7]fain wad lie [Am]down."`,
+    "Words: traditional Scottish ballad, Child 12A, in Francis James Child, The English and Scottish Popular Ballads, vol. 1 (1882); music: traditional air. Stanzas 1, 3, 6 and 10 of version A. Source: https://en.wikisource.org/wiki/The_English_and_Scottish_Popular_Ballads/Part_1/Chapter_12",
+  ],
+  [
+    "bendemeer",
+    "Bendemeer's Stream",
+    "G",
+    96,
+    `{section: Verse 1}
+There's a [G]bower of roses by [C]Bendemeer's [G]stream,
+And the nightingale sings round it [D]all the day long;
+In the [G]time of my childhood 'twas [C]like a sweet [G]dream,
+To [C]sit in the roses and [D]hear the bird's [G]song.
+That [G]bower and its music I [C]never for[G]get,
+But oft when alone, in the [Em]bloom of the [D]year,
+I [G]think—is the nightingale [C]singing there [G]yet?
+Are the [C]roses still bright by the [D]calm Bende[G]meer?
+
+{section: Verse 2}
+No, the [G]roses soon wither'd that [C]hung o'er the [G]wave,
+But some blossoms were gather'd, while [D]freshly they shone,
+And a [G]dew was distill'd from their [C]flowers, that [G]gave
+All the [C]fragrance of summer, when [D]summer was [G]gone.
+Thus [G]memory draws from de[C]light, ere it [G]dies,
+An essence that breathes of it [Em]many a [D]year;
+Thus [G]bright to my soul, as 'twas [C]then to my [G]eyes,
+Is that [C]bower on the banks of the [D]calm Bende[G]meer!`,
+    "Words: Thomas Moore (1779–1852), from Lalla Rookh (The Veiled Prophet of Khorassan), 1817; music: traditional Irish air. Both stanzas. Source: https://en.wikisource.org/wiki/Lalla_Rookh/The_Veiled_Prophet_of_Khorassan",
+  ],
+  [
+    "lass-richmond-hill",
+    "The Lass of Richmond Hill",
+    "G",
+    100,
+    `{section: Verse 1}
+On [G]Richmond Hill there [D]lives a [G]lass,
+More [C]bright than [G]May-day [D]morn,
+Whose [G]charms all other [D]maids sur[G]pass,
+A [C]rose with[G]out a [D7]thorn. [G]
+
+{section: Chorus}
+This [G]lass so neat, with [C]smiles so sweet,
+Has [G]won my right good-[D]will;
+I'd [G]crowns resign to [C]call thee mine,
+Sweet [G]Lass of [D7]Richmond [G]Hill.
+
+{section: Verse 2}
+Ye [G]zephyrs gay that [D]fan the [G]air,
+And [C]wanton [G]thro' the [D]grove,
+Oh! [G]whisper to my [D]charming [G]fair;
+I [C]die for [G]her in [D7]love. [G]
+How [G]happy will the [D]shepherd [G]be,
+Who [C]calls this [G]nymph his [D]own!
+Oh! [G]may her choice be [D]fix'd on [G]me,
+Mine's [C]fix'd on [G]her a[D7]lone. [G]
+
+{section: Chorus}
+This [G]lass so neat, with [C]smiles so sweet,
+Has [G]won my right good-[D]will;
+I'd [G]crowns resign to [C]call thee mine,
+Sweet [G]Lass of [D7]Richmond [G]Hill.`,
+    "Words: Leonard McNally (1752–1820), 1789; music: James Hook (1746–1827), 1789. Both stanzas as printed in the chapbook The Linnet (Falkirk, 1819); the refrain, printed once there, is repeated as a chorus. Source: https://en.wikisource.org/wiki/The_Linnet_(1819,_Falkirk)/The_Lass_of_Richmond_Hill",
+  ],
+  [
+    "sally-gardens",
+    "Down by the Salley Gardens",
+    "D",
+    72,
+    `{section: Verse 1}
+[D]Down by the salley [G]gardens my [D]love and I did [A]meet;
+She [D]passed the salley [G]gardens with [D]little [A]snow-white [D]feet.
+She [Bm]bid me take love [G]easy, as the [D]leaves grow on the [A]tree;
+But [D]I, being young and [G]foolish, with [D]her did [A]not a[D]gree.
+
+{section: Verse 2}
+In a [D]field by the river my [G]love and [D]I did [A]stand,
+And [D]on my leaning [G]shoulder she [D]laid her [A]snow-white [D]hand.
+She [Bm]bid me take life [G]easy, as the [D]grass grows on the [A]weirs;
+But [D]I was young and [G]foolish, and [D]now am [A]full of [D]tears.`,
+    "Words: William Butler Yeats (1865–1939), The Wanderings of Oisin and Other Poems, 1889; music: traditional Irish air. Both stanzas. Source: https://en.wikisource.org/wiki/The_Wanderings_of_Oisin_and_Other_Poems/Down_by_the_Salley_Gardens",
+  ],
 ];
 export const EXTRA_TRADITIONAL: Song[] = DATA.map(
   ([id, title, key, bpm, body, note]) => ({
