@@ -74,18 +74,6 @@ export default function Discover({
   };
   return (
     <div className="catalog">
-      <div className="discover-intro">
-        <span className="eyebrow">A BIGGER WORLD OF SONGS</span>
-        <h2>
-          {counts.all} songs.
-          <br />
-          <span>Find your next favorite.</span>
-        </h2>
-        <p>
-          {counts.sheet} playable traditional lyric selections, {counts.starter}{" "}
-          chord starters, and {counts.reference} modern-song chart references.
-        </p>
-      </div>
       <div
         className="catalog-types"
         role="group"

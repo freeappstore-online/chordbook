@@ -310,18 +310,9 @@ export default function App() {
             </p>
           </aside>
           <section className="library-pane">
-            <div className="pane-heading">
-              <h1>
-                {tab === "discover"
-                  ? "Find your next song"
-                  : tab === "setlist"
-                    ? "Your next set"
-                    : "Your songbook"}
-              </h1>
-              <span className="count-pill">
-                {tab === "discover" ? CATALOG.length : visible.length} songs
-              </span>
-            </div>
+            <h1 className="visually-hidden">
+              {tabs.find((t) => t.id === tab)?.label}
+            </h1>
             <label className="search-box">
               <Search size={18} />
               <input
@@ -336,24 +327,6 @@ export default function App() {
                 </button>
               )}
             </label>
-            {tab === "library" && (
-              <button
-                className="library-catalog-banner"
-                onClick={() => {
-                  setTab("discover");
-                  setSearch("");
-                }}
-              >
-                <Music2 size={18} />
-                <span>
-                  <strong>{CATALOG.length} songs to explore</strong>
-                  <small>
-                    Browse by artist, genre, or ready-to-play sheets
-                  </small>
-                </span>
-                <span>→</span>
-              </button>
-            )}
             {tab === "discover" ? (
               <Discover
                 songs={songs}

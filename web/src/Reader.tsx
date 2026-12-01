@@ -224,9 +224,7 @@ export default function Reader({
           </>,
           actionsSlot,
         )}
-      <div className="song-heading">
-        <h2>{song.title}</h2>
-      </div>
+      <h2 className="visually-hidden">{song.title}</h2>
       {diagrams && chordList.length > 0 && (
         <div className="chord-diagrams" aria-label="Guitar chord shapes">
           {chordList.map((c) => (

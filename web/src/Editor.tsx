@@ -101,12 +101,7 @@ export default function Editor({
         ref={dialog}
       >
         <header className="editor-header">
-          <div>
-            <span className="eyebrow">MAKE IT YOURS</span>
-            <h2 id="editor-title">
-              {existing ? "Edit your song" : "A new song"}
-            </h2>
-          </div>
+          <h2 id="editor-title">{existing ? "Edit song" : "New song"}</h2>
           <button
             className="icon-button"
             aria-label="Close editor"
@@ -322,8 +317,8 @@ export default function Editor({
               <p className="editor-help">
                 Chords in brackets sit above the next lyric:{" "}
                 <code>[G]Amazing [C]grace</code>. Paste a song copied from a
-                chord site and chords written above the lyrics are converted
-                for you. Drafts are saved when you tap Save song.
+                chord site and chords written above the lyrics are converted for
+                you. Drafts are saved when you tap Save song.
               </p>
             </>
           )}
