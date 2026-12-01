@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { BookOpen, Check, Edit3, Plus, Trash2, X } from "lucide-react";
 import { CHORD_RE, SHARPS, inlineChords, type Song } from "./music";
 import { Sheet } from "./Sheet";
+import CleanupPanel from "./CleanupPanel";
 const KEYS = [
   ...SHARPS,
   ...SHARPS.map((k) => k + "m"),
@@ -115,6 +116,20 @@ export default function Editor({
           </button>
         </header>
         <div className="editor-body">
+          {!existing && (
+            <CleanupPanel
+              onResult={(r) => {
+                onChange({
+                  ...song,
+                  title: r.title,
+                  artist: r.artist ?? song.artist,
+                  key: r.key ?? song.key,
+                  body: r.body,
+                });
+                setPreview(false);
+              }}
+            />
+          )}
           <div className="editor-fields">
             <label>
               Song title
