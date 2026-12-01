@@ -437,28 +437,6 @@
     text-align: left;
     color: inherit;
   }
-  .song-art {
-    width: 40px;
-    height: 48px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 6px;
-    background: var(--cb-detail-2);
-    color: var(--cb-detail-3);
-  }
-  .art-1 {
-    background: var(--cb-detail-4);
-    color: var(--cb-detail-5);
-  }
-  .art-2 {
-    background: var(--cb-detail-6);
-    color: var(--cb-detail-7);
-  }
-  .art-3 {
-    background: var(--cb-detail-8);
-    color: var(--cb-detail-9);
-  }
   .song-info {
     min-width: 0;
     flex: 1;
@@ -1323,10 +1301,6 @@
     .song-info small {
       font-size: 8px;
     }
-    .song-art {
-      width: 30px;
-      height: 40px;
-    }
     .song-select {
       gap: 7px;
     }
@@ -1426,10 +1400,6 @@
     .song-select {
       padding: 15px 0 15px 10px;
       gap: 14px;
-    }
-    .song-art {
-      width: 46px;
-      height: 53px;
     }
     .song-info strong {
       font-size: 14px;

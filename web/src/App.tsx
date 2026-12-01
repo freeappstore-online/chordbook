@@ -329,9 +329,6 @@ export default function App() {
                       className={`song-row ${song?.id === s.id ? "selected" : ""}`}
                     >
                       <button className="song-select" onClick={() => choose(s)}>
-                        <span className={`song-art art-${i % 4}`}>
-                          <Music2 size={21} />
-                        </span>
                         <span className="song-info">
                           <strong>{s.title}</strong>
                           <small>{s.artist || "Your original"}</small>
