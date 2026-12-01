@@ -12,8 +12,11 @@ import {
 
 export default function CleanupPanel({
   onResult,
+  chart,
 }: {
   onResult: (s: CleanSong) => void;
+  // The song's chart: the pasted text is then its lyrics, and AI places the chords.
+  chart?: string;
 }) {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -22,7 +25,7 @@ export default function CleanupPanel({
     setBusy(true);
     setFailure(null);
     try {
-      onResult(await cleanUpSong(text));
+      onResult(await cleanUpSong(text, chart));
     } catch (e) {
       setFailure(e instanceof CleanupError ? e.kind : "failed");
     } finally {
@@ -30,13 +33,18 @@ export default function CleanupPanel({
     }
   };
   return (
-    <details className="rounded-lg border border-[var(--cb-border)] p-3 text-xs">
+    <details
+      className="rounded-lg border border-[var(--cb-border)] p-3 text-xs"
+      open={Boolean(chart)}
+    >
       <summary className="cursor-pointer font-semibold">
-        Paste a song from a website and clean it up with AI
+        {chart
+          ? "Paste the lyrics and let AI place this chart's chords"
+          : "Paste a song from a website and clean it up with AI"}
       </summary>
       <div className="mt-3 flex flex-col gap-2">
         <label htmlFor="cleanup-text">
-          Pasted song text
+          {chart ? "Pasted lyrics" : "Pasted song text"}
           <textarea
             id="cleanup-text"
             className="mt-1 min-h-32 w-full"
@@ -64,7 +72,13 @@ export default function CleanupPanel({
             ) : (
               <Sparkles size={15} />
             )}
-            {busy ? "Cleaning up..." : "Clean up with AI"}
+            {busy
+              ? chart
+                ? "Placing chords..."
+                : "Cleaning up..."
+              : chart
+                ? "Place chords with AI"
+                : "Clean up with AI"}
           </button>
         </div>
         <div role="status" aria-live="polite">

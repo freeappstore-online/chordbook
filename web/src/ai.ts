@@ -21,6 +21,15 @@ Chordbook song format (ChordPro-style, plain text):
 Reply with ONLY one JSON object and nothing else, in this shape:
 {"title": string, "artist": string (optional, omit if unknown), "key": string (optional, such as "G", "Am" or "Bb", omit if unknown), "body": string}`;
 
+// Extra rules when the user pastes lyrics into a song that has a chart.
+const CHART_RULES = `
+When a <chart> is given, the pasted text holds the lyrics of that song (maybe with page clutter). Combine them:
+- Follow the chart's sections in order and use its section names.
+- Put each bar's chords inline before the syllable where that bar starts when the song is sung. Use only chords from the chart, in the chart's order.
+- Sections without lyrics (intro, solo, instrumental, outro) keep the chart's bar lines unchanged.
+- Keep the chart's {time: ...} line first. Drop the chart's cue lines (they end in "…").
+- Use the lyrics exactly as pasted; never add lyrics that are not in the pasted text. If a section's lyrics are missing, keep its bar lines.`;
+
 export interface CleanSong {
   title: string;
   artist?: string;
@@ -55,15 +64,17 @@ export const CLEANUP_MESSAGES: Record<CleanupFailure, string> = {
   failed: "AI clean-up failed. Your text is still here, so try again.",
 };
 
-export function buildRequest(text: string) {
+export function buildRequest(text: string, chart?: string) {
   return {
     model: AI_MODEL,
     max_tokens: 8000,
-    system: SYSTEM_PROMPT,
+    system: chart ? SYSTEM_PROMPT + "\n" + CHART_RULES : SYSTEM_PROMPT,
     messages: [
       {
         role: "user",
-        content: `<pasted_text>\n${text.slice(0, MAX_PASTE)}\n</pasted_text>`,
+        content:
+          (chart ? `<chart>\n${chart}\n</chart>\n` : "") +
+          `<pasted_text>\n${text.slice(0, MAX_PASTE)}\n</pasted_text>`,
       },
     ],
   };
@@ -114,13 +125,16 @@ export function parseCleanup(response: unknown): CleanSong {
   };
 }
 
-export async function cleanUpSong(text: string): Promise<CleanSong> {
+export async function cleanUpSong(
+  text: string,
+  chart?: string,
+): Promise<CleanSong> {
   try {
     if (!(await fas.keys.has("anthropic"))) throw new CleanupError("no_key");
     const res = await fas.proxy.fetch("api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(buildRequest(text)),
+      body: JSON.stringify(buildRequest(text, chart)),
     });
     if (!res.ok) {
       const body = (await res.json().catch(() => null)) as {

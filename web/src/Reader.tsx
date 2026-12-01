@@ -261,6 +261,19 @@ export default function Reader({
           beat={beat}
           downbeat={beat === start}
         />
+        {song.kind === "chart" && (
+          <div className="starter-note">
+            <Edit3 size={20} />
+            <strong>Know the words?</strong>
+            <p>
+              Paste the lyrics and AI places this chart's chords on them. The
+              lyrics stay on your device.
+            </p>
+            <button onClick={edit}>
+              Add lyrics <Plus size={15} />
+            </button>
+          </div>
+        )}
         {song.kind === "starter" && (
           <div className="starter-note">
             <Edit3 size={20} />

@@ -111,16 +111,22 @@ export default function Editor({
           </button>
         </header>
         <div className="editor-body">
-          {!existing && (
+          {(!existing || song.kind === "chart") && (
             <CleanupPanel
+              chart={song.kind === "chart" ? song.body : undefined}
               onResult={(r) => {
-                onChange({
-                  ...song,
-                  title: r.title,
-                  artist: r.artist ?? song.artist,
-                  key: r.key ?? song.key,
-                  body: r.body,
-                });
+                onChange(
+                  song.kind === "chart"
+                    ? // The chart becomes the user's own lyrics-and-chords sheet.
+                      { ...song, body: r.body, kind: "original" }
+                    : {
+                        ...song,
+                        title: r.title,
+                        artist: r.artist ?? song.artist,
+                        key: r.key ?? song.key,
+                        body: r.body,
+                      },
+                );
                 setPreview(false);
               }}
             />
