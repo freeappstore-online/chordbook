@@ -2550,6 +2550,873 @@ Io te voglio bbene as[D]saie
 e tu nun pienze a [G]mme.`,
     "Words: attributed to Raffaele Sacco (1787–1872), 1839; music attributed to Gaetano Donizetti (1797–1848) or Filippo Campanella. Verses 1, 2 and 4 of the Neapolitan text. Source: https://it.wikipedia.org/wiki/Te_voglio_bene_assaje ; https://it.wikipedia.org/wiki/Raffaele_Sacco",
   ],
+  [
+    "vissi-darte",
+    "Vissi d'arte (Tosca)",
+    "Am",
+    60,
+    `{section: Verse 1}
+[Am]Vissi d'arte, [Dm]vissi d'a[Am]more,
+non feci mai [E7]male ad anima [Am]viva!
+Con man fur[Dm]tiva
+quante mi[E7]serie conobbi aiu[Am]tai.
+
+{section: Verse 2}
+[C]Sempre con fe' sin[G7]cera
+la mia pre[C]ghiera
+ai santi ta[F]bernacoli [G7]salì.
+[C]Sempre con fe' sin[G7]cera
+diedi fiori agli al[C]tar.
+
+{section: Refrain}
+[Am]Nell'ora del do[Dm]lore
+per[G7]ché, perché, Si[C]gnore,
+per[F]ché me ne rimu[E7]neri co[Am]sì?
+
+{section: Verse 3}
+[C]Diedi gioielli della Ma[F]donna al manto,
+e diedi il [G7]canto agli astri, al [C]ciel,
+che ne ridean più [G7]belli.
+[Am]Nell'ora del do[Dm]lore,
+per[G7]ché, perché, Si[C]gnor,
+ah, per[F]ché me ne rimu[G7]neri co[C]sì?`,
+    "Words: Luigi Illica (1857–1919) and Giuseppe Giacosa (1847–1906), Tosca, 1900; music: Giacomo Puccini (1858–1924). Complete aria text. Source: https://en.wikipedia.org/wiki/Vissi_d%27arte",
+  ],
+  [
+    "un-bel-di",
+    "Un bel dì, vedremo (Madama Butterfly)",
+    "G",
+    60,
+    `{section: Verse 1}
+[G]Un bel dì, vedremo
+levarsi un fil di [Em]fumo sull'estremo
+con[C]fin del [D]mare.
+E poi la nave ap[G]pare.
+Poi la nave [Em]bianca
+entra nel [C]porto, romba il suo sa[D7]luto.
+
+{section: Verse 2}
+[G]Vedi? È venuto!
+Io non gli scendo in[Em]contro. Io no. Mi metto
+là sul [C]ciglio del colle e as[G]petto, e aspetto
+gran [Am]tempo e non mi [D7]pesa
+la lunga at[G]tesa.
+
+{section: Verse 3}
+[Em]E... uscito dalla folla cit[Am]tadina
+un uomo, un [B7]picciol punto
+s'avvia per la col[Em]lina.
+[C]Chi sarà? Chi sa[G]rà?
+E come sarà [D]giunto
+che di[Am]rà? Che di[D7]rà?
+
+{section: Verse 4}
+[G]Tutto questo av[C]verrà,
+te lo pro[G]metto.
+Tienti la tua pa[Em]ura, io con si[C]cura
+[D7]fede l'as[G]petto.`,
+    "Words: Luigi Illica (1857–1919) and Giuseppe Giacosa (1847–1906), Madama Butterfly, 1904 (first Ricordi libretto); music: Giacomo Puccini (1858–1924). Lyric selection (opening and closing lines of the aria). Source: https://en.wikipedia.org/wiki/Un_bel_d%C3%AC,_vedremo",
+  ],
+  [
+    "e-lucevan-le-stelle",
+    "E lucevan le stelle (Tosca)",
+    "Am",
+    54,
+    `{section: Verse 1}
+[Am]E lucevan le [Dm]stelle...
+ed olez[E7]zava la [Am]terra,
+stridea l'[Dm]uscio dell'orto...
+e un passo sfio[E7]rava la rena...
+[Am]Entrava ella fra[Dm]grante,
+mi ca[E7]dea fra le [Am]braccia.
+
+{section: Verse 2}
+[C]O! dolci baci, o [G]languide ca[Am]rezze,
+mentr'io fre[F]mente le belle forme disci[E7]oglie[Am]a dai veli!
+[Dm]Svanì per sempre il [Am]sogno mio d'a[E7]more.
+[Am]L'ora è fug[Dm]gita, e muoio dispe[E7]rato!
+E muoio dispe[Am]rato!
+E non ho a[Dm]mato mai tanto la [Am]vita,
+[E7]tanto la [Am]vita!`,
+    "Words: Luigi Illica (1857–1919) and Giuseppe Giacosa (1847–1906), Tosca, 1900; music: Giacomo Puccini (1858–1924). Complete aria text. Source: https://en.wikipedia.org/wiki/E_lucevan_le_stelle",
+  ],
+  [
+    "quando-men-vo",
+    "Quando m'en vo' (La bohème)",
+    "D",
+    90,
+    `{section: Verse 1}
+[D]Quando m'en vo' so[A7]letta per la via,
+la gente sosta e [D]mira,
+e la bellezza [G]mia
+tutta ri[D]cerca in me,
+ri[A7]cerca in me da capo a [D]pie'.
+
+{section: Verse 2}
+[D]Ed assaporo al[Bm]lor la bramosia sot[Em]til,
+che da gli [A7]occhi tra[D]spira
+e dai pa[G]lesi vezzi in[D]tender sa
+[E7]alle occulte bel[A7]tà.
+Così l'ef[D]fluvio del de[G]sìo tutta m'ag[D]gira,
+fe[A7]lice mi [D]fa!
+
+{section: Verse 3}
+E [Bm]tu che sai, che [Em]memori e ti [A7]struggi
+da me tanto ri[D]fuggi?
+So [G]ben: le angoscie tue non le vuoi [D]dir,
+ma ti [A7]senti mo[D]rir!`,
+    "Words: Luigi Illica (1857–1919) and Giuseppe Giacosa (1847–1906), La bohème, 1896; music: Giacomo Puccini (1858–1924). Musetta's waltz, main text. Source: https://www.ipasource.com/wp-content/uploads/ipa-source/samples/poems/15994.pdf",
+  ],
+  [
+    "casta-diva",
+    "Casta diva (Norma)",
+    "G",
+    60,
+    `{section: Verse 1}
+[G]Casta Diva, che inar[D7]genti
+queste sacre antiche [G]piante,
+a noi [C]volgi il bel sem[G]biante
+senza [Em]nube e [D7]senza [G]vel.
+
+{section: Verse 2}
+[G]Tempra, o diva,
+tempra tu de' cori ar[D7]denti,
+tempra ancor lo zelo au[G]dace,
+spargi in [C]terra quella [G]pace
+che re[Em]gnar tu [D7]fai nel [G]ciel.`,
+    "Words: Felice Romani (1788–1865), Norma, 1831; music: Vincenzo Bellini (1801–1835). The cavatina's two stanzas. Source: https://www.teatroregio.torino.it/sites/default/files/uploads/inline-files/Norma%20-%20Libretto%20digitale.pdf",
+  ],
+  [
+    "una-furtiva-lagrima",
+    "Una furtiva lagrima (L'elisir d'amore)",
+    "Am",
+    60,
+    `{section: Verse 1}
+[Am]Una furtiva [E7]lagrima
+negli occhi suoi spun[Am]tò:
+Quelle fe[Dm]stose giovani
+invidi[E7]ar sem[Am]brò.
+
+{section: Verse 2}
+[C]Che più cercando io [G7]vo?
+Che più cercando io [C]vo?
+M'ama! Sì, [F]m'ama,
+lo [C]vedo, lo [G7]vedo.
+
+{section: Verse 3}
+[Am]Un solo istante i [E7]palpiti
+del suo bel cor sen[Am]tir!
+I miei so[Dm]spir confondere
+per poco a' [E7]suoi so[Am]spir!
+
+{section: Coda}
+[A]Cielo, si può mo[E7]rir;
+di più non chiedo, non [A]chiedo.
+Ah, [D]cielo! Si può! Si [A]può morir!
+Di più non [E7]chiedo, non [A]chiedo.`,
+    "Words: Felice Romani (1788–1865), L'elisir d'amore, 1832; music: Gaetano Donizetti (1797–1848). Lyric selection. Source: https://en.wikipedia.org/wiki/Una_furtiva_lagrima",
+  ],
+  [
+    "vogelfanger",
+    "Der Vogelfänger bin ich ja (Die Zauberflöte)",
+    "G",
+    100,
+    `{section: Verse 1}
+Der [G]Vogelfänger bin ich [D7]ja,
+stets lustig, heißa! hopsa[G]sa!
+Der Vogelfänger ist be[D7]kannt
+bei Alt und Jung im ganzen [G]Land.
+Weiß mit dem [C]Locken umzu[G]geh'n
+und mich aufs [D7]Pfeifen zu ver[G]steh'n.
+Drum kann ich [C]froh und lustig [G]sein,
+denn alle [D7]Vögel sind ja [G]mein.
+
+{section: Verse 2}
+Der [G]Vogelfänger bin ich [D7]ja,
+stets lustig, heißa! hopsa[G]sa!
+Der Vogelfänger ist be[D7]kannt
+bei Alt und Jung im ganzen [G]Land.
+Ein Netz für [C]Mädchen möchte [G]ich;
+ich fing' sie [D7]dutzendweis für [G]mich.
+Dann sperrte [C]ich sie bei mir [G]ein,
+und alle [D7]Mädchen wären [G]mein.`,
+    "Words: Emanuel Schikaneder (1751–1812), Die Zauberflöte, 1791; music: Wolfgang Amadeus Mozart (1756–1791). The two stanzas of the 1791 libretto (modernized spelling). Source: https://dme.mozarteum.at/libretti-edition/pdf/LV_421.pdf",
+  ],
+  [
+    "belle-nuit",
+    "Belle nuit, ô nuit d'amour (Les contes d'Hoffmann)",
+    "D",
+    66,
+    `{section: Refrain}
+[D]Belle nuit, ô nuit d'a[A7]mour,
+Souris à nos i[D]vresses !
+Nuit plus douce que le [A7]jour !
+Ô belle nuit d'a[D]mour !
+
+{section: Verse 1}
+[D]Le temps fuit et sans re[A7]tour
+Emporte nos ten[D]dresses ;
+Loin de cet heu[G]reux sé[D]jour
+Le temps [A7]fuit sans re[D]tour !
+
+{section: Verse 2}
+[Bm]Zéphyrs em[Em]brasés,
+[A7]Versez-nous vos ca[D]resses !
+[Bm]Zéphyrs em[Em]brasés,
+[A7]Donnez-nous vos bai[D]sers !
+
+{section: Refrain}
+[D]Belle nuit, ô nuit d'a[A7]mour,
+Souris à nos i[D]vresses !
+Nuit plus douce que le [A7]jour !
+Ô belle nuit d'a[D]mour !`,
+    "Words: Jules Barbier (1825–1901), Les contes d'Hoffmann, 1881; music: Jacques Offenbach (1819–1880). Complete Barcarolle text. Source: https://en.wikipedia.org/wiki/Belle_nuit,_%C3%B4_nuit_d%27amour",
+  ],
+  [
+    "au-fond-du-temple",
+    "Au fond du temple saint (Les pêcheurs de perles)",
+    "D",
+    66,
+    `{section: Verse 1}
+[D]Au fond du temple saint
+pa[G]ré de fleurs et [D]d'or,
+Une femme ap[A7]paraît !
+Je crois la voir en[D]core !
+[D]La foule pros[G]ternée
+La re[D]garde, é[A7]tonnée,
+Et murmure tout [D]bas :
+Voyez, c'est la dé[G]esse
+Qui dans l'ombre se [D]dresse,
+Et vers [A7]nous tend les [D]bras !
+
+{section: Verse 2}
+[D]Son voile se sou[G]lève !
+Ô vi[D]sion ! ô [A7]rêve !
+La foule est à ge[D]noux !
+
+{section: Chorus}
+[D]Oui, c'est elle !
+C'est la dé[G]esse
+Plus char[D]mante et plus [A7]belle !
+[D]Oui, c'est elle !
+C'est la dé[G]esse
+Qui des[A7]cend parmi [D]nous !
+Son voile se sou[G]lève
+Et la [A7]foule est à ge[D]noux !
+
+{section: Verse 3}
+[D]Oh oui, jurons de rester a[A7]mis !
+Oui, c'est elle ! C'est la dé[D]esse !
+En ce jour qui vient nous u[G]nir,
+Et fidèle à ma pro[D]messe,
+Comme un frère je [A7]veux te ché[D]rir !
+[D]Oui, partageons le même [G]sort,
+Soyons [D]unis jus[A7]qu'à la [D]mort !`,
+    "Words: Michel Carré (1821–1872) and Eugène Cormon (1810–1903), Les pêcheurs de perles, 1863; music: Georges Bizet (1838–1875). Lyric selection from the duet. Source: https://en.wikipedia.org/wiki/Au_fond_du_temple_saint",
+  ],
+  [
+    "mon-coeur-souvre",
+    "Mon cœur s'ouvre à ta voix (Samson et Dalila)",
+    "D",
+    60,
+    `{section: Verse 1}
+[D]Mon cœur s'ouvre à ta [G]voix,
+comme s'ouvrent les [D]fleurs
+aux baisers de l'au[A7]rore !
+Mais, ô mon bien[D]aimé,
+pour mieux sécher mes [G]pleurs,
+que ta [A7]voix parle en[D]core !
+[Bm]Dis-moi qu'à Dalila
+tu re[Em]viens pour jamais.
+Re[A7]dis à ma tendresse
+les ser[D]ments d'autrefois,
+ces ser[A7]ments que j'ai[D]mais !
+
+{section: Refrain}
+Ah ! ré[G]ponds à ma ten[D]dresse !
+Verse-[A7]moi, verse-moi l'i[D]vresse !
+Ah ! ré[G]ponds à ma ten[D]dresse !
+Verse-[A7]moi, verse-moi l'i[D]vresse !
+
+{section: Verse 2}
+[D]Ainsi qu'on voit des [G]blés
+les épis ondu[D]ler
+sous la brise lé[A7]gère,
+ainsi frémit mon [D]cœur,
+prêt à se conso[G]ler,
+à ta [A7]voix qui m'est [D]chère !
+[Bm]La flèche est moins rapide
+à por[Em]ter le trépas,
+que ne [A7]l'est ton amante
+à vo[D]ler dans tes [A7]bras ![D]
+
+{section: Refrain}
+Ah ! ré[G]ponds à ma ten[D]dresse !
+Verse-[A7]moi, verse-moi l'i[D]vresse !
+Ah ! ré[G]ponds à ma ten[D]dresse !
+Verse-[A7]moi, verse-moi l'i[D]vresse !`,
+    "Words: Ferdinand Lemaire (1832–1879), Samson et Dalila, 1877; music: Camille Saint-Saëns (1835–1921). Both stanzas of the aria (Samson's interjections omitted). Source: https://en.wikipedia.org/wiki/Mon_c%C5%93ur_s%27ouvre_%C3%A0_ta_voix",
+  ],
+  [
+    "seguidilla",
+    "Séguedille (Carmen)",
+    "Am",
+    120,
+    `{section: Refrain}
+[Am]Près des remparts de Sé[E7]ville,
+Chez mon ami Lillas Pas[Am]tia,
+J'irai danser la sé[Dm]guedille
+Et [E7]boire du manza[Am]nilla !
+
+{section: Verse 1}
+[C]Oui, mais toute seule on s'en[G7]nuie,
+Et les vrais plaisirs sont à [C]deux ;
+Donc, pour me tenir compa[F]gnie,
+J'emmène[G7]rai mon amou[C]reux...
+[Am]Mon amoureux ! il est au [E7]diable
+Je l'ai mis à la porte hi[Am]er...
+Mon pauvre cœur, très conso[Dm]lable,
+Mon cœur est [E7]libre comme [Am]l'air...
+
+{section: Verse 2}
+[C]J'ai des galants à la dou[G7]zaine,
+Mais ils ne sont pas à mon [C]gré ;
+Voici la fin de la se[F]maine
+Qui veut m'ai[G7]mer, je l'aime[C]rai.
+[Am]Qui veut mon âme elle est à [E7]prendre...
+Vous arrivez au bon mo[Am]ment :
+Je n'ai guère le temps d'at[Dm]tendre,
+Car avec [E7]mon nouvel a[Am]mant...
+
+{section: Refrain}
+[Am]Près de la porte de Sé[E7]ville,
+Chez mon ami Lillas Pas[Am]tia,
+J'irai danser la sé[Dm]guedille
+Et [E7]boire du manza[Am]nilla.`,
+    "Words: Henri Meilhac (1830–1897) and Ludovic Halévy (1834–1908), Carmen, 1875; music: Georges Bizet (1838–1875). The Séguedille as printed in the libretto (opening Près des remparts, closing Près de la porte). Source: https://fr.wikisource.org/wiki/Carmen_(op%C3%A9ra)/Acte_premier ; https://opera-lausanne.ch/app/uploads/2024/04/carmen_bizet_livret.pdf",
+  ],
+  [
+    "flower-duet",
+    "Sous le dôme épais (Lakmé)",
+    "G",
+    60,
+    `{section: Verse 1}
+[G]Sous le dôme é[D7]pais où le blanc jas[G]min
+À la rose s'as[D7]semble,
+Sur la rive en [G]fleurs, riant au ma[C]tin,
+Viens, des[D7]cendons en[G]semble.
+
+{section: Verse 2}
+[G]Doucement glissons ; de son flot char[D7]mant
+Suivons le courant fu[G]yant ;
+Dans l'onde fré[C]missante,
+D'une main noncha[G]lante,
+Viens, gagnons le [Em]bord
+Où la source [Am]dort.
+Et l'oi[D7]seau, l'oiseau [G]chante.
+
+{section: Verse 3}
+[G]Sous le dôme é[D7]pais, sous le blanc jas[G]min,
+Ah ! des[D7]cendons en[G]semble !`,
+    "Words: Edmond Gondinet (1828–1888) and Philippe Gille (1831–1901), Lakmé, 1883; music: Léo Delibes (1836–1891). Lyric selection of the duet (Mallika's line). Source: https://en.wikipedia.org/wiki/D%C3%B4me_%C3%A9pais_le_jasmin",
+  ],
+  [
+    "largo-al-factotum",
+    "Largo al factotum (Il barbiere di Siviglia)",
+    "C",
+    140,
+    `{section: Verse 1}
+[C]Largo al factotum della cit[G7]tà.
+Presto a bottega che l'alba è [C]già.
+Ah, che bel vivere, che bel pia[F]cere
+per un bar[G7]biere di quali[C]tà!
+
+{section: Refrain}
+Ah, [C]bravo Figaro! Bravo, bra[G7]vissimo!
+Fortunatissimo per veri[C]tà!
+
+{section: Verse 2}
+[C]Pronto a far tutto, la notte e il [G7]giorno
+sempre d'intorno in giro [C]sta.
+Miglior cuccagna per un bar[F]biere,
+vita più [G7]nobile, no, non si [C]da.
+
+{section: Verse 3}
+[Am]Tutti mi chiedono, tutti mi [Dm]vogliono,
+donne, ra[G7]gazzi, vecchi, fan[C]ciulle:
+[C]Figaro! Figaro! [G7]Figaro!
+[C]Figaro qua, Figaro [G7]là,
+Figaro [C]su, Figaro [G7]giù.
+
+{section: Verse 4}
+[C]Pronto prontissimo son come il [G7]fulmine:
+sono il factotum della cit[C]tà.
+Ah, bravo Figaro! Bravo, bra[F]vissimo;
+a te for[G7]tuna non manche[C]rà.`,
+    "Words: Cesare Sterbini (1784–1831), Il barbiere di Siviglia, 1816; music: Gioachino Rossini (1792–1868). Short lyric selection. Source: https://en.wikipedia.org/wiki/Largo_al_factotum",
+  ],
+  [
+    "die-forelle",
+    "Die Forelle",
+    "G",
+    100,
+    `{section: Verse 1}
+In [G]einem Bächlein [D7]helle,
+Da schoß in [G]froher Eil
+Die launische [D7]Forelle
+Vor[A7]über, wie ein [D]Pfeil.
+Ich [G]stand an dem Ge[C]stade
+Und [G]sah in süßer [D7]Ruh
+Des [G]muntern Fischleins [C]Bade
+Im [G]klaren [D7]Bächlein [G]zu.
+
+{section: Verse 2}
+Ein [G]Fischer mit der [D7]Rute
+Wohl an dem [G]Ufer stand,
+Und sah's mit kaltem [D7]Blute,
+Wie [A7]sich das Fischlein [D]wand.
+So [G]lang dem Wasser [C]Helle,
+So [G]dacht ich, nicht ge[D7]bricht,
+So [G]fängt er die Fo[C]relle
+Mit [G]seiner [D7]Angel [G]nicht.
+
+{section: Verse 3}
+Doch [G]endlich ward dem [D7]Diebe
+Die Zeit zu [G]lang. Er macht
+Das Bächlein tückisch [D7]trübe,
+Und [A7]eh ich es ge[D]dacht,
+So [G]zuckte seine [C]Rute,
+Das [G]Fischlein zappelt [D7]dran,
+Und [G]ich mit regem [C]Blute
+Sah [G]die Be[D7]trogne [G]an.`,
+    'Words: Christian Friedrich Daniel Schubart (1739–1791), 1783; music: Franz Schubert (1797–1828), D 550, 1817. Stanzas 1–3 of the original, as Schubert set them (with his "Fischleins"). Source: https://www.lieder.net/lieder/get_text.html?TextId=14668',
+  ],
+  [
+    "an-die-musik",
+    "An die Musik",
+    "D",
+    60,
+    `{section: Verse 1}
+Du [D]holde Kunst, in [A]wie viel grauen [D]Stunden,
+Wo [G]mich des Lebens [D]wilder Kreis um[A]strickt,
+Hast [D]du mein Herz zu [Bm]warmer Lieb ent[Em]zunden,
+Hast [D]mich in eine [A7]beßre Welt ent[D]rückt!
+
+{section: Verse 2}
+Oft [D]hat ein Seufzer, [A]deiner Harf ent[D]flossen,
+Ein [G]süßer, heiliger [D]Akkord von [A]dir,
+Den [D]Himmel beßrer [Bm]Zeiten mir er[Em]schlossen,
+Du [D]holde Kunst, ich [A7]danke dir da[D]für!`,
+    "Words: Franz von Schober (1796–1882); music: Franz Schubert (1797–1828), D 547, 1817, published 1827. Complete text. Source: https://www.lieder.net/lieder/get_text.html?TextId=25179",
+  ],
+  [
+    "auf-flugeln",
+    "Auf Flügeln des Gesanges",
+    "G",
+    66,
+    `{section: Verse 1}
+Auf [G]Flügeln des Ge[D7]sanges,
+Herz[G]liebchen, trag ich dich [C]fort,
+[G]Fort nach den Fluren des [Em]Ganges,
+[A7]Dort weiß ich den schönsten [D]Ort;
+Dort [G]liegt ein rotblühender [C]Garten
+Im [G]stillen [Em]Monden[D]schein,
+Die [G]Lotosblumen er[C]warten
+Ihr [G]trautes [D7]Schwester[G]lein.
+
+{section: Verse 2}
+Die [G]Veilchen kichern und [D7]kosen,
+Und [G]schaun nach den Sternen em[C]por,
+[G]Heimlich erzählen die [Em]Rosen
+Sich [A7]duftende Märchen ins [D]Ohr.
+Es [G]hüpfen herbei und [C]lauschen
+Die [G]frommen, [Em]klugen Ga[D]zelln,
+Und [G]in der Ferne [C]rauschen
+Des [G]heilgen [D7]Stromes [G]Well'n.
+
+{section: Verse 3}
+Dort [G]wollen wir nieder[C]sinken
+Unter [G]dem [Em]Palmen[D]baum,
+Und [G]Liebe und Ruhe [C]trinken,
+Und [G]träumen [D7]seligen [G]Traum.`,
+    'Words: Heinrich Heine (1797–1856), Buch der Lieder (Lyrisches Intermezzo no. 9), 1827; music: Felix Mendelssohn (1809–1847), op. 34 no. 2, 1834. Complete text (Mendelssohn\'s "heilgen"). Source: https://www.lieder.net/lieder/get_text.html?TextId=32294',
+  ],
+  [
+    "du-bist-wie-eine-blume",
+    "Du bist wie eine Blume",
+    "C",
+    56,
+    `{section: Verse 1}
+Du [C]bist wie eine [G]Blume,
+So [C]hold und schön und [F]rein;
+Ich [C]schau dich an, und [Am]Wehmut
+Schleicht [D7]mir ins Herz hi[G]nein.
+
+{section: Verse 2}
+Mir [C]ist, als ob ich die [G7]Hände
+Aufs [C]Haupt dir legen [F]sollt,
+[C]Betend, daß Gott dich er[Am]halte
+So [F]rein und [G7]schön und [C]hold.`,
+    "Words: Heinrich Heine (1797–1856), Buch der Lieder (Die Heimkehr no. 47), 1827; music: Robert Schumann (1810–1856), Myrthen op. 25 no. 24, 1840. Complete text, spelling lightly modernized. Source: https://de.wikisource.org/wiki/Du_bist_wie_eine_Blume",
+  ],
+  [
+    "widmung",
+    "Widmung",
+    "G",
+    100,
+    `{section: Verse 1}
+Du meine [G]Seele, du mein [D]Herz,
+Du meine [D7]Wonn', o du mein [G]Schmerz,
+Du meine [C]Welt, in der ich [G]lebe,
+Mein Himmel [A7]du, darein ich [D]schwebe,
+O du mein [G]Grab, in das hi[C]nab
+Ich ewig [G]meinen [D7]Kummer [G]gab!
+
+{section: Verse 2}
+Du bist die [Em]Ruh, du bist der [Bm]Frieden,
+Du bist vom [C]Himmel mir be[D]schieden.
+Daß du mich [Em]liebst, macht mich mir [Bm]wert,
+Dein Blick hat [C]mich vor mir ver[D7]klärt,
+Du hebst mich [G]liebend über [C]mich,
+Mein guter [G]Geist, mein [D7]beßres [G]Ich!`,
+    'Words: Friedrich Rückert (1788–1866), Liebesfrühling (written 1821); music: Robert Schumann (1810–1856), Myrthen op. 25 no. 1, 1840. Complete text (Schumann\'s "vom Himmel"). Source: https://www.lieder.net/lieder/get_text.html?TextId=14027',
+  ],
+  [
+    "ich-liebe-dich",
+    "Ich liebe dich (Zärtliche Liebe)",
+    "G",
+    72,
+    `{section: Verse 1}
+Ich [G]liebe dich, so [D]wie du mich,
+Am [G]Abend und am [D]Morgen,
+Noch [G]war kein Tag, wo [C]du und ich
+Nicht [G]teilten [D7]unsre [G]Sorgen.
+
+{section: Verse 2}
+Auch [G]waren sie für [D]dich und mich
+Ge[G]teilt leicht zu er[D]tragen;
+Du [G]tröstetest im [C]Kummer mich,
+Ich [G]weint in [D7]deine [G]Klagen.
+
+{section: Verse 3}
+Drum [G]Gottes Segen [Em]über dir,
+Du, [Am]meines Lebens [D]Freude.
+Gott [G]schütze dich, er[C]halt dich mir,
+Schütz [G]und er[D7]halt uns [G]beide.`,
+    "Words: Karl Friedrich Wilhelm Herrosee (1764–1821); music: Ludwig van Beethoven (1770–1827), Zärtliche Liebe, WoO 123, c. 1795, published 1803. Complete text as Beethoven set it. Source: https://www.lieder.net/lieder/get_text.html?TextId=7932",
+  ],
+  [
+    "komm-lieber-mai",
+    "Komm, lieber Mai (Sehnsucht nach dem Frühlinge)",
+    "C",
+    90,
+    `{section: Verse 1}
+[C]Komm, lieber Mai, und [G7]mache
+Die [C]Bäume wieder [G]grün,
+Und [C]laß mir an dem [F]Bache
+Die [C]kleinen [G7]Veilchen [C]blühn!
+Wie [G]möcht ich doch so [C]gerne
+Ein [G]Veilchen wieder [C]sehn,
+Ach, [F]lieber Mai, wie [C]gerne
+Ein[C]mal spa[G7]zieren [C]gehn!
+
+{section: Verse 2}
+Zwar [C]Wintertage [G7]haben
+Wohl [C]auch der Freuden [G]viel;
+Man [C]kann im Schnee eins [F]traben
+Und [C]treibt manch [G7]Abend[C]spiel,
+Baut [G]Häuserchen von [C]Karten,
+Spielt [G]Blindekuh und [C]Pfand;
+Auch [F]gibt's wohl Schlitten[C]fahrten
+Aufs [C]liebe [G7]freie [C]Land.
+
+{section: Verse 3}
+Ach, [C]wenn's doch erst ge[G7]linder
+Und [C]grüner draußen [G]wär!
+Komm, [C]lieber Mai, wir [F]Kinder,
+Wir [C]bitten [G7]dich gar [C]sehr!
+O [G]komm und bring vor [C]allen
+Uns [G]viele Veilchen [C]mit,
+Bring [F]auch viel Nachti[C]gallen
+Und [C]schöne [G7]Kuckucks [C]mit!`,
+    "Words: Christian Adolf Overbeck (1755–1821), Fritzchens Lieder, 1775; music: Wolfgang Amadeus Mozart (1756–1791), Sehnsucht nach dem Frühlinge, K. 596, 1791. Stanzas 1, 2 and 5 of the original, as Mozart set them. Source: https://www.lieder.net/lieder/get_text.html?TextId=12334",
+  ],
+  [
+    "marechiare",
+    "Marechiare",
+    "D",
+    100,
+    `{section: Verse 1}
+[D]Quanno sponta la luna a Mare[A7]chiare
+pure li pisce nce fann' a l'am[D]more,
+se re[G]votano l'onne de lu [D]mare,
+pe la [Em]priezza cagneno cu[A7]lore
+quanno [D]sponta la [A7]luna a Mare[D]chiare.
+
+{section: Verse 2}
+A Ma[D]rechiare nce sta na fe[A7]nesta,
+pe' la passione mia nce tuzzu[D]lea,
+nu ca[G]rofano adora int'a na [D]testa,
+passa l'[Em]acqua pe sotto e mur[A7]muléa,
+A Ma[D]rechiare nce [A7]sta na fe[D]nesta.
+
+{section: Refrain}
+Ah! [A7]Ah!
+A Ma[D]rechiare, a [G]Marechiare,
+nce [D]sta na [A7]fene[D]sta.
+
+{section: Verse 3}
+Chi [D]dice ca li stelle so lu[A7]cente
+nun sape l'uocchie ca tu tiene n[D]fronte.
+Sti doje [G]stelle li saccio io su[D]lamente,
+dint'a lu [Em]core ne tengo li [A7]ponte.
+Chi [D]dice ca li [A7]stelle so lu[D]cente?
+
+{section: Verse 4}
+Sce[D]tate, Carulì, ca l'aria è [A7]doce.
+Quanno maie tanto tiempo aggio aspet[D]tato?
+P'accom[G]pagnà li suone cu la [D]voce
+stasera na chi[Em]tarra aggio por[A7]tato.
+Sce[D]tate, Carulì, [A7]ca l'aria è [D]doce.
+
+{section: Refrain}
+Ah! [A7]Ah!
+O sce[D]tate, o [G]scetate,
+scetate, Ca[D]rulì, ca l'[A7]aria è [D]doce.`,
+    "Words: Salvatore Di Giacomo (1860–1934); music: Francesco Paolo Tosti (1846–1916), 1886. Complete text in Neapolitan. Source: https://nap.wikipedia.org/wiki/Marechiare ; https://it.wikipedia.org/wiki/Marechiare",
+  ],
+  [
+    "core-ngrato",
+    "Core 'ngrato",
+    "Am",
+    70,
+    `{section: Verse 1}
+[Am]Catarì, Catarì,
+pecchè me [E7]dici
+sti parole a[Am]mare;
+pecchè me [Dm]parle
+e 'o core me tur[E7]miente, Catarì?
+Nun te scur[Am]dà
+ca t'aggio [Dm]date 'o core,
+Ca[E7]tarì, nun te scur[Am]dà!
+[A]Catarì, Catarì, che vene
+a dicere stu par[E7]là
+ca me dà spaseme?
+Tu nun 'nce pienze a stu dulore [A]mio,
+tu nun 'nce [D]pienze,
+tu nun [E7]te ne [A]cure.
+
+{section: Chorus}
+[A]Core, core [D]'ngrato,
+t'aie pigliato 'a vita [A]mia,
+tutt'è pas[E7]sato e
+nun 'nce pienze cchiù[A]!
+
+{section: Verse 2}
+[Am]Catarì, Catarì,
+tu nun 'o saie ca 'nfino int' 'a na [E7]chiesa
+io so' trasuto e aggio priato a [Am]Dio,
+Catarì.
+E ll'aggio ditto pure a 'o cunfes[Dm]sore:
+I' sto' a suffrì pe chella [E7]llà!
+Sto a suffrì, sto a suf[Am]frì,
+nun se po [E7]credere,
+sto' a suffrì tutte li [Am]strazie!
+E 'o cunfessore ch'è persona [Dm]santa
+m'ha ditto: figlio mio, [E7]lassala sta', lassala [Am]sta'!
+
+{section: Chorus}
+[A]Core, core [D]'ngrato,
+t'aie pigliato 'a vita [A]mia,
+tutt'è pas[E7]sato e
+nun 'nce pienze cchiù[A]!`,
+    "Words: Riccardo Cordiferro (pseudonym of Alessandro Sisca, 1875–1940); music: Salvatore Cardillo (1874–1947), 1911. Complete text in Neapolitan. Source: https://www.lieder.net/lieder/get_text.html?TextId=4017",
+  ],
+  [
+    "mattinata",
+    "Mattinata",
+    "G",
+    100,
+    `{section: Verse}
+L'au[G]rora, di bianco ve[D7]stita,
+Già l'uscio di[G]schiude al gran sol,
+Di [G]già con le rose sue [Em]dita
+Ca[A7]rezza de' fiori lo [D]stuol!
+Com[G]mosso da un fremito ar[C]cano
+In[G]torno il creato già [D]par,
+E [G]tu non ti desti, ed in[C]vano
+Mi [Am]sto qui do[D7]lente a can[G]tar.
+
+{section: Refrain}
+[C]Metti anche tu la [G]veste bianca
+e [A7]schiudi l'uscio al tuo can[D]tor!
+[G]Ove non sei la [C]luce manca,
+[G]ove tu [D7]sei nasce l'a[G]mor!`,
+    "Words and music: Ruggero Leoncavallo (1857–1919), 1904. Complete text. Source: https://www.lieder.net/lieder/get_text.html?TextId=10075",
+  ],
+  [
+    "la-paloma",
+    "La paloma",
+    "G",
+    76,
+    `{section: Verse 1}
+Cuando sa[G]lí de la Habana,
+¡válgame [D7]Dios!
+Nadie me ha visto salir
+si no fui [G]yo.
+Y una linda guachinanga,
+allá voy [D7]yo,
+que se vino tras de mí,
+que sí se[G]ñor.
+
+{section: Refrain}
+Si a tu ven[C]tana llega
+una pa[G]loma,
+trátala con ca[D7]riño
+que es mi per[G]sona.
+Cuéntale tus a[C]mores,
+bien de mi [G]vida,
+corónala de [D7]flores
+que es cosa [G]mía.
+¡Ay, chinita, que [D7]sí!
+¡Ay, que dame tu a[G]mor!
+¡Ay, que vente con[D7]migo,
+chinita, a donde vivo [G]yo!
+
+{section: Verse 2}
+El día [G]que nos casemos,
+¡válgame [D7]Dios!
+en la semana que hay ir
+me hace re[G]ír.
+Desde la iglesia juntitos,
+que sí se[D7]ñor,
+nos iremos a dormir,
+allá voy [G]yo.
+
+{section: Refrain}
+Si a tu ven[C]tana llega
+una pa[G]loma,
+trátala con ca[D7]riño
+que es mi per[G]sona.
+Cuéntale tus a[C]mores,
+bien de mi [G]vida,
+corónala de [D7]flores
+que es cosa [G]mía.
+¡Ay, chinita, que [D7]sí!
+¡Ay, que dame tu a[G]mor!
+¡Ay, que vente con[D7]migo,
+chinita, a donde vivo [G]yo!`,
+    "Words and music: Sebastián Iradier (Yradier) (1809–1865), c. 1863. Verses 1 and 2 of the original with refrain; spelling lightly modernized. Source: https://www.lieder.net/lieder/get_text.html?TextId=17591",
+  ],
+  [
+    "hallelujah-chorus",
+    "Hallelujah Chorus (Messiah)",
+    "D",
+    92,
+    `{section: Chorus}
+[D]Hallelujah! [A]Hallelujah!
+[D]Hallelujah! [A]Hallelujah! [D]Hallelujah!
+
+{section: Verse 1}
+For the [D]Lord God omnipotent [A]reigneth.
+[D]Hallelujah! [A]Hallelujah! [D]Hallelujah!
+For the [D]Lord God omnipotent [A]reigneth.
+[D]Hallelujah! [A]Hallelujah! [D]Hallelujah!
+
+{section: Verse 2}
+The [G]kingdom of this [D]world
+is be[A]come the kingdom of our [D]Lord,
+and of His [G]Christ, and of His [A]Christ;
+and He shall [D]reign for ever and [A]ever,
+and He shall [D]reign for [G]ever and [A7]ever.
+
+{section: Verse 3}
+King of [D]kings, for ever and ever, Halle[A]lujah! Hallelujah!
+And Lord of [D]lords, for ever and ever, Halle[A]lujah! Hallelujah!
+And He shall [D]reign for ever and [G]ever,
+King of [D]kings and [A7]Lord of [D]lords.
+
+{section: Chorus}
+[D]Hallelujah! [A]Hallelujah!
+[D]Hallelujah! [G]Halle[A7]lu[D]jah!`,
+    "Words: Charles Jennens (1700–1773), compiled from the King James Bible (Revelation 19:6, 11:15, 19:16); music: George Frideric Handel (1685–1759), Messiah, 1741 (first performed 1742). Complete chorus text, repetitions condensed. Source: https://en.wikisource.org/wiki/Bible_(King_James)/Revelation ; https://en.wikipedia.org/wiki/Messiah_Part_II",
+  ],
+  [
+    "gaudeamus-igitur",
+    "Gaudeamus igitur",
+    "C",
+    100,
+    `{section: Verse 1}
+[C]Gaudeamus [G]igitur,
+[C]iuvenes dum [G]sumus!
+[C]Gaudeamus [G]igitur,
+[C]iuvenes dum [G7]su[C]mus!
+Post iu[G7]cundam iuven[C]tutem,
+post mo[G7]lestam senec[C]tutem
+[F]nos ha[C]bebit [G7]humus,
+[F]nos ha[C]bebit [G7]hu[C]mus.
+
+{section: Verse 2}
+[C]Ubi sunt, qui [G]ante nos
+[C]in mundo fu[G]ere?
+[C]Ubi sunt, qui [G]ante nos
+[C]in mundo [G7]fu[C]ere?
+Vadite [G7]ad su[C]peros,
+transite [G7]ad in[C]feros,
+[F]ubi [C]iam fu[G7]ere,
+[F]ubi [C]iam [G7]fu[C]ere.
+
+{section: Verse 3}
+[C]Vita nostra [G]brevis est,
+[C]brevi fini[G]etur.
+[C]Vita nostra [G]brevis est,
+[C]brevi fini[G7]e[C]tur.
+Venit [G7]mors ve[C]lociter,
+rapit [G7]nos a[C]trociter,
+[F]nemini [C]parce[G7]tur,
+[F]nemini [C]par[G7]ce[C]tur.
+
+{section: Verse 4}
+[C]Vivat Aca[G]demia,
+[C]vivant profes[G]sores!
+[C]Vivat Aca[G]demia,
+[C]vivant pro[G7]fes[C]sores!
+Vivat [G7]membrum quod[C]libet,
+vivant [G7]membra quae[C]libet,
+[F]semper [C]sint in [G7]flore,
+[F]semper [C]sint in [G7]flo[C]re!`,
+    "Words: traditional Latin student song, in the version published by Christian Wilhelm Kindleben (1748–1785), Studentenlieder, 1781; music: traditional, 18th century. Verses 1–4 of the original. Source: https://en.wikipedia.org/wiki/Gaudeamus_igitur",
+  ],
+  [
+    "la-golondrina",
+    "La golondrina",
+    "D",
+    72,
+    `{section: Verse 1}
+¿A [D]dónde irá ve[A7]loz y fati[D]gada
+la golon[G]drina que de a[D]quí se [A7]va?
+Qui[D]zá en el viento se [A7]hallará an[D]gustiada
+bus[G]cando abrigo y [A7]no lo encontra[D]rá.
+
+{section: Verse 2}
+Junto a mi [D]lecho le pon[A7]dré su [D]nido
+en donde [G]pueda la es[D]tación pa[A7]sar;
+tam[D]bién yo estoy en la es[A7]tación per[D]dido.
+¡Oh, cielo [G]santo!, y sin po[A7]der vo[D]lar.
+
+{section: Verse 3}
+De[D]jé también mi [A7]patria idola[D]trada,
+esa man[G]sión que me mi[D]ró na[A7]cer;
+mi [D]vida es hoy e[A7]rrante y an[D]gustiada,
+y ya no [G]puedo a mi man[A7]sión vol[D]ver.
+
+{section: Verse 4}
+Ave que[D]rida, amada [A7]pere[D]grina,
+mi cora[G]zón al tuyo es[D]tre[A7]charé,
+oi[D]ré tus cantos, [A7]tierna golon[D]drina,
+recorda[G]ré mi patria y [A7]llora[D]ré.`,
+    "Words: attributed to Niceto de Zamacois (1820–1885), after a poem ascribed to Aben Humeya; music: Narciso Serradell Sevilla (1843–1910), 1862. Complete text as attributed to Serradell. Source: https://es.wikipedia.org/wiki/La_golondrina_(canción)",
+  ],
 ];
 export const EXTRA_TRADITIONAL: Song[] = DATA.map(
   ([id, title, key, bpm, body, note]) => ({
