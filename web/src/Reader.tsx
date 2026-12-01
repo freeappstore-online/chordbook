@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import {
-  ArrowLeft,
   Download,
   Edit3,
   Maximize,
@@ -23,7 +23,7 @@ export default function Reader({
   playing,
   setPlaying,
   edit,
-  back,
+  actionsSlot,
   notify,
   next,
 }: {
@@ -34,7 +34,8 @@ export default function Reader({
   playing: boolean;
   setPlaying: (v: boolean) => void;
   edit: () => void;
-  back: () => void;
+  // Top-bar element that holds this song's actions.
+  actionsSlot: HTMLElement | null;
   notify: (s: string) => void;
   next: () => void;
 }) {
@@ -177,49 +178,52 @@ export default function Reader({
   };
   return (
     <article ref={reader} className="song-reader">
-      <div className="reader-top">
-        <button className="mobile-back" onClick={back}>
-          <ArrowLeft size={18} /> Songs
-        </button>
-        <div className="reader-actions">
-          <button
-            className="icon-button"
-            aria-label="Export song"
-            onClick={exportSong}
-          >
-            <Download size={18} />
-          </button>
-          <button
-            className="icon-button"
-            aria-label="Fullscreen song"
-            onClick={() => {
-              if (document.fullscreenElement) void document.exitFullscreen();
-              else if (reader.current?.requestFullscreen)
-                void reader.current
-                  .requestFullscreen()
-                  .catch(() =>
-                    notify("Fullscreen is unavailable in this browser."),
+      {actionsSlot &&
+        createPortal(
+          <>
+            <button
+              className="header-icon"
+              aria-label="Edit song"
+              title="Edit song"
+              onClick={() => {
+                setPlaying(false);
+                setMetro(false);
+                edit();
+              }}
+            >
+              <Edit3 size={19} />
+            </button>
+            <button
+              className="header-icon"
+              aria-label="Export song"
+              title="Export ChordPro"
+              onClick={exportSong}
+            >
+              <Download size={19} />
+            </button>
+            <button
+              className="header-icon header-fullscreen"
+              aria-label="Fullscreen song"
+              title="Fullscreen"
+              onClick={() => {
+                if (document.fullscreenElement) void document.exitFullscreen();
+                else if (reader.current?.requestFullscreen)
+                  void reader.current
+                    .requestFullscreen()
+                    .catch(() =>
+                      notify("Fullscreen is unavailable in this browser."),
+                    );
+                else
+                  notify(
+                    "Fullscreen is unavailable. Use the play view as your music stand.",
                   );
-              else
-                notify(
-                  "Fullscreen is unavailable. Use the play view as your music stand.",
-                );
-            }}
-          >
-            <Maximize size={17} />
-          </button>
-          <button
-            className="small-button"
-            onClick={() => {
-              setPlaying(false);
-              setMetro(false);
-              edit();
-            }}
-          >
-            <Edit3 size={15} /> Edit song
-          </button>
-        </div>
-      </div>
+              }}
+            >
+              <Maximize size={19} />
+            </button>
+          </>,
+          actionsSlot,
+        )}
       <div className="song-heading">
         <h2>{song.title}</h2>
       </div>

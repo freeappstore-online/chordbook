@@ -9,11 +9,13 @@ import { ProfilePage, Shell } from "@freeappstore/sdk/ui";
 import { getPreference, setPreference } from "@freeappstore/sdk/persist";
 import {
   ArrowDown,
+  ArrowLeft,
   ArrowUp,
   Guitar,
   Heart,
   Library,
   ListMusic,
+  ListPlus,
   Music2,
   Plus,
   Search,
@@ -57,6 +59,8 @@ export default function App() {
   );
   const [playing, setPlaying] = useState(false);
   const [mobileSheet, setMobileSheet] = useState(false);
+  // Top-bar spot where the reader puts its song actions.
+  const [readerSlot, setReaderSlot] = useState<HTMLElement | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const readerMemory = useRef(new Map<string, ReaderMemory>());
   const saved = songs.find((s) => s.id === selected) ?? songs[0];
@@ -150,6 +154,25 @@ export default function App() {
     }
     if (input.current) input.current.value = "";
   };
+  const tabs = [
+    { id: "library", label: "My library", Icon: Library, count: songs.length },
+    {
+      id: "setlist",
+      label: "My setlist",
+      Icon: ListMusic,
+      count: songs.filter((s) => s.favorite).length,
+    },
+    {
+      id: "discover",
+      label: "Discover songs",
+      Icon: Music2,
+      count: CATALOG.length,
+    },
+  ] as const;
+  const openTab = (next: (typeof tabs)[number]["id"]) => {
+    setTab(next);
+    setMobileSheet(false);
+  };
   const allLabels = [...new Set(songs.flatMap((s) => s.labels ?? []))].sort();
   const activeLabel = allLabels.includes(label) ? label : "all";
   const visible = songs.filter(
@@ -168,21 +191,65 @@ export default function App() {
       profileHref="/profile"
       headerAppearance={false}
       headerActions={
-        song &&
         path !== "/profile" && (
-          <span className={`header-song ${mobileSheet ? "" : "list-view"}`}>
-            <strong>{song.title}</strong>
-            {preview && (
+          <>
+            {song && (
+              <span className={`header-song ${mobileSheet ? "" : "list-view"}`}>
+                <button
+                  className="header-icon header-back"
+                  aria-label="Back to songs"
+                  onClick={() => {
+                    setMobileSheet(false);
+                    setPlaying(false);
+                  }}
+                >
+                  <ArrowLeft size={20} />
+                </button>
+                <strong>{song.title}</strong>
+                {preview && (
+                  <button
+                    className="header-icon primary"
+                    aria-label={`Add ${song.title} to library`}
+                    title="Add to library"
+                    onClick={() => add(preview)}
+                  >
+                    <ListPlus size={20} />
+                  </button>
+                )}
+                <span ref={setReaderSlot} className="header-slot" />
+              </span>
+            )}
+            <span className={`header-list ${mobileSheet ? "song-view" : ""}`}>
+              {tabs.map(({ id, label, Icon }) => (
+                <button
+                  key={id}
+                  className={`header-icon header-tab ${tab === id ? "active" : ""}`}
+                  aria-label={label}
+                  aria-pressed={tab === id}
+                  title={label}
+                  onClick={() => openTab(id)}
+                >
+                  <Icon size={20} />
+                </button>
+              ))}
               <button
-                className="header-add"
-                aria-label={`Add ${song.title} to library`}
-                title="Add to library"
-                onClick={() => add(preview)}
+                className="header-icon"
+                aria-label="Import ChordPro or text"
+                title="Import ChordPro or text"
+                onClick={() => input.current?.click()}
+              >
+                <Upload size={19} />
+              </button>
+              <button
+                className="header-icon primary"
+                aria-label="New song"
+                title="New song"
+                onClick={() => setDraft(newSong())}
               >
                 <Plus size={20} />
               </button>
-            )}
-          </span>
+            </span>
+          </>
         )
       }
     >
@@ -224,58 +291,19 @@ export default function App() {
         />
         <div className={`workspace ${mobileSheet ? "mobile-sheet" : ""}`}>
           <aside className="sidebar">
-            <div className="brand">
-              <div className="brand-mark">
-                <Guitar size={23} />
-              </div>
-              <strong>
-                Chordbook<span className="brand-period">.</span>
-              </strong>
-            </div>
-            <button
-              className="primary new-song"
-              onClick={() => setDraft(newSong())}
-            >
-              <Plus size={18} /> New song <span>＋</span>
-            </button>
             <nav aria-label="Song collection" className="collection-nav">
-              <button
-                className={tab === "library" ? "active" : ""}
-                onClick={() => {
-                  setTab("library");
-                  setMobileSheet(false);
-                }}
-              >
-                <Library size={19} />
-                My library<span>{songs.length}</span>
-              </button>
-              <button
-                className={tab === "setlist" ? "active" : ""}
-                onClick={() => {
-                  setTab("setlist");
-                  setMobileSheet(false);
-                }}
-              >
-                <ListMusic size={19} />
-                My setlist<span>{songs.filter((s) => s.favorite).length}</span>
-              </button>
-              <button
-                className={tab === "discover" ? "active" : ""}
-                onClick={() => {
-                  setTab("discover");
-                  setMobileSheet(false);
-                }}
-              >
-                <Music2 size={19} />
-                Discover songs<span>{CATALOG.length}</span>
-              </button>
+              {tabs.map(({ id, label, Icon, count }) => (
+                <button
+                  key={id}
+                  className={tab === id ? "active" : ""}
+                  onClick={() => openTab(id)}
+                >
+                  <Icon size={19} />
+                  {label}
+                  <span>{count}</span>
+                </button>
+              ))}
             </nav>
-            <button
-              className="import-button"
-              onClick={() => input.current?.click()}
-            >
-              <Upload size={17} /> Import ChordPro / text
-            </button>
             <p className="device-note">
               <span className="status-dot" /> Saved on this device · No account
               needed
@@ -483,10 +511,7 @@ export default function App() {
                 playing={playing}
                 setPlaying={setPlaying}
                 edit={() => setDraft({ ...song })}
-                back={() => {
-                  setMobileSheet(false);
-                  setPlaying(false);
-                }}
+                actionsSlot={readerSlot}
                 notify={setNotice}
                 next={() => {
                   const pool =

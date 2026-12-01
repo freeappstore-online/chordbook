@@ -221,13 +221,11 @@
     min-width: 0;
     max-width: 60vw;
   }
-  .header-song strong {
-    font-size: 14px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .header-slot,
+  .header-list {
+    display: contents;
   }
-  .header-add {
+  .header-icon {
     flex-shrink: 0;
     display: grid;
     place-items: center;
@@ -236,13 +234,34 @@
     padding: 0;
     border: 0;
     border-radius: 8px;
-    background: var(--cb-orange);
-    color: var(--paper);
+    background: transparent;
+    color: var(--ink);
     cursor: pointer;
   }
-  .header-add:focus-visible {
+  .header-icon:hover {
+    background: var(--cb-soft);
+  }
+  .header-icon.primary {
+    background: var(--cb-orange);
+    color: var(--paper);
+  }
+  .header-icon:focus-visible {
     outline: 2px solid var(--cb-orange);
     outline-offset: 2px;
+  }
+  .header-back,
+  .header-tab {
+    display: none;
+  }
+  .header-tab.active {
+    color: var(--cb-orange);
+    background: var(--cb-soft);
+  }
+  .header-song strong {
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .status-dot {
     width: 6px;
@@ -265,30 +284,6 @@
     flex-direction: column;
     min-height: calc(100dvh - 65px);
   }
-  .brand {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    margin-bottom: 32px;
-  }
-  .brand-mark {
-    width: 37px;
-    height: 42px;
-    border-radius: 12px;
-    background: var(--cb-orange);
-    color: var(--cb-bg);
-    display: grid;
-    place-items: center;
-    transform: rotate(-5deg);
-  }
-  .brand strong {
-    font-size: 22px;
-    letter-spacing: -1px;
-    font-family: var(--font-display);
-  }
-  .brand strong .brand-period {
-    color: var(--cb-orange);
-  }
   .chordbook .primary {
     background: var(--cb-orange);
     color: var(--cb-bg);
@@ -305,14 +300,6 @@
   }
   .chordbook .primary:hover {
     filter: brightness(0.93);
-  }
-  .new-song {
-    width: 100%;
-  }
-  .new-song span {
-    margin-left: auto;
-    font-weight: 400;
-    opacity: 0.55;
   }
   .collection-nav {
     display: grid;
@@ -342,18 +329,6 @@
   }
   .collection-nav button:hover {
     background: var(--cb-soft);
-  }
-  .import-button {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    border: 0;
-    border-top: 1px solid var(--cb-border);
-    padding: 22px 0 12px;
-    background: transparent;
-    font-size: 11px;
-    color: var(--cb-muted);
   }
   .device-note {
     color: var(--cb-muted);
@@ -583,18 +558,6 @@
     flex-direction: column;
     min-width: 0;
   }
-  .reader-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .reader-actions {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
   .chordbook .icon-button {
     display: inline-flex;
     align-items: center;
@@ -609,18 +572,6 @@
   .chordbook .icon-button:hover {
     background: var(--cb-soft);
     color: var(--cb-orange);
-  }
-  .small-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: transparent;
-    border: 1px solid var(--cb-border);
-    border-radius: 7px;
-    padding: 8px 11px;
-    font-size: 10px;
-    color: inherit;
-    min-height: 36px;
   }
   .song-heading {
     display: none;
@@ -855,9 +806,6 @@
     color: var(--cb-muted);
     font-size: 9px;
     min-height: 40px;
-  }
-  .mobile-back {
-    display: none;
   }
   .discover-intro {
     border-bottom: 1px solid var(--cb-border);
@@ -1269,9 +1217,6 @@
     display: block;
     margin: 15px 0;
   }
-  .song-reader:fullscreen .reader-top {
-    flex-shrink: 0;
-  }
   @media (min-width: 1450px) {
     .workspace {
       grid-template-columns: 235px 380px minmax(0, 1fr);
@@ -1298,12 +1243,6 @@
     }
     .sidebar {
       padding: 26px 13px;
-    }
-    .brand strong {
-      font-size: 19px;
-    }
-    .brand-mark {
-      width: 31px;
     }
     .library-pane {
       padding: 28px 16px;
@@ -1337,19 +1276,8 @@
       padding: 12px 22px;
       border-bottom: 1px solid var(--cb-border);
     }
-    .brand {
-      margin: 0;
-    }
-    .import-button,
-    .device-note,
-    .new-song span {
+    .device-note {
       display: none;
-    }
-    .chordbook .new-song {
-      width: auto;
-      order: 3;
-      margin-left: auto;
-      font-size: 11px;
     }
     .collection-nav {
       display: flex;
@@ -1394,22 +1322,6 @@
       grid-template-columns: 1fr auto;
       gap: 15px;
     }
-    .brand {
-      margin: 0;
-    }
-    .brand strong {
-      font-size: 23px;
-    }
-    .brand-mark {
-      width: 37px;
-    }
-    .chordbook .new-song {
-      width: auto;
-      min-height: 41px;
-      padding: 10px 13px;
-      font-size: 11px;
-    }
-    .new-song span,
     .device-note {
       display: none;
     }
@@ -1437,14 +1349,6 @@
     }
     .collection-nav svg {
       width: 17px;
-    }
-    .import-button {
-      grid-column: 1/-1;
-      margin: 0;
-      padding: 0 0 14px;
-      border-top: 0;
-      justify-content: center;
-      font-size: 10px;
     }
     .library-pane {
       padding: 26px 20px 30px;
@@ -1506,6 +1410,21 @@
     .header-song.list-view {
       display: none;
     }
+    .header-list.song-view,
+    .header-fullscreen {
+      display: none;
+    }
+    .header-back,
+    .header-tab {
+      display: grid;
+    }
+    /* Phones: one top bar. Tabs and actions live in it, so no app name or sidebar row. */
+    .chordbook .sidebar {
+      display: none;
+    }
+    header:has(.header-list) > div:first-child {
+      display: none;
+    }
     /* With a song open, the title and its actions take the app name's place. */
     header:has(.header-song:not(.list-view)) > div:first-child {
       display: none;
@@ -1513,19 +1432,17 @@
     header:has(.header-song) {
       flex-wrap: nowrap;
     }
-    .mobile-back {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: none;
-      border: 0;
-      color: var(--cb-muted);
-      font-size: 11px;
-      min-height: 44px;
-      padding: 0;
+    header:has(.header-song:not(.list-view)) [data-fas-header-actions] {
+      flex: 1;
+      min-width: 0;
     }
-    .reader-actions {
-      gap: 5px;
+    .header-song {
+      flex: 1;
+      max-width: none;
+    }
+    .header-song strong {
+      flex: 1;
+      min-width: 0;
     }
     .song-heading {
       margin: 22px 0;
@@ -1674,12 +1591,6 @@
       gap: 5px;
       padding: 6px;
     }
-    .reader-actions {
-      gap: 2px;
-    }
-    .small-button {
-      padding: 7px;
-    }
     .song-heading h2 {
       font-size: 33px;
     }
@@ -1699,7 +1610,6 @@
   @media print {
     .sidebar,
     .library-pane,
-    .reader-top,
     .transport,
     .notice {
       display: none !important;
