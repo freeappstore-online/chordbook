@@ -30,6 +30,7 @@ export default function Discover({
   setQuery,
   add,
   choose,
+  open,
   draft,
 }: {
   songs: Song[];
@@ -37,6 +38,7 @@ export default function Discover({
   setQuery: (s: string) => void;
   add: (s: Song) => void;
   choose: (s: Song) => void;
+  open: (s: Song) => void;
   draft: (s: Song) => void;
 }) {
   const [genre, setGenre] = useState("all"),
@@ -178,8 +180,22 @@ export default function Discover({
                 )}
               </div>
               <div className="catalog-card-content">
-                <strong>{entry.title}</strong>
-                <small>{entry.artist}</small>
+                {existing || entry.kind !== "reference" ? (
+                  <button
+                    className="catalog-open"
+                    onClick={() =>
+                      existing ? choose(existing) : open(catalogSong(entry))
+                    }
+                  >
+                    <strong>{entry.title}</strong>
+                    <small>{entry.artist}</small>
+                  </button>
+                ) : (
+                  <>
+                    <strong>{entry.title}</strong>
+                    <small>{entry.artist}</small>
+                  </>
+                )}
                 <div className="catalog-tags">
                   <span>{entry.genre}</span>
                   <span className={`availability ${entry.kind}`}>

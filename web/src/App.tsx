@@ -48,6 +48,8 @@ export default function App() {
     PREFS.ok && PREFS.value ? PREFS.value : DEFAULT_PREFS,
   );
   const [draft, setDraft] = useState<Song | null>(null);
+  // A Discover song opened before it is added to the library.
+  const [preview, setPreview] = useState<Song | null>(null);
   const [notice, setNotice] = useState(
     INITIAL.ok
       ? ""
@@ -57,7 +59,8 @@ export default function App() {
   const [mobileSheet, setMobileSheet] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const readerMemory = useRef(new Map<string, ReaderMemory>());
-  const song = songs.find((s) => s.id === selected) ?? songs[0];
+  const saved = songs.find((s) => s.id === selected) ?? songs[0];
+  const song = preview ?? saved;
   useEffect(() => {
     const sync = () => {
       setPath(location.pathname);
@@ -115,6 +118,7 @@ export default function App() {
       )
     ) {
       setSelected(next.id);
+      setPreview(null);
       setDraft(null);
       setMobileSheet(true);
       setNotice("Song saved on this device.");
@@ -123,12 +127,14 @@ export default function App() {
   const add = (next: Song) => {
     setPlaying(false);
     if (persist([...songs, next])) {
+      setPreview(null);
       setSelected(next.id);
       setMobileSheet(true);
       setNotice("Added to your library.");
     }
   };
   const choose = (s: Song) => {
+    setPreview(null);
     setSelected(s.id);
     setPlaying(false);
     setMobileSheet(true);
@@ -173,7 +179,7 @@ export default function App() {
       {path === "/profile" && (
         <>
           <Settings
-            song={song}
+            song={saved}
             update={update}
             labels={[...new Set([...GENRES, ...allLabels])].sort()}
             prefs={prefs}
@@ -317,6 +323,11 @@ export default function App() {
                 setQuery={setSearch}
                 add={add}
                 choose={choose}
+                open={(s) => {
+                  setPreview(s);
+                  setPlaying(false);
+                  setMobileSheet(true);
+                }}
                 draft={setDraft}
               />
             ) : (
@@ -452,6 +463,14 @@ export default function App() {
             )}
           </section>
           <div className="reader-pane">
+            {preview && (
+              <div className="preview-bar" role="status">
+                <span>Preview · not in your library yet</span>
+                <button className="primary" onClick={() => add(preview)}>
+                  <Plus size={16} /> Add to library
+                </button>
+              </div>
+            )}
             {song ? (
               <Reader
                 memory={readerMemory.current}
@@ -466,7 +485,14 @@ export default function App() {
                   setMobileSheet(false);
                   setPlaying(false);
                 }}
-                update={update}
+                update={
+                  preview
+                    ? (s) => {
+                        setPreview(s);
+                        return true;
+                      }
+                    : update
+                }
                 notify={setNotice}
                 next={() => {
                   const pool =

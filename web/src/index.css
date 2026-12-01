@@ -1839,12 +1839,39 @@
     min-width: 0;
     flex: 1;
   }
-  .catalog-card-content > strong {
+  .catalog-open {
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .catalog-open:hover strong {
+    color: var(--cb-orange);
+  }
+  .preview-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    background: var(--cb-soft);
+    color: var(--cb-orange);
+    font-size: 12px;
+  }
+  .catalog-card-content > strong,
+  .catalog-open strong {
     display: block;
     font-size: 12px;
     line-height: 1.7;
   }
-  .catalog-card-content > small {
+  .catalog-card-content > small,
+  .catalog-open small {
     display: block;
     font-size: 9px;
     color: var(--cb-muted);
@@ -1940,10 +1967,12 @@
     .catalog-results button {
       font-size: 11px;
     }
-    .catalog-card-content > strong {
+    .catalog-card-content > strong,
+    .catalog-open strong {
       font-size: 15px;
     }
-    .catalog-card-content > small {
+    .catalog-card-content > small,
+    .catalog-open small {
       font-size: 11px;
     }
     .catalog-tags {
