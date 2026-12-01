@@ -24,7 +24,8 @@ describe("expanded catalog", () => {
     );
   });
   it("builds valid, exportable songs and only assigns chords to actual palettes", () => {
-    expect(validSongs(CATALOG.map(catalogSong))).toBe(true);
+    // Each entry must be a valid library song (a library holds at most 1000).
+    expect(CATALOG.every((e) => validSongs([catalogSong(e)]))).toBe(true);
     for (const entry of CATALOG) {
       const song = catalogSong(entry);
       for (const chord of chordsIn(song.body))

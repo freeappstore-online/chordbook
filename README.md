@@ -8,10 +8,10 @@ Live: https://chordbook.freeappstore.online
 
 ## Song library
 
-The searchable catalog contains **990 entries** across classic rock, pop, indie, country, folk, soul, reggae, sea shanties, carols, opera and more:
+The searchable catalog contains **1,099 entries** across classic rock, rock and roll, pop, indie, country, folk, soul, blues, reggae, sea shanties, carols, opera and more:
 
 - **275 traditional lyric selections with practice chords** (not necessarily every verse).
-- **182 practice charts**: the song's sections and chords bar by bar, with only a cue of at most three words per section, for bar-accurate play-along. Written from music knowledge, never copied from chord sites; keys and voicings are practice settings.
+- **291 practice charts**: the song's sections and chords bar by bar, with only a cue of at most three words per section, for bar-accurate play-along. Written from music knowledge, never copied from chord sites; keys and voicings are practice settings.
 - **125 simplified chord practice starters** for modern songs, without copyrighted lyrics. Key/capo values are practice settings, not verified recording keys; palettes are not full transcriptions.
 - **408 chart references** with external search links and a create-your-own-sheet action. No chords or keys are inferred for these entries.
 

@@ -1,7 +1,7 @@
 // Curated title/artist references. No lyrics, inferred keys or invented chord charts.
 // Each line is genre | artist | song titles. Titles are factual identifiers.
 export const CATALOG_DATA = `
-Classic rock|The Beatles|Yesterday|Here Comes the Sun|Blackbird|Something|Come Together|Help!|In My Life|All You Need Is Love|Across the Universe|Norwegian Wood|While My Guitar Gently Weeps|Eleanor Rigby|Michelle|Hey Jude|Let It Be|A Hard Day's Night|Eight Days a Week|Ticket to Ride|I Want to Hold Your Hand|The Long and Winding Road
+Classic rock|The Beatles|Yesterday|Here Comes the Sun|Blackbird|Something|Come Together|Help!|In My Life|All You Need Is Love|Across the Universe|Norwegian Wood|While My Guitar Gently Weeps|Eleanor Rigby|Michelle|Hey Jude|Let It Be|A Hard Day's Night|Eight Days a Week|Ticket to Ride|I Want to Hold Your Hand|The Long and Winding Road|Twist and Shout|Love Me Do|Can't Buy Me Love|Yellow Submarine|Ob-La-Di, Ob-La-Da|Get Back|I Saw Her Standing There|With a Little Help from My Friends|Nowhere Man
 Classic rock|The Rolling Stones|Angie|Wild Horses|Paint It Black|Satisfaction|Gimme Shelter|Sympathy for the Devil|You Can't Always Get What You Want|Brown Sugar|Start Me Up|Ruby Tuesday
 Classic rock|Pink Floyd|Wish You Were Here|Comfortably Numb|Another Brick in the Wall, Part 2|Time|Money|Breathe|Hey You|Mother|Learning to Fly|Us and Them
 Classic rock|Led Zeppelin|Stairway to Heaven|Black Dog|Whole Lotta Love|Kashmir|Going to California|Ramble On|Over the Hills and Far Away|Thank You|Babe I'm Gonna Leave You|D'yer Mak'er
@@ -21,10 +21,10 @@ Folk & acoustic|Leonard Cohen|Hallelujah|Suzanne|Bird on the Wire|So Long, Maria
 Folk & acoustic|Cat Stevens|Wild World|Father and Son|Moonshadow|Morning Has Broken|Peace Train|The Wind|Where Do the Children Play?|Sad Lisa|Oh Very Young|The First Cut Is the Deepest
 Folk & acoustic|Tracy Chapman|Fast Car|Talkin' 'bout a Revolution|Give Me One Reason|Baby Can I Hold You|The Promise|Crossroads|Telling Stories|Mountains O' Things|For My Lover|At This Point in My Life
 Folk & acoustic|Jack Johnson|Better Together|Banana Pancakes|Sitting, Waiting, Wishing|Good People|Flake|Upside Down|Taylor|Bubble Toes|I Got You|Breakdown
-Country|Johnny Cash|Folsom Prison Blues|Ring of Fire|I Walk the Line|Hurt|Get Rhythm|A Boy Named Sue|Man in Black|Big River|Jackson|Sunday Mornin' Comin' Down
+Country|Johnny Cash|Folsom Prison Blues|Ring of Fire|I Walk the Line|Hurt|Get Rhythm|A Boy Named Sue|Man in Black|Big River|Jackson|Sunday Mornin' Comin' Down|Ghost Riders in the Sky|Wreck of the Old 97
 Country|John Denver|Take Me Home, Country Roads|Leaving on a Jet Plane|Annie's Song|Rocky Mountain High|Sunshine on My Shoulders|Thank God I'm a Country Boy|Back Home Again|I'm Sorry|Calypso|Perhaps Love
 Country|Dolly Parton|Jolene|I Will Always Love You|9 to 5|Coat of Many Colors|Here You Come Again|Two Doors Down|My Tennessee Mountain Home|Love Is Like a Butterfly|Islands in the Stream|Wildflowers
-Country|Willie Nelson|On the Road Again|Always on My Mind|Blue Eyes Crying in the Rain|Crazy|Funny How Time Slips Away|Angel Flying Too Close to the Ground|Whiskey River|Hello Walls|Night Life|My Heroes Have Always Been Cowboys
+Country|Willie Nelson|On the Road Again|Always on My Mind|Blue Eyes Crying in the Rain|Crazy|Funny How Time Slips Away|Angel Flying Too Close to the Ground|Whiskey River|Hello Walls|Night Life|My Heroes Have Always Been Cowboys|City of New Orleans
 Country|Chris Stapleton|Tennessee Whiskey|Traveller|Broken Halos|Starting Over|Fire Away|Parachute|You Should Probably Leave|Millionaire|Either Way|Cold
 Country|Luke Combs|Beautiful Crazy|Hurricane|When It Rains It Pours|Beer Never Broke My Heart|Even Though I'm Leaving|Forever After All|Better Together|Doin' This|The Kind of Love We Make|She Got the Best of Me
 Country|Zach Bryan|Something in the Orange|I Remember Everything|Heading South|Oklahoma Smokeshow|Revival|Burn, Burn, Burn|Dawns|From Austin|Sun to Me|Pink Skies
@@ -61,7 +61,7 @@ Grunge & punk|Foo Fighters|Everlong|Best of You|My Hero|Learn to Fly|The Pretend
 Grunge & punk|Red Hot Chili Peppers|Under the Bridge|Californication|Scar Tissue|Otherside|Snow (Hey Oh)|Dani California|Can't Stop|By the Way|Road Trippin'|The Zephyr Song
 Soul & blues|Bill Withers|Ain't No Sunshine|Lean on Me|Lovely Day|Use Me|Just the Two of Us|Grandma's Hands|Hope She'll Be Happier|Who Is He (And What Is He to You)?|Hello Like Before|I Want to Spend the Night
 Soul & blues|Otis Redding|Sittin' On the Dock of the Bay|Try a Little Tenderness|These Arms of Mine|I've Been Loving You Too Long|Hard to Handle|Mr. Pitiful|Respect|Pain in My Heart|That's How Strong My Love Is|Fa-Fa-Fa-Fa-Fa (Sad Song)
-Reggae|Bob Marley & The Wailers|Redemption Song|Three Little Birds|No Woman, No Cry|Is This Love|One Love|Could You Be Loved|Stir It Up|Waiting in Vain|Buffalo Soldier|Get Up, Stand Up
+Reggae|Bob Marley & The Wailers|Redemption Song|Three Little Birds|No Woman, No Cry|Is This Love|One Love|Could You Be Loved|Stir It Up|Waiting in Vain|Buffalo Soldier|Get Up, Stand Up|I Shot the Sheriff
 Soul & blues|Eric Clapton|Tears in Heaven|Wonderful Tonight|Layla|Cocaine|Lay Down Sally|Before You Accuse Me|After Midnight|Change the World|Old Love|Nobody Knows You When You're Down and Out
 Soul & blues|Ben E. King|Stand by Me|Spanish Harlem|Don't Play That Song|I Who Have Nothing|Supernatural Thing
 Rock singalongs|Bruce Springsteen|Dancing in the Dark|Thunder Road|Born to Run|The River|I'm on Fire|Atlantic City|Born in the U.S.A.|Hungry Heart|Glory Days|My Hometown
@@ -70,4 +70,81 @@ Rock singalongs|U2|With or Without You|One|Beautiful Day|I Still Haven't Found W
 Rock singalongs|R.E.M.|Losing My Religion|Everybody Hurts|Man on the Moon|The One I Love|Nightswimming|Drive|Shiny Happy People|Find the River|It's the End of the World as We Know It|Orange Crush
 Rock singalongs|Guns N' Roses|Sweet Child o' Mine|Patience|November Rain|Don't Cry|Paradise City|Welcome to the Jungle|Civil War|Estranged|Used to Love Her|You Could Be Mine
 Rock singalongs|Bon Jovi|Livin' on a Prayer|Wanted Dead or Alive|Always|Bed of Roses|It's My Life|You Give Love a Bad Name|I'll Be There for You|Runaway|Blaze of Glory|Have a Nice Day
+Soul & blues|Sam Cooke|Wonderful World|You Send Me
+Soul & blues|Marvin Gaye|Let's Get It On
+Soul & blues|The Temptations|My Girl
+Soul & blues|Ray Charles|Hit the Road Jack|What'd I Say
+Soul & blues|Wilson Pickett|Mustang Sally
+Soul & blues|Percy Sledge|When a Man Loves a Woman
+Soul & blues|B.B. King|The Thrill Is Gone|Every Day I Have the Blues|Rock Me Baby
+Soul & blues|Robert Johnson|Sweet Home Chicago
+Soul & blues|Stevie Wonder|Isn't She Lovely
+Soul & blues|Etta James|I'd Rather Go Blind
+Soul & blues|The Drifters|Save the Last Dance for Me|Under the Boardwalk
+Soul & blues|Wilbert Harrison|Kansas City
+Soul & blues|Big Bill Broonzy|Key to the Highway
+Soul & blues|Muddy Waters|Hoochie Coochie Man
+Soul & blues|James Brown|I Got You (I Feel Good)
+Soul & blues|The Penguins|Earth Angel
+Soul & blues|Gene Chandler|Duke of Earl
+Soul & blues|The Five Satins|In the Still of the Night
+Soul & blues|Freddie King|Have You Ever Loved a Woman
+Reggae|Johnny Nash|I Can See Clearly Now
+Country|Hank Williams|Your Cheatin' Heart|Hey, Good Lookin'|Jambalaya (On the Bayou)|I Saw the Light|Move It On Over
+Country|Old Crow Medicine Show|Wagon Wheel
+Country|Kenny Rogers|The Gambler
+Country|Kris Kristofferson|Me and Bobby McGee
+Folk & acoustic|John Prine|Angel from Montgomery|Paradise
+Country|Garth Brooks|Friends in Low Places
+Country|Merle Haggard|Mama Tried
+Country|Roger Miller|King of the Road
+Country|Billy Ray Cyrus|Achy Breaky Heart
+Country|Jimmy Buffett|Margaritaville
+Country|The Osborne Brothers|Rocky Top
+Country|Flatt & Scruggs|Roll in My Sweet Baby's Arms
+Country|Buck Owens|Act Naturally
+Country|Tennessee Ernie Ford|Sixteen Tons
+Country|The Everly Brothers|Bye Bye Love
+Country|Jimmie Davis|You Are My Sunshine
+Country|Alison Krauss & Gillian Welch|I'll Fly Away
+Country|The Carter Family|Keep on the Sunny Side|Worried Man Blues
+Country|Roy Acuff|Wabash Cannonball
+Country|Merle Travis|Nine Pound Hammer
+Country|The Byrds|You Ain't Goin' Nowhere
+Classic rock|Van Morrison|Brown Eyed Girl
+Classic rock|Them|Gloria
+Classic rock|The Animals|House of the Rising Sun
+Classic rock|Lynyrd Skynyrd|Sweet Home Alabama|Simple Man|Free Bird
+Classic rock|The Monkees|Daydream Believer|I'm a Believer
+Classic rock|The Beach Boys|Sloop John B|Barbara Ann
+Classic rock|Buddy Holly|That'll Be the Day
+Classic rock|Chuck Berry|Johnny B. Goode|Roll Over Beethoven
+Classic rock|Ritchie Valens|La Bamba
+Classic rock|The Everly Brothers|All I Have to Do Is Dream
+Classic rock|Bill Haley & His Comets|Rock Around the Clock|Shake, Rattle and Roll
+Classic rock|Elvis Presley|Hound Dog
+Folk & acoustic|The Mamas & the Papas|California Dreamin'
+Classic rock|The Troggs|Wild Thing
+Classic rock|The Kingsmen|Louie Louie
+Classic rock|The McCoys|Hang On Sloopy
+Classic rock|Jimi Hendrix|Hey Joe|All Along the Watchtower
+Classic rock|The Band|The Weight
+Classic rock|The Tokens|The Lion Sleeps Tonight
+Folk & acoustic|Jim Croce|Bad, Bad Leroy Brown
+Folk & acoustic|Crosby, Stills, Nash & Young|Teach Your Children
+Classic rock|Stealers Wheel|Stuck in the Middle with You
+Rock singalongs|Journey|Don't Stop Believin'
+Rock singalongs|Bryan Adams|Summer of '69
+Pop|Tears for Fears|Mad World
+Indie & alternative|The Cranberries|Zombie
+Rock singalongs|4 Non Blondes|What's Up?
+Pop|Eagle-Eye Cherry|Save Tonight
+Indie & alternative|Semisonic|Closing Time
+Rock singalongs|The Police|Every Breath You Take|So Lonely
+Pop|Natalie Imbruglia|Torn
+Indie & alternative|The Cure|Friday I'm in Love
+Pop|Plain White T's|Hey There Delilah
+Pop|Wham!|Last Christmas
+Indie & alternative|The La's|There She Goes
+Rock singalongs|Men at Work|Down Under
 `;
