@@ -24,7 +24,6 @@ export default function Reader({
   setPlaying,
   edit,
   back,
-  update,
   notify,
   next,
 }: {
@@ -36,7 +35,6 @@ export default function Reader({
   setPlaying: (v: boolean) => void;
   edit: () => void;
   back: () => void;
-  update: (s: Song) => boolean;
   notify: (s: string) => void;
   next: () => void;
 }) {

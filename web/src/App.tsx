@@ -487,14 +487,6 @@ export default function App() {
                   setMobileSheet(false);
                   setPlaying(false);
                 }}
-                update={
-                  preview
-                    ? (s) => {
-                        setPreview(s);
-                        return true;
-                      }
-                    : update
-                }
                 notify={setNotice}
                 next={() => {
                   const pool =
