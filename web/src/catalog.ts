@@ -159,13 +159,22 @@ export function filterCatalog(
   return entries;
 }
 export function catalogSong(entry: CatalogEntry): Song {
-  if (entry.song) return { ...entry.song };
-  if (entry.starter) return popularStarter(entry.starter);
+  const labels = [entry.genre];
+  if (entry.song) return { ...entry.song, labels };
+  if (entry.starter) return { ...popularStarter(entry.starter), labels };
   return {
     ...newSong(),
     title: entry.title,
     artist: entry.artist,
     kind: "original",
+    labels,
     note: "Personal arrangement created from a song reference. The initial key is an editable starting point, not the recorded key.",
   };
+}
+// Songs saved before labels existed get their catalog genre as a label.
+export function withDefaultLabels(song: Song): Song {
+  if (song.labels) return song;
+  const id = identity(song.title, song.artist);
+  const entry = CATALOG.find((e) => e.id === song.id || e.id === id);
+  return { ...song, labels: entry ? [entry.genre] : [] };
 }

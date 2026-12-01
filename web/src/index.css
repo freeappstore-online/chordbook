@@ -460,6 +460,35 @@
     margin: 0 3px;
     font-style: normal;
   }
+  .song-label {
+    margin-left: 5px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: var(--cb-soft);
+    color: var(--cb-orange);
+  }
+  .label-filter {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin: 0 0 12px;
+    padding-bottom: 2px;
+  }
+  .label-filter button {
+    flex-shrink: 0;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--cb-border);
+    border-radius: 16px;
+    background: var(--paper);
+    color: var(--cb-muted);
+    font-size: 11px;
+  }
+  .label-filter button.active {
+    border-color: var(--cb-orange);
+    color: var(--cb-orange);
+    background: var(--cb-soft);
+  }
   .key-badge {
     color: var(--cb-orange);
     background: var(--cb-soft);

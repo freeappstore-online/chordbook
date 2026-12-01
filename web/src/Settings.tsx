@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { ArrowLeft, Minus, Plus } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { ArrowLeft, Minus, Plus, X } from "lucide-react";
 import { transpose, type Song } from "./music";
 
 export interface ReaderPrefs {
@@ -52,17 +52,28 @@ function Label({ children }: { children: ReactNode }) {
 export default function Settings({
   song,
   update,
+  labels,
   prefs,
   setPrefs,
   back,
 }: {
   song?: Song;
   update: (s: Song) => boolean;
+  labels: string[];
   prefs: ReaderPrefs;
   setPrefs: (p: ReaderPrefs) => void;
   back: () => void;
 }) {
   const shift = song?.shift ?? 0;
+  const [newLabel, setNewLabel] = useState("");
+  const songLabels = song?.labels ?? [];
+  const addLabel = () => {
+    const l = newLabel.trim().slice(0, 40);
+    if (!song || !l || songLabels.length >= 20) return;
+    if (!songLabels.some((x) => x.toLowerCase() === l.toLowerCase()))
+      update({ ...song, labels: [...songLabels, l] });
+    setNewLabel("");
+  };
   return (
     <div className="m-[0_auto] w-full max-w-120 p-[1rem_1rem_0]">
       <button
@@ -117,6 +128,70 @@ export default function Settings({
               </option>
             ))}
           </select>
+          <div className="mt-4">
+            <Label>Labels</Label>
+          </div>
+          <div className="mb-2 flex flex-wrap gap-2">
+            {songLabels.map((l) => (
+              <span
+                key={l}
+                className="flex items-center gap-1 rounded-sm border border-line pl-2 text-[0.85rem] text-ink"
+              >
+                {l}
+                <button
+                  type="button"
+                  aria-label={`Remove label ${l}`}
+                  className="flex min-h-[32px] min-w-[32px] cursor-pointer items-center justify-center border-0 bg-transparent text-muted"
+                  onClick={() =>
+                    update({
+                      ...song,
+                      labels: songLabels.filter((x) => x !== l),
+                    })
+                  }
+                >
+                  <X size={14} />
+                </button>
+              </span>
+            ))}
+            {!songLabels.length && (
+              <span className="text-[0.85rem] text-muted">No labels yet</span>
+            )}
+          </div>
+          <form
+            className="flex gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              addLabel();
+            }}
+          >
+            <label className="sr-only" htmlFor="new-label">
+              New label
+            </label>
+            <input
+              id="new-label"
+              list="label-suggestions"
+              maxLength={40}
+              placeholder="Add a label, e.g. Campfire"
+              className="min-h-[44px] min-w-0 flex-1 rounded-sm border border-line bg-transparent px-3 text-ink"
+              value={newLabel}
+              onChange={(e) => setNewLabel(e.target.value)}
+            />
+            <datalist id="label-suggestions">
+              {labels
+                .filter((l) => !songLabels.includes(l))
+                .map((l) => (
+                  <option key={l} value={l} />
+                ))}
+            </datalist>
+            <button
+              type="submit"
+              className={STEP}
+              aria-label="Add label"
+              disabled={!newLabel.trim() || songLabels.length >= 20}
+            >
+              <Plus size={16} />
+            </button>
+          </form>
         </Section>
       )}
       <Section title="Song view">

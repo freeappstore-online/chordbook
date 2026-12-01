@@ -1,5 +1,5 @@
 import Discover from "./Discover";
-import { CATALOG } from "./catalog";
+import { CATALOG, GENRES, withDefaultLabels } from "./catalog";
 import Reader, { type ReaderMemory } from "./Reader";
 import Editor from "./Editor";
 import Settings, { DEFAULT_PREFS, validPrefs } from "./Settings";
@@ -36,11 +36,14 @@ const PREFS = getPreference("chordbook", "reader", validPrefs);
 export default function App() {
   const [path, setPath] = useState(location.pathname);
   const [songs, setSongs] = useState<Song[]>(
-    INITIAL.ok && INITIAL.value ? INITIAL.value : LIBRARY,
+    (INITIAL.ok && INITIAL.value ? INITIAL.value : LIBRARY).map(
+      withDefaultLabels,
+    ),
   );
   const [selected, setSelected] = useState("amazing-grace");
   const [tab, setTab] = useState<"library" | "discover" | "setlist">("library");
   const [search, setSearch] = useState("");
+  const [label, setLabel] = useState("all");
   const [prefs, setPrefs] = useState(
     PREFS.ok && PREFS.value ? PREFS.value : DEFAULT_PREFS,
   );
@@ -141,10 +144,15 @@ export default function App() {
     }
     if (input.current) input.current.value = "";
   };
+  const allLabels = [...new Set(songs.flatMap((s) => s.labels ?? []))].sort();
+  const activeLabel = allLabels.includes(label) ? label : "all";
   const visible = songs.filter(
     (s) =>
       (tab !== "setlist" || s.favorite) &&
-      `${s.title} ${s.artist}`.toLowerCase().includes(search.toLowerCase()),
+      (activeLabel === "all" || s.labels?.includes(activeLabel)) &&
+      `${s.title} ${s.artist} ${s.labels?.join(" ") ?? ""}`
+        .toLowerCase()
+        .includes(search.toLowerCase()),
   );
   return (
     <Shell
@@ -167,6 +175,7 @@ export default function App() {
           <Settings
             song={song}
             update={update}
+            labels={[...new Set([...GENRES, ...allLabels])].sort()}
             prefs={prefs}
             setPrefs={(next) => {
               setPrefs(next);
@@ -312,6 +321,24 @@ export default function App() {
               />
             ) : (
               <>
+                {allLabels.length > 0 && (
+                  <div
+                    className="label-filter"
+                    role="group"
+                    aria-label="Filter songs by label"
+                  >
+                    {["all", ...allLabels].map((l) => (
+                      <button
+                        key={l}
+                        aria-pressed={activeLabel === l}
+                        className={activeLabel === l ? "active" : ""}
+                        onClick={() => setLabel(l)}
+                      >
+                        {l === "all" ? "All labels" : l}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <div className="list-label">
                   <span>
                     {tab === "setlist"
@@ -339,6 +366,11 @@ export default function App() {
                               : s.kind === "traditional"
                                 ? "Traditional"
                                 : "Your song"}
+                            {s.labels?.map((l) => (
+                              <span key={l} className="song-label">
+                                {l}
+                              </span>
+                            ))}
                           </span>
                         </span>
                         <span className="key-badge">{s.key}</span>

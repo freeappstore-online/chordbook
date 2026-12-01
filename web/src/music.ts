@@ -11,6 +11,8 @@ export interface Song {
   note?: string;
   // Semitones this song is transposed by when shown.
   shift?: number;
+  // Labels used to group and filter songs (genre by default).
+  labels?: string[];
 }
 export const SHARPS = [
   "C",
@@ -122,7 +124,13 @@ export function validSongs(value: unknown): value is Song[] {
         typeof s.favorite === "boolean" &&
         ["original", "traditional", "starter"].includes(s.kind) &&
         (s.shift === undefined ||
-          (Number.isInteger(s.shift) && Math.abs(s.shift) < 12)),
+          (Number.isInteger(s.shift) && Math.abs(s.shift) < 12)) &&
+        (s.labels === undefined ||
+          (Array.isArray(s.labels) &&
+            s.labels.length <= 20 &&
+            s.labels.every(
+              (l: unknown) => typeof l === "string" && l.length <= 40,
+            ))),
     )
   );
 }
