@@ -1057,8 +1057,8 @@ O [G]come, let us a[C]dore [G]him, [Em]Christ [D]the [G]Lord.
 
 {section: Verse 2}
 [G]Sing, choirs of [D]angels, [G]sing in exul[D]tation,
-[Em]Sing, all ye [D]citizens of [A7]heaven a[D]bove!
-[G]Glory to [D]God, [G]glory in the [C]high[D]est:
+[Em]Sing, all ye [D]citizens of [A7]heav'n a[D]bove!
+[G]Glory to [D]God, all [G]glory in the [C]high[D]est:
 
 {section: Chorus}
 O [G]come, let us a[D]dore him,
@@ -1067,14 +1067,14 @@ O [G]come, let us a[C]dore [G]him, [Em]Christ [D]the [G]Lord.
 
 {section: Verse 3}
 [G]Yea, Lord, we [D]greet thee, [G]born this happy [D]morning;
-[Em]Jesus, to [D]thee be [A7]glory [D]given;
+[Em]Jesus, to [D]thee be all [A7]glory [D]giv'n;
 [G]Word of the [D]Father, [G]now in flesh ap[C]pear[D]ing:
 
 {section: Chorus}
 O [G]come, let us a[D]dore him,
 O [G]come, let us a[D]dore him,
 O [G]come, let us a[C]dore [G]him, [Em]Christ [D]the [G]Lord.`,
-    "Latin hymn Adeste Fideles, attributed to John Francis Wade (c. 1711–1786); English translation: Frederick Oakeley (1802–1880), 1841.",
+    "Latin hymn Adeste Fideles, attributed to John Francis Wade (c. 1711–1786), c. 1743; English translation: Frederick Oakeley (1802–1880), 1841, first printed in this form in F. H. Murray's A Hymnal for Use in the English Church, 1852. Verses 1, 3 and 4 of the four-verse translation. Source: https://hymnary.org/text/o_come_all_ye_faithful_joyful_and_triump",
   ],
   [
     "hark-herald",
@@ -1116,7 +1116,7 @@ O [G]come, let us a[C]dore [G]him, [Em]Christ [D]the [G]Lord.`,
 [G]Born to give them [C]second [D]birth.
 [C]Hark! the herald [D]angels [G]sing,
 "[C]Glory [D]to the [Em]newborn [D]King!"`,
-    "Words: Charles Wesley (1707–1788), 1739, altered by George Whitefield (1714–1770); music: Felix Mendelssohn (1809–1847), adapted by William H. Cummings (1831–1915), 1855.",
+    "Words: Charles Wesley (1707–1788), Hymns and Sacred Poems, 1739, altered by George Whitefield (1714–1770), 1753, and later editors; the three verses of the standard version (Hymns Ancient and Modern, 1861). Music: Felix Mendelssohn (1809–1847), Festgesang, 1840, adapted by William H. Cummings (1831–1915), 1855. Source: https://en.wikipedia.org/wiki/Hark!_The_Herald_Angels_Sing ; https://en.wikisource.org/wiki/The_Army_and_Navy_Hymnal/Hymns/Hark!_the_Herald_Angels_Sing",
   ],
   [
     "away-manger",
@@ -1140,7 +1140,7 @@ Be [G]near me, Lord Jesus, I [C]ask thee to [G]stay
 Close by me forever, and [A7]love me, I [D]pray;
 Bless [G]all the dear children in [C]thy tender [G]care,
 And [C]take us to [G]heaven, to [D]live with thee [G]there.`,
-    "Words: anonymous, verses 1–2 first printed in Philadelphia, 1885; verse 3 attributed to John Thomas McFarland (1851–1913), c. 1904. Tune: Mueller, James R. Murray (1841–1905), 1887.",
+    "Words: anonymous; verses 1–2 first printed in The Christian Cynosure, 1882, as \"Luther's Cradle Song\"; verse 3 first printed in Charles H. Gabriel's Vineyard Songs, 1892 (the later attribution to John T. McFarland is doubtful). Tune: Mueller, James R. Murray (1841–1905), 1887. Source: https://en.wikipedia.org/wiki/Away_in_a_Manger ; https://hymnary.org/text/away_in_a_manger_no_crib_for_a_bed",
   ],
   [
     "little-town",
@@ -1176,7 +1176,7 @@ We [Em]hear the Christmas [B7]an[Em]gels
 The [Am]great glad [D]tidings [G]tell;
 O [G]come to us, a[D]bide with [G]us,
 Our [C]Lord Em[G]man[D]u[G]el!`,
-    "Words: Phillips Brooks (1835–1893), 1868; music: St. Louis, Lewis H. Redner (1831–1908), 1868. Verses 1, 2 and 4 of the original.",
+    "Words: Phillips Brooks (1835–1893), 1868; music: St. Louis, Lewis H. Redner (1831–1908), 1868. Verses 1, 2 and 5 of the original five (1, 2 and 4 of the usual four-verse text). Source: https://hymnary.org/text/o_little_town_of_bethlehem",
   ],
   [
     "good-king-wenceslas",
@@ -1212,7 +1212,7 @@ Our [C]Lord Em[G]man[D]u[G]el!`,
 [G]Forth they went to[D]geth[G]er,
 [Em]Through the rude wind's [D]wild la[G]ment
 [C]And the [D]bitter [G]weather.`,
-    "Words: John Mason Neale (1818–1866), 1853; tune: Tempus adest floridum, Piae Cantiones, 1582. First three of five verses.",
+    "Words: John Mason Neale (1818–1866), 1853; tune: Tempus adest floridum, Piae Cantiones, 1582. First three of five verses, from Neale and Helmore's Carols for Christmas-tide, 1853. Source: https://en.wikisource.org/wiki/Carols_for_Christmas-tide/Good_King_Wenceslas ; https://en.wikisource.org/wiki/Good_King_Wenceslas_(1904)",
   ],
   [
     "gather-river",
@@ -1248,7 +1248,7 @@ Soon we'll [D]reach the shining river,
 Soon our [G]pilgrimage will [D]cease;
 Soon our happy hearts will [D]quiver
 With the [A7]melody of [D]peace.`,
-    "Words and music: Robert Lowry (1826–1899), 1864. Verses 1, 2 and 4 of the original.",
+    "Words and music: Robert Lowry (1826–1899), written 1864, first published in Happy Voices, 1865. Verses 1, 2 and 5 of the original five (1, 2 and 4 of the usual four-verse text). Source: https://hymnary.org/text/shall_we_gather_at_the_river",
   ],
   [
     "what-a-friend",
@@ -1284,7 +1284,7 @@ Do thy [D]friends despise, forsake thee?
 Take it [G]to the Lord in [D]prayer!
 In his [G]arms he'll take and [C]shield [G]thee;
 Thou wilt [G]find a [D]solace [G]there.`,
-    "Words: Joseph M. Scriven (1819–1886), 1855; music: Converse, Charles C. Converse (1832–1918), 1868.",
+    "Words: Joseph M. Scriven (1819–1886), written 1855, first published anonymously in Social Hymns, Original and Selected, 1865; music: Converse (Erie), Charles C. Converse (1832–1918), 1868. All three verses of the usual text. Source: https://en.wikisource.org/wiki/The_Army_and_Navy_Hymnal/Hymns/What_a_Friend_We_Have_in_Jesus",
   ],
   [
     "it-is-well",
@@ -1304,7 +1304,7 @@ It is [G7]well, it is [C]well with my soul.
 {section: Verse 2}
 Though [C]Satan should buffet, though [F]trials should [C]come,
 Let this blest as[Am]surance con[D7]trol, [G]
-That [C]Christ has regarded my [F]helpless es[C]tate,
+That [C]Christ hath regarded my [F]helpless es[C]tate,
 And hath [F]shed his own [G]blood for my [C]soul.
 
 {section: Chorus}
@@ -1320,7 +1320,7 @@ Even [F]so, it is [G]well with my [C]soul.
 {section: Chorus}
 It is [C]well with my [G]soul,
 It is [G7]well, it is [C]well with my soul.`,
-    "Words: Horatio G. Spafford (1828–1888), 1873; music: Ville du Havre, Philip P. Bliss (1838–1876), 1876. Verses 1, 2 and the last of the original.",
+    'Words: Horatio G. Spafford (1828–1888), written 1873; music: Ville du Havre, Philip P. Bliss (1838–1876); both first published in Gospel Hymns No. 2, 1876. Verses 1, 2 and the last, with the later standard closing line "Even so, it is well with my soul". Source: https://en.wikisource.org/wiki/The_Canadian_Soldiers\'_Song_Book/When_Peace_Like_a_River ; https://en.wikipedia.org/wiki/It_Is_Well_with_My_Soul ; https://hymnary.org/text/when_peace_like_a_river_attendeth_my_way',
   ],
   [
     "battle-hymn",
@@ -1362,7 +1362,7 @@ While [C]God is [D]marching [G]on.
 [C]Glory, glory, halle[G]lujah!
 Glory, glory, halle[Em]lujah!
 While [C]God is [D]marching [G]on.`,
-    "Words: Julia Ward Howe (1819–1910), The Atlantic Monthly, 1862; tune: John Brown's Body, c. 1856. Verses 1, 2 and 5 of the original.",
+    "Words: Julia Ward Howe (1819–1910), The Atlantic Monthly, February 1862; tune: John Brown's Body, from the camp-meeting song Say, Brothers, Will You Meet Us (c. 1856, attributed to William Steffe). Verses 1, 2 and 5 of the five published verses; the Glory, hallelujah refrain comes from the John Brown song, not Howe's printed text. Source: https://en.wikisource.org/wiki/The_Atlantic_Monthly/Battle_Hymn_of_the_Republic",
   ],
   [
     "michael-row",
@@ -1371,24 +1371,24 @@ While [C]God is [D]marching [G]on.`,
     95,
     `{section: Chorus}
 [D]Michael, row the [G]boat a[D]shore, Halle[Bm]lu[Em]jah!
-[D]Michael, row the [A7]boat a[D]shore, Halle[A7]lu[D]jah!
+[D]Michael boat a [A7]gospel [D]boat, Halle[A7]lu[D]jah!
 
 {section: Verse 1}
-[D]Sister, help to [G]trim the [D]sail, Halle[Bm]lu[Em]jah!
-[D]Sister, help to [A7]trim the [D]sail, Halle[A7]lu[D]jah!
+[D]Brother, lend a [G]helping [D]hand, Halle[Bm]lu[Em]jah!
+[D]Sister, help for [A7]trim that [D]boat, Halle[A7]lu[D]jah!
 
 {section: Verse 2}
 [D]Jordan stream is [G]wide and [D]deep, Halle[Bm]lu[Em]jah!
-[D]Jesus stands on the [A7]other [D]side, Halle[A7]lu[D]jah!
+[D]Jesus stand on the [A7]other [D]side, Halle[A7]lu[D]jah!
 
 {section: Verse 3}
-[D]Michael's boat's a [G]gospel [D]boat, Halle[Bm]lu[Em]jah!
-[D]Michael's boat's a [A7]gospel [D]boat, Halle[A7]lu[D]jah!
+[D]Michael boat a [G]music [D]boat, Halle[Bm]lu[Em]jah!
+[D]Gabriel blow the [A7]trumpet [D]horn, Halle[A7]lu[D]jah!
 
 {section: Chorus}
 [D]Michael, row the [G]boat a[D]shore, Halle[Bm]lu[Em]jah!
-[D]Michael, row the [A7]boat a[D]shore, Halle[A7]lu[D]jah!`,
-    "African American spiritual from the Sea Islands of South Carolina, first printed in Slave Songs of the United States, 1867. Spelling normalized from the 1867 text; not a later folk-revival arrangement.",
+[D]Michael boat a [A7]gospel [D]boat, Halle[A7]lu[D]jah!`,
+    "African American spiritual from the Port Royal (Sea) Islands of South Carolina, noted by Charles P. Ware; No. 31 in Slave Songs of the United States (Allen, Ware and Garrison), 1867. Lines 1–2, 6–7 and 10–13 of the 1867 text, spelling normalized; not a later folk-revival arrangement. Source: https://docsouth.unc.edu/church/allen/allen.html",
   ],
   [
     "simple-gifts",
@@ -1405,8 +1405,8 @@ And [D]when we find ourselves in the place just right,
 When true sim[D]plicity is [A]gained,
 To bow and to bend we [A7]shan't be a[D]shamed,
 To turn, turn will [G]be our de[D]light,
-Till by [A7]turning, turning we come [D]round right.`,
-    "Words and music: Joseph Brackett (1797–1882), Shaker song, 1848.",
+Till by [A7]turning, turning we come [D]'round right.`,
+    "Words and music attributed to Elder Joseph Brackett (1797–1882), Shaker dancing song, 1848 (first known reference October 1848). Complete text. Source: https://en.wikipedia.org/wiki/Simple_Gifts",
   ],
   [
     "jeanie",
@@ -1432,7 +1432,7 @@ Sighing round my [Bm]heart o'er the [A7]fond hopes that [D]die:
 [E7]Wailing for the lost one that [A]comes not a[A7]gain:
 Oh! I [D]long for Jeanie, and my [G]heart bows [D]low,
 Never more to [Bm]find her where the [A7]bright waters [D]flow.`,
-    "Words and music: Stephen Collins Foster (1826–1864), 1854. First two of three verses.",
+    "Words and music: Stephen Collins Foster (1826–1864), published by Firth, Pond & Co., New York, 1854. First two of three verses. Source: https://en.wikipedia.org/wiki/Jeanie_with_the_Light_Brown_Hair ; https://archive.org/download/imslp-with-the-light-brown-hair-foster-stephen/PMLP221516-JeamIe_with_the_Light_Brown_Hair_djvu.txt",
   ],
   [
     "my-bonnie",
@@ -1452,16 +1452,16 @@ Oh, [G]bring back my Bonnie to [C]me, to me;
 Oh, [G]bring back my Bonnie to [C]me.
 
 {section: Verse 2}
-Last [C]night as I lay on my [F]pillow,
-Last [C]night as I lay on my [D7]bed, [G]
-Last [C]night as I lay on my [F]pillow,
-I [F]dreamed that my [G]Bonnie was [C]dead.
-
-{section: Verse 3}
 Oh, [C]blow ye winds over the [F]ocean,
 Oh, [C]blow ye winds over the [D7]sea, [G]
 Oh, [C]blow ye winds over the [F]ocean,
 And [F]bring back my [G]Bonnie to [C]me.
+
+{section: Verse 3}
+Last [C]night as I lay on my [F]pillow,
+Last [C]night as I lay on my [D7]bed, [G]
+Last [C]night as I lay on my [F]pillow,
+I [F]dreamt that my [G]Bonnie was [C]dead.
 
 {section: Verse 4}
 The [C]winds have blown over the [F]ocean,
@@ -1474,7 +1474,7 @@ And [F]brought back my [G]Bonnie to [C]me.
 Oh, [G]bring back my Bonnie to [C]me, to me;
 [C]Bring back, [F]bring back,
 Oh, [G]bring back my Bonnie to [C]me.`,
-    "Traditional Scottish song; first published as Bring Back My Bonnie to Me by H. J. Fuller (pseudonym), 1881.",
+    "Traditional Scottish song; first published as sheet music, Bring Back My Bonnie to Me, by Charles E. Pratt under the pseudonyms H. J. Fuller and J. T. Wood, 1881. Common traditional text, four verses. Source: https://en.wikipedia.org/wiki/My_Bonnie_Lies_over_the_Ocean",
   ],
   [
     "skye-boat",
@@ -1483,7 +1483,7 @@ Oh, [G]bring back my Bonnie to [C]me.`,
     90,
     `{section: Chorus}
 [G]Speed, bonnie [C]boat, like a [G]bird on the wing,
-[Em]Onward! the [Am]sailors [D]cry;
+[Em]Onward, the [Am]sailors [D]cry;
 [G]Carry the [C]lad that's [G]born to be King
 [Em]Over the [D]sea to [G]Skye.
 
@@ -1495,34 +1495,34 @@ Oh, [G]bring back my Bonnie to [C]me.`,
 
 {section: Chorus}
 [G]Speed, bonnie [C]boat, like a [G]bird on the wing,
-[Em]Onward! the [Am]sailors [D]cry;
+[Em]Onward, the [Am]sailors [D]cry;
 [G]Carry the [C]lad that's [G]born to be King
 [Em]Over the [D]sea to [G]Skye.
 
 {section: Verse 2}
-[Em]Though the waves leap, [Am]soft shall ye sleep,
-[Em]Ocean's a royal [Am]bed.
-[Em]Rocked in the deep, [Am]Flora will keep
-[Em]Watch by your [D]weary [Em]head.
-
-{section: Verse 3}
 [Em]Many's the lad [Am]fought on that day,
 [Em]Well the claymore could [Am]wield,
 [Em]When the night came, [Am]silently lay
-[Em]Dead on Cul[D]loden's [Em]field.
+[Em]Dead in Cul[D]loden's [Em]field.
+
+{section: Verse 3}
+[Em]Though the waves leap, [Am]soft shall ye sleep,
+[Em]Ocean's a royal [Am]bed.
+[Em]Rock'd in the deep [Am]Flora will keep
+[Em]Watch o'er your [D]weary [Em]head.
 
 {section: Verse 4}
-[Em]Burned are our homes, [Am]exile and death
-[Em]Scatter the loyal [Am]men;
-[Em]Yet ere the sword [Am]cool in the sheath
+[Em]Burned are our homes, [Am]exile and death,
+[Em]Scattered the loyal [Am]men.
+[Em]Yet ere the sword [Am]cool in the sheath,
 [Em]Charlie will [D]come a[Em]gain.
 
 {section: Chorus}
 [G]Speed, bonnie [C]boat, like a [G]bird on the wing,
-[Em]Onward! the [Am]sailors [D]cry;
+[Em]Onward, the [Am]sailors [D]cry;
 [G]Carry the [C]lad that's [G]born to be King
 [Em]Over the [D]sea to [G]Skye.`,
-    "Words: Sir Harold Boulton (1859–1935), 1884; air: traditional, collected by Anne Campbell MacLeod. Boulton's original words, not later adaptations.",
+    "Words: Sir Harold Boulton (1859–1935); air: traditional Highland rowing measure collected by Anne Campbell MacLeod (1855–1921) in the 1870s; first published in Songs of the North, London, 1884. Boulton's complete text. Source: https://en.wikisource.org/wiki/The_Skye_Boat_Song",
   ],
   [
     "parting-glass",
@@ -1530,25 +1530,35 @@ Oh, [G]bring back my Bonnie to [C]me.`,
     "G",
     70,
     `{section: Verse 1}
-Of [G]all the money that [Em]e'er I [C]spent,
+[G]All the money that [Em]e'er I [C]had,
 I [G]spent it in good [D]compa[G]ny,
-And [G]all the harm that [Em]e'er I've [C]done,
-A[G]las, it was to [D]none but [G]me;
-And [Em]all I've done for [D]want of wit
-To [Em]memory now I [D]can't re[Em]call;
+And [G]all the harm ever [Em]I [C]done,
+A[G]las! it was to [D]none but [G]me,
+And [Em]all I have done for the [D]want of wit
+To [Em]memory now I [D]can't re[Em]call,
 So [G]fill to me the [Em]parting [C]glass,
 Good [G]night and joy be [D]with you [G]all.
 
 {section: Verse 2}
-Of [G]all the comrades that [Em]e'er I [C]had,
+[G]All the comrades that [Em]e'er I [C]had,
 They're [G]sorry for my [D]going a[G]way,
-And [G]all the sweethearts that [Em]e'er I [C]had,
-They'd [G]wish me one more [D]day to [G]stay;
-But [Em]since it falls un[D]to my lot
+[G]All the sweethearts [Em]e'er I [C]had,
+They'd [G]wish me one day [D]more to [G]stay,
+But [Em]since it came un[D]to my lot
 That [Em]I should rise and [D]you should [Em]not,
-I'll [G]gently rise and [Em]softly [C]call,
+I [G]gently rise and [Em]with a [C]smile,
+Good [G]night and joy be [D]with you [G]all.
+
+{section: Verse 3}
+If [G]I had money e[Em]nough to [C]spend,
+And [G]leisure time to [D]sit a[G]while,
+There's [G]a fair maid in [Em]this [C]town
+That [G]sorely has my [D]heart be[G]guiled,
+Her [Em]rosy cheeks and [D]ruby lips,
+I [Em]own she has my [D]heart en[Em]thralled;
+Then [G]fill to me the [Em]parting [C]glass,
 Good [G]night and joy be [D]with you [G]all.`,
-    "Traditional Scottish and Irish parting song; text in broadsides from the 1770s, with lines dating to c. 1605.",
+    "Traditional; anonymous Irish broadside text, A New Song caled the Parting Glass, printed by W. Birmingham, Dublin, c. 1842–1855, derived from a Glasgow chapbook text Good night and joy be with you all (Thomas Duncan, c. 1815–1822). First three of four verses, spelling lightly normalized. Not the modern revival text. Source: https://justanothertune.com/html/partingglass.html",
   ],
   [
     "whiskey-jar",
@@ -1556,41 +1566,45 @@ Good [G]night and joy be [D]with you [G]all.`,
     "G",
     120,
     `{section: Verse 1}
-As [G]I was going over the [Em]far famed Kerry mountains,
-I [C]met with Captain Farrell and his [G]money he was counting;
-I [G]first produced my pistol, and [Em]then produced my rapier,
-Saying, [C]"Stand and deliver, for [G]you are a bold deceiver."
+As [G]I was a walking over [Em]Wicklow mountain,
+I [C]met with Colonel Powers, and his [G]money he was counting,
+I [G]pulled out my sword, and [Em]likewise my rapier,
+Saying, [C]stand and deliver, for [G]I'm a bold de[D]ceiver.
 
 {section: Chorus}
-Musha [D]ring dum a doo dum a da,
-[G]Whack fol the daddy-o,
-[C]Whack fol the daddy-o,
-There's [G]whiskey [D]in the [G]jar.
+Mush a [D]ring a do a da, fal lal [G]da do da addy,
+Mush a [C]ring a do a da, there's [G]whisky [D]in the [G]jar.
 
 {section: Verse 2}
-I [G]counted out his money, and it [Em]made a pretty penny;
-I [C]put it in my pocket and I [G]took it home to Jenny;
-She [G]sighed and she swore that she [Em]never would deceive me,
-But the [C]devil take the women, for they [G]never can be easy.
+It's [G]when I got the money it [Em]was a pretty penny,
+I [C]put it in my pocket, and I [G]took it home to Molly;
+She [G]said, my dearest Pat, I [Em]never will deceive you,
+But the [C]devil's in the women, they [G]never can be [D]easy.
 
 {section: Chorus}
-Musha [D]ring dum a doo dum a da,
-[G]Whack fol the daddy-o,
-[C]Whack fol the daddy-o,
-There's [G]whiskey [D]in the [G]jar.
+Mush a [D]ring a do a da, fal lal [G]da do da addy,
+Mush a [C]ring a do a da, there's [G]whisky [D]in the [G]jar.
 
 {section: Verse 3}
-I [G]went up to my chamber, all [Em]for to take a slumber,
-I [C]dreamt of gold and jewels, and for [G]sure it was no wonder;
-But [G]Jenny took my charges and she [Em]filled them up with water,
-Then [C]sent for Captain Farrell to be [G]ready for the slaughter.
+I [G]went to Molly's chamber, you'll [Em]think it little wonder,
+I [C]laid my head upon her bed for [G]to get a slumber;
+But [G]as I lay sleeping, I [Em]knew not of the matter,
+She un[C]loaded my two pistols, and [G]filled them full of [D]water.
 
 {section: Chorus}
-Musha [D]ring dum a doo dum a da,
-[G]Whack fol the daddy-o,
-[C]Whack fol the daddy-o,
-There's [G]whiskey [D]in the [G]jar.`,
-    "Traditional Irish ballad; versions printed in broadsides from the 19th century. Not a transcription of any modern recording.",
+Mush a [D]ring a do a da, fal lal [G]da do da addy,
+Mush a [C]ring a do a da, there's [G]whisky [D]in the [G]jar.
+
+{section: Verse 4}
+And [G]as I lay sleeping, I [Em]dreamed of my pretty Molly,
+I [C]saw Colonel Powers, and four [G]stout able fellows,
+I [G]flew to my pistols, but I [Em]found I was mistaken,
+Out [C]flashed the water, and a [G]prisoner I was [D]taken.
+
+{section: Chorus}
+Mush a [D]ring a do a da, fal lal [G]da do da addy,
+Mush a [C]ring a do a da, there's [G]whisky [D]in the [G]jar.`,
+    "Traditional Irish ballad; anonymous broadside There's Whisky in the Jar, printed by the Poet's Box, 80 London Street, Glasgow, 16 December 1871 (printed there also c. 1850). Verses 2–5 of eight. Not the modern revival text. Source: https://web.archive.org/web/2015/http://digital.nls.uk/broadsides/broadside.cfm/id/15111/transcript/1",
   ],
   [
     "annie-laurie",
@@ -1598,25 +1612,25 @@ There's [G]whiskey [D]in the [G]jar.`,
     "D",
     70,
     `{section: Verse 1}
-Max[D]welton braes are [G]bon[D]nie,
+Max[D]welton's braes are [G]bon[D]nie,
 Where early fa's the [A]dew,
-And it's [D]there that Annie [G]Lau[D]rie
-Gave [A7]me her promise [D]true;
-Gave [A]me her promise [D]true,
+'Twas [D]there that Annie [G]Lau[D]rie
+Gi'ed [A7]me her promise [D]true.
+Gi'ed [A]me her promise [D]true,
 Which [A]ne'er forgot will [D]be,
 And for [G]bonnie Annie [D]Laurie
-I'd [A7]lay me doon and [D]dee.
+I'd [A7]lay me down and [D]dee.
 
 {section: Verse 2}
 Her [D]brow is like the [G]snaw[D]-drift,
 Her neck is like the [A]swan,
 Her [D]face it is the [G]fair[D]est
-That [A7]e'er the sun shone [D]on;
+That [A7]e'er the sun shone [D]on.
 That [A]e'er the sun shone [D]on,
-And [A]dark blue is her [D]ee,
+And [A]dark blue is her [D]e'e,
 And for [G]bonnie Annie [D]Laurie
-I'd [A7]lay me doon and [D]dee.`,
-    "Words: William Douglas (c. 1682–1748), adapted by Lady John Scott (1810–1900); music: Lady John Scott, 1838.",
+I'd [A7]lay me down and [D]dee.`,
+    "Words: attributed to William Douglas of Fingland (1672 – c. 1760), revised by Lady John Scott (Alicia Ann Spottiswoode, 1810–1900), who also composed the tune, c. 1834–35; text from the earliest known printing of her version (James Lindsay, Glasgow). First two of three verses. Source: https://en.wikipedia.org/wiki/Annie_Laurie",
   ],
   [
     "down-valley",
@@ -1624,23 +1638,29 @@ I'd [A7]lay me doon and [D]dee.`,
     "G",
     95,
     `{section: Verse 1}
-Down in the [G]valley, the valley so [D]low,
-Hang your head over, hear the wind [G]blow.
-Hear the wind blow, dear, hear the wind [D]blow;
-Hang your head over, hear the wind [G]blow.
+Down in the [G]valley, valley so [D]low,
+Late in the evening, hear the train [G]blow;
+The train, love, hear the train [D]blow;
+Late in the evening, hear the train [G]blow.
 
 {section: Verse 2}
-Roses love [G]sunshine, violets love [D]dew,
-Angels in heaven know I love [G]you.
-Know I love you, dear, know I love [D]you,
-Angels in heaven know I love [G]you.
+Go build me a [G]mansion, build it so [D]high,
+So I can see my true love go [G]by,
+See her go by, love, see her go [D]by,
+So I can see my true love go [G]by.
 
 {section: Verse 3}
-Write me a [G]letter, send it by [D]mail,
-Send it in care of Birmingham [G]jail.
-Birmingham jail, love, Birmingham [D]jail,
-Send it in care of Birmingham [G]jail.`,
-    "Traditional American folk song (Birmingham Jail), collected in Kentucky and the Appalachians in the early 20th century.",
+Go write me a [G]letter, send it by [D]mail;
+Bake it and stamp it to the Birmingham [G]jail,
+Birmingham jail, love, to the Birmingham [D]jail,
+Bake it and stamp it to the Birmingham [G]jail.
+
+{section: Verse 4}
+Roses are [G]red, love, violets are [D]blue;
+God and his angels know I love [G]you,
+Know I love you, know I love [D]you,
+God and his angels know I love [G]you.`,
+    "Traditional American folk song; text collected from Frank Jones, West Plains High School, Missouri, 1909–10, communicated by H. M. Belden (1865–1954) and printed by G. L. Kittredge (1860–1941) in Ballads and Songs, Journal of American Folk-Lore 30 (1917), pp. 346–347. Complete text as printed (Bake as printed). Source: https://archive.org/download/sim_journal-of-american-folklore_july-september-1917_30_117/sim_journal-of-american-folklore_july-september-1917_30_117_djvu.txt",
   ],
   [
     "mary-lamb",
@@ -1654,47 +1674,881 @@ Send it in care of Birmingham [G]jail.`,
 Its [G]fleece was white as [C]snow.
 
 {section: Verse 2}
-[C]Everywhere that Mary went,
+[C]And everywhere that Mary went,
 [G]Mary went, [C]Mary went,
 [C]Everywhere that Mary went
 The [G]lamb was sure to [C]go.
 
 {section: Verse 3}
-[C]It followed her to school one day,
+[C]He followed her to school one day,
 [G]school one day, [C]school one day,
-[C]It followed her to school one day,
-Which [G]was against the [C]rule.
+[C]He followed her to school one day,
+That [G]was against the [C]rule.
 
 {section: Verse 4}
 [C]It made the children laugh and play,
 [G]laugh and play, [C]laugh and play,
 [C]It made the children laugh and play
 To [G]see a lamb at [C]school.`,
-    "Words: Sarah Josepha Hale (1788–1879), 1830; sung version set by Lowell Mason (1792–1872).",
+    "Words: Sarah Josepha Hale (1788–1879), Mary's Lamb, in Poems for Our Children, Boston, 1830; first stanza of three, sung with the repeated-phrase form to the traditional Merrily We Roll Along tune (Lowell Mason's 1831 setting is no longer sung). Source: https://archive.org/download/poemsforourchild00hale/poemsforourchild00hale_djvu.txt ; https://en.wikipedia.org/wiki/Mary_Had_a_Little_Lamb",
   ],
   [
-    "hush-baby",
-    "Hush, Little Baby",
+    "la-donna-mobile",
+    "La donna è mobile (Rigoletto)",
     "G",
+    138,
+    `{section: Verse 1}
+[G]La donna è mobile
+qual piuma al [D7]vento,
+muta d'ac[D7]cento
+e di pen[G]siero.
+[G]Sempre un amabile,
+leggiadro [D7]viso,
+in pianto o in [D7]riso,
+è menzo[G]gnero.
+
+{section: Refrain}
+La donna è [C]mobil'
+qual piuma al [G]vento,
+muta d'ac[D7]cento
+e di pen[G]sier'!
+
+{section: Verse 2}
+[G]È sempre misero
+chi a lei s'af[D7]fida,
+chi le con[D7]fida
+mal cauto il [G]cuore!
+[G]Pur mai non sentesi
+felice ap[D7]pieno
+chi su quel [D7]seno
+non liba a[G]more!
+
+{section: Refrain}
+La donna è [C]mobil'
+qual piuma al [G]vento,
+muta d'ac[D7]cento
+e di pen[G]sier'!`,
+    "Words: Francesco Maria Piave (1810–1876), libretto of Rigoletto, 1851; music: Giuseppe Verdi (1813–1901), 1851. Both stanzas with refrain, original Italian. Source: https://en.wikipedia.org/wiki/La_donna_%C3%A8_mobile",
+  ],
+  [
+    "libiamo",
+    "Libiamo ne' lieti calici (La traviata)",
+    "G",
+    120,
+    `{section: Verse 1}
+[G]Libiamo, libiamo ne' lieti [D7]calici
+che la bellezza in[G]fiora;
+e la fuggevol, fuggevol [C]ora
+s'inebrii a [D7]voluttà.
+[G]Libiam ne' dolci fremiti
+che suscita l'a[D7]more,
+poiché quell'occhio al core onni[G]potente va.
+Libiamo, amore, amor fra i [D7]calici
+più caldi baci a[G]vrà.
+
+{section: Chorus}
+Ah, libiam, amor fra' [D7]calici
+più caldi baci a[G]vrà.
+
+{section: Verse 2}
+[G]Tra voi, tra voi saprò di[D7]videre
+il tempo mio gio[G]condo;
+tutto è follia, follia nel [C]mondo
+ciò che non è pia[D7]cer.
+[G]Godiam, fugace e rapido
+è il gaudio dell'a[D7]more;
+è un fior che nasce e [G]muore,
+né più si può go[D7]der.
+[G]Godiam, c'invita, c'invita un [D7]fervido
+accento lusin[G]ghier.
+
+{section: Chorus}
+Ah, godiamo, la tazza, la tazza e il [D7]cantico,
+la notte abbella e il [G]riso;
+in questo, in questo para[C]diso
+ne [D7]scopra il nuovo [G]dì.`,
+    "Words: Francesco Maria Piave (1810–1876), libretto of La traviata, 1853; music: Giuseppe Verdi (1813–1901), 1853. Brindisi, Act 1: Alfredo's and Violetta's stanzas with the chorus replies (lyric selection), original Italian. Source: https://en.wikipedia.org/wiki/Libiamo_ne%27_lieti_calici",
+  ],
+  [
+    "habanera",
+    "Habanera: L'amour est un oiseau rebelle (Carmen)",
+    "Dm",
+    72,
+    `{section: Verse 1}
+[Dm]L'amour est un oiseau rebelle
+Que nul ne peut appri[A7]voiser,
+Et c'est bien en vain qu'on l'ap[A7]pelle,
+S'il lui convient de re[Dm]fuser;
+[Dm]Rien n'y fait, menace ou prière,
+L'un parle bien, l'autre se [A7]tait;
+Et c'est l'autre que je pré[A7]fère,
+Il n'a rien dit, mais il me [Dm]plaît.
+
+{section: Refrain}
+L'a[D]mour est enfant de bohème,
+Il n'a jamais, jamais connu de [A7]loi,
+Si tu ne m'aimes pas, je t'aime,
+Si je t'aime, prends garde à [D]toi!
+Si tu ne m'aimes pas,
+Si tu ne m'aimes pas, je t'[A7]aime!
+Mais si je t'aime, si je t'aime,
+Prends garde à [D]toi!
+
+{section: Verse 2}
+[Dm]L'oiseau que tu croyais surprendre
+Battit de l'aile et s'en[A7]vola,
+L'amour est loin, tu peux l'at[A7]tendre;
+Tu ne l'attends plus, il est [Dm]là!
+[Dm]Tout autour de toi, vite, vite,
+Il vient, s'en va, puis il re[A7]vient;
+Tu crois le tenir, il t'é[A7]vite;
+Tu crois l'éviter, il te [Dm]tient!
+
+{section: Refrain}
+L'a[D]mour est enfant de bohème,
+Il n'a jamais, jamais connu de [A7]loi,
+Si tu ne m'aimes pas, je t'aime,
+Si je t'aime, prends garde à [D]toi!
+Si tu ne m'aimes pas,
+Si tu ne m'aimes pas, je t'[A7]aime!
+Mais si je t'aime, si je t'aime,
+Prends garde à [D]toi!`,
+    "Words: Georges Bizet (1838–1875), for Carmen, libretto by Henri Meilhac (1830–1897) and Ludovic Halévy (1834–1908), 1875; music: Georges Bizet, after Sebastián Iradier's El Arreglito (1863). Both verses and refrain, original French; recitative and chorus echoes omitted. Source: https://en.wikipedia.org/wiki/Habanera_(aria)",
+  ],
+  [
+    "toreador",
+    "Votre toast, je peux vous le rendre (Toreador Song)",
+    "Dm",
+    108,
+    `{section: Verse 1}
+[Dm]Votre toast, je peux vous le rendre,
+Señors, señors car avec les sol[A7]dats
+oui, les toréros, peuvent s'en[Dm]tendre;
+Pour plaisirs, pour plaisirs,
+ils ont les com[A7]bats!
+[Dm]Le cirque est plein, c'est jour de fête!
+Le cirque est plein du haut en [A7]bas;
+Les spectateurs, perdant la [Dm]tête,
+Les spectateurs s'interpellent
+À grand fra[A7]cas!
+[F]Apostrophes, cris et tapage
+Poussés jusques à la fu[C]reur!
+Car c'est la fête du cou[A7]rage!
+C'est la fête des gens de [Dm]cœur!
+Allons! en [A7]garde!
+Allons! allons! Ah!
+
+{section: Refrain}
+To[D]réador, en garde! Toréa[A7]dor!
+Toréa[D]dor!
+Et songe bien, oui,
+songe en com[G]battant
+Qu'un œil noir te re[D]garde,
+Et que l'amour t'at[A7]tend,
+Toréador, l'amour, l'amour t'at[D]tend!
+
+{section: Verse 2}
+[Dm]Tout d'un coup, on fait silence,
+On fait silence... ah! que se passe-t-[A7]il?
+Plus de cris, c'est l'instant!
+Plus de cris, c'est l'in[Dm]stant!
+Le taureau s'élance
+en bondissant hors du to[A7]ril!
+[Dm]Il s'élance! Il entre, il frappe!...
+un cheval roule,
+entraînant un pica[A7]dor,
+"Ah! Bravo! Toro!" hurle la [Dm]foule,
+le taureau va... il vient...
+il vient et frappe en[A7]core!
+[F]En secouant ses banderilles,
+plein de fureur, il [C]court!
+Le cirque est plein de [A7]sang!
+On se sauve... on franchit les [Dm]grilles!
+C'est ton tour mainte[A7]nant!
+Allons! en garde! allons! allons! Ah!
+
+{section: Refrain}
+To[D]réador, en garde! Toréa[A7]dor!
+Toréa[D]dor!
+Et songe bien, oui,
+Et songe en com[G]battant
+Qu'un œil noir te re[D]garde,
+Et que l'amour t'at[A7]tend,
+Toréador, l'amour, l'amour t'at[D]tend!`,
+    "Words: Henri Meilhac (1830–1897) and Ludovic Halévy (1834–1908), libretto of Carmen, 1875; music: Georges Bizet (1838–1875), 1875. Escamillo's couplets, Act 2: both verses and refrain, original French. Source: https://en.wikipedia.org/wiki/Toreador_Song",
+  ],
+  [
+    "brahms-wiegenlied",
+    "Guten Abend, gut' Nacht (Brahms' Wiegenlied)",
+    "G",
+    66,
+    `{section: Verse 1}
+Guten [G]Abend, gut' Nacht,
+mit Rosen be[D7]dacht,
+mit Näglein be[D7]steckt,
+schlupf unter die [G]Deck':
+Morgen [C]früh, wenn Gott [G]will,
+wirst du [D7]wieder ge[G]weckt.
+
+{section: Verse 2}
+Guten [G]Abend, gut' Nacht,
+von Englein be[D7]wacht,
+die zeigen im [D7]Traum
+dir Christkindleins [G]Baum.
+Schlaf nun [C]selig und [G]süß,
+schau im [D7]Traum 's Para[G]dies.`,
+    "Words: verse 1 from Des Knaben Wunderhorn, ed. Achim von Arnim (1781–1831) and Clemens Brentano (1778–1842), 1808; verse 2 by Georg Scherer (1824–1909), 1849; music: Johannes Brahms (1833–1897), Wiegenlied Op. 49 No. 4, 1868. Both verses as usually sung. Source: https://de.wikipedia.org/wiki/Guten_Abend,_gut%E2%80%99_Nacht",
+  ],
+  [
+    "standchen-schubert",
+    "Ständchen: Leise flehen meine Lieder (Schubert)",
+    "Am",
+    66,
+    `{section: Verse 1}
+[Am]Leise flehen meine [E7]Lieder
+Durch die Nacht zu [Am]Dir;
+In den stillen Hain her[E7]nieder,
+Liebchen, komm' zu [Am]mir!
+[C]Flüsternd schlanke Wipfel [G7]rauschen
+In des Mondes [C]Licht;
+Des Ver[Dm]räthers feindlich [Am]Lauschen
+Fürchte, [E7]Holde, [Am]nicht.
+
+{section: Verse 2}
+[Am]Hörst die Nachtigallen [E7]schlagen?
+Ach! sie flehen [Am]Dich,
+Mit der Töne süßen [E7]Klagen
+Flehen sie für [Am]mich.
+[C]Sie verstehn des Busens [G7]Sehnen,
+Kennen Liebes[C]schmerz,
+Rühren [Dm]mit den Silber[Am]tönen
+Jedes [E7]weiche [Am]Herz.
+
+{section: Verse 3}
+[A]Laß auch Dir die Brust be[E7]wegen,
+Liebchen, höre [A]mich!
+Bebend harr' ich Dir ent[D]gegen;
+Komm', be[E7]glücke [A]mich!`,
+    "Words: Ludwig Rellstab (1799–1860), Gedichte, 1827; music: Franz Schubert (1797–1828), Schwanengesang D 957 No. 4, composed 1828, published 1829. All five stanzas, grouped as Schubert sets them. Source: https://www.lieder.net/lieder/get_text.html?TextId=13393",
+  ],
+  [
+    "heidenroslein",
+    "Heidenröslein",
+    "G",
+    96,
+    `{section: Verse 1}
+Sah ein [G]Knab' ein Röslein [D7]stehn,
+[G]Röslein auf der [D]Heiden,
+War so [G]jung und morgen[D]schön,
+Lief er [G]schnell es nah zu [D]sehn,
+Sah's mit [A7]vielen [D]Freuden.
+[G]Röslein, Röslein, [C]Röslein [G]rot,
+Röslein [D7]auf der [G]Heiden.
+
+{section: Verse 2}
+Knabe [G]sprach: ich breche [D7]dich,
+[G]Röslein auf der [D]Heiden!
+Röslein [G]sprach: ich steche [D]dich,
+Daß du [G]ewig denkst an [D]mich,
+Und ich [A7]will's nicht [D]leiden.
+[G]Röslein, Röslein, [C]Röslein [G]rot,
+Röslein [D7]auf der [G]Heiden.
+
+{section: Verse 3}
+Und der [G]wilde Knabe [D7]brach
+'s [G]Röslein auf der [D]Heiden;
+Röslein [G]wehrte sich und [D]stach,
+Half ihr [G]doch kein Weh und [D]Ach,
+Mußte [A7]es eben [D]leiden.
+[G]Röslein, Röslein, [C]Röslein [G]rot,
+Röslein [D7]auf der [G]Heiden.`,
+    "Words: Johann Wolfgang von Goethe (1749–1832), written c. 1771, text as printed in Goethe's Schriften vol. 8, 1789; music: Heinrich Werner (1800–1833), 1829 (also set by Franz Schubert, 1815). All three stanzas; spelling lightly modernised (rot for roth). Source: https://de.wikisource.org/wiki/Heidenr%C3%B6slein",
+  ],
+  [
+    "ave-maria",
+    "Ave Maria (Bach/Gounod)",
+    "C",
+    60,
+    `{section: Verse 1}
+[C]Ave Ma[Dm]ria, [G7]gratia [C]plena,
+[Am]Dominus [D7]tecum. [G]
+Bene[C]dicta tu in [F]mulieribus,
+et bene[Dm]dictus [G7]fructus ventris [C]tui, Iesus.
+
+{section: Verse 2}
+[Am]Sancta Ma[D7]ria, [G]Mater [C]Dei,
+[F]ora pro [Dm]nobis pecca[G7]toribus,
+[C]nunc et in [F]hora mortis [G7]nostrae.
+[C]A[F]men. [G7]A[C]men.`,
+    "Words: the Latin Ave Maria prayer (traditional, in its full form since the 16th century); music: Charles Gounod (1818–1893), 1853, superimposed on Johann Sebastian Bach's (1685–1750) Prelude No. 1 in C major, BWV 846; Latin vocal version published 1859. Complete prayer text. Source: https://en.wikipedia.org/wiki/Hail_Mary ; https://en.wikipedia.org/wiki/Ave_Maria_(Bach/Gounod)",
+  ],
+  [
+    "ode-to-joy",
+    "Ode an die Freude (Beethoven's Ninth)",
+    "D",
+    120,
+    `{section: Verse 1}
+[D]Freude, schöner [A]Götterfunken,
+[D]Tochter aus E[A]lysi[D]um,
+Wir be[D]treten [A]feuertrunken,
+[D]Himmlische, dein [A]Heilig[D]tum.
+[A]Deine Zauber [D]binden [A]wieder,
+[A]Was die Mode [D]streng ge[G]teilt,[A]
+[D]Alle Menschen [A]werden Brüder,
+[D]Wo dein sanfter [A]Flügel [D]weilt.
+
+{section: Chorus}
+[G]Seid umschlungen [D]Millionen!
+[Em]Diesen Kuß der [A]ganzen Welt!
+[D]Brüder, überm [G]Sternenzelt
+[D]Muß ein [A7]lieber Vater [D]wohnen.
+
+{section: Verse 2}
+[D]Wem der große [A]Wurf gelungen,
+[D]Eines Freundes [A]Freund zu [D]sein,
+Wer ein [D]holdes [A]Weib errungen,
+[D]Mische seinen [A]Jubel [D]ein!
+[A]Ja, wer auch nur [D]eine [A]Seele
+[A]Sein nennt auf dem [D]Erden[G]rund![A]
+[D]Und wer's nie ge[A]konnt, der stehle
+[D]Weinend sich aus [A]diesem [D]Bund!
+
+{section: Verse 3}
+[D]Freude trinken [A]alle Wesen
+[D]An den Brüsten [A]der Na[D]tur,
+Alle [D]Guten, [A]alle Bösen
+[D]Folgen ihrer [A]Rosen[D]spur.
+[A]Küsse gab sie [D]uns und [A]Reben,
+[A]Einen Freund, ge[D]prüft im [G]Tod,[A]
+[D]Wollust ward dem [A]Wurm gegeben,
+[D]Und der Cherub [A]steht vor [D]Gott.
+
+{section: Chorus}
+[G]Seid umschlungen [D]Millionen!
+[Em]Diesen Kuß der [A]ganzen Welt!
+[D]Brüder, überm [G]Sternenzelt
+[D]Muß ein [A7]lieber Vater [D]wohnen.`,
+    "Words: Friedrich Schiller (1759–1805), An die Freude, first published 1786, revised version published 1808; music: Ludwig van Beethoven (1770–1827), Symphony No. 9, 1824. The three stanzas and the chorus Beethoven sets. Source: https://en.wikipedia.org/wiki/Ode_to_Joy",
+  ],
+  [
+    "panis-angelicus",
+    "Panis angelicus (Franck)",
+    "G",
+    60,
+    `{section: Verse 1}
+[G]Panis an[C]gelicus
+[G]fit panis [D7]hominum;
+[G]Dat panis [C]cœlicus
+[Am]figuris [D7]terminum:
+[Em]O res mi[Bm]rabilis!
+[C]Manducat [G]Dominum
+[Am]pauper, [D7]servus et [G]humilis.
+
+{section: Verse 2}
+[G]Te trina [C]Deitas
+[G]unaque [D7]poscimus:
+[G]Sic nos tu [C]visita,
+[Am]sicut te [D7]colimus;
+[Em]Per tuas [Bm]semitas
+[C]duc nos quo [G]tendimus,
+[Am]Ad lucem [D7]quam inha[G]bitas.
+[C]A[D7]men.[G]`,
+    "Words: Thomas Aquinas (1225–1274), penultimate and final stanzas of the hymn Sacris solemniis for Corpus Christi; music: César Franck (1822–1890), 1872, later in his Messe à trois voix. Both stanzas as sung. Source: https://en.wikipedia.org/wiki/Panis_angelicus",
+  ],
+  [
+    "ave-verum",
+    "Ave verum corpus (Mozart)",
+    "D",
+    60,
+    `{section: Verse 1}
+[D]Ave verum [A]corpus, [D]natum
+de Ma[G]ria [A]Vir[D]gine,
+vere [D]passum, [A]immo[D]latum
+in [Bm]cruce [E7]pro ho[A]mine:
+
+{section: Verse 2}
+Cuius [A]latus [D]perfo[A]ratum
+unda [Em]fluxit [A7]et san[D]guine,
+esto [G]nobis [D]prae[Bm]gustatum
+in [Em]mortis [A7]exa[D]mine.`,
+    "Words: Latin Eucharistic hymn, 14th century (anonymous); music: Wolfgang Amadeus Mozart (1756–1791), motet K. 618, 1791. The stanza Mozart sets, in his wording (unda fluxit et sanguine). Source: https://www.carus-verlag.com/en/corpus-christi/wolfgang-amadeus-mozart-ave-verum-corpus-4005100.html ; https://en.wikipedia.org/wiki/Ave_verum_corpus",
+  ],
+  [
+    "plaisir-amour",
+    "Plaisir d'amour",
+    "C",
+    66,
+    `{section: Refrain}
+[C]Plaisir d'a[G7]mour ne dure qu'un mo[C]ment,
+Chagrin d'a[F]mour dure [G7]toute la [C]vie.
+
+{section: Verse 1}
+J'ai tout quit[Am]té pour l'ingrate Syl[Em]vie,
+[F]Elle me quitte et prend un autre a[G7]mant.
+
+{section: Refrain}
+[C]Plaisir d'a[G7]mour ne dure qu'un mo[C]ment,
+Chagrin d'a[F]mour dure [G7]toute la [C]vie.
+
+{section: Verse 2}
+Tant que cette [G7]eau coulera douce[C]ment
+Vers ce ruis[G7]seau qui borde la prai[C]rie,
+Je t'aime[Am]rai, me répétait Syl[Em]vie...
+[F]L'eau coule encor, elle a changé pour[G7]tant!
+
+{section: Refrain}
+[C]Plaisir d'a[G7]mour ne dure qu'un mo[C]ment,
+Chagrin d'a[F]mour dure [G7]toute la [C]vie.`,
+    "Words: Jean-Pierre Claris de Florian (1755–1794), from his novel Célestine, 1784; music: Jean-Paul-Égide Martini (1741–1816), 1784. Both stanzas of Florian's text with refrain. Source: https://fr.wikisource.org/wiki/Page:La_chanson_fran%C3%A7aise_du_XVe_au_XXe_si%C3%A8cle.djvu/174 ; https://en.wikipedia.org/wiki/Plaisir_d%27amour",
+  ],
+  [
+    "der-lindenbaum",
+    "Der Lindenbaum (Am Brunnen vor dem Tore)",
+    "D",
     80,
+    `{section: Verse 1}
+Am [D]Brunnen vor dem [A7]Thore
+Da [D]steht ein [G]Linden[D]baum:
+Ich [D]träumt' in seinem [A7]Schatten
+So [D]manchen [A7]süßen [D]Traum.
+Ich [A]schnitt in seine [E7]Rinde
+So [A]manches [E7]liebe [A]Wort;
+Es [D]zog in Freud und [G]Leide
+Zu [D]ihm mich [A7]immer [D]fort.
+
+{section: Verse 2}
+Ich [Dm]mußt' auch heute [A7]wandern
+Vor[Dm]bei in [A7]tiefer [Dm]Nacht,
+Da [Dm]hab' ich noch im [A7]Dunkel
+Die [Dm]Augen [A7]zuge[D]macht.
+Und [A]seine Zweige [E7]rauschten,
+Als [A]riefen [E7]sie mir [A]zu:
+Komm [D]her zu mir, Ge[G]selle,
+Hier [D]findst Du [A7]Deine [D]Ruh'!
+
+{section: Verse 3}
+Die [Dm]kalten Winde [A7]bliesen
+Mir [Dm]grad' in's [A7]Ange[Dm]sicht;
+Der [Dm]Hut flog mir vom [A7]Kopfe,
+Ich [Dm]wendete [A7]mich [D]nicht.
+Nun [D]bin ich manche [A7]Stunde
+Ent[D]fernt von [G]jenem [D]Ort,
+Und [D]immer hör' ich's [G]rauschen:
+Du [D]fändest [A7]Ruhe [D]dort!`,
+    "Words: Wilhelm Müller (1794–1827), Die Winterreise, in Gedichte aus den hinterlassenen Papieren eines reisenden Waldhornisten, vol. 2, 1824; music: Franz Schubert (1797–1828), Winterreise D 911 No. 5, 1827. All six stanzas, paired as in Schubert's setting. Source: https://de.wikipedia.org/wiki/Am_Brunnen_vor_dem_Tore",
+  ],
+  [
+    "santa-lucia",
+    "Santa Lucia",
+    "C",
+    90,
+    `{section: Verse 1}
+Sul [C]mare luccica l'astro d'ar[G7]gento.
+Placida è l'onda, prospero è il [C]vento.
+Ve[F]nite all'agile [C]barchetta mia,
+[G7]Santa Lu[C]cia! [G7]Santa Lu[C]cia!
+
+{section: Verse 2}
+Con [C]questo zeffiro, così so[G7]ave,
+Oh, com'è bello star sulla [C]nave!
+Su [F]passeggeri, ve[C]nite via!
+[G7]Santa Lu[C]cia! [G7]Santa Lu[C]cia!
+
+{section: Verse 3}
+In [C]fra le tende, bandir la [G7]cena
+In una sera così se[C]rena,
+Chi [F]non dimanda, chi [C]non desia?
+[G7]Santa Lu[C]cia! [G7]Santa Lu[C]cia!`,
+    "Italian words: Teodoro Cottrau (1827–1879), published Naples 1849, from a traditional Neapolitan barcarola; music traditional, published by Cottrau. Verses 1–3 of the Italian text (each couplet is sung twice). Source: https://en.wikipedia.org/wiki/Santa_Lucia_(song)",
+  ],
+  [
+    "funiculi-funicula",
+    "Funiculì, Funiculà",
+    "D",
+    116,
+    `{section: Verse 1}
+Ais[D]sera, Nanniné, me ne sa[A7]gliette,
+tu saje ad[D]dò? (Tu saje ad[A7]dò?)
+Ad[A7]dò 'sto core 'ngrato cchiù di[D]spietto,
+farme nun [A7]pò! (Farme nun [D]pò!)
+Ad[D]dó lo fuoco coce, ma se [G]fuje,
+te lassa [D]sta! (Te lassa [A7]sta!)
+E nun te corre appriesso, nun te [D]struje,
+sulo a guar[A7]dà! (Sulo a guar[D]dà!)
+
+{section: Chorus}
+[D]Jamme, jamme 'ncoppa, jamme [G]jà,
+[A7]Jamme, jamme 'ncoppa, jamme [D]jà,
+funiculì, funi[A7]culà, funiculì, funi[D]culà,
+'ncoppa, jamme [A7]jà, funiculì, funi[D]culà!
+
+{section: Verse 2}
+Né, [D]jamme da la terra a la mon[A7]tagna,
+nu passo nc'[D]è! (Nu passo nc'[A7]è!)
+Se [A7]vède Francia, Proceta e la [D]Spagna...
+Io veco a [A7]tte! (Io veco a [D]tte!)
+Ti[D]rato co la fune, ditto '[G]nfatto,
+'ncielo se [D]va! ('ncielo se [A7]va!)
+Se va comm' 'a lo viento a l'intra[D]satto,
+guè, saglie, [A7]sà! (Guè, saglie, [D]sà!)
+
+{section: Chorus}
+[D]Jamme, jamme 'ncoppa, jamme [G]jà,
+[A7]Jamme, jamme 'ncoppa, jamme [D]jà,
+funiculì, funi[A7]culà, funiculì, funi[D]culà,
+'ncoppa, jamme [A7]jà, funiculì, funi[D]culà!
+
+{section: Verse 3}
+Se [D]n'è sagliuta, oje né, se n'è sa[A7]gliuta,
+la capa [D]già! (La capa [A7]già!)
+È [A7]gghiuta, po' è turnata, po' è ve[D]nuta,
+sta sempe [A7]ccà! (Sta sempe [D]ccà!)
+La [D]capa vota, vota, attuorno, at[G]tuorno,
+attuorno a [D]tte! (Attuorno a [A7]tte!)
+'Sto core canta sempe nu ta[D]luorno:
+Sposamme, oje [A7]né! (Sposamme, oje [D]né!)
+
+{section: Chorus}
+[D]Jamme, jamme 'ncoppa, jamme [G]jà,
+[A7]Jamme, jamme 'ncoppa, jamme [D]jà,
+funiculì, funi[A7]culà, funiculì, funi[D]culà,
+'ncoppa, jamme [A7]jà, funiculì, funi[D]culà!`,
+    "Words: Peppino (Giuseppe) Turco (1846–1903); music: Luigi Denza (1846–1922), published by Ricordi, 1880. Original Neapolitan text, all three verses and chorus. Source: https://en.wikipedia.org/wiki/Funicul%C3%AC,_Funicul%C3%A0 ; https://en.wikipedia.org/wiki/Peppino_Turco",
+  ],
+  [
+    "torna-surriento",
+    "Torna a Surriento",
+    "Am",
+    72,
+    `{section: Verse 1}
+[Am]Vide 'o mare quant'è [E7]bello!
+Spira tantu senti[Am]mento,
+Comme tu a chi tiene [Dm]mente,
+Ca sce[Am]tato 'o faje sun[E7]nà.
+
+[Am]Guarda, guà chistu ciar[E7]dino;
+Siente, siè 'sti sciure 'a[Am]rancio:
+'Nu prufumo accussì [Dm]fino
+Dinto 'o [E7]core se ne [Am]va.
+
+{section: Bridge}
+E tu [C]dice: "Io parto, ad[G]dio!"
+T'allun[G7]tane da 'stu [C]core.
+Da 'sta [Dm]terra de ll'am[Am]more
+Tiene 'o [B7]core 'e nun tur[E7]nà?
+
+{section: Refrain}
+Ma nun me las[A]sà,
+Nun darme 'stu tur[E7]miento!
+Torna a Sur[D]riento,
+[E7]Famme cam[A]pà!
+
+{section: Verse 2}
+[Am]Vide 'o mare de Sur[E7]riento,
+Che tesore tene 'n[Am]funno:
+Chi ha girato tutt' 'o [Dm]munno,
+Nun ll'ha [Am]visto comm'a [E7]ccà!
+
+[Am]Guarda attuorno, 'sti Ssi[E7]rene
+Ca te guardano 'ncan[Am]tate
+E te vonno tantu [Dm]bbene,
+Te vu[E7]lessero va[Am]sà!
+
+{section: Bridge}
+E tu [C]dice: "Io parto, ad[G]dio!"
+T'allun[G7]tane da 'stu [C]core.
+Da 'sta [Dm]terra de ll'am[Am]more
+Tiene 'o [B7]core 'e nun tur[E7]nà?
+
+{section: Refrain}
+Ma nun me las[A]sà,
+Nun darme 'stu tur[E7]miento!
+Torna a Sur[D]riento,
+[E7]Famme cam[A]pà!`,
+    "Words: Giambattista De Curtis (1860–1926); music: Ernesto De Curtis (1875–1937). Deposited with SIAE 1894 per family papers, traditionally dated 1902, officially copyrighted 1905. Full Neapolitan text. Source: https://en.wikipedia.org/wiki/Torna_a_Surriento ; https://it.wikipedia.org/wiki/Giambattista_De_Curtis ; https://it.wikipedia.org/wiki/Ernesto_De_Curtis",
+  ],
+  [
+    "die-lorelei",
+    "Die Lorelei",
+    "C",
+    66,
+    `{section: Verse 1}
+Ich [C]weiß nicht, was soll es be[G7]deuten,
+Daß [C]ich so [G7]traurig [C]bin;
+Ein [C]Mährchen aus alten [G7]Zeiten,
+Das [C]kommt mir [G7]nicht aus dem [C]Sinn.
+Die [G7]Luft ist kühl und es [C]dunkelt,
+Und [G7]ruhig fließt der [C]Rhein;
+Der [C]Gipfel des Berges [F]funkelt
+Im [C]Abend[G7]sonnen[C]schein.
+
+{section: Verse 2}
+Die [C]schönste Jungfrau [G7]sitzet
+Dort [C]oben [G7]wunder[C]bar,
+Ihr [C]gold'nes Geschmeide [G7]blitzet,
+Sie [C]kämmt ihr [G7]gold'nes [C]Haar.
+Sie [G7]kämmt es mit gold'nem [C]Kamme,
+Und [G7]singt ein Lied da[C]bei;
+Das [C]hat eine wunder[F]same,
+Ge[C]waltige [G7]Melo[C]dei.
+
+{section: Verse 3}
+Den [C]Schiffer im kleinen [G7]Schiffe
+Er[C]greift es mit [G7]wildem [C]Weh;
+Er [C]schaut nicht die Felsen[G7]riffe,
+Er [C]schaut nur hin[G7]auf in die [C]Höh'.
+Ich [G7]glaube, die Wellen ver[C]schlingen
+Am [G7]Ende Schiffer und [C]Kahn;
+Und [C]das hat mit ihrem [F]Singen
+Die [C]Lore-[G7]Ley ge[C]than.`,
+    "Words: Heinrich Heine (1797–1856), written 1823–24, first published 1824, collected in Buch der Lieder (Die Heimkehr II), 1827; music: Friedrich Silcher (1789–1860), 1837. Complete poem (six quatrains, sung as three musical verses). Source: https://de.wikisource.org/wiki/Ich_wei%C3%9F_nicht,_was_soll_es_bedeuten",
+  ],
+  [
+    "caro-mio-ben",
+    "Caro mio ben",
+    "D",
+    60,
     `{section: Verse}
-[G]Hush, little baby, don't say a [D]word,
-Mama's gonna buy you a mocking[G]bird.
-And if that mockingbird won't [D]sing,
-Mama's gonna buy you a diamond [G]ring.
-And if that diamond ring turns [D]brass,
-Mama's gonna buy you a looking [G]glass.
-And if that looking glass gets [D]broke,
-Mama's gonna buy you a billy [G]goat.
-And if that billy goat won't [D]pull,
-Mama's gonna buy you a cart and [G]bull.
-And if that cart and bull turn [D]over,
-Mama's gonna buy you a dog named [G]Rover.
-And if that dog named Rover won't [D]bark,
-Mama's gonna buy you a horse and [G]cart.
-And if that horse and cart fall [D]down,
-You'll still be the sweetest little baby in [G]town.`,
-    "Traditional lullaby from the southern United States, 19th century.",
+[D]Caro mio ben, [A7]credimi al[D]men
+Senza di [G]te [A7]languisce il [D]cor.
+
+{section: Middle}
+Il tuo fe[A7]del so[D]spira o[A7]gnor
+Cessa cru[E7]del, tanto ri[A]gor.
+
+{section: Verse}
+[D]Caro mio ben, [A7]credimi al[D]men
+Senza di [G]te [A7]languisce il [D]cor.`,
+    "Words: anonymous; music attributed to Tommaso Giordani (c. 1733–1806), c. 1785 (also attributed to Giuseppe Giordani, 1751–1798). Complete text. Source: https://en.wikipedia.org/wiki/Caro_mio_ben",
+  ],
+  [
+    "nessun-dorma",
+    "Nessun dorma (Turandot)",
+    "G",
+    60,
+    `{section: Verse}
+Nessun [G]dorma!... Tu pure, o Princi[D]pessa,
+Nella tua [Em]fredda stanza
+Guardi le [C]stelle
+Che tremano d'a[Am]more e di spe[D]ranza.
+
+{section: Refrain}
+Ma il mio mi[G]stero è chiuso in [D]me,
+Il nome [Em]mio nessun sa[C]prà!
+Solo quando la [G]luce splende[D]rà,
+Sulla tua [C]bocca lo di[D]rò fre[G]mente!...
+
+{section: Verse}
+Ed il mio [Em]bacio scioglierà il si[C]lenzio
+Che ti fa [D]mia!...
+
+{section: Voices}
+Il nome [Em]suo nessun sa[Am]prà...
+E noi do[C]vremo, ahimè, mo[D]rir!...
+
+{section: Coda}
+Di[G]legua, o [D]notte!... Tramon[Em]tate, [C]stelle!...
+All'[G]alba vince[D]rò!... vince[C]rò!... vince[G]rò!`,
+    "Words: Giuseppe Adami (1878–1946) and Renato Simoni (1875–1952), from Turandot, libretto first published by Ricordi 1926; music: Giacomo Puccini (1858–1924). Complete aria text from the 1926 libretto (final vincerò repeats as sung). Source: https://it.wikipedia.org/wiki/Nessun_dorma ; https://it.wikipedia.org/wiki/Giuseppe_Adami ; https://it.wikipedia.org/wiki/Renato_Simoni",
+  ],
+  [
+    "va-pensiero",
+    "Va, pensiero (Nabucco)",
+    "G",
+    72,
+    `{section: Verse 1}
+[G]Va, pensiero, sull'ali do[D]rate;
+va, ti posa sui clivi, sui [G]colli,
+ove olezzano tepide e [D]molli
+l'aure [G]dolci del [D7]suolo na[G]tal!
+
+{section: Verse 2}
+[G]Del Giordano le rive sa[D]luta,
+di Sionne le torri at[G]terrate.
+O, mia [C]patria, sì bella e per[G]duta!
+O, mem[C]branza, sì [G]cara e [D7]fa[G]tal!
+
+{section: Verse 3}
+[G]Arpa d'or dei fatidici [D]vati,
+perché muta dal salice [G]pendi?
+Le memorie nel petto rac[D]cendi,
+ci fa[G]vella del [D7]tempo che [G]fu!
+
+{section: Verse 4}
+[G]O simile di Sòlima ai [D]fati
+traggi un suono di crudo la[G]mento,
+o t'i[C]spiri il Signore un con[G]cento
+che ne in[C]fonda al pa[G]tire [D7]vir[G]tù!`,
+    "Words: Temistocle Solera (1815–1878), from Nabucco, 1842, after Psalm 137; music: Giuseppe Verdi (1813–1901). Complete chorus text as set by Verdi. Source: https://it.wikipedia.org/wiki/Va,_pensiero",
+  ],
+  [
+    "ombra-mai-fu",
+    "Ombra mai fu (Serse)",
+    "G",
+    50,
+    `{section: Recitative}
+[G]Frondi tenere e belle
+del mio [D]platano amato
+per voi ri[G]splenda il fato.
+Tuoni, [Em]lampi, e procelle
+non v'ol[Am]traggino mai la cara [D]pace,
+né giunga a pro[C]fanarvi [D7]austro ra[G]pace.
+
+{section: Aria}
+[G]Ombra mai [D]fu
+di vege[G]tabile,
+[C]cara ed a[G]mabile,
+so[D7]ave [G]più.
+
+[G]Ombra mai [Em]fu
+di vege[Am]tabile,
+[C]cara ed a[G]mabile,
+so[C]ave [D7]più, so[D7]ave [G]più.`,
+    "Words: anonymous adaptation of the libretto by Nicolò Minato (c. 1627–1698), as revised by Silvio Stampiglia; music: George Frideric Handel (1685–1759), Serse, 1738. Recitative and aria, complete (aria text repeated as sung). Source: https://it.wikipedia.org/wiki/Ombra_mai_fu",
+  ],
+  [
+    "lascia-chio-pianga",
+    "Lascia ch'io pianga (Rinaldo)",
+    "G",
+    60,
+    `{section: A}
+[G]Lascia ch'io [D]pianga
+[G]mia cruda [D]sorte,
+[G]e che so[C]spiri
+la [D7]liber[G]tà.
+
+{section: B}
+Il [Em]duolo in[B7]franga
+[Em]queste ri[B7]torte,
+[Em]de' miei mar[Am]tiri
+sol [B7]per pie[Em]tà.
+
+{section: A}
+[G]Lascia ch'io [D]pianga
+[G]mia cruda [D]sorte,
+[G]e che so[C]spiri
+la [D7]liber[G]tà.`,
+    "Words: Giacomo Rossi (fl. 1710–1731), from Rinaldo, 1711; music: George Frideric Handel (1685–1759). Complete aria text (da capo). Source: https://it.wikipedia.org/wiki/Lascia_ch%27io_pianga",
+  ],
+  [
+    "voi-che-sapete",
+    "Voi che sapete (Le nozze di Figaro)",
+    "C",
+    76,
+    `{section: Refrain}
+[C]Voi che sa[G7]pete
+che cosa è a[C]mor,
+donne, ve[G7]dete
+s'io l'ho nel [C]cor.
+
+{section: Verse 1}
+[C]Quello ch'io [G7]provo
+vi ridi[C]rò;
+è per me [Dm]nuovo,
+ca[G7]pir nol [C]so.
+[Am]Sento un af[E7]fetto
+pien di de[Am]sir
+ch'ora è di[Dm]letto,
+ch'ora è mar[G7]tir.
+
+{section: Verse 2}
+[C]Gelo, e poi [G7]sento
+l'alma av[C]vampar,
+e in un mo[F]mento
+torno a ge[C]lar.
+Ri[Am]cerco un [E7]bene
+fuori di [Am]me,
+non so chi 'l [Dm]tiene,
+non so cos'[G7]è.
+
+{section: Verse 3}
+[C]Sospiro e [G7]gemo
+senza vo[C]ler,
+palpito e [F]tremo
+senza sa[C]per,
+non trovo [Dm]pace
+notte né [G7]dì:
+ma pur mi [C]piace
+lan[G7]guir co[C]sì.
+
+{section: Refrain}
+[C]Voi che sa[G7]pete
+che cosa è a[C]mor,
+donne, ve[G7]dete
+s'io l'ho nel [C]cor.`,
+    "Words: Lorenzo Da Ponte (1749–1838), from Le nozze di Figaro, Act II, 1786; music: Wolfgang Amadeus Mozart (1756–1791). Complete canzona text. Source: https://it.wikisource.org/wiki/Le_nozze_di_Figaro/Atto_Secondo/Scena_terza",
+  ],
+  [
+    "la-ci-darem",
+    "Là ci darem la mano (Don Giovanni)",
+    "A",
+    80,
+    `{section: Don Giovanni}
+[A]Là ci darem la [E7]mano,
+Là mi dirai di [A]sì.
+Vedi, non è lon[E7]tano;
+Partiam, ben [B7]mio, da [E7]qui.
+
+{section: Zerlina}
+(Vor[A]rei e non vor[E7]rei,
+Mi trema un poco il [A]cor.
+Felice, è ver, sa[D]rei,
+Ma può bur[E7]larmi an[A]cor.)
+
+{section: Dialogue}
+[A]Vieni, mio bel di[E7]letto!
+(Mi fa pietà Ma[A]setto.)
+Io cangierò tua [D]sorte.
+Presto... non [E7]son più [A]forte.
+[E7]Andiam! An[A]diam!
+
+{section: Both}
+An[A]diam, andiam, mio [D]bene,
+a risto[A]rar le [E7]pene
+d'un inno[E7]cente a[A]mor.`,
+    "Words: Lorenzo Da Ponte (1749–1838), from Don Giovanni, Act I, 1787; music: Wolfgang Amadeus Mozart (1756–1791). Duet text selection (main stanzas, dialogue and closing). Source: https://en.wikipedia.org/wiki/L%C3%A0_ci_darem_la_mano",
+  ],
+  [
+    "te-voglio-bene-assaje",
+    "Te voglio bene assaje",
+    "G",
+    100,
+    `{section: Verse 1}
+'Nzomma [G]songh'io lo fauzo?
+Appila, sié' ma[D]esta:
+Ca ll'arta toja è [D7]chesta
+Lo dico 'mmere[G]tá.
+Io jastemmá vor[C]ría
+lo juorno che t'a[G]maje!
+
+{section: Refrain}
+Io te voglio bbene as[D]saie
+e tu nun pienze a [G]mme.
+
+{section: Verse 2}
+Pec[G]ché quanno me vide
+te 'ngrife comm' 'a [D]gatto?
+Nenne' che t'aggio [D7]fatto
+ca no mme puo' ve[G]dé?
+Io t' 'aggio amato [C]tanto,
+si t'amo tu lo [G]saie
+
+{section: Refrain}
+Te voglio bene as[D]saie
+e tu nun pienze a [G]me.
+
+{section: Verse 3}
+La [G]notte tutte dormeno
+ma io che bbuo' dur[D]mi'!
+penzanno a nnenna [D7]mia
+me sento ascevu[G]li'
+li quarte d'ora [C]sonano
+a uno, a ddoie, a [G]ttre:
+
+{section: Refrain}
+Io te voglio bbene as[D]saie
+e tu nun pienze a [G]mme.`,
+    "Words: attributed to Raffaele Sacco (1787–1872), 1839; music attributed to Gaetano Donizetti (1797–1848) or Filippo Campanella. Verses 1, 2 and 4 of the Neapolitan text. Source: https://it.wikipedia.org/wiki/Te_voglio_bene_assaje ; https://it.wikipedia.org/wiki/Raffaele_Sacco",
   ],
 ];
 export const EXTRA_TRADITIONAL: Song[] = DATA.map(

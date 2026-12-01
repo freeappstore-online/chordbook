@@ -83,7 +83,6 @@ const CAROLS = new Set([
 ]);
 const CHILDREN = new Set([
   "mary-lamb",
-  "hush-baby",
   "twinkle-star",
   "row-boat",
   "frere-jacques",
@@ -118,6 +117,33 @@ const HYMNS = new Set([
   "holy-holy",
   "when-the-saints",
 ]);
+const CLASSICAL = new Set([
+  "la-donna-mobile",
+  "libiamo",
+  "habanera",
+  "toreador",
+  "brahms-wiegenlied",
+  "standchen-schubert",
+  "heidenroslein",
+  "ave-maria",
+  "ode-to-joy",
+  "panis-angelicus",
+  "ave-verum",
+  "plaisir-amour",
+  "der-lindenbaum",
+  "santa-lucia",
+  "funiculi-funicula",
+  "torna-surriento",
+  "die-lorelei",
+  "caro-mio-ben",
+  "nessun-dorma",
+  "va-pensiero",
+  "ombra-mai-fu",
+  "lascia-chio-pianga",
+  "voi-che-sapete",
+  "la-ci-darem",
+  "te-voglio-bene-assaje",
+]);
 export const CATALOG: CatalogEntry[] = [
   ...LIBRARY.map((song) => ({
     id: song.id,
@@ -131,7 +157,9 @@ export const CATALOG: CatalogEntry[] = [
           ? "Sea shanties"
           : HYMNS.has(song.id)
             ? "Hymns & spirituals"
-            : "Traditional folk",
+            : CLASSICAL.has(song.id)
+              ? "Classical & opera"
+              : "Traditional folk",
     kind: "sheet" as const,
     song,
   })),
