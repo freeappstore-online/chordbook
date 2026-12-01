@@ -178,7 +178,7 @@
   }
   .chordbook {
     background: var(--cb-bg);
-    min-height: calc(100dvh - 65px);
+    min-height: calc(100dvh - 49px);
   }
   :root[data-theme="dark"] {
     --cb-orange: #f3a77c;
@@ -282,7 +282,7 @@
     padding: 29px 20px;
     display: flex;
     flex-direction: column;
-    min-height: calc(100dvh - 65px);
+    min-height: calc(100dvh - 49px);
   }
   .chordbook .primary {
     background: var(--cb-orange);
@@ -1459,12 +1459,11 @@
     .chordbook .sidebar {
       display: none;
     }
-    header:has(.header-list) > div:first-child {
-      display: none;
-    }
-    /* With a song open, the title and its actions take the app name's place. */
-    header:has(.header-song:not(.list-view)) > div:first-child {
-      display: none;
+    /* The tabs, or a song's title and actions, fill the whole bar. */
+    header > div:last-child,
+    header [data-fas-header-actions] {
+      flex: 1;
+      justify-content: space-between;
     }
     header:has(.header-song) {
       flex-wrap: nowrap;
