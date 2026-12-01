@@ -1870,3 +1870,14 @@
     }
   }
 }
+/* Narrow phones: fit the top bar's six 44px icons on one row (#26). Unlayered,
+   because the SDK header's padding and gaps are Tailwind utilities. */
+@media (max-width: 360px) {
+  header:has(.header-list) {
+    padding-inline: 12px;
+  }
+  header:has(.header-list) > div:last-child,
+  header:has(.header-list) [data-fas-header-actions] {
+    gap: 4px;
+  }
+}
