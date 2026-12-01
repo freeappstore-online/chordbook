@@ -383,11 +383,13 @@ export default function App() {
                           <small>{s.artist || "Your original"}</small>
                           <span className="song-detail">
                             {chordsIn(s.body).length} chords <i>·</i>{" "}
-                            {s.kind === "starter"
-                              ? "Chord starter"
-                              : s.kind === "traditional"
-                                ? "Traditional"
-                                : "Your song"}
+                            {s.kind === "chart"
+                              ? "Song chart"
+                              : s.kind === "starter"
+                                ? "Chord starter"
+                                : s.kind === "traditional"
+                                  ? "Traditional"
+                                  : "Your song"}
                             {s.labels?.map((l) => (
                               <span key={l} className="song-label">
                                 {l}

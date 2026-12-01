@@ -1,8 +1,9 @@
+import { CHARTS, type Chart } from "./charts";
 import { CHORD_STARTERS } from "./chord-starters";
 import { CATALOG_DATA } from "./catalog-data";
 import { LIBRARY, POPULAR, popularStarter, type PopularSong } from "./library";
 import { newSong, type Song } from "./music";
-export type CatalogKind = "sheet" | "starter" | "reference";
+export type CatalogKind = "sheet" | "chart" | "starter" | "reference";
 export interface CatalogEntry {
   id: string;
   title: string;
@@ -11,6 +12,7 @@ export interface CatalogEntry {
   kind: CatalogKind;
   song?: Song;
   starter?: PopularSong;
+  chart?: Chart;
 }
 export function normalizeSearch(text: string) {
   return text
@@ -63,6 +65,11 @@ for (const starter of POPULAR) {
       starter,
     });
   }
+}
+const charts = new Map(CHARTS.map((c) => [identity(c.title, c.artist), c]));
+for (const entry of modern) {
+  const chart = charts.get(entry.id);
+  if (chart) Object.assign(entry, { kind: "chart", chart });
 }
 const CAROLS = new Set([
   "o-come-faithful",
@@ -224,11 +231,13 @@ export function filterCatalog(
     const rank = (entry: CatalogEntry) =>
       featured.has(entry.id)
         ? 0
-        : entry.kind === "starter"
+        : entry.kind === "chart"
           ? 1
-          : entry.kind === "sheet"
+          : entry.kind === "starter"
             ? 2
-            : 3;
+            : entry.kind === "sheet"
+              ? 3
+              : 4;
     entries.sort((a, b) => rank(a) - rank(b));
   }
   if (sort === "title") entries.sort((a, b) => a.title.localeCompare(b.title));
@@ -242,6 +251,19 @@ export function filterCatalog(
 export function catalogSong(entry: CatalogEntry): Song {
   const labels = [entry.genre];
   if (entry.song) return { ...entry.song, labels };
+  if (entry.chart)
+    return {
+      ...newSong(),
+      title: entry.title,
+      artist: entry.artist,
+      key: entry.chart.key,
+      capo: entry.chart.capo,
+      bpm: entry.chart.bpm,
+      body: entry.chart.body,
+      kind: "chart",
+      labels,
+      note: "Practice chart: the song's sections and chords, bar by bar, with only the first words of each section as a cue. Key, capo and chords are practice settings and may differ from the recording. Paste or type the lyrics to sing along.",
+    };
   if (entry.starter) return { ...popularStarter(entry.starter), labels };
   return {
     ...newSong(),

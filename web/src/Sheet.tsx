@@ -1,4 +1,4 @@
-import { VOICINGS, parseLine, transpose } from "./music";
+import { BAR_LINE, VOICINGS, barChords, parseLine, transpose } from "./music";
 export function ChordDiagram({
   chord,
   active = false,
@@ -68,7 +68,6 @@ export function ChordDiagram({
     </div>
   );
 }
-export const BEATS_PER_CHORD = 4;
 const URL_RE = /(https?:\/\/[^\s<>]*[^\s<>.,;:!?)'"])/;
 export function Sheet({
   body,
@@ -76,6 +75,7 @@ export function Sheet({
   flats = false,
   active = -1,
   beat = -1,
+  downbeat = false,
 }: {
   body: string;
   shift?: number;
@@ -83,8 +83,22 @@ export function Sheet({
   // Index of the chord being played, counted in sheet order.
   active?: number;
   beat?: number;
+  // The active chord has just started, so it pulses harder.
+  downbeat?: boolean;
 }) {
   let index = -1;
+  const chord = (name: string, key: number, inBar = false) => {
+    const on = ++index === active;
+    return (
+      <span
+        // Remounted on each beat so the pulse animation replays.
+        key={on ? `b${beat}` : key}
+        className={`chord-name ${inBar ? "in-bar" : ""} ${on ? "active" : ""} ${on && downbeat ? "downbeat" : ""}`}
+      >
+        {transpose(name, shift, flats)}
+      </span>
+    );
+  };
   return (
     <div className="sheet-lines">
       {body.split("\n").map((line, i) => {
@@ -99,22 +113,32 @@ export function Sheet({
           );
         if (/^\{(?:end_of_chorus|eoc|end_of_verse|eov)\}$/.test(line))
           return null;
+        if (/^\{(?:time|key|tempo|capo|title|artist)\s*:/i.test(line.trim()))
+          return null;
+        // A chart cue: the first words of a section, ending in "…".
+        if (/…\s*$/.test(line) && !line.includes("["))
+          return (
+            <p className="sheet-cue" key={i}>
+              {line}
+            </p>
+          );
+        if (BAR_LINE.test(line))
+          return (
+            <div className="bar-line" key={i}>
+              {barChords(line).map((chords, j) => (
+                <span className="bar" key={j}>
+                  {chords.map((c, k) => chord(c, k, true))}
+                </span>
+              ))}
+            </div>
+          );
         if (!line.trim()) return <div className="sheet-space" key={i} />;
         return (
           <div className="lyric-line" key={i}>
             {parseLine(line).map((p, j) => {
-              const on = p.chord !== "" && ++index === active;
               return (
                 <span className="lyric-piece" key={j}>
-                  {p.chord && (
-                    <span
-                      // Remounted on each beat so the pulse animation replays.
-                      key={on ? beat : "chord"}
-                      className={`chord-name ${on ? "active" : ""} ${on && beat % BEATS_PER_CHORD === 0 ? "downbeat" : ""}`}
-                    >
-                      {transpose(p.chord, shift, flats)}
-                    </span>
-                  )}
+                  {p.chord && chord(p.chord, -1)}
                   <span className="lyric-text">
                     {p.text
                       ? p.text.split(URL_RE).map((part, k) =>

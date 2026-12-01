@@ -5,6 +5,7 @@ import {
   Check,
   ExternalLink,
   Guitar,
+  ListMusic,
   Music2,
   Plus,
   Search,
@@ -21,6 +22,7 @@ import type { Song } from "./music";
 const PAGE_SIZE = 24;
 const LABELS = {
   sheet: "Lyrics + chords",
+  chart: "Song chart",
   starter: "Chord starter",
   reference: "Chart reference",
 };
@@ -59,6 +61,7 @@ export default function Discover({
   const counts = {
     all: CATALOG.length,
     sheet: CATALOG.filter((s) => s.kind === "sheet").length,
+    chart: CATALOG.filter((s) => s.kind === "chart").length,
     starter: CATALOG.filter((s) => s.kind === "starter").length,
     reference: CATALOG.filter((s) => s.kind === "reference").length,
   };
@@ -79,26 +82,30 @@ export default function Discover({
         role="group"
         aria-label="Song availability"
       >
-        {(["all", "sheet", "starter", "reference"] as const).map((value) => (
-          <button
-            key={value}
-            aria-pressed={kind === value}
-            className={kind === value ? "active" : ""}
-            onClick={() => {
-              setKind(value);
-              setPage(1);
-            }}
-          >
-            {value === "all"
-              ? "All songs"
-              : value === "sheet"
-                ? "Ready to play"
-                : value === "starter"
-                  ? "Chord starters"
-                  : "Chart links"}
-            <span>{counts[value]}</span>
-          </button>
-        ))}
+        {(["all", "chart", "sheet", "starter", "reference"] as const).map(
+          (value) => (
+            <button
+              key={value}
+              aria-pressed={kind === value}
+              className={kind === value ? "active" : ""}
+              onClick={() => {
+                setKind(value);
+                setPage(1);
+              }}
+            >
+              {value === "all"
+                ? "All songs"
+                : value === "chart"
+                  ? "Song charts"
+                  : value === "sheet"
+                    ? "Ready to play"
+                    : value === "starter"
+                      ? "Chord starters"
+                      : "Chart links"}
+              <span>{counts[value]}</span>
+            </button>
+          ),
+        )}
       </div>
       <div className="catalog-toolbar">
         <label>
@@ -161,6 +168,8 @@ export default function Discover({
               <div className={`catalog-art ${entry.kind}`} aria-hidden="true">
                 {entry.kind === "sheet" ? (
                   <Guitar size={21} />
+                ) : entry.kind === "chart" ? (
+                  <ListMusic size={21} />
                 ) : entry.kind === "starter" ? (
                   <Music2 size={21} />
                 ) : (

@@ -9,8 +9,15 @@ import {
   Play,
   Plus,
 } from "lucide-react";
-import { chordsIn, transpose, toChordPro, type Song } from "./music";
-import { BEATS_PER_CHORD, ChordDiagram, Sheet } from "./Sheet";
+import {
+  beatsPerBar,
+  chordTimeline,
+  chordsIn,
+  transpose,
+  toChordPro,
+  type Song,
+} from "./music";
+import { ChordDiagram, Sheet } from "./Sheet";
 import type { ReaderPrefs } from "./Settings";
 export interface ReaderMemory {
   position: number;
@@ -45,13 +52,20 @@ export default function Reader({
   const [metro, setMetro] = useState(false),
     // Playback speed as a percentage of the song's own tempo.
     [rate, setRate] = useState(100),
-    // Beats played since the start; each chord lasts one bar.
+    // Beats played since the start.
     [beat, setBeat] = useState(-1);
   const bpm = Math.round((song.bpm * rate) / 100);
-  const sequence = [...song.body.matchAll(/\[([^\]]+)\]/g)].map((m) =>
-    transpose(m[1], shift, flats),
-  );
-  const current = beat < 0 ? -1 : Math.floor(beat / BEATS_PER_CHORD);
+  const timeline = chordTimeline(song.body);
+  const perBar = beatsPerBar(song.body);
+  const sequence = timeline.map((t) => transpose(t.chord, shift, flats));
+  // The chord playing on this beat, and the beat it started on.
+  let current = -1,
+    start = 0;
+  if (beat >= 0) {
+    current = timeline.findIndex((t) => beat < (start += t.beats));
+    if (current < 0) current = timeline.length;
+    else start -= timeline[current].beats;
+  }
   const beatRef = useRef(beat);
   beatRef.current = beat;
   const scroll = useRef<HTMLDivElement>(null);
@@ -147,7 +161,7 @@ export default function Reader({
     let n = playing ? beatRef.current : -1;
     const tick = () => {
       n += 1;
-      click(n % BEATS_PER_CHORD === 0);
+      click(n % perBar === 0);
       if (playing) setBeat(n);
     };
     // A fresh start plays its first beat at once; a tempo change keeps time.
@@ -157,7 +171,7 @@ export default function Reader({
       clearInterval(timer);
       void audio?.close();
     };
-  }, [metro, playing, bpm, active, notify]);
+  }, [metro, playing, bpm, perBar, active, notify]);
   const chordList = chordsIn(song.body).map((c) => transpose(c, shift, flats));
   const exportSong = () => {
     const transposed = {
@@ -245,6 +259,7 @@ export default function Reader({
           flats={flats}
           active={current}
           beat={beat}
+          downbeat={beat === start}
         />
         {song.kind === "starter" && (
           <div className="starter-note">

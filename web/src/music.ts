@@ -7,7 +7,7 @@ export interface Song {
   bpm: number;
   body: string;
   favorite: boolean;
-  kind: "original" | "traditional" | "starter";
+  kind: "original" | "traditional" | "starter" | "chart";
   note?: string;
   // Semitones this song is transposed by when shown.
   shift?: number;
@@ -79,6 +79,47 @@ export function parseLine(line: string): Piece[] {
   parts.push({ chord, text: line.slice(cursor) });
   return parts.filter((p) => p.chord || p.text);
 }
+// A chart bar line: "| [C] [G] | [Am] |". Chords in one bar share its beats.
+export const BAR_LINE = /^\s*\|/;
+export function beatsPerBar(body: string): number {
+  const n = Number(body.match(/^\{time:\s*(\d+)\s*\/\s*\d+\s*\}\s*$/im)?.[1]);
+  return n >= 2 && n <= 12 ? n : 4;
+}
+// Chords in sheet order with how many beats each lasts. Chords on lyric lines
+// last one bar; bar lines split each bar between its chords.
+export function chordTimeline(body: string) {
+  const bar = beatsPerBar(body);
+  const out: { chord: string; beats: number }[] = [];
+  for (const line of body.split("\n")) {
+    if (line.trim().startsWith("{")) continue;
+    if (!BAR_LINE.test(line)) {
+      for (const m of line.matchAll(/\[([^\]]+)\]/g))
+        out.push({ chord: m[1], beats: bar });
+      continue;
+    }
+    for (const chords of barChords(line)) {
+      const each = Math.max(1, Math.floor(bar / chords.length));
+      chords.forEach((chord, i) =>
+        out.push({
+          chord,
+          beats:
+            i === chords.length - 1
+              ? Math.max(1, bar - each * (chords.length - 1))
+              : each,
+        }),
+      );
+    }
+  }
+  return out;
+}
+// The chords of each non-empty bar on a bar line.
+export function barChords(line: string): string[][] {
+  return line
+    .split("|")
+    .slice(1)
+    .map((bar) => [...bar.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]))
+    .filter((chords) => chords.length > 0);
+}
 export function chordsIn(body: string): string[] {
   return [
     ...new Set(
@@ -122,7 +163,7 @@ export function validSongs(value: unknown): value is Song[] {
         s.bpm >= 30 &&
         s.bpm <= 240 &&
         typeof s.favorite === "boolean" &&
-        ["original", "traditional", "starter"].includes(s.kind) &&
+        ["original", "traditional", "starter", "chart"].includes(s.kind) &&
         (s.shift === undefined ||
           (Number.isInteger(s.shift) && Math.abs(s.shift) < 12)) &&
         (s.labels === undefined ||

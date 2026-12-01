@@ -621,6 +621,33 @@
     padding-right: 0.65em;
     white-space: nowrap;
   }
+  .sheet-cue {
+    margin: 0.2em 0 0.1em;
+    color: var(--cb-muted);
+    font-style: italic;
+    font-size: 0.7em;
+  }
+  .bar-line {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0.15em 0;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    min-width: 4.2em;
+    padding: 0.15em 0.6em;
+    border-left: 1px solid var(--cb-border);
+  }
+  .bar:last-child {
+    border-right: 1px solid var(--cb-border);
+  }
+  .chord-name.in-bar {
+    position: static;
+    font-size: 0.8em;
+    padding-right: 0;
+  }
   .lyric-piece:has(.chord-name) {
     min-width: 2.2em;
   }
@@ -1677,6 +1704,7 @@
     color: var(--cb-muted);
   }
   .catalog-art.sheet,
+  .catalog-art.chart,
   .catalog-art.starter {
     background: var(--cb-soft);
     color: var(--cb-orange);

@@ -7,6 +7,8 @@ import {
   toChordPro,
   validSongs,
   chordsIn,
+  chordTimeline,
+  beatsPerBar,
 } from "./music";
 import { LIBRARY, POPULAR, popularStarter } from "./library";
 describe("guitar chord sheets", () => {
@@ -63,5 +65,18 @@ describe("guitar chord sheets", () => {
     expect(
       fromChordPro("{capo: 99}\n{tempo: -1}\n{key: banana}\n[C]Hello").capo,
     ).toBe(0);
+  });
+  it("times chart bars and lyric chords for play-along", () => {
+    const chart =
+      "{time: 3/4}\n{section: Verse}\nCue…\n| [C] | [G] [D] |\n[Am]la [F]la";
+    expect(beatsPerBar(chart)).toBe(3);
+    expect(beatsPerBar("| [C] |")).toBe(4);
+    expect(chordTimeline(chart)).toEqual([
+      { chord: "C", beats: 3 },
+      { chord: "G", beats: 1 },
+      { chord: "D", beats: 2 },
+      { chord: "Am", beats: 3 },
+      { chord: "F", beats: 3 },
+    ]);
   });
 });
