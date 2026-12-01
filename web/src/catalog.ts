@@ -91,9 +91,11 @@ const SHANTIES = new Set([
   "leave-her-johnny",
   "shenandoah",
   "spanish-ladies",
+  "life-ocean-wave",
 ]);
 const HYMNS = new Set([
   "amazing-grace",
+  "sweet-by-and-by",
   "will-the-circle",
   "swing-low",
   "wayfaring-stranger",

@@ -828,6 +828,218 @@ And [F]crown thy good with [C]brotherhood
 From [G]sea to shining [C]sea!`,
     "Katharine Lee Bates, 1893; tune: Materna, Samuel A. Ward, 1882.",
   ],
+  [
+    "hard-times",
+    "Hard Times Come Again No More",
+    "G",
+    80,
+    `{section: Verse 1}
+Let us [G]pause in life's pleasures and [C]count its many [G]tears,
+While we all sup [Em]sorrow [D]with the [G]poor;
+There's a [G]song that will linger for[C]ever in our [G]ears;
+Oh! Hard times come a[D]gain no [G]more.
+
+{section: Chorus}
+'Tis the [G]song, the [C]sigh of the [G]weary,
+Hard times, hard times, come again no [D]more.
+Many [G]days you have lingered a[C]round my cabin [G]door;
+Oh! Hard times come a[D]gain no [G]more.
+
+{section: Verse 2}
+While we [G]seek mirth and beauty and [C]music light and [G]gay,
+There are frail forms [Em]fainting [D]at the [G]door;
+Though their [G]voices are silent, their [C]pleading looks will [G]say,
+Oh! Hard times come a[D]gain no [G]more.
+
+{section: Chorus}
+'Tis the [G]song, the [C]sigh of the [G]weary,
+Hard times, hard times, come again no [D]more.
+Many [G]days you have lingered a[C]round my cabin [G]door;
+Oh! Hard times come a[D]gain no [G]more.
+
+{section: Verse 3}
+There's a [G]pale weeping maiden who [C]toils her life a[G]way,
+With a worn heart whose [Em]better [D]days are [G]o'er;
+Though her [G]voice would be merry, 'tis [C]sighing all the [G]day,
+Oh! Hard times come a[D]gain no [G]more.
+
+{section: Chorus}
+'Tis the [G]song, the [C]sigh of the [G]weary,
+Hard times, hard times, come again no [D]more.
+Many [G]days you have lingered a[C]round my cabin [G]door;
+Oh! Hard times come a[D]gain no [G]more.
+
+{section: Verse 4}
+'Tis a [G]sigh that is wafted a[C]cross the troubled [G]wave,
+'Tis a wail that is [Em]heard up[D]on the [G]shore;
+'Tis a [G]dirge that is murmured a[C]round the lowly [G]grave,
+Oh! Hard times come a[D]gain no [G]more.
+
+{section: Chorus}
+'Tis the [G]song, the [C]sigh of the [G]weary,
+Hard times, hard times, come again no [D]more.
+Many [G]days you have lingered a[C]round my cabin [G]door;
+Oh! Hard times come a[D]gain no [G]more.`,
+    "Words and music: Stephen Collins Foster (1826–1864), 1854. Four historical verses and chorus. Source: https://www.loc.gov/item/2023809288/",
+  ],
+  [
+    "sweet-by-and-by",
+    "In the Sweet By-and-By",
+    "G",
+    90,
+    `{section: Verse 1}
+There's a [G]land that is [C]fairer than [G]day,
+And by faith we can see it a[D]far,
+For the [G]Father waits [C]over the [G]way
+To prepare us a [D]dwelling place [G]there.
+
+{section: Chorus}
+In the [G]sweet by and [D]by,
+We shall meet on that beautiful [G]shore,
+In the sweet by and [C]by,
+We shall [G]meet on that [D]beautiful [G]shore.
+
+{section: Verse 2}
+We shall [G]sing on that [C]beautiful [G]shore,
+The melodious songs of the [D]blest,
+And our [G]spirits shall [C]sorrow no [G]more,
+Not a sigh for the [D]blessing of [G]rest.
+
+{section: Chorus}
+In the [G]sweet by and [D]by,
+We shall meet on that beautiful [G]shore,
+In the sweet by and [C]by,
+We shall [G]meet on that [D]beautiful [G]shore.
+
+{section: Verse 3}
+To our [G]bountiful [C]Father a[G]bove,
+We will offer the tribute of [D]praise,
+For the [G]glorious [C]gift of his [G]love
+And the blessing that [D]hallowed our [G]days.
+
+{section: Chorus}
+In the [G]sweet by and [D]by,
+We shall meet on that beautiful [G]shore,
+In the sweet by and [C]by,
+We shall [G]meet on that [D]beautiful [G]shore.`,
+    "Words: Sanford Fillmore Bennett (1836–1898); music: Joseph Philbrick Webster (1819–1875), 1868. Three historical verses and chorus. Source: https://digitalcommons.conncoll.edu/sheetmusic/1303/",
+  ],
+  [
+    "minstrel-boy",
+    "The Minstrel Boy",
+    "G",
+    85,
+    `{section: Verse 1}
+The [G]Minstrel Boy to the [C]war is [G]gone,
+In the ranks of [Em]death you'll [Am]find [D]him;
+His [G]father's sword he has [C]girded [G]on,
+And his wild harp [D]slung be[G]hind him.
+Land of [Em]song! said the [C]warrior [G]bard,
+Though [C]all the world be[D]trays thee,
+One [G]sword, at least, thy [C]rights shall [G]guard,
+One faithful [D]harp shall [G]praise thee!
+
+{section: Verse 2}
+The [G]Minstrel fell! But the [C]foeman's [G]chain
+Could not bring that [Em]proud soul [Am]un[D]der;
+The [G]harp he loved ne'er [C]spoke a[G]gain,
+For he tore its [D]chords a[G]sunder;
+And [Em]said, No chains shall [C]sully [G]thee,
+Thou [C]soul of love and [D]bravery!
+Thy [G]songs were made for the [C]pure and [G]free,
+They shall never [D]sound in [G]slavery!`,
+    "Words: Thomas Moore (1779–1852), Irish Melodies, 1813; air: The Moreen. Original two verses only. Historical edition: https://omeka.qub.ac.uk/items/show/297 ; text: https://en.wikipedia.org/wiki/The_Minstrel_Boy",
+  ],
+  [
+    "drink-to-me-only",
+    "Drink to Me Only with Thine Eyes",
+    "C",
+    75,
+    `{section: Verse 1}
+[C]Drink to me [G]only [C]with thine [F]eyes,
+And [C]I will [G]pledge with [C]mine;
+Or leave a [G]kiss but [C]in the [F]cup,
+And [C]I'll not [G]look for [C]wine.
+The [G]thirst that [C]from the [F]soul doth [C]rise
+Doth [Am]ask a [D]drink di[G]vine;
+But [C]might I [G]of Jove's [C]nectar [F]sup,
+I [C]would not [G]change for [C]thine.
+
+{section: Verse 2}
+I [C]sent thee [G]late a [C]rosy [F]wreath,
+Not [C]so much [G]honouring [C]thee
+As giving [G]it a [C]hope, that [F]there
+It [C]could not [G]withered [C]be.
+But [G]thou there[C]on didst [F]only [C]breathe,
+And [Am]sent'st it [D]back to [G]me;
+Since [C]when it [G]grows, and [C]smells, I [F]swear,
+Not [C]of it[G]self, but [C]thee.`,
+    "Words: Ben Jonson (1572–1637), Song to Celia, 1616. Traditional English air; no modern arrangement used. Both original stanzas. Text: https://rpo.library.utoronto.ca/content/song-celia ; historical musical sources: https://hcmc.uvic.ca/eol/cambridge/benjonson/music/music_edition_principles/",
+  ],
+  [
+    "life-ocean-wave",
+    "A Life on the Ocean Wave",
+    "G",
+    110,
+    `{section: Verse 1}
+A [G]life on the ocean wave,
+A [D]home on the rolling [G]deep;
+Where the scattered waters [C]rave,
+And the [G]winds their [D]revels [G]keep!
+Like an [C]eagle caged, I [G]pine
+On this [D]dull, unchanging [G]shore:
+O! [C]give me the flashing [G]brine,
+The [D]spray and the tempest's [G]roar!
+
+{section: Verse 2}
+Once [G]more on the deck I stand,
+Of my [D]own swift-gliding [G]craft:
+Set sail! farewell to the [C]land!
+The [G]gale follows [D]fair a[G]baft.
+We [C]shoot through the sparkling [G]foam
+Like an [D]ocean-bird set [G]free;
+Like the [C]ocean-bird, our [G]home
+We'll [D]find far out on the [G]sea.
+
+{section: Verse 3}
+The [G]land is no longer in view,
+The [D]clouds have begun to [G]frown;
+But with a stout vessel and [C]crew,
+We'll [G]say, Let the [D]storm come [G]down!
+And the [C]song of our hearts shall [G]be,
+While the [D]winds and the waters [G]rave,
+A [C]home on the rolling [G]sea!
+A [D]life on the ocean [G]wave!`,
+    "Words: Epes Sargent (1813–1880); music: Henry Russell (1812–1900), 1838. Three stanzas from Sargent's Songs of the Sea (1847), without modern additions. Text: https://rpo.library.utoronto.ca/content/life-ocean-wave",
+  ],
+  [
+    "home-sweet-home",
+    "Home! Sweet Home!",
+    "C",
+    75,
+    `{section: Verse 1}
+'Mid [C]pleasures and palaces [F]though we may [C]roam,
+Be it ever so humble, there's [G]no place like [C]home!
+A charm from the skies seems to [F]hallow us [C]there,
+Which seek through the world, is ne'er [G]met with else[C]where.
+
+{section: Chorus}
+[C]Home! [G]Home! [C]Sweet, sweet [F]home!
+There's [C]no place like home!
+There's [G]no place like [C]home!
+
+{section: Verse 2}
+An [C]exile from home, splendor [F]dazzles in [C]vain,
+Oh! Give me my lowly thatched [G]cottage a[C]gain!
+The birds singing gaily that [F]came at my [C]call,
+Give me them with the peace of mind, [G]dearer than [C]all.
+
+{section: Chorus}
+[C]Home! [G]Home! [C]Sweet, sweet [F]home!
+There's [C]no place like home!
+There's [G]no place like [C]home!`,
+    "Words: John Howard Payne (1791–1852); music: Henry Rowley Bishop (1786–1855), 1823. Both verses and refrain from the 1856 sheet; punctuation and spelling normalized. Source: https://digitalcommons.conncoll.edu/sheetmusic/593/",
+  ],
 ];
 export const EXTRA_TRADITIONAL: Song[] = DATA.map(
   ([id, title, key, bpm, body, note]) => ({
