@@ -5220,6 +5220,3414 @@ And [G]down he [D]run,
 [D7]Hickory, dickory, [G]dock!`,
     "Words: traditional English nursery rhyme (anonymous), earliest version in Tommy Thumb's Pretty Song Book, London, 1744; text as in Blanche Fisher Wright, The Real Mother Goose, Rand McNally, 1916. Complete rhyme. Source: https://en.wikisource.org/wiki/The_Real_Mother_Goose/The_Mouse_and_the_Clock ; https://en.wikipedia.org/wiki/Hickory_Dickory_Dock",
   ],
+  [
+    "nobody-knows-trouble",
+    "Nobody Knows the Trouble I See",
+    "G",
+    76,
+    `{section: Chorus}
+[G]Nobody knows the [C]trouble I [G]see, Lord,
+[G]Nobody knows the [D]trouble I see;
+[G]Nobody knows the [C]trouble I [G]see, Lord,
+[G]Nobody [D7]knows like [G]Jesus.
+
+{section: Verse 1}
+[G]Brothers, will you [C]pray for [G]me?
+[G]Brothers, will you [D]pray for me?
+[G]Brothers, will you [C]pray for [G]me,
+And [G]help me to [D7]drive old Satan a[G]way.
+
+{section: Verse 2}
+[G]Sisters, will you [C]pray for [G]me?
+[G]Sisters, will you [D]pray for me?
+[G]Sisters, will you [C]pray for [G]me,
+And [G]help me to [D7]drive old Satan a[G]way.
+
+{section: Verse 3}
+[G]Preachers, will you [C]pray for [G]me?
+[G]Preachers, will you [D]pray for me?
+[G]Preachers, will you [C]pray for [G]me,
+And [G]help me to [D7]drive old Satan a[G]way.
+
+{section: Chorus}
+[G]Nobody knows the [C]trouble I [G]see, Lord,
+[G]Nobody knows the [D]trouble I see;
+[G]Nobody knows the [C]trouble I [G]see, Lord,
+[G]Nobody [D7]knows like [G]Jesus.`,
+    "Words and music: African American spiritual (anonymous). Text as in J. B. T. Marsh, The Story of the Jubilee Singers, with Their Songs (Fisk Jubilee Singers), Boston, 1880, No. 1, Nobody Knows the Trouble I See; the later variant Nobody Knows the Trouble I've Seen has a different text and tune. Chorus and verses 1, 2 and 4 of that printing. Source: https://archive.org/details/storyofjubileesi02mars",
+  ],
+  [
+    "steal-away",
+    "Steal Away",
+    "G",
+    66,
+    `{section: Chorus}
+[G]Steal away, steal a[C]way, steal a[G]way to Jesus!
+[G]Steal away, steal away [D]home,
+I [G]hain't got [D7]long to stay [G]here.
+
+{section: Verse 1}
+[G]My Lord calls me, He [C]calls me by the [G]thunder;
+The [G]trumpet sounds it [Em]in my [D]soul:
+I [G]hain't got [D7]long to stay [G]here.
+
+{section: Verse 2}
+[G]Green trees are bending, Poor [C]sinners stand [G]trembling;
+The [G]trumpet sounds it [Em]in my [D]soul:
+I [G]hain't got [D7]long to stay [G]here.
+
+{section: Verse 3}
+[G]My Lord calls me, He [C]calls me by the [G]lightning;
+The [G]trumpet sounds it [Em]in my [D]soul:
+I [G]hain't got [D7]long to stay [G]here.
+
+{section: Verse 4}
+[G]Tombstones are bursting, Poor [C]sinners are [G]trembling;
+The [G]trumpet sounds it [Em]in my [D]soul:
+I [G]hain't got [D7]long to stay [G]here.
+
+{section: Chorus}
+[G]Steal away, steal a[C]way, steal a[G]way to Jesus!
+[G]Steal away, steal away [D]home,
+I [G]hain't got [D7]long to stay [G]here.`,
+    "Words and music: African American spiritual (anonymous). Text as in J. B. T. Marsh, The Story of the Jubilee Singers, with Their Songs (Fisk Jubilee Singers), Boston, 1880, Steal Away. Chorus and all four verses of that printing. Source: https://archive.org/details/storyofjubileesi02mars",
+  ],
+  [
+    "go-down-moses",
+    "Go Down, Moses",
+    "Em",
+    72,
+    `{section: Verse 1}
+[Em]When Israel was in Egypt's land:
+[B7]Let my people [Em]go,
+[Em]Oppressed so hard they could not stand,
+[B7]Let my people [Em]go.
+
+{section: Chorus}
+[Em]Go down, [B7]Moses,
+[Em]Way down in Egypt land,
+[Em]Tell old [Am]Pharaoh,
+[Em]Let my [B7]people [Em]go.
+
+{section: Verse 2}
+[Em]Thus saith the Lord, bold Moses said,
+[B7]Let my people [Em]go;
+[Em]If not I'll smite your first-born dead,
+[B7]Let my people [Em]go.
+
+{section: Verse 3}
+[Em]No more shall they in bondage toil,
+[B7]Let my people [Em]go;
+[Em]Let them come out with Egypt's spoil,
+[B7]Let my people [Em]go.
+
+{section: Verse 4}
+[Em]Jordan shall stand up like a wall,
+[B7]Let my people [Em]go;
+[Em]And the walls of Jericho shall fall,
+[B7]Let my people [Em]go.
+
+{section: Chorus}
+[Em]Go down, [B7]Moses,
+[Em]Way down in Egypt land,
+[Em]Tell old [Am]Pharaoh,
+[Em]Let my [B7]people [Em]go.`,
+    "Words and music: African American spiritual (anonymous). Text as in J. B. T. Marsh, The Story of the Jubilee Singers, with Their Songs (Fisk Jubilee Singers), Boston, 1880, No. 19, Go Down, Moses (ole Pharoh spelled old Pharaoh). Verses 1, 2, 3 and 14 of the 25 printed, with chorus. Source: https://archive.org/details/storyofjubileesi02mars",
+  ],
+  [
+    "deliver-daniel",
+    "Didn't My Lord Deliver Daniel",
+    "Dm",
+    100,
+    `{section: Chorus}
+[Dm]Didn't my Lord deliver Daniel,
+[A7]D'liver Daniel, [Dm]d'liver Daniel,
+[Dm]Didn't my Lord deliver [A7]Daniel,
+And [Dm]why not every man?
+
+{section: Verse 1}
+[F]He delivered Daniel from the [C]lion's den,
+[F]Jonah from the belly of the [C]whale,
+And the [F]Hebrew children from the [Bb]fiery furnace,
+And [Dm]why not [A7]every [Dm]man?
+
+{section: Verse 2}
+[F]The moon run down in a [C]purple stream,
+The [F]sun forbear to [C]shine,
+And [F]every star dis[Bb]appear,
+[Dm]King Jesus [A7]shall be [Dm]mine.
+
+{section: Verse 3}
+[F]The wind blows East, and the [C]wind blows West,
+It [F]blows like the judgment [C]day,
+And [F]every poor soul that [Bb]never did pray
+'Ll [Dm]be glad to [A7]pray that [Dm]day.
+
+{section: Verse 4}
+I [F]set my foot on the [C]Gospel ship,
+And the [F]ship it begin to [C]sail,
+It [F]landed me over on [Bb]Canaan's shore,
+And I'll [Dm]never come [A7]back any [Dm]more.
+
+{section: Chorus}
+[Dm]Didn't my Lord deliver Daniel,
+[A7]D'liver Daniel, [Dm]d'liver Daniel,
+[Dm]Didn't my Lord deliver [A7]Daniel,
+And [Dm]why not every man?`,
+    "Words and music: African American spiritual (anonymous). Text as in J. B. T. Marsh, The Story of the Jubilee Singers, with Their Songs (Fisk Jubilee Singers), Boston, 1880, No. 10, Didn't My Lord Deliver Daniel. Chorus and all four verses of that printing. Source: https://archive.org/details/storyofjubileesi02mars",
+  ],
+  [
+    "motherless-child",
+    "Sometimes I Feel Like a Motherless Child",
+    "Dm",
+    60,
+    `{section: Verse 1}
+[Dm]Sometimes I feel like a [Gm]motherless [Dm]child,
+[Dm]Sometimes I feel like a [Gm]motherless [A7]child,
+[Dm]Sometimes I feel like a [Gm]motherless [Dm]child,
+A [F]long ways from [A7]home,
+True be[Gm]liever,
+A [Dm]long ways [A7]from [Dm]home.
+
+{section: Verse 2}
+[Dm]If this was [Gm]judgment [Dm]day,
+[Dm]If this was [Gm]judgment [A7]day,
+[Dm]If this was [Gm]judgment [Dm]day,
+Every [F]little soul would [A7]pray,
+True be[Gm]liever,
+Every [Dm]little [A7]soul would [Dm]pray.
+
+{section: Verse 3}
+[Dm]Sometimes I feel like I'm [Gm]almost [Dm]gone,
+[Dm]Sometimes I feel like I'm [Gm]almost [A7]gone,
+[Dm]Sometimes I feel like I'm [Gm]almost [Dm]gone,
+Way [F]up in the heavenly [A7]land,
+True be[Gm]liever,
+Way [Dm]up in the [A7]heavenly [Dm]land.`,
+    "Words and music: African American spiritual (anonymous). Text as in Religious Folk Songs of the Negro as Sung on the Plantations, arranged by the musical directors of the Hampton Normal and Agricultural Institute from the original edition by Thomas P. Fenner, Hampton, Va., 1909, Sometimes I Feel Like a Motherless Child; all three verses, spelling normalized (almos', Hebbenly lan'). Source: https://archive.org/details/religiousfolkson00fenn",
+  ],
+  [
+    "were-you-there",
+    "Were You There",
+    "D",
+    63,
+    `{section: Verse 1}
+[D]Were you there when they [G]crucified my [D]Lord? (Were you there?)
+[D]Were you there when they [Bm]crucified my [A]Lord? (Were you there?)
+[D]Sometimes it [D7]causes me to [G]tremble, [Gm]tremble, [D]tremble,
+[D]Were you there when they [A7]crucified my [D]Lord?
+
+{section: Verse 2}
+[D]Were you there when they [G]nailed Him to the [D]tree? (Were you there?)
+[D]Were you there when they [Bm]nailed Him to the [A]tree? (Were you there?)
+[D]Sometimes it [D7]causes me to [G]tremble, [Gm]tremble, [D]tremble,
+[D]Were you there when they [A7]nailed Him to the [D]tree?
+
+{section: Verse 3}
+[D]Were you there when they [G]pierced Him in His [D]side? (Were you there?)
+[D]Were you there when they [Bm]pierced Him in His [A]side? (Were you there?)
+[D]Sometimes it [D7]causes me to [G]tremble, [Gm]tremble, [D]tremble,
+[D]Were you there when they [A7]pierced Him in His [D]side?
+
+{section: Verse 4}
+[D]Were you there when the [G]sun refused to [D]shine? (Were you there?)
+[D]Were you there when the [Bm]sun refused to [A]shine? (Were you there?)
+[D]Sometimes it [D7]causes me to [G]tremble, [Gm]tremble, [D]tremble,
+[D]Were you there when the [A7]sun refused to [D]shine?
+
+{section: Verse 5}
+[D]Were you there when they [G]laid Him in the [D]tomb? (Were you there?)
+[D]Were you there when they [Bm]laid Him in the [A]tomb? (Were you there?)
+[D]Sometimes it [D7]causes me to [G]tremble, [Gm]tremble, [D]tremble,
+[D]Were you there when they [A7]laid Him in the [D]tomb?`,
+    "Words and music: African American spiritual (anonymous); first printed in W. E. Barton, Old Plantation Hymns, 1899. Text as in Songs and Spirituals of Negro Composition for Revivals and Congregational Singing, selected by B. E. Mitchell, arranged by E. C. Deas, The Overton-Hygienic Co., Chicago, 1921, No. 7, Were You There? All five verses of that printing. Source: https://archive.org/details/songsspiritualso00unse ; https://archive.org/details/cu31924066563655",
+  ],
+  [
+    "ezekiel-saw-wheel",
+    "Ezekiel Saw the Wheel",
+    "G",
+    112,
+    `{section: Chorus}
+[G]Ezekiel saw the wheel,
+'Way up in the [D7]middle of the air,
+[G]Ezekiel saw the wheel,
+'Way in the [D7]middle of the [G]air;
+And the [C]little wheel run by faith,
+And the [G]big wheel run by the grace of God,
+'Tis a [D7]wheel in a wheel,
+'Way in the [D7]middle of the [G]air.
+
+{section: Verse 1}
+[G]Some go to church for to sing and shout,
+'Way in the [D7]middle of the [G]air;
+[G]Before six months they are all turned out,
+'Way in the [D7]middle of the [G]air.
+
+{section: Verse 2}
+[G]Let me tell you what a hypocrite'll do,
+'Way in the [D7]middle of the [G]air;
+[G]He'll talk about me and he'll talk about you,
+'Way in the [D7]middle of the [G]air.
+
+{section: Verse 3}
+[G]One of these days, about twelve o'clock,
+'Way in the [D7]middle of the [G]air;
+[G]This old world going to reel and rock,
+'Way in the [D7]middle of the [G]air.
+
+{section: Chorus}
+[G]Ezekiel saw the wheel,
+'Way up in the [D7]middle of the air,
+[G]Ezekiel saw the wheel,
+'Way in the [D7]middle of the [G]air;
+And the [C]little wheel run by faith,
+And the [G]big wheel run by the grace of God,
+'Tis a [D7]wheel in a wheel,
+'Way in the [D7]middle of the [G]air.`,
+    "Words and music: African American spiritual (anonymous). Text as in Religious Folk Songs of the Negro as Sung on the Plantations, arranged by the musical directors of the Hampton Normal and Agricultural Institute from the original edition by Thomas P. Fenner, Hampton, Va., 1909, Ezekiel Saw de Wheel; chorus and all three verses, spelling normalized (de, ob, fo', gwine). Source: https://archive.org/details/religiousfolkson00fenn",
+  ],
+  [
+    "balm-in-gilead",
+    "There Is a Balm in Gilead",
+    "G",
+    66,
+    `{section: Chorus}
+[G]There is a [C]balm in [G]Gilead,
+To [Em]make the [A7]wounded [D]whole;
+[G]There is a [C]balm in [G]Gilead,
+To [D7]heal the sin-sick [G]soul.
+
+{section: Verse 1}
+[G]Sometimes I feel dis[C]couraged,
+And [G]think my work's in [D]vain,
+But [G]then the Holy [C]Spirit
+Re[G]vives my [D7]soul a[G]gain.
+
+{section: Chorus}
+[G]There is a [C]balm in [G]Gilead,
+To [Em]make the [A7]wounded [D]whole;
+[G]There is a [C]balm in [G]Gilead,
+To [D7]heal the sin-sick [G]soul.
+
+{section: Verse 2}
+If [G]you cannot preach like [C]Peter,
+If [G]you cannot pray like [D]Paul,
+Go [G]home and tell your [C]neighbour,
+He [G]died to [D7]save us [G]all.
+
+{section: Chorus}
+[G]There is a [C]balm in [G]Gilead,
+To [Em]make the [A7]wounded [D]whole;
+[G]There is a [C]balm in [G]Gilead,
+To [D7]heal the sin-sick [G]soul.`,
+    "Words and music: African American spiritual (anonymous). Text as in Harry T. Burleigh (1866–1949), Balm in Gilead, arrangement for solo voice, G. Ricordi & Co., copyright 1919, as bound in Ricordi's Negro Spirituals albums. Chorus and both verses of that arrangement. Source: https://archive.org/details/negrospirituals01burl ; https://archive.org/details/celebratednegros01unse",
+  ],
+  [
+    "jacobs-ladder",
+    "We Are Climbing Jacob's Ladder",
+    "G",
+    76,
+    `{section: Verse 1}
+[G]We are climbing [C]Jacob's [G]ladder,
+[G]We are climbing [Em]Jacob's [D]ladder,
+[G]We are climbing [C]Jacob's [G]ladder,
+[G]Soldier [D7]of the [G]cross.
+
+{section: Verse 2}
+[G]Every round goes [C]higher and [G]higher,
+[G]Every round goes [Em]higher and [D]higher,
+[G]Every round goes [C]higher and [G]higher,
+[G]Soldier [D7]of the [G]cross.
+
+{section: Verse 3}
+[G]Sinner, do you [C]love my [G]Jesus?
+[G]Sinner, do you [Em]love my [D]Jesus?
+[G]Sinner, do you [C]love my [G]Jesus?
+[G]Soldier [D7]of the [G]cross.
+
+{section: Verse 4}
+[G]If you love Him, [C]why not [G]serve Him?
+[G]If you love Him, [Em]why not [D]serve Him?
+[G]If you love Him, [C]why not [G]serve Him?
+[G]Soldier [D7]of the [G]cross.
+
+{section: Verse 5}
+[G]We are climbing [C]higher and [G]higher,
+[G]We are climbing [Em]higher and [D]higher,
+[G]We are climbing [C]higher and [G]higher,
+[G]Soldier [D7]of the [G]cross.`,
+    "Words and music: African American spiritual (anonymous). Text as in Religious Folk Songs of the Negro as Sung on the Plantations, arranged by the musical directors of the Hampton Normal and Agricultural Institute from the original edition by Thomas P. Fenner, Hampton, Va., 1909, Jacob's Ladder. Verses 1, 2, 3, 4 and 6 of the six printed. Source: https://archive.org/details/religiousfolkson00fenn",
+  ],
+  [
+    "need-of-prayer",
+    "Standin' in the Need of Prayer",
+    "G",
+    88,
+    `{section: Chorus}
+[G]It's me, it's me, it's me, O [C]Lord,
+[G]Standin' in the need of [D7]prayer;
+[G]It's me, it's me, it's me, O [C]Lord,
+And I'm [G]standin' in the [D7]need of [G]prayer.
+
+{section: Verse 1}
+[G]Not my brother, nor my sister, but it's [C]me, O Lord,
+[G]Standin' in the need of [D7]prayer;
+[G]Not my brother, nor my sister, but it's [C]me, O Lord,
+[G]Standin' in the [D7]need of [G]prayer.
+
+{section: Verse 2}
+[G]Not the preacher nor the deacon, but it's [C]me, O Lord,
+[G]Standin' in the need of [D7]prayer;
+[G]Not the preacher nor the deacon, but it's [C]me, O Lord,
+[G]Standin' in the [D7]need of [G]prayer.
+
+{section: Verse 3}
+[G]Not the stranger, nor my neighbor, but it's [C]me, O Lord,
+[G]Standin' in the need of [D7]prayer;
+[G]Not the stranger, nor my neighbor, but it's [C]me, O Lord,
+[G]Standin' in the [D7]need of [G]prayer.
+
+{section: Chorus}
+[G]It's me, it's me, it's me, O [C]Lord,
+[G]Standin' in the need of [D7]prayer;
+[G]It's me, it's me, it's me, O [C]Lord,
+And I'm [G]standin' in the [D7]need of [G]prayer.`,
+    "Words and music: African American spiritual (anonymous). Verses as in Rodeheaver's Plantation Melodies, Chicago, 1918, Standin' in the Need of Prayer (verses 1, 2 and 4 of four); chorus as in J. W. and J. R. Johnson, The Book of American Negro Spirituals, 1925, It's Me, O Lord (spelling normalized). Source: https://archive.org/details/rodeheavers-plantation-melodies-1918 ; https://archive.org/details/31761097696793",
+  ],
+  [
+    "old-time-religion",
+    "This Old Time Religion",
+    "G",
+    96,
+    `{section: Chorus}
+[G]Oh! this old time religion,
+This old time re[D]ligion,
+[G]This old time re[C]ligion,
+It is [G]good e[D7]nough for [G]me.
+
+{section: Verse 1}
+[G]It is good for the mourner,
+It is good for the [D]mourner,
+It is [G]good for the [C]mourner,
+It is [G]good e[D7]nough for [G]me.
+
+{section: Verse 2}
+[G]It will carry you home to heaven,
+It will carry you home to [D]heaven,
+It will [G]carry you home to [C]heaven,
+It is [G]good e[D7]nough for [G]me.
+
+{section: Verse 3}
+[G]It brought me out of bondage,
+It brought me out of [D]bondage,
+It [G]brought me out of [C]bondage,
+It is [G]good e[D7]nough for [G]me.
+
+{section: Verse 4}
+[G]It is good when you are in trouble,
+It is good when you are in [D]trouble,
+It is [G]good when you are in [C]trouble,
+It is [G]good e[D7]nough for [G]me.
+
+{section: Chorus}
+[G]Oh! this old time religion,
+This old time re[D]ligion,
+[G]This old time re[C]ligion,
+It is [G]good e[D7]nough for [G]me.`,
+    "Words and music: African American spiritual (anonymous). Text as in J. B. T. Marsh, The Story of the Jubilee Singers, with Their Songs (Fisk Jubilee Singers), Boston, 1880, No. 38, This Old Time Religion. Chorus and all four verses of that printing. Source: https://archive.org/details/storyofjubileesi02mars",
+  ],
+  [
+    "gospel-train",
+    "The Gospel Train (Get On Board, Children)",
+    "G",
+    108,
+    `{section: Verse 1}
+[G]The gospel train is coming,
+I hear it just at [D]hand,
+[G]I hear the car wheels moving,
+And [D7]rumbling through the [G]land.
+
+{section: Chorus}
+[G]Get on board, children,
+[C]Get on board, [G]children,
+[G]Get on board, children,
+For there's [D7]room for many a [G]more.
+
+{section: Verse 2}
+[G]No signal for another train
+To follow on the [D]line,
+[G]O, sinner, you're forever lost,
+If [D7]once you're left be[G]hind.
+
+{section: Verse 3}
+[G]She's nearing now the station,
+O, sinner, don't be [D]vain,
+But [G]come and get your ticket,
+And [D7]be ready for the [G]train.
+
+{section: Verse 4}
+[G]The fare is cheap and all can go,
+The rich and poor are [D]there,
+[G]No second-class on board the train,
+No [D7]difference in the [G]fare.
+
+{section: Chorus}
+[G]Get on board, children,
+[C]Get on board, [G]children,
+[G]Get on board, children,
+For there's [D7]room for many a [G]more.`,
+    "Words and music: African American spiritual (anonymous). Text as in J. B. T. Marsh, The Story of the Jubilee Singers, with Their Songs (Fisk Jubilee Singers), Boston, 1880, The Gospel Train (the song later printed as Get On Board, Little Children). Verses 1, 3, 5 and 6 of nine, with chorus. Source: https://archive.org/details/storyofjubileesi02mars",
+  ],
+  [
+    "rock-of-ages",
+    "Rock of Ages",
+    "D",
+    72,
+    `{section: Verse 1}
+[D]Rock of Ages, [A7]cleft for [D]me,
+[D]Let me [G]hide my[D]self in [A7]thee[D];
+[A]Let the water [D]and the [A]blood,
+[A]From thy riven [E7]side which [A]flowed,
+[D]Be of sin the [G]double [D]cure,
+[D]Cleanse me [G]from its [D]guilt and [A7]pow[D]er.
+
+{section: Verse 2}
+[D]Could my zeal no [A7]respite [D]know,
+[D]Could my [G]tears for[D]ever [A7]flow[D],
+[A]All for sin could [D]not a[A]tone,
+[A]Thou must save, and [E7]thou a[A]lone;
+[D]Nothing in my [G]hand I [D]bring,
+[D]Simply [G]to thy [D]cross I [A7]cling[D].
+
+{section: Verse 3}
+[D]While I draw this [A7]fleeting [D]breath,
+[D]When my [G]eyelids [D]close in [A7]death[D],
+[A]When I soar to [D]worlds un[A]known
+[A]See thee on thy [E7]judgment [A]throne,
+[D]Rock of Ages, [G]cleft for [D]me,
+[D]Let me [G]hide my[D]self in [A7]thee[D].`,
+    "Words: Augustus Montague Toplady (1740–1778), 1776. Music: TOPLADY, Thomas Hastings (1784–1872), 1830. Text as in The Army and Navy Hymnal, ed. Henry Augustine Smith, 1920. All three stanzas of that printing. Source: https://en.wikisource.org/wiki/The_Army_and_Navy_Hymnal/Hymns/Rock_of_Ages,_Cleft_for_Me",
+  ],
+  [
+    "blessed-assurance",
+    "Blessed Assurance",
+    "D",
+    92,
+    `{section: Verse 1}
+[D]Blessed assurance, [G]Jesus is [D]mine!
+O what a foretaste of [E7]glory di[A]vine!
+[D]Heir of salvation, [G]purchased of [D]God,
+[G]Born of his [D]Spirit, [A7]washed in his [D]blood.
+
+{section: Refrain}
+[D]This is my story, [G]this is my [D]song,
+Praising my Saviour [A]all the day long;
+[D]This is my story, [G]this is my [D]song,
+[G]Praising my [D]Saviour [A7]all the day [D]long.
+
+{section: Verse 2}
+[D]Perfect submission, [G]perfect de[D]light,
+Visions of rapture now [E7]burst on my [A]sight.
+[D]Angels descending, [G]bring from a[D]bove
+[G]Echoes of [D]mercy, [A7]whispers of [D]love.
+
+{section: Refrain}
+[D]This is my story, [G]this is my [D]song,
+Praising my Saviour [A]all the day long;
+[D]This is my story, [G]this is my [D]song,
+[G]Praising my [D]Saviour [A7]all the day [D]long.
+
+{section: Verse 3}
+[D]Perfect submission, [G]all is at [D]rest,
+I in my Saviour am [E7]happy and [A]blest,
+[D]Watching and waiting, [G]looking a[D]bove,
+[G]Filled with his [D]goodness, [A7]lost in his [D]love.
+
+{section: Refrain}
+[D]This is my story, [G]this is my [D]song,
+Praising my Saviour [A]all the day long;
+[D]This is my story, [G]this is my [D]song,
+[G]Praising my [D]Saviour [A7]all the day [D]long.`,
+    "Words: Fanny J. Crosby (1820–1915), 1873. Music: ASSURANCE, Phoebe Palmer Knapp (Mrs. Joseph F. Knapp, 1839–1908), 1873. Text as in The Army and Navy Hymnal, ed. Henry Augustine Smith, 1920, No. 212. All three stanzas with refrain. Source: https://en.wikisource.org/wiki/The_Army_and_Navy_Hymnal/Hymns/Blessed_Assurance,_Jesus_Is_Mine",
+  ],
+  [
+    "leaning-everlasting-arms",
+    "Leaning on the Everlasting Arms",
+    "G",
+    100,
+    `{section: Verse 1}
+[G]What a fellowship, what a joy divine,
+[C]Leaning on the [G]everlasting [D]arms;
+[G]What a blessedness, what a peace is mine,
+[C]Leaning [G]on the [D7]everlasting [G]arms.
+
+{section: Refrain}
+[G]Leaning, [D7]leaning, safe and secure from all a[G]larms;
+[G]Leaning, [C]leaning, [G]leaning on the [D7]everlasting [G]arms.
+
+{section: Verse 2}
+[G]O how sweet to walk in this pilgrim way,
+[C]Leaning on the [G]everlasting [D]arms;
+[G]O how bright the path grows from day to day,
+[C]Leaning [G]on the [D7]everlasting [G]arms.
+
+{section: Refrain}
+[G]Leaning, [D7]leaning, safe and secure from all a[G]larms;
+[G]Leaning, [C]leaning, [G]leaning on the [D7]everlasting [G]arms.
+
+{section: Verse 3}
+[G]What have I to dread, what have I to fear,
+[C]Leaning on the [G]everlasting [D]arms;
+[G]I have blessed peace with my Lord so near,
+[C]Leaning [G]on the [D7]everlasting [G]arms.
+
+{section: Refrain}
+[G]Leaning, [D7]leaning, safe and secure from all a[G]larms;
+[G]Leaning, [C]leaning, [G]leaning on the [D7]everlasting [G]arms.`,
+    "Words: Elisha A. Hoffman (1839–1929) and Anthony J. Showalter (1858–1924). Music: Anthony J. Showalter. Text as in The Glad Evangel for Revival, Camp, and Evangelistic Meetings, A. J. Showalter & Co., Dalton, Georgia, 1887. All three stanzas with refrain. Source: https://en.wikisource.org/wiki/Leaning_on_the_Everlasting_Arms",
+  ],
+  [
+    "onward-christian-soldiers",
+    "Onward, Christian Soldiers",
+    "D",
+    104,
+    `{section: Verse 1}
+[D]Onward, Christian soldiers, [A]Marching as to [D]war,
+[D]With the cross of [Bm]Jesus [E7]Going on be[A]fore!
+[A]Christ, the royal [D]Master, [E7]Leads against the [A]foe;
+[D]Forward into [G]battle [D]See his [A7]banners [D]go.
+
+{section: Refrain}
+[D]Onward, Christian [G]soldiers, [D]Marching [A]as to [D]war,
+[G]With the [D]cross of [G]Jesus [D]Going [A7]on be[D]fore!
+
+{section: Verse 2}
+[D]Like a mighty army [A]Moves the church of [D]God:
+[D]Brothers, we are [Bm]treading [E7]Where the saints have [A]trod;
+[A]We are not di[D]vided, [E7]All one body [A]we,
+[D]One in hope and [G]doctrine, [D]One in [A7]chari[D]ty.
+
+{section: Refrain}
+[D]Onward, Christian [G]soldiers, [D]Marching [A]as to [D]war,
+[G]With the [D]cross of [G]Jesus [D]Going [A7]on be[D]fore!
+
+{section: Verse 3}
+[D]Crowns and thrones may perish, [A]Kingdoms rise and [D]wane,
+[D]But the church of [Bm]Jesus [E7]Constant will re[A]main;
+[A]Gates of hell can [D]never [E7]'Gainst that church pre[A]vail;
+[D]We have Christ's own [G]promise, [D]And that [A7]cannot [D]fail.
+
+{section: Refrain}
+[D]Onward, Christian [G]soldiers, [D]Marching [A]as to [D]war,
+[G]With the [D]cross of [G]Jesus [D]Going [A7]on be[D]fore!
+
+{section: Verse 4}
+[D]Onward, then, ye people, [A]Join our happy [D]throng,
+[D]Blend with ours your [Bm]voices [E7]In the triumph [A]song;
+[A]Glory, laud, and [D]honor [E7]Unto Christ the [A]King!
+[D]This through countless [G]ages [D]Men and [A7]angels [D]sing.
+
+{section: Refrain}
+[D]Onward, Christian [G]soldiers, [D]Marching [A]as to [D]war,
+[G]With the [D]cross of [G]Jesus [D]Going [A7]on be[D]fore!`,
+    "Words: Sabine Baring-Gould (1834–1924), 1865. Music: ST. GERTRUDE, Arthur S. Sullivan (1842–1900), 1871. Text as in The Army and Navy Hymnal, ed. Henry Augustine Smith, 1920, No. 132. All four stanzas of that printing with refrain. Source: https://en.wikisource.org/wiki/The_Army_and_Navy_Hymnal/Hymns/Onward,_Christian_Soldiers",
+  ],
+  [
+    "be-thou-my-vision",
+    "Be Thou My Vision",
+    "D",
+    84,
+    `{section: Verse 1}
+[D]Be Thou my [G]Vision, O [D]Lord of my [Bm]heart,
+[G]Naught is all [D]else to me, [Em]save that Thou [A]art.
+[Bm]Thou my best [G]thought by [D]day and by [G]night,
+[D]Waking or [Bm]sleeping, Thy [Em]presence [A7]my [D]light.
+
+{section: Verse 2}
+[D]Be Thou my [G]Wisdom, [D]Thou my true [Bm]Word;
+[G]I ever [D]with Thee, Thou [Em]with me, [A]Lord.
+[Bm]Thou my great [G]Father, [D]I thy dear [G]son;
+[D]Thou in me [Bm]dwelling, [Em]I with [A7]Thee [D]one.
+
+{section: Verse 3}
+[D]Be Thou my [G]battle-shield, [D]sword for the [Bm]fight,
+[G]Be Thou my [D]dignity, [Em]Thou my de[A]light.
+[Bm]Thou my soul's [G]shelter, [D]Thou my high [G]tower;
+[D]Raise Thou me [Bm]heavenward, [Em]Power of [A7]my [D]power.
+
+{section: Verse 4}
+[D]Riches I [G]heed not or [D]man's empty [Bm]praise,
+[G]Thou mine in[D]heritance [Em]now and al[A]ways.
+[Bm]Thou, and Thou [G]only, [D]first in my [G]heart,
+[D]High King of [Bm]Heaven, my [Em]treasure [A7]Thou [D]art.
+
+{section: Verse 5}
+[D]With the High [G]King of heaven, [D]after victory [Bm]won,
+[G]May I reach [D]heaven's joys, [Em]O Bright heaven's [A]Sun!
+[Bm]Heart of my [G]own heart, [D]whatever be[G]fall,
+[D]Still be my [Bm]Vision, O [Em]Ruler [A7]of [D]all.`,
+    "Words: Old Irish prayer (anonymous, c. 8th century), translated into English prose by Mary E. Byrne, 1905, versified by Eleanor Hull (1860–1935) as A Prayer in The Poem-Book of the Gael, London, 1912. Music: SLANE, Irish traditional melody, set to this text in the Irish Church Hymnal, 1919. Lines 1–16 and 21–24 of Hull's 1912 text (lines 17–20 omitted); not the later hymnal revisions. Source: https://archive.org/details/poembookofgaeltr00hull",
+  ],
+  [
+    "come-thou-fount",
+    "Come, Thou Fount of Every Blessing",
+    "D",
+    92,
+    `{section: Verse 1}
+[D]Come, thou fount of [G]every [D]blessing,
+[D]Tune my heart to [A]sing thy [D]grace;
+[D]Streams of mercy, [G]never [D]ceasing,
+[D]Call for songs of [A]loudest [D]praise.
+[D]Teach me some me[G]lodious [A]sonnet,
+[D]Sung by flaming [G]tongues a[A]bove;
+[D]Praise thy mount; I'm [G]fixed up[D]on it,
+[D]Mount of God's un[A7]changing [D]love!
+
+{section: Verse 2}
+[D]Here I raise my [G]Eben[D]ezer;
+[D]Hither by thy [A]help I'm [D]come;
+[D]And I hope, by [G]thy good [D]pleasure,
+[D]Safely to ar[A]rive at [D]home.
+[D]Jesus sought me [G]when a [A]stranger,
+[D]Wandering from the [G]fold of [A]God;
+[D]He, to rescue [G]me from [D]danger,
+[D]Interposed with [A7]precious [D]blood.
+
+{section: Verse 3}
+[D]O to grace how [G]great a [D]debtor
+[D]Daily I'm con[A]strained to [D]be!
+[D]Let that grace now, [G]like a [D]fetter,
+[D]Bind my wandering [A]heart to [D]thee.
+[D]Prone to wander, [G]Lord, I [A]feel it;
+[D]Prone to leave the [G]God I [A]love;
+[D]Here's my heart; O [G]take and [D]seal it,
+[D]Seal it from thy [A7]courts a[D]bove.`,
+    "Words: Robert Robinson (1735–1790), 1758. Music: NETTLETON, first printed in John Wyeth's Repository of Sacred Music, Part Second, 1813. Text as in The Army and Navy Hymnal, ed. Henry Augustine Smith, 1920, No. 112. All three stanzas of that printing (my courts in the transcription read as thy). Source: https://en.wikisource.org/wiki/The_Army_and_Navy_Hymnal/Hymns/Come,_Thou_Fount_of_Every_Blessing",
+  ],
+  [
+    "old-rugged-cross",
+    "The Old Rugged Cross",
+    "G",
+    84,
+    `{section: Verse 1}
+On a [G]hill far away stood an [C]old rugged [G]cross,
+The emblem of suff'ring and [D]shame;
+And I [G]love that old cross where the [G7]dearest and [C]best
+For a [G]world of lost [D7]sinners was [G]slain.
+
+{section: Chorus}
+So I'll [G]cherish the old rugged [G7]cross, [C]
+Till my trophies at [G]last I lay down;
+I will cling to the old rugged [C]cross,
+And ex[G]change it some [D7]day for a [G]crown.
+
+{section: Verse 2}
+Oh, that [G]old rugged cross, so de[C]spised by the [G]world,
+Has a wondrous attraction for [D]me;
+For the [G]dear Lamb of God left His [G7]glory a[C]bove,
+To [G]bear it to [D7]dark Calva[G]ry.
+
+{section: Verse 3}
+In the [G]old rugged cross, stained with [C]blood so di[G]vine,
+A wondrous beauty I [D]see,
+For 'twas [G]on that old cross Jesus [G7]suffered and [C]died,
+To [G]pardon and [D7]sanctify [G]me.
+
+{section: Verse 4}
+To the [G]old rugged cross I will [C]ever be [G]true,
+Its shame and reproach gladly [D]bear;
+Then He'll [G]call me some day to my [G7]home far a[C]way,
+Where His [G]glory for[D7]ever I'll [G]share.
+
+{section: Chorus}
+So I'll [G]cherish the old rugged [G7]cross, [C]
+Till my trophies at [G]last I lay down;
+I will cling to the old rugged [C]cross,
+And ex[G]change it some [D7]day for a [G]crown.`,
+    "Words and music: George Bennard (1873–1958), 1913 (copyright 1913, Homer A. Rodeheaver owner). Text as in Bennard's Melodies of Salvation, 1923, No. 93, checked against Harvest Hymns, 1924, No. 70. All four stanzas with chorus. Source: https://archive.org/details/bennardsmelodies00benn ; https://archive.org/details/harvesthymnssing00unse",
+  ],
+  [
+    "blow-the-man-down",
+    "Blow the Man Down",
+    "G",
+    104,
+    `{section: Verse 1}
+Oh [G]blow the man down, bullies, [D7]blow the man down.
+To me [D7]way-ay, blow the man [G]down.
+Oh [G]blow the man down, bullies, [D7]blow him away.
+Oh [D7]gimme some time to blow the man [G]down.
+
+{section: Verse 2}
+We [G]went over the Bar on the [D7]thirteenth of May.
+To me [D7]way-ay, blow the man [G]down.
+The [G]Galloper jumped, and the [D7]gale came away.
+Oh [D7]gimme some time to blow the man [G]down.
+
+{section: Verse 3}
+As [G]I was a-walking down [D7]Winchester Street,
+To me [D7]way-ay, blow the man [G]down.
+A [G]saucy young damsel I [D7]happened to meet.
+Oh [D7]gimme some time to blow the man [G]down.
+
+{section: Verse 4}
+I [G]sez to her, "Polly, and [D7]how d'you do?"
+To me [D7]way-ay, blow the man [G]down.
+Sez [G]she, "None the better for [D7]seein' of you."
+Oh [D7]gimme some time to blow the man [G]down.
+
+{section: Verse 5}
+So we'll [G]blow the man up, and we'll [D7]blow the man down.
+To me [D7]way-ay, blow the man [G]down.
+And we'll [G]blow him away into [D7]Liverpool Town.
+Oh [D7]gimme some time to blow the man [G]down.`,
+    "Words and music: traditional halliard shanty (anonymous). Text as in Richard Runciman Terry, The Shanty Book, Part I: Sailor Shanties, Curwen, London, 1921, no. 16. Verses 1, 2, 4, 5 and 7. Source: https://gutenberg.pglaf.org/2/0/7/7/20774/20774.txt ; https://www.gutenberg.org/ebooks/20774",
+  ],
+  [
+    "south-australia",
+    "South Australia (Rolling King)",
+    "G",
+    112,
+    `{section: Verse 1}
+[G]South Australia is my home,
+[D]Heave away, heave a[G]way!
+[G]South Australia is my home,
+I'm [D]bound for South Aus[G]tralia!
+
+{section: Chorus}
+[G]Heave away, heave away,
+[C]Heave away, you [G]rolling king,
+I'm [D]bound for South Aus[G]tralia!
+
+{section: Verse 2}
+There [G]ain't but the one thing grieves my mind,
+[D]Heave away, heave a[G]way!
+To [G]leave my wife and child behind,
+I'm [D]bound for South Aus[G]tralia!
+
+{section: Verse 3}
+My [G]wife is standing on the quay;
+[D]Heave away, heave a[G]way!
+The [G]tears do start as she waves to me,
+I'm [D]bound for South Aus[G]tralia!
+
+{section: Verse 4}
+Now [G]fare you well and fare you well;
+[D]Heave away, heave a[G]way!
+Now [G]fare you well, I wish you well,
+I'm [D]bound for South Aus[G]tralia!`,
+    'Words and music: traditional capstan shanty (anonymous), from the days of the London–Australia wool clippers. Text as in Joanna C. Colcord, Roll and Go: Songs of American Sailormen, Bobbs-Merrill, 1924, "Rolling King". Complete text as printed, with the chorus after each verse. Source: https://archive.org/details/roll-and-go_202403 ; https://archive.org/download/roll-and-go_202403/roll-and-go_djvu.txt',
+  ],
+  [
+    "haul-away-joe",
+    "Haul Away, Joe",
+    "G",
+    108,
+    `{section: Chorus}
+[G]Way, haul away, we'll [D]haul away the [G]bowlin',
+[G]Way, haul away, [D]haul away, [G]Joe.
+
+{section: Verse 1}
+[G]Way, haul away, the [D]packet is a-[G]rollin',
+[G]Way, haul away, [D]haul away, [G]Joe.
+
+{section: Verse 2}
+[G]Way, haul away, we'll [D]hang and haul to[G]gether,
+[G]Way, haul away, [D]haul away, [G]Joe.
+
+{section: Verse 3}
+[G]Way, haul away, we'll [D]haul for better [G]weather,
+[G]Way, haul away, [D]haul away, [G]Joe.
+
+{section: Verse 4}
+[G]Geordie Charlton had a pig, and [D]it was double [G]jointed,
+[G]Way, haul away, [D]haul away, [G]Joe.
+He [G]took it to the blacksmith's shop to [D]get its trotters [G]pointed,
+[G]Way, haul away, [D]haul away, [G]Joe.
+
+{section: Verse 5}
+King [G]Louis was the king o' France be[D]fore the Revo[G]lution,
+[G]Way, haul away, [D]haul away, [G]Joe.
+King [G]Louis got his head cut off, and [D]spoiled his Consti[G]tution,
+[G]Way, haul away, [D]haul away, [G]Joe.
+
+{section: Verse 6}
+Oh [G]when I was a little boy and [D]so my mother [G]told me,
+[G]Way, haul away, [D]haul away, [G]Joe.
+That [G]if I didn't kiss the girls my [D]lips would all go [G]mouldy,
+[G]Way, haul away, [D]haul away, [G]Joe.`,
+    "Words and music: traditional fore-sheet shanty (anonymous). Text as in Richard Runciman Terry, The Shanty Book, Part I: Sailor Shanties, Curwen, London, 1921, no. 28. Verses 1–4 and 7–12 (verse 5's slur and the scolding-wife verses omitted). Source: https://gutenberg.pglaf.org/2/0/7/7/20774/20774.txt ; https://www.gutenberg.org/ebooks/20774",
+  ],
+  [
+    "rio-grande",
+    "Bound for the Rio Grande",
+    "G",
+    100,
+    `{section: Verse 1}
+I'll [G]sing you a song of the fish of the [D]sea,
+Oh [G]Rio!
+I'll [G]sing you a song of the fish of the [D]sea
+And we're [G]bound for the [D]Rio [G]Grande.
+
+{section: Chorus}
+Then a[G]way, love, a[C]way,
+'Way [G]down Ri[D]o,
+So [G]fare ye well my [C]pretty young [G]gel,
+For we're [D]bound for the Rio [G]Grande.
+
+{section: Verse 2}
+Sing [G]good-bye to Sally, and good-bye to [D]Sue,
+Oh [G]Rio!
+And [G]you who are listening, good-bye to [D]you.
+And we're [G]bound for the [D]Rio [G]Grande.
+
+{section: Verse 3}
+Our [G]ship went sailing out over the [D]Bar
+Oh [G]Rio!
+And we [G]pointed her nose for the South-er-en [D]Star.
+And we're [G]bound for the [D]Rio [G]Grande.
+
+{section: Verse 4}
+Fare[G]well and adieu to you ladies of [D]Spain
+Oh [G]Rio!
+And we're [G]all of us coming to see you a[D]gain.
+And we're [G]bound for the [D]Rio [G]Grande.
+
+{section: Verse 5}
+I [G]said farewell to Kitty my [D]dear,
+Oh [G]Rio!
+And she [G]waved her white hand as we passed the South [D]Pier.
+And we're [G]bound for the [D]Rio [G]Grande.`,
+    "Words and music: traditional windlass and capstan shanty (anonymous). Text as in Richard Runciman Terry, The Shanty Book, Part I: Sailor Shanties, Curwen, London, 1921, no. 2. Verses 1–5. Source: https://gutenberg.pglaf.org/2/0/7/7/20774/20774.txt ; https://www.gutenberg.org/ebooks/20774",
+  ],
+  [
+    "a-roving",
+    "A-Roving",
+    "G",
+    104,
+    `{section: Verse 1}
+In [G]Amsterdam there lived a maid—
+[D]Mark well what I do [G]say!
+In [G]Amsterdam there lived a maid
+And [C]she was mistress [D]of her trade,
+And I'll [G]go no more a-[D]roving with you, fair [G]maid!
+
+{section: Chorus}
+A-[G]roving, a-[C]roving,
+Since [G]roving's been my [D]ru-i-in,
+I'll [G]go no more a-[D]roving with you, fair [G]maid!
+
+{section: Verse 2}
+Her [G]eyes are like two stars so bright,
+[D]Mark well what I do [G]say!
+Her [G]eyes are like two stars so bright,
+Her [C]face is fair, her [D]step is light,
+And I'll [G]go no more a-[D]roving with you, fair [G]maid!
+
+{section: Verse 3}
+Her [G]cheeks are like the rosebuds red;
+[D]Mark well what I do [G]say!
+Her [G]cheeks are like the rosebuds red;
+There's [C]wealth of hair up[D]on her head,
+And I'll [G]go no more a-[D]roving with you, fair [G]maid!`,
+    'Words and music: traditional capstan shanty (anonymous); the refrain goes back to Thomas Heywood\'s The Rape of Lucrece (1608). Text as in Joanna C. Colcord, Roll and Go: Songs of American Sailormen, Bobbs-Merrill, 1924, "A Roving". Complete text as printed. Source: https://archive.org/details/roll-and-go_202403 ; https://archive.org/download/roll-and-go_202403/roll-and-go_djvu.txt',
+  ],
+  [
+    "rolling-down-to-old-maui",
+    "Rolling Down to Old Maui",
+    "G",
+    96,
+    `{section: Verse 1}
+[G]Once more we sail with a [C]favoring [G]gale
+A-bounding o'er the [D]main,
+And [G]soon the hills of the [C]tropic [G]clime
+Will [D]be in view a[G]gain.
+Six [G]sluggish months have [C]passed a[G]way
+Since from your shores sailed [D]we,
+But [G]now we're bound from the [C]Arctic [G]ground
+[D]Rolling down to old Ma[G]ui.
+
+{section: Chorus}
+[G]Rolling down to old [C]Maui, my [G]boys,
+Rolling down to old Ma[D]ui,
+But [G]now we're bound from the [C]Arctic [G]ground,
+[D]Rolling down to old Ma[G]ui.
+
+{section: Verse 2}
+We will [G]heave our lead where old [C]Diamond [G]Head
+Looms up on old O[D]ahu,
+Our [G]masts and rigging are [C]covered with [G]ice,
+Our [D]decks are filled with [G]snow.
+The [G]hoary head of the [C]Sea Gull [G]Isles
+That decks the Arctic [D]Sea,
+Are [G]many and many leagues [C]a[G]stern
+[D]Since we steered for old Ma[G]ui.
+
+{section: Verse 3}
+O [G]welcome the seas and the [C]fragrant [G]breeze
+Laden with odors [D]rare,
+And the [G]pretty maids in the [C]sunny [G]glades
+Who are [D]gentle, kind and [G]fair,
+And their [G]pretty eyes, even [C]now look [G]out,
+Hoping some day to [D]see
+Our [G]snow-white sails be[C]fore the [G]gales
+[D]Rolling down to old Ma[G]ui.
+
+{section: Verse 4}
+[G]Once more we sail with a [C]favoring [G]gale
+Toward our distant [D]home,
+Our [G]mainmast sprung, we're [C]almost [G]done,
+Still we [D]ride the ocean's [G]foam.
+Our [G]stun'sail booms are [C]carried a[G]way,
+What care we for that [D]sound,
+A [G]living gale is [C]after [G]us,
+Hur[D]rah! We're homeward [G]bound.`,
+    'Words: traditional American whaling song (anonymous), a favourite of the Arctic bowhead whalemen. Text as in Joanna C. Colcord, Roll and Go: Songs of American Sailormen, Bobbs-Merrill, 1924 ("Maui" pronounced "Mo-hee"). Complete text as printed. Colcord prints no tune; chords follow the melody as commonly sung. Source: https://archive.org/details/roll-and-go_202403 ; https://archive.org/download/roll-and-go_202403/roll-and-go_djvu.txt',
+  ],
+  [
+    "sally-brown",
+    "Sally Brown",
+    "G",
+    100,
+    `{section: Verse 1}
+[G]Sally Brown she has a [D]daughter.
+[D7]Way ay-y [G]roll and go.
+[G]Sent me sailin' 'cross the [D]water.
+[D7]Spend my money on [G]Sally Brown.
+
+{section: Verse 2}
+[G]Seven long years I courted [D]Sally.
+[D7]Way ay-y [G]roll and go.
+[G]Seven long years I courted [D]Sally.
+[D7]Spend my money on [G]Sally Brown.
+
+{section: Verse 3}
+[G]Sally Brown I'm bound to [D]leave you
+[D7]Way ay-y [G]roll and go.
+[G]Sally Brown I'll not de[D]ceive you.
+[D7]Spend my money on [G]Sally Brown.
+
+{section: Verse 4}
+[G]Sally she's a 'Badian [D]beauty.
+[D7]Way ay-y [G]roll and go.
+[G]Sally she's a 'Badian [D]beauty.
+[D7]Spend my money on [G]Sally Brown.`,
+    "Words and music: traditional windlass and capstan shanty (anonymous). Text as in Richard Runciman Terry, The Shanty Book, Part I: Sailor Shanties, Curwen, London, 1921, no. 7 ('Badian = Barbadian). Verses 2–5 (verses with dated racial terms omitted). Source: https://gutenberg.pglaf.org/2/0/7/7/20774/20774.txt ; https://www.gutenberg.org/ebooks/20774",
+  ],
+  [
+    "whiskey-johnny",
+    "Whiskey Johnny",
+    "G",
+    104,
+    `{section: Verse 1}
+Oh [G]whisky is the life of [D]man.
+[D7]Whiskey [G]Johnny.
+Oh [G]whisky is the life of [C]man.
+[D7]Whisky for my [G]Johnny.
+
+{section: Verse 2}
+Oh [G]whisky makes me pawn my [D]clothes.
+[D7]Whiskey [G]Johnny.
+And [G]whisky gave me this red [C]nose.
+[D7]Whisky for my [G]Johnny.
+
+{section: Verse 3}
+Oh [G]whisky up, and whisky [D]down.
+[D7]Whiskey [G]Johnny.
+And [G]whisky all around the [C]town.
+[D7]Whisky for my [G]Johnny.
+
+{section: Verse 4}
+Oh [G]whisky here and whisky [D]there.
+[D7]Whiskey [G]Johnny.
+It's [G]I'll have whisky every[C]where.
+[D7]Whisky for my [G]Johnny.
+
+{section: Verse 5}
+Oh [G]whisky is the life of [D]man.
+[D7]Whiskey [G]Johnny.
+It's [G]whisky in an old tin [C]can.
+[D7]Whisky for my [G]Johnny.`,
+    'Words and music: traditional halliard shanty (anonymous). Text as in Richard Runciman Terry, The Shanty Book, Part I: Sailor Shanties, Curwen, London, 1921, no. 25 "Whisky Johnny". Verses 1, 2, 4, 5 and 6. Source: https://gutenberg.pglaf.org/2/0/7/7/20774/20774.txt ; https://www.gutenberg.org/ebooks/20774',
+  ],
+  [
+    "roll-the-old-chariot",
+    "Roll the Old Chariot",
+    "G",
+    112,
+    `{section: Verse 1}
+We'll [G]roll, we'll roll the chariot along,
+We'll roll, we'll roll the [D]chariot along,
+We'll [G]roll, we'll roll the chariot along,
+And we [D]won't drag on be[G]hind.
+
+{section: Verse 2}
+If the [G]Devil's in the way we will roll it over him,
+If the Devil's in the way we will [D]roll it over him,
+If the [G]Devil's in the way we will roll it over him,
+And we [D]won't drag on be[G]hind.
+
+{section: Verse 3}
+The col[G]lection will help us to roll it along,
+The collection will help us to [D]roll it along,
+The col[G]lection will help us to roll it along,
+And we [D]won't drag on be[G]hind.`,
+    'Words and music: traditional (anonymous) revival chorus, sung by the Salvation Army and taken to sea as the shanty "Roll the Old Chariot". Text as in Carl Sandburg, The American Songbag, Harcourt, Brace, 1927, "Roll the Chariot". Complete text as printed. Source: https://archive.org/details/americansongbag029895mbp ; https://archive.org/download/americansongbag029895mbp/americansongbag029895mbp_djvu.txt',
+  ],
+  [
+    "blow-ye-winds",
+    "Blow, Ye Winds",
+    "G",
+    108,
+    `{section: Verse 1}
+'Tis [G]advertised in Boston, New [C]York and Buffa[G]lo,
+Five hundred brave A[C]mericans, a-[D]whaling for to [G]go, singing
+
+{section: Chorus}
+[G]Blow, ye winds in the morning, And [C]blow, ye winds, high-[G]o!
+Clear away your running gear, And [D]blow, ye winds, high-[G]o!
+
+{section: Verse 2}
+They [G]send you to New Bedford, that [C]famous whaling [G]port,
+And give you to some [C]land-sharks to [D]board and fit you [G]out.
+
+{section: Verse 3}
+They [G]tell you of the clipper-ships a-[C]going in and [G]out,
+And say you'll take five [C]hundred sperm be-[D]fore you're six months [G]out.
+
+{section: Verse 4}
+It's [G]now we're out to sea, my boys, the [C]wind comes on to [G]blow;
+One half the watch is [C]sick on deck, the [D]other half be[G]low.
+
+{section: Verse 5}
+The [G]Skipper's on the quarter-deck a-[C]squinting at the [G]sails,
+When up aloft the [C]lookout sights a [D]school of [G]whales.`,
+    'Words and music: traditional American whaling song (anonymous), copied from an old logbook in the New Bedford Public Library. Text as in Joanna C. Colcord, Roll and Go: Songs of American Sailormen, Bobbs-Merrill, 1924, "Blow, Ye Winds". Verses 1, 2 (first couplet), 3, 4 and 9 of the printed text; the chorus follows each verse. Source: https://archive.org/details/rollgo0000joan ; https://archive.org/download/roll-and-go_202403/roll-and-go_djvu.txt',
+  ],
+  [
+    "haul-on-the-bowline",
+    "Haul on the Bowline",
+    "G",
+    112,
+    `{section: Verse 1}
+We'll [G]haul the bowlin' so [D]early in the [G]morning.
+We'll [G]haul the bowlin', the [D]bowlin' [G]haul!
+
+{section: Verse 2}
+We'll [G]haul the bowlin' for [D]Kitty is my [G]darlin'.
+We'll [G]haul the bowlin', the [D]bowlin' [G]haul!
+
+{section: Verse 3}
+We'll [G]haul the bowlin'; the [D]fore-to-gallant [G]bowlin'.
+We'll [G]haul the bowlin', the [D]bowlin' [G]haul!
+
+{section: Verse 4}
+We'll [G]haul the bowlin', the [D]skipper is a [G]growlin'.
+We'll [G]haul the bowlin', the [D]bowlin' [G]haul!
+
+{section: Verse 5}
+We'll [G]haul the bowlin', the [D]packet is a [G]rollin'.
+We'll [G]haul the bowlin', the [D]bowlin' [G]haul!
+
+{section: Verse 6}
+We'll [G]haul the bowlin' so [D]early in the [G]morning.
+We'll [G]haul the bowlin', the [D]bowlin' [G]haul!`,
+    'Words and music: traditional fore-sheet shanty (anonymous); the last word, "haul", is shouted. Text as in Richard Runciman Terry, The Shanty Book, Part I: Sailor Shanties, Curwen, London, 1921, no. 29 "We\'ll haul the bowlin\'". Complete text. Source: https://gutenberg.pglaf.org/2/0/7/7/20774/20774.txt ; https://www.gutenberg.org/ebooks/20774',
+  ],
+  [
+    "bully-in-the-alley",
+    "Bully in the Alley",
+    "G",
+    112,
+    `{section: Verse 1}
+[G]So help my bob I'm [C]bully in the [D]alley;
+[Am]Way, ay, [D]bully in the [G]alley,
+[G]So help my bob I'm [C]bully in the [D]alley;
+[Am]Way, ay, [D]bully in the [G]alley.
+[G]Bully down in our [D]alley; So
+[G]help my bob I'm [C]bully in the [D]alley,
+[Am]Way, ay, [D]bully in the [G]alley;
+[C]Bully in Tinpot [D]alley;
+[Am]Way, ay, [D]bully in the [G]alley.
+
+{section: Verse 2}
+[G]Have you seen our [D]Sally?
+[Am]Way, ay, [D]bully in the [G]alley,
+[G]Have you seen our [D]Sally?
+[Am]Way, ay, [D]bully in the [G]alley.
+[G]Bully down in our [D]alley; So
+[G]help my bob I'm [C]bully in the [D]alley,
+[Am]Way, ay, [D]bully in the [G]alley;
+[C]Bully in Tinpot [D]alley;
+[Am]Way, ay, [D]bully in the [G]alley.
+
+{section: Verse 3}
+[G]She's the girl in the [D]alley.
+[Am]Way, ay, [D]bully in the [G]alley,
+[G]She's the girl in the [D]alley.
+[Am]Way, ay, [D]bully in the [G]alley.
+[G]Bully down in our [D]alley; So
+[G]help my bob I'm [C]bully in the [D]alley,
+[Am]Way, ay, [D]bully in the [G]alley;
+[C]Bully in Tinpot [D]alley;
+[Am]Way, ay, [D]bully in the [G]alley.`,
+    "Words and music: traditional shanty (anonymous), sung by John Short of Watchet. Text as in Cecil J. Sharp, English Folk-Chanteys, Simpkin, Marshall / Schott, London, 1914, no. 35. Complete text; Sharp's verses 2 and 3 are fitted to the opening solo lines. Source: https://archive.org/details/englishfolkchant00shar_0 (pp. 40–41) ; https://archive.org/download/english-folk-chanteys/English-Folk-Chanteys_djvu.txt",
+  ],
+  [
+    "paddy-doyles-boots",
+    "Paddy Doyle's Boots",
+    "G",
+    96,
+    `{section: Verse 1}
+To [G]my way-ay-ay-[C]ah,
+We'll [G]pay Paddy [D]Doyle for his [G]boots.
+
+{section: Verse 2}
+To [G]my way-ay-ay-[C]ah,
+We'll [G]all throw [D]dirt at the [G]cook.
+
+{section: Verse 3}
+To [G]my way-ay-ay-[C]ah,
+We'll [G]all drink [D]brandy and [G]gin.
+
+{section: Verse 4}
+To [G]my way-ay-ay-[C]ah,
+We'll [G]pay Paddy [D]Doyle for his [G]boots.`,
+    "Words and music: traditional bunt shanty (anonymous), sung while tossing up the bunt of a sail. Text as in Richard Runciman Terry, The Shanty Book, Part I: Sailor Shanties, Curwen, London, 1921, no. 30. Complete text, with the main verse repeated at the end. Source: https://gutenberg.pglaf.org/2/0/7/7/20774/20774.txt ; https://www.gutenberg.org/ebooks/20774",
+  ],
+  [
+    "the-mermaid",
+    "The Mermaid",
+    "G",
+    112,
+    `{section: Verse 1}
+On [G]Friday night when we set sail,
+And our [D]ship not far from [G]land,
+We [G]there did espy a [C]fair [G]maid
+With a [D]comb and a glass in her [G]hand.
+
+{section: Chorus}
+While the [G]raging seas did roar,
+And the [C]stormy winds did [G]blow,
+And we jolly sailor boys were up, up a[C]loft,
+And the [G]land lubbers lying down be[D]low, below, be[G]low,
+And the land lubbers lying [D]down be[G]low.
+
+{section: Verse 2}
+Then [G]spoke the captain of our gallant ship,
+Who at [D]once did our peril [G]see,
+"I have [G]married a wife into [C]fair London [G]town,
+And this [D]night she a widow will [G]be."
+
+{section: Verse 3}
+Then [G]up spoke the little cabin boy,
+And a [D]fair-haired boy was [G]he,
+"I've a [G]father and mother in [C]fair Portsmouth [G]town,
+And this [D]night they will weep for [G]me."
+
+{section: Verse 4}
+Then [G]three times round went our gallant ship,
+And [D]three times round went [G]she;
+And [G]three times round went our [C]gallant [G]ship,
+Then she [D]sank to the bottom of the [G]sea.`,
+    "Words and music: traditional English sea ballad (anonymous; Child 289). Text as in John Ord, The Bothy Songs and Ballads of Aberdeen, Banff & Moray, Angus and the Mearns, Alexander Gardner, Paisley, 1930. Complete text, with the chorus after each verse. Source: https://archive.org/details/bothysongsballad0000john_f8k7 ; https://archive.org/download/bothysongsballad0000john_f8k7/bothysongsballad0000john_f8k7_djvu.txt",
+  ],
+  [
+    "bonnie-ship-the-diamond",
+    "The Bonnie Ship the Diamond",
+    "G",
+    108,
+    `{section: Verse 1}
+The [G]Diamond is a ship, brave boys,
+For [C]Davis Straits she's [D]bound,
+And the [G]quay it is all garnished
+With [C]pretty girls a[D]round.
+[G]Captain Gibbons gives command
+To [C]sail the oceans [D]high,
+Where the [G]sun it never sets, brave boys,
+Nor [D]darkness dims the [G]sky.
+
+{section: Chorus}
+So be [G]cheerful, my lads,
+Let your [C]courage never [D]fail,
+While the [G]bonnie ship the [C]Diamond
+Goes a-[D]fishing for the [G]whale.
+
+{section: Verse 2}
+A[G]long the quay at Aberdeen
+The [C]girlies they do [D]stand,
+With their [G]mantles all around them,
+And the [C]salt tears running [D]down.
+Don't [G]weep my pretty, fair maids,
+Though [C]you be left be[D]hind;
+For the [G]rose will grow on Greenland's ice
+Be[D]fore we change our [G]mind.
+
+{section: Verse 3}
+Oh, [G]joyful will be the days
+When our [C]Greenland lads come [D]home;
+For [G]they are men of honour,
+Of [C]bravery and re[D]nown.
+They [G]wear the trousers of the white,
+The [C]jacket of the [D]blue;
+And [G]when they come to Aberdeen
+They'll [D]get sweethearts e[G]new.
+
+{section: Verse 4}
+Here's a [G]health unto the Hercules,
+A[C]nother to the [D]Jane,
+Here's a [G]health unto the Bon-Accord,
+The [C]Diamond by her [D]lane;
+Here's a [G]health unto the Bon Accord,
+The [C]Diamond and her [D]crew;
+Here's a [G]health unto each bonnie lass
+That's [D]got a heart so [G]true.`,
+    "Words and music: traditional Scottish whaling song (anonymous), about the Aberdeen whaler Diamond in the Davis Strait fishery. Text as in John Ord, The Bothy Songs and Ballads of Aberdeen, Banff & Moray, Angus and the Mearns, Alexander Gardner, Paisley, 1930. Verses 1, 2, 3 and 5. Source: https://archive.org/details/bothysongsballad0000john_f8k7 ; https://archive.org/download/bothysongsballad0000john_f8k7/bothysongsballad0000john_f8k7_djvu.txt",
+  ],
+  [
+    "angels-heard-high",
+    "Angels We Have Heard on High",
+    "G",
+    96,
+    `{section: Verse 1}
+[G]Angels we have [D]heard on [G]high,
+[G]Sweetly singing [D]o'er our [G]plains,
+[G]And the mountains [D]in re[G]ply
+[G]Echoing [D]their joyous [G]strains.
+
+{section: Refrain}
+[G]Glo-[Em]o-[Am]o-[D]o-[G]o-[C]o-[Am]o-[D]ria
+[G]In ex[C]cel[D]sis [G]De[D]o.
+[G]Glo-[Em]o-[Am]o-[D]o-[G]o-[C]o-[Am]o-[D]ria
+[G]In ex[C]cel[D]sis [G]De[D7]o[G].
+
+{section: Verse 2}
+[G]Shepherds, why this [D]jubi[G]lee?
+[G]Why your rapturous [D]strain pro[G]long?
+[G]What the gladsome [D]tidings [G]be
+[G]Which inspire your [D]heavenly [G]song?
+
+{section: Refrain}
+[G]Glo-[Em]o-[Am]o-[D]o-[G]o-[C]o-[Am]o-[D]ria
+[G]In ex[C]cel[D]sis [G]De[D]o.
+[G]Glo-[Em]o-[Am]o-[D]o-[G]o-[C]o-[Am]o-[D]ria
+[G]In ex[C]cel[D]sis [G]De[D7]o[G].
+
+{section: Verse 3}
+[G]Come to Bethle[D]hem, and [G]see
+[G]Him whose birth the [D]angels [G]sing;
+[G]Come, adore on [D]bended [G]knee
+[G]Christ the Lord, the [D]new-born [G]King.
+
+{section: Refrain}
+[G]Glo-[Em]o-[Am]o-[D]o-[G]o-[C]o-[Am]o-[D]ria
+[G]In ex[C]cel[D]sis [G]De[D]o.
+[G]Glo-[Em]o-[Am]o-[D]o-[G]o-[C]o-[Am]o-[D]ria
+[G]In ex[C]cel[D]sis [G]De[D7]o[G].`,
+    "Words: traditional French carol Les anges dans nos campagnes (18th century); English version attributed to Bishop James Chadwick (1813–1882), first printed in Crown of Jesus Music, 1862. Music: Gloria, traditional French carol melody. Text as in The Standard Catholic Hymnal (complete edition), ed. James A. Reilly, Boston, 1921, No. 20 (with verses 2 and 3 cross-checked against Carols Old and Carols New, ed. Charles L. Hutchins, 1916, No. 181). Verses 1–3 with refrain; the Gloria melisma is written with syllable breaks for chord placement. Source: https://archive.org/download/standcath1921reil/standcath1921reil_djvu.txt ; https://archive.org/download/carolsoldcarolsn00huth/carolsoldcarolsn00huth_djvu.txt",
+  ],
+  [
+    "midnight-clear",
+    "It Came Upon the Midnight Clear",
+    "C",
+    84,
+    `{section: Verse 1}
+It [C]came upon the [F]midnight [C]clear,
+That glorious [D7]song of [G]old,
+From [C]Angels bending [F]near the [C]earth
+To touch their [G7]harps of [C]gold:
+'[Em]Peace on the earth, good-[Am]will to men,
+From [D7]heaven's all-gracious [G]King!'[G7]
+The [C]world in solemn [F]stillness [C]lay
+To hear the [G7]Angels [C]sing.
+
+{section: Verse 2}
+Still [C]through the cloven [F]skies they [C]come,
+With peaceful [D7]wings un[G]furled;
+And [C]still their heavenly [F]music [C]floats
+O'er all the [G7]weary [C]world;
+A[Em]bove its sad and [Am]lowly plains
+They [D7]bend on hovering [G]wing;[G7]
+And [C]ever o'er its [F]Babel [C]sounds
+The blessed [G7]Angels [C]sing.
+
+{section: Verse 3}
+For [C]lo! the days are [F]hastening [C]on,
+By prophet-[D7]bards fore[G]told,
+When, [C]with the ever-[F]circling [C]years,
+Comes round the [G7]age of [C]gold;
+When [Em]peace shall over [Am]all the earth
+Its [D7]ancient splendours [G]fling,[G7]
+And [C]the whole world send [F]back the [C]song
+Which now the [G7]Angels [C]sing.`,
+    "Words: Edmund Hamilton Sears (1810–1876), first published in the Christian Register, Boston, 1849. Music: Carol, Richard Storrs Willis (1819–1900), 1850 (The English Hymnal sets it to Noel, adapted by Arthur Sullivan). Text as in The English Hymnal, Oxford University Press, 1906, No. 26. Verses 1, 2 and 5 of five. Source: https://archive.org/download/englishhymnalwit00unse/englishhymnalwit00unse_djvu.txt",
+  ],
+  [
+    "o-holy-night",
+    "O Holy Night",
+    "C",
+    66,
+    `{section: Verse 1}
+[C]O holy night! the [F]stars are brightly [C]shining,
+It is the night of the [G7]dear Saviour's [C]birth;
+[C]Long lay the world in [F]sin and error [C]pining,
+Till He ap[Em]peared and the [B7]soul felt its [Em]worth.
+A [G7]thrill of hope, the [C]weary world re[G7]joices,
+For yonder [G7]breaks a new and glorious [C]morn!
+
+{section: Chorus}
+[Am]Fall on your [Em]knees, O [Dm]hear the angel [Am]voices!
+[C]O [G]night di[D7]vine, O [G]night when Christ was [G7]born!
+[C]O [G7]night, O [C]night [F]di[C]vine[G7]![C]
+
+{section: Verse 2}
+[C]Led by the light of [F]faith serenely [C]beaming,
+With glowing hearts by His [G7]cradle we [C]stand;
+[C]So led by light of a [F]star sweetly [C]gleaming,
+Here came the [Em]wise men from the [B7]Orient [Em]land.
+The [G7]King of kings lay [C]thus in lowly [G7]manger,
+In all our [G7]trials born to be our [C]friend;
+
+{section: Chorus}
+[Am]He knows our [Em]need, He [Dm]guardeth us from [Am]danger;
+[C]Behold your [G]King! be[D7]fore the [G]Lowly [G7]bend!
+[C]Behold your [G7]King, be[C]fore [F]Him [C]bend[G7]![C]`,
+    'Words: Placide Cappeau (1808–1877), Minuit, chrétiens, 1843; English translation by John Sullivan Dwight (1813–1893), 1855. Music: Adolphe Adam (1803–1856), Cantique de Noël, 1847. Text as in Carols Old and Carols New, ed. Charles L. Hutchins, Boston, 1916, No. 741 ("Words by J. S. Dwight"), which prints two verses. Both verses with their choruses. Source: https://archive.org/download/carolsoldcarolsn00huth/carolsoldcarolsn00huth_djvu.txt',
+  ],
+  [
+    "good-christian-men",
+    "Good Christian Men, Rejoice",
+    "G",
+    104,
+    `{section: Verse 1}
+[G]Good Christian men, re[D]joice
+With [G]heart, and soul, and [D]voice;
+[G]Give ye heed to [C]what we [G]say:
+[D]News! [G]News!
+[G]Jesus Christ is [C]born to-[G]day:
+[G]Ox and ass be[D]fore Him [G]bow,
+And [Em]He is in the [D]manger [G]now.
+[C]Christ is [G]born to-[D]day! [C]Christ is [D]born to-[G]day!
+
+{section: Verse 2}
+[G]Good Christian men, re[D]joice
+With [G]heart, and soul, and [D]voice;
+[G]Now ye hear of [C]endless [G]bliss:
+[D]Joy! [G]Joy!
+[G]Jesus Christ was [C]born for [G]this!
+[G]He hath oped the [D]heav'nly [G]door,
+And [Em]man is blessed [D]ever[G]more.
+[C]Christ was [G]born for [D]this! [C]Christ was [D]born for [G]this!
+
+{section: Verse 3}
+[G]Good Christian men, re[D]joice
+With [G]heart, and soul, and [D]voice:
+[G]Now ye need not [C]fear the [G]grave:
+[D]Peace! [G]Peace!
+[G]Jesus Christ was [C]born to [G]save!
+[G]Calls you one and [D]calls you [G]all,
+To [Em]gain His ever[D]lasting [G]hall:
+[C]Christ was [G]born to [D]save! [C]Christ was [D]born to [G]save!`,
+    "Words: John Mason Neale (1818–1866), 1853, after the medieval macaronic carol In dulci jubilo. Music: In dulci jubilo, 14th-century German melody. Text as in Christmas Carols New and Old, ed. Henry Ramsden Bramley and John Stainer, Novello, London (c. 1880 printing), No. 8. All three verses; the printed closing line is sung twice to fill the tune. Source: https://archive.org/download/christmascarolsn00lond/christmascarolsn00lond_djvu.txt",
+  ],
+  [
+    "three-ships",
+    "I Saw Three Ships",
+    "G",
+    116,
+    `{section: Verse 1}
+[G]I saw three ships come [D]sailing in,
+On [G]Christmas day, on [D]Christmas day;
+[G]I saw three ships come [C]sailing in,
+On [G]Christmas day [D7]in the [G]morning.
+
+{section: Verse 2}
+[G]And what was in those [D]ships all three,
+On [G]Christmas day, on [D]Christmas day?
+[G]And what was in those [C]ships all three,
+On [G]Christmas day [D7]in the [G]morning?
+
+{section: Verse 3}
+[G]The Virgin Mary and [D]Christ were there,
+On [G]Christmas day, on [D]Christmas day;
+[G]The Virgin Mary and [C]Christ were there,
+On [G]Christmas day [D7]in the [G]morning.
+
+{section: Verse 4}
+[G]Pray, whither sailed those [D]ships all three,
+On [G]Christmas day, on [D]Christmas day;
+[G]Pray, whither sailed those [C]ships all three,
+On [G]Christmas day [D7]in the [G]morning?
+
+{section: Verse 5}
+[G]O they sailed into [D]Bethlehem,
+On [G]Christmas day, on [D]Christmas day;
+[G]O they sailed into [C]Bethlehem,
+On [G]Christmas day [D7]in the [G]morning.
+
+{section: Verse 6}
+[G]Then let us all re[D]joice amain,
+On [G]Christmas day, on [D]Christmas day;
+[G]Then let us all re[C]joice amain,
+On [G]Christmas day [D7]in the [G]morning.`,
+    "Words and music: traditional English carol (anonymous), printed in William Sandys, Christmas Carols Ancient and Modern, 1833. Text as in Christmas Carols New and Old, ed. Henry Ramsden Bramley and John Stainer, Novello, London (19th-century printing). Verses 1–5 and 9 of nine. Source: https://archive.org/download/christ00bram/christ00bram_djvu.txt",
+  ],
+  [
+    "holly-ivy",
+    "The Holly and the Ivy",
+    "G",
+    100,
+    `{section: Verse 1}
+[G]The holly and the ivy,
+Now [D]both are full well [G]grown,
+Of [G]all the trees that [C]are in the [G]wood,
+The [Em]holly [D7]bears the [G]crown.
+
+{section: Chorus}
+O the [G]rising of the sun,
+The [D]running of the [G]deer,
+The [G]playing of the [C]merry [G]organ,
+[Em]Sweet singing [D7]in the [G]quire.
+
+{section: Verse 2}
+[G]The holly bears a blossom,
+As [D]white as lily-[G]flower;
+And [G]Mary bore sweet [C]Jesus [G]Christ,
+To [Em]be our [D7]sweet Sa[G]viour.
+
+{section: Chorus}
+O the [G]rising of the sun,
+The [D]running of the [G]deer,
+The [G]playing of the [C]merry [G]organ,
+[Em]Sweet singing [D7]in the [G]quire.
+
+{section: Verse 3}
+[G]The holly bears a berry,
+As [D]red as any [G]blood;
+And [G]Mary bore sweet [C]Jesus [G]Christ,
+To [Em]do poor [D7]sinners [G]good.
+
+{section: Chorus}
+O the [G]rising of the sun,
+The [D]running of the [G]deer,
+The [G]playing of the [C]merry [G]organ,
+[Em]Sweet singing [D7]in the [G]quire.
+
+{section: Verse 4}
+[G]The holly bears a prickle,
+As [D]sharp as any [G]thorn;
+And [G]Mary bore sweet [C]Jesus [G]Christ,
+On [Em]Christmas [D7]Day in the [G]morn.
+
+{section: Chorus}
+O the [G]rising of the sun,
+The [D]running of the [G]deer,
+The [G]playing of the [C]merry [G]organ,
+[Em]Sweet singing [D7]in the [G]quire.`,
+    "Words: traditional English carol (anonymous), from a broadside of c. 1710. Music: traditional English air (the tune usually sung today was collected by Cecil Sharp at Chipping Campden and published 1911). Text as in Christmas Carols New and Old, ed. Henry Ramsden Bramley and John Stainer, Novello, London (c. 1880 printing), No. 23. Verses 1–4 of six (verse 6 repeats verse 1) with chorus. Source: https://archive.org/download/christmascarolsn00lond/christmascarolsn00lond_djvu.txt",
+  ],
+  [
+    "up-on-housetop",
+    "Up on the Housetop",
+    "G",
+    112,
+    `{section: Verse 1}
+[G]Upon the house, no delay, no pause
+[C]Clatter the steeds of [G]Santa Claus;
+[G]Down thro' the chimney with [Em]loads of toys
+[A7]Ho for the little ones, [D7]Christmas joys.
+
+{section: Chorus}
+[C]O! O! O! [G]Who wouldn't go?
+[D7]O! O! O! [G]Who wouldn't go?
+[G]Upon the house-top, [C]click! click! click!
+[G]Down thro' the chimney with [D7]good St. [G]Nick.
+
+{section: Verse 2}
+[G]Look in the stockings of [G]Little Will,
+[C]Ha! Is it not a "[G]glorious bill?"
+[G]Hammer and gimlet and [Em]lots of tacks,
+[A7]Whistle and whirligig, [D7]whip that cracks.
+
+{section: Chorus}
+[C]O! O! O! [G]Who wouldn't go?
+[D7]O! O! O! [G]Who wouldn't go?
+[G]Upon the house-top, [C]click! click! click!
+[G]Down thro' the chimney with [D7]good St. [G]Nick.
+
+{section: Verse 3}
+[G]Snow-white stocking of [G]little Nell,
+[C]Oh pretty Santa [G]cram it well;
+[G]Leave her a dolly that [Em]laughs and cries,
+[A7]One that can open and [D7]shut its eyes.
+
+{section: Chorus}
+[C]O! O! O! [G]Who wouldn't go?
+[D7]O! O! O! [G]Who wouldn't go?
+[G]Upon the house-top, [C]click! click! click!
+[G]Down thro' the chimney with [D7]good St. [G]Nick.
+
+{section: Verse 4}
+[G]Rover come here, are you [G]all alone,
+[C]Haven't they tossed you an [G]extra bone?
+[G]Here's one to gladden your [Em]honest jaws,
+[A7]Now wag a "thank'ee" to [D7]Santa Claus.
+
+{section: Chorus}
+[C]O! O! O! [G]Who wouldn't go?
+[D7]O! O! O! [G]Who wouldn't go?
+[G]Upon the house-top, [C]click! click! click!
+[G]Down thro' the chimney with [D7]good St. [G]Nick.`,
+    'Words and music: Benjamin Russell Hanby (1833–1867), written 1864; first published as "Santa Claus" in Our Song Birds, Root & Cady, Chicago, 1866, and in Chapel Gems for Sunday Schools, Root & Cady, 1866, pp. 108–109. Text as in the 1866 printing, transcribed with page scans at the source below (later editions open "Up on the housetop"). Verses 1, 2, 3 and 6 of six (Hanby\'s own four; verses 4–5 were added by "Paulina") with chorus. Source: http://www.hymnsandcarolsofchristmas.com/Hymns_and_Carols/up_on_the_housetop.htm ; https://www.whatsoproudlywehail.org/wp-content/uploads/2016/12/Up-on-the-Housetop-Benjamin-Hanby.pdf',
+  ],
+  [
+    "jolly-st-nicholas",
+    "Jolly Old Saint Nicholas",
+    "G",
+    100,
+    `{section: Verse 1}
+[G]Jolly old Saint [D]Nicholas,
+[Em]Lean your ear this [B7]way!
+[C]Don't you tell a [G]single soul
+[A7]What I'm going to [D7]say:
+[G]Christmas eve is [D]coming soon;
+[Em]Now, you dear old [B7]man,
+[C]Whisper what you'll [G]bring to me;
+[D7]Tell me, if you [G]can.
+
+{section: Verse 2}
+[G]When the clock is [D]striking twelve,
+[Em]When I'm fast a[B7]sleep,
+[C]Down the chimney, [G]broad and black,
+[A7]With your pack you'll [D7]creep;
+[G]All the stockings [D]you will see,
+[Em]Hanging in a [B7]row,
+[C]Mine will be the [G]shortest one:
+[D7]You'll be sure to [G]know.
+
+{section: Verse 3}
+[G]Johnny wants a [D]pair of skates,
+[Em]Susy wants a [B7]dolly,
+[C]Nelly wants a [G]story-book:
+[A7]She thinks dolls are [D7]folly.
+[G]As for me, my [D]little brain
+[Em]Never was the [B7]wisest;
+[C]Choose for me, old [G]Santa Claus,
+[D7]What you think is [G]nicest.`,
+    "Words: anonymous American (often attributed to Emily Huntington Miller, 1833–1913), 1865. Music: James Ramsey Murray (1841–1905). Text as in James R. Murray, School Chimes: A New School Music Book, S. Brainard's Sons, Cleveland, 1874, No. 43. All three verses. Source: https://archive.org/download/schoolchimesnews00murr/schoolchimesnews00murr_djvu.txt",
+  ],
+  [
+    "coventry-carol",
+    "Coventry Carol",
+    "Am",
+    72,
+    `{section: Refrain}
+[Am]Lullay, Thou [G]little [Am]tiny [E]Child,
+[Am]By, [Dm]by, [Am]lully, [E]lul[A]lay:
+[Am]Lullay, Thou [G]little [Am]tiny [E]Child,
+[Am]By, [Dm]by, [Am]lully, [E]lul[A]lay.
+
+{section: Verse 1}
+[Am]O sisters too, [G]how may we [Am]do,
+[Am]For to pre[Dm]serve this [E]day,
+[Am]This poor Youngling [G]for whom we [Am]sing,
+[Am]By, [Dm]by, [Am]lully, [E]lul[A]lay?
+
+{section: Verse 2}
+[Am]Herod the king, [G]in his [Am]raging,
+[Am]Charged he [Dm]hath this [E]day
+[Am]His men of might, [G]in his own [Am]sight,
+[Am]All [Dm]children [Am]young to [E]slay.[A]
+
+{section: Verse 3}
+[Am]Then woe is me, [G]poor Child, for [Am]Thee,
+[Am]And ever [Dm]mourn and [E]say,
+[Am]For Thy parting [G]nor say nor [Am]sing,
+[Am]By, [Dm]by, [Am]lully, [E]lul[A]lay.
+
+{section: Refrain}
+[Am]Lullay, Thou [G]little [Am]tiny [E]Child,
+[Am]By, [Dm]by, [Am]lully, [E]lul[A]lay:
+[Am]Lullay, Thou [G]little [Am]tiny [E]Child,
+[Am]By, [Dm]by, [Am]lully, [E]lul[A]lay.`,
+    'Words and music: anonymous, from the Pageant of the Shearmen and Tailors, one of the Coventry mystery plays (16th century; earliest surviving text 1534). Text as in Christmas Carols New and Old, ed. Henry Ramsden Bramley and John Stainer, Novello, London (19th-century printing), "The Coventry Carol". Refrain and all three verses (the OCR\'s "fight" read as the long-s "sight"). Source: https://archive.org/download/christ00bram/christ00bram_djvu.txt',
+  ],
+  [
+    "bleak-midwinter",
+    "In the Bleak Midwinter",
+    "G",
+    72,
+    `{section: Verse 1}
+[G]In the bleak mid-[Em]winter
+[C]Frosty wind made [D]moan,
+[G]Earth stood hard as [Em]iron,
+[Am]Water [D7]like a [G]stone;
+[Em]Snow had fallen, [Bm]snow on snow,
+[C]Snow on [D]snow,
+[G]In the bleak mid-[Em]winter,
+[Am]Long [D7]a[G]go.
+
+{section: Verse 2}
+[G]Our God, heaven [Em]cannot hold him
+[C]Nor earth sus[D]tain;
+[G]Heaven and earth shall [Em]flee away
+[Am]When he [D7]comes to [G]reign:
+[Em]In the bleak mid-[Bm]winter
+[C]A stable-place suf[D]ficed
+[G]The Lord God Al[Em]mighty
+[Am]Je[D7]sus [G]Christ.
+
+{section: Verse 3}
+[G]Enough for him, whom [Em]Cherubim
+[C]Worship night and [D]day,
+[G]A breastful of [Em]milk,
+[Am]And a [D7]mangerful of [G]hay;
+[Em]Enough for him, whom [Bm]Angels
+[C]Fall down be[D]fore,
+[G]The ox and ass and [Em]camel
+[Am]Which [D7]a[G]dore.
+
+{section: Verse 4}
+[G]What can I [Em]give him,
+[C]Poor as I [D]am?
+[G]If I were a [Em]shepherd
+[Am]I would [D7]bring a [G]lamb;
+[Em]If I were a [Bm]wise man
+[C]I would do my [D]part;
+[G]Yet what I can I [Em]give him,
+[Am]Give [D7]my [G]heart.`,
+    "Words: Christina Georgina Rossetti (1830–1894), written c. 1872 (Scribner's Monthly, January 1872). Music: Cranham, Gustav Holst (1874–1934), composed for and first published in The English Hymnal, Oxford University Press, 1906. Text as in The English Hymnal, 1906, No. 25. Verses 1, 2, 3 and 5 of five. Source: https://archive.org/download/englishhymnalwit00unse/englishhymnalwit00unse_djvu.txt",
+  ],
+  [
+    "wassailing",
+    "Here We Come A-wassailing",
+    "G",
+    112,
+    `{section: Verse 1}
+[G]Here we come a-[C]wassailing
+A[G]mong the leaves so [D]green,
+[G]Here we come a-[C]wandering,
+So [G]fair [D]to be [G]seen.
+
+{section: Chorus}
+[C]Love and [G]joy come to you,
+And to [C]you your [D]wassail [G]too,
+And God [C]bless you, and [G]send you
+A [Em]happy new [D]year,
+And God [C]send you a [D7]happy new [G]year.
+
+{section: Verse 2}
+[G]We are not daily [C]beggars
+That [G]beg from door to [D]door,
+But [G]we are neighbours' [C]children
+Whom [G]you have [D]seen be[G]fore.
+
+{section: Chorus}
+[C]Love and [G]joy come to you,
+And to [C]you your [D]wassail [G]too,
+And God [C]bless you, and [G]send you
+A [Em]happy new [D]year,
+And God [C]send you a [D7]happy new [G]year.
+
+{section: Verse 3}
+[G]Good Master and good [C]Mistress,
+As [G]you sit by the [D]fire,
+Pray [G]think of us poor [C]children
+Who are [G]wandering [D]in the [G]mire.
+
+{section: Chorus}
+[C]Love and [G]joy come to you,
+And to [C]you your [D]wassail [G]too,
+And God [C]bless you, and [G]send you
+A [Em]happy new [D]year,
+And God [C]send you a [D7]happy new [G]year.
+
+{section: Verse 4}
+[G]God bless the master [C]of this house,
+Like[G]wise the mistress [D]too;
+And [G]all the little [C]children
+That [G]round the [D]table [G]go.
+
+{section: Chorus}
+[C]Love and [G]joy come to you,
+And to [C]you your [D]wassail [G]too,
+And God [C]bless you, and [G]send you
+A [Em]happy new [D]year,
+And God [C]send you a [D7]happy new [G]year.`,
+    'Words and music: traditional English (Yorkshire) wassail song (anonymous). Text as in Christmas Carols New and Old, ed. Henry Ramsden Bramley and John Stainer, Novello, London (19th-century printing), No. 37, "The Wassail Song" (opening verse cross-checked against Carols Old and Carols New, ed. Charles L. Hutchins, 1916, No. 670). Verses 1, 3, 4 and 8 of eight with chorus. Source: https://archive.org/download/christ00bram/christ00bram_djvu.txt ; https://archive.org/download/carolsoldcarolsn00huth/carolsoldcarolsn00huth_djvu.txt',
+  ],
+  [
+    "o-come-emmanuel",
+    "O Come, O Come, Emmanuel",
+    "Em",
+    76,
+    `{section: Verse 1}
+[Em]O come, O [Am]come, Emman[Em]uel,
+And [G]ransom [D]captive [Em]Israel;
+That [Em]mourns in [Am]lonely [Em]exile here,
+Un[D]til the [Em]Son of [D]God ap[Em]pear.
+
+{section: Refrain}
+[G]Rejoice! Re[D]joice! Em[Em]man[Bm]uel
+Shall [C]come to [Am]thee, O [D]Is[Em]rael!
+
+{section: Verse 2}
+[Em]O come, Thou [Am]Day-Spring, [Em]come and cheer
+Our [G]spirits [D]by Thine [Em]Advent here;
+Dis[Em]perse the [Am]gloomy [Em]clouds of night,
+And [D]death's dark [Em]shadows [D]put to [Em]flight.
+
+{section: Refrain}
+[G]Rejoice! Re[D]joice! Em[Em]man[Bm]uel
+Shall [C]come to [Am]thee, O [D]Is[Em]rael!
+
+{section: Verse 3}
+[Em]O come, Thou [Am]Key of [Em]David, come
+And [G]open [D]wide our [Em]heavenly home;
+Make [Em]safe the [Am]way that [Em]leads on high,
+And [D]close the [Em]path to [D]mise[Em]ry.
+
+{section: Refrain}
+[G]Rejoice! Re[D]joice! Em[Em]man[Bm]uel
+Shall [C]come to [Am]thee, O [D]Is[Em]rael!`,
+    "Words: Latin antiphons Veni, veni, Emmanuel (12th-century, versified c. 1710); English translation by John Mason Neale (1818–1866), 1851, altered for Hymns Ancient and Modern, 1861. Music: Veni Emmanuel, from a 15th-century French processional, adapted by Thomas Helmore, 1856. Text as in Hymns Ancient and Modern, Novello, London, 1866 printing, Hymn 36. Verses 1, 3 and 4 of five with refrain. Source: https://archive.org/download/hymnsancientmode00chur/hymnsancientmode00chur_djvu.txt",
+  ],
+  [
+    "royal-davids-city",
+    "Once in Royal David's City",
+    "G",
+    80,
+    `{section: Verse 1}
+[G]Once in royal [D]David's [G]city
+Stood a [C]lowly [G]cattle [D]shed,
+[G]Where a mother [D]laid her [G]Baby
+In a [C]manger [G]for [D7]His [G]bed:
+[C]Mary [G]was that [D]mother [G]mild,
+[Em]Jesus [Am]Christ her [D7]little [G]Child.
+
+{section: Verse 2}
+[G]He came down to [D]earth from [G]heaven,
+Who is [C]God and [G]Lord of [D]all;
+[G]And His shelter [D]was a [G]stable,
+And His [C]cradle [G]was [D7]a [G]stall:
+[C]With the [G]poor, and [D]mean, and [G]lowly,
+[Em]Lived on [Am]earth our [D7]Saviour [G]holy.
+
+{section: Verse 3}
+[G]Not in that poor [D]lowly [G]stable,
+With the [C]oxen [G]standing [D]by,
+[G]We shall see Him; [D]but in [G]heaven,
+Set at [C]God's right [G]hand [D7]on [G]high;
+[C]When like [G]stars His [D]children [G]crown'd,
+[Em]All in [Am]white shall [D7]wait a[G]round.`,
+    "Words: Cecil Frances Alexander (1818–1895), Hymns for Little Children, 1848. Music: Irby, Henry John Gauntlett (1805–1876), 1849. Text as in Carols Old and Carols New, ed. Charles L. Hutchins, Boston, 1916, No. 576 (cross-checked against The English Hymnal, 1906, No. 605). Verses 1, 2 and 6 of six. Source: https://archive.org/download/carolsoldcarolsn00huth/carolsoldcarolsn00huth_djvu.txt ; https://archive.org/download/englishhymnalwit00unse/englishhymnalwit00unse_djvu.txt",
+  ],
+  [
+    "angels-realms-glory",
+    "Angels, from the Realms of Glory",
+    "G",
+    100,
+    `{section: Verse 1}
+[G]Angels, from the [C]realms of [G]glory,
+[G]Wing your flight o'er [D]all the [G]earth;
+[G]Ye who sang cre[C]ation's [G]story,
+[Em]Now proclaim Mes[A7]siah's [D]birth:
+
+{section: Refrain}
+[G]Come and [C]worship,
+[D]Come and [G]worship,
+[C]Worship [G]Christ, the [D7]new-born [G]King.
+
+{section: Verse 2}
+[G]Shepherds, in the [C]fields a[G]biding,
+[G]Watching o'er your [D]flocks by [G]night,
+[G]God with man is [C]now re[G]siding,
+[Em]Yonder shines the [A7]infant [D]light;
+
+{section: Refrain}
+[G]Come and [C]worship,
+[D]Come and [G]worship,
+[C]Worship [G]Christ, the [D7]new-born [G]King.
+
+{section: Verse 3}
+[G]Sages, leave your [C]contem[G]plations,
+[G]Brighter visions [D]beam a[G]far;
+[G]Seek the great De[C]sire of [G]nations,
+[Em]Ye have seen his [A7]natal [D]star:
+
+{section: Refrain}
+[G]Come and [C]worship,
+[D]Come and [G]worship,
+[C]Worship [G]Christ, the [D7]new-born [G]King.`,
+    "Words: James Montgomery (1771–1854), first printed in the Sheffield Iris, 24 December 1816. Music: Regent Square, Henry Thomas Smart (1813–1879), 1867. Text as in The Army and Navy Hymnal, ed. Henry Augustine Smith, 1920. Verses 1–3 with refrain. Source: https://en.wikisource.org/wiki/The_Army_and_Navy_Hymnal/Hymns/Angels,_from_the_Realms_of_Glory",
+  ],
+  [
+    "heard-bells-christmas",
+    "I Heard the Bells on Christmas Day",
+    "C",
+    92,
+    `{section: Verse 1}
+[C]I heard the bells on [F]Christmas [C]day
+Their old fa[G]miliar carols [C]play,[G]
+And [C]wild and [F]sweet the [C]words re[Am]peat
+Of [Dm]peace on [G7]earth, good-will to [C]men.
+
+{section: Verse 2}
+[C]I thought how, as the [F]day had [C]come,
+The belfries [G]of all Christen[C]dom[G]
+Had [C]rolled a[F]long the [C]unbroken [Am]song
+Of [Dm]peace on [G7]earth, good-will to [C]men.
+
+{section: Verse 3}
+[C]And in despair I [F]bowed my [C]head:
+'There is no [G]peace on earth,' I [C]said,[G]
+'For [C]hate is [F]strong, and [C]mocks the [Am]song
+Of [Dm]peace on [G7]earth, good-will to [C]men.'
+
+{section: Verse 4}
+[C]Then pealed the bells more [F]loud and [C]deep:
+'God is not [G]dead, nor doth he [C]sleep;[G]
+The [C]wrong shall [F]fail, the [C]right pre[Am]vail,
+With [Dm]peace on [G7]earth, good-will to [C]men:'
+
+{section: Verse 5}
+[C]Till, ringing, singing [F]on its [C]way,
+The world re[G]volved from night to [C]day,[G]
+A [C]voice, a [F]chime, a [C]chant sub[Am]lime,
+Of [Dm]peace on [G7]earth, good-will to [C]men!`,
+    'Words: Henry Wadsworth Longfellow (1807–1882), "Christmas Bells", written 25 December 1863, first published in Our Young Folks, February 1865. Music: Waltham, John Baptiste Calkin (1827–1905), 1872. Text as in The Army and Navy Hymnal, ed. Henry Augustine Smith, 1920, set to Waltham (stanzas 1, 2, 6, 7 and 3 of Longfellow\'s seven, as printed in Flower-de-Luce, 1867). All five hymnal verses. Source: https://en.wikisource.org/wiki/The_Army_and_Navy_Hymnal/Hymns/I_Heard_the_Bells_on_Christmas_Day ; https://en.wikisource.org/wiki/Christmas_Bells_(Flower-de-Luce)',
+  ],
+  [
+    "twelve-days",
+    "The Twelve Days of Christmas",
+    "G",
+    112,
+    `{section: First day}
+The [G]first day of Christmas,
+My true love sent to [D]me
+A [C]partridge [D7]in a pear [G]tree.
+
+{section: Second day}
+The [G]second day of Christmas,
+My true love sent to [D]me
+[G]Two turtle doves, and
+A [C]partridge [D7]in a pear [G]tree.
+
+{section: Twelfth day}
+The [G]twelfth day of Christmas
+My true love sent to [D]me
+[G]Twelve lords a leaping,
+[D]Eleven ladies dancing,
+[G]Ten pipers piping,
+[D]Nine drummers drumming,
+[G]Eight maids a milking,
+[D]Seven swans a swimming,
+[G]Six geese a laying,
+[D]Five gold [G]rings,
+[D]Four colley birds,
+[G]Three French [C]hens,
+[G]Two turtle doves, and
+A [C]partridge [D7]in a pear [G]tree.`,
+    'Words: traditional English cumulative song (anonymous), first printed in Mirth without Mischief, London, c. 1780. Music: traditional, in the familiar 1909 arrangement by Frederic Austin (1872–1952). Text as in the chapbook The Twelve Days of Christmas, printed by Angus, Newcastle upon Tyne, c. 1825 (with its order of lords, ladies, pipers and drummers, and "colley birds"). First, second and twelfth days in full; the days between follow the same pattern. Source: https://en.wikisource.org/wiki/The_Twelve_Days_of_Christmas_(1825)',
+  ],
+  [
+    "over-the-river",
+    "Over the River and Through the Wood",
+    "G",
+    112,
+    `{section: Verse 1}
+[G]Over the river, and through the wood,
+To [D]grandfather's house we [G]go;
+The [G]horse knows the way to [C]carry the sleigh
+Through the [G]white and [D7]drifted [G]snow.
+[G]Over the river, and through the wood,
+Oh, [D]how the wind does [G]blow!
+It [G]stings the toes and [C]bites the nose,
+As [G]over the [D7]ground we [G]go.
+
+{section: Verse 2}
+[G]Over the river, and through the wood,
+To [D]grandfather's house a[G]way!
+We [G]would not stop for [C]doll or top,
+For 't [G]is Thanks[D7]giving [G]day.
+[G]Over the river, and through the wood,
+Trot [D]fast, my dapple [G]grey!
+Spring [G]over the ground, like a [C]hunting hound,
+For 't [G]is Thanks[D7]giving [G]day!
+
+{section: Verse 3}
+[G]Over the river, and through the wood,
+When [D]grandmother sees us [G]come,
+She will [G]say, Oh dear, the [C]children are here,
+Bring a [G]pie for [D7]every [G]one.
+[G]Over the river, and through the wood,
+Now [D]grandmother's cap I [G]spy!
+Hur[G]ra for the fun! Is the [C]pudding done?
+Hur[G]ra for the [D7]pumpkin [G]pie!`,
+    "Words: Lydia Maria Child (1802–1880), \"The New-England Boy's Song about Thanksgiving Day\", Flowers for Children, vol. 2, 1844. Music: traditional American melody (anonymous, 19th century). Text as in Flowers for Children, C. S. Francis, New York, 1854 edition; Child's short lines are joined in pairs to fit the tune. Stanzas 1, 3, 2, 7, 11 and 12 of twelve, two per verse. Source: https://archive.org/download/flowersforchildr00chil/flowersforchildr00chil_djvu.txt ; https://en.wikisource.org/wiki/Over_the_River_and_Through_the_Wood",
+  ],
+  [
+    "ding-dong-merrily",
+    "Ding Dong Merrily on High",
+    "G",
+    120,
+    `{section: Verse 1}
+[G]Ding dong! merrily on [D]high
+[G]In heav'n the bells are [D]ringing:
+[G]Ding, dong! verily the [D]sky
+[G]Is riv'n with [C]angel [D]singing.
+
+{section: Refrain}
+[G]Glo-[Em]o-[Am]o-[D]o-[G]o-[Em]o-[Am]o-[D]o-[G]ria,
+[C]Ho[D]san[G]na in ex[D]cel[G]sis!
+[G]Glo-[Em]o-[Am]o-[D]o-[G]o-[Em]o-[Am]o-[D]o-[G]ria,
+[C]Ho[D]san[G]na in ex[D]cel[G]sis!
+
+{section: Verse 2}
+[G]E'en so here below, be[D]low,
+[G]Let steeple bells be [D]swungen,
+[G]And i-o, i-o, i-[D]o,
+[G]By priest and [C]people [D]sungen.
+
+{section: Refrain}
+[G]Glo-[Em]o-[Am]o-[D]o-[G]o-[Em]o-[Am]o-[D]o-[G]ria,
+[C]Ho[D]san[G]na in ex[D]cel[G]sis!
+[G]Glo-[Em]o-[Am]o-[D]o-[G]o-[Em]o-[Am]o-[D]o-[G]ria,
+[C]Ho[D]san[G]na in ex[D]cel[G]sis!
+
+{section: Verse 3}
+[G]Pray ye dutifully [D]prime
+[G]Your matin chime, ye [D]ringers;
+[G]May ye beautifully [D]rime
+[G]Your evetime [C]song, ye [D]singers.
+
+{section: Refrain}
+[G]Glo-[Em]o-[Am]o-[D]o-[G]o-[Em]o-[Am]o-[D]o-[G]ria,
+[C]Ho[D]san[G]na in ex[D]cel[G]sis!
+[G]Glo-[Em]o-[Am]o-[D]o-[G]o-[Em]o-[Am]o-[D]o-[G]ria,
+[C]Ho[D]san[G]na in ex[D]cel[G]sis!`,
+    "Words: George Ratcliffe Woodward (1848–1934). Music: Branle de l'Official, from Thoinot Arbeau, Orchésographie, 1589, harmonised by Charles Wood (1866–1926). Text as in Charles Wood and G. R. Woodward, The Cambridge Carol-Book: Being Fifty-Two Songs for Christmas, Easter, and Other Seasons, SPCK, London, 1924, No. 8 (transcribed with page scans at the source). All three verses with refrain; the Gloria melisma is written with syllable breaks for chord placement, and the refrain is sung twice. Source: http://www.hymnsandcarolsofchristmas.com/Hymns_and_Carols/ding_dong_merrily_on_high.htm",
+  ],
+  [
+    "while-shepherds",
+    "While Shepherds Watched Their Flocks",
+    "G",
+    92,
+    `{section: Verse 1}
+[G]While shepherds [C]watched their [G]flocks by [D]night,
+[G]All seated [Am]on the [D]ground,
+The [G]Angel [C]of the [G]Lord came [D]down,
+And [G]glory [D7]shone a[G]round.
+
+{section: Verse 2}
+'[G]Fear not,' said [C]he (for [G]mighty [D]dread
+[G]Had seized their [Am]troubled [D]mind);
+'Glad [G]tidings [C]of great [G]joy I [D]bring
+To [G]you and [D7]all man[G]kind.
+
+{section: Verse 3}
+'To [G]you in [C]David's [G]town this [D]day
+[G]Is born of [Am]David's [D]line
+A [G]Saviour, [C]who is [G]Christ the [D]Lord;
+And [G]this shall [D7]be the [G]sign:
+
+{section: Verse 4}
+'The [G]heavenly [C]Babe you [G]there shall [D]find
+[G]To human [Am]view dis[D]played,
+All [G]meanly [C]wrapped in [G]swathing [D]bands,
+And [G]in a [D7]manger [G]laid.'
+
+{section: Verse 5}
+Thus [G]spake the [C]Seraph; [G]and forth[D]with
+Ap[G]peared a [Am]shining [D]throng
+Of [G]Angels [C]praising [G]God, who [D]thus
+Ad[G]dressed their [D7]joyful [G]song:
+
+{section: Verse 6}
+'All [G]glory [C]be to [G]God on [D]high,
+And [G]on the [Am]earth be [D]peace;
+Good-[G]will hence[C]forth from [G]heaven to [D]men
+Be[G]gin and [D7]never [G]cease.'`,
+    "Words: Nahum Tate (1652–1715), Supplement to the New Version of the Psalms, 1700. Music: Winchester Old, from Thomas Este's Whole Booke of Psalmes, 1592. Text as in The English Hymnal, Oxford University Press, 1906, No. 30. All six verses. Source: https://archive.org/download/englishhymnalwit00unse/englishhymnalwit00unse_djvu.txt",
+  ],
+  [
+    "old-dog-tray",
+    "Old Dog Tray",
+    "G",
+    90,
+    `{section: Verse 1}
+[G]The morn of life is past,
+And [C]evening comes at [G]last;
+It brings me a dream of a [D]once happy [G]day,
+Of merry forms I've seen
+Up[C]on the village [G]green,
+Sporting with [D7]my old dog [G]Tray.
+
+{section: Chorus}
+[G]Old dog Tray's [C]ever [G]faithful,
+Grief cannot [D]drive him a[G]way,
+He's gentle, he is [C]kind;
+I'll [G]never, never find
+A better friend than [D7]old dog [G]Tray.
+
+{section: Verse 2}
+[G]The forms I call'd my own
+Have [C]vanished one by [G]one,
+The lov'd ones, the dear ones have [D]all passed a[G]way,
+Their happy smiles have flown,
+Their [C]gentle voices [G]gone;
+I've nothing left but [D7]old dog [G]Tray.
+
+{section: Verse 3}
+[G]When thoughts recall the past
+His [C]eyes are on me [G]cast;
+I know that he feels what my [D]breaking heart would [G]say;
+Although he cannot speak
+I'll [C]vainly, vainly [G]seek
+A better friend than [D7]old dog [G]Tray.
+
+{section: Chorus}
+[G]Old dog Tray's [C]ever [G]faithful,
+Grief cannot [D]drive him a[G]way,
+He's gentle, he is [C]kind;
+I'll [G]never, never find
+A better friend than [D7]old dog [G]Tray.`,
+    "Words and music: Stephen Foster (1826–1864), Firth, Pond & Co., 1853 (Foster's American Melodies No. 21). Text as in the 1853 song, checked against Heart Songs Dear to the American People, Chapple, 1909. Verses 1, 2 and the last verse with the chorus. Source: https://en.wikisource.org/wiki/Old_Dog_Tray ; https://archive.org/details/heartsongsdearto00chap",
+  ],
+  [
+    "lorena",
+    "Lorena",
+    "G",
+    84,
+    `{section: Verse 1}
+[G]The years creep slowly by, Lo[D]rena,
+The [D7]snow is on the grass a[G]gain;
+The sun's low down the sky, Lo[D]rena,
+The [D7]frost gleams where the flowers have [G]been.
+But the [C]heart throbs on as [G]warmly now
+As [A7]when the summer days were [D]nigh;
+Oh, the [G]sun can never dip so [C]low
+A[G]down af[D7]fection's cloudless [G]sky.
+
+{section: Verse 2}
+[G]A hundred months have passed, Lo[D]rena,
+Since [D7]last I held that hand in [G]mine,
+And felt the pulse beat fast, Lo[D]rena,
+Though [D7]mine beat faster far than [G]thine.
+A [C]hundred months, 'twas [G]flowery May,
+When [A7]up the hilly slope we [D]climbed,
+To [G]watch the dying of the [C]day,
+And [G]hear the [D7]distant church bells [G]chime.
+
+{section: Verse 3}
+[G]We loved each other then, Lo[D]rena,
+More [D7]than we ever dared to [G]tell;
+And what we might have been, Lo[D]rena,
+Had [D7]but our lovings prospered [G]well,
+But [C]then, 'tis past, the [G]years are gone,
+I'll [A7]not call up their shadowy [D]forms;
+I'll [G]say to them, "Lost years, sleep [C]on!
+Sleep [G]on! nor [D7]heed life's pelting [G]storms."
+
+{section: Verse 4}
+[G]It matters little now, Lo[D]rena,
+The [D7]past is in the eternal [G]past;
+Our heads will soon lie low, Lo[D]rena,
+Life's [D7]tide is ebbing out so [G]fast.
+There [C]is a Future! O, thank [G]God!
+Of [A7]life this is so small a [D]part!
+'Tis [G]dust to dust beneath the [C]sod;
+But [G]there, up [D7]there, 'tis heart to [G]heart.`,
+    "Words: Rev. H. D. L. Webster; music: Joseph Philbrick Webster (1819–1875), 1857. Text as in the 1857 song, checked against Heart Songs Dear to the American People, Chapple, 1909. Verses 1, 2, 3 and 6. Source: https://en.wikisource.org/wiki/Lorena ; https://archive.org/details/heartsongsdearto00chap",
+  ],
+  [
+    "battle-cry-freedom",
+    "The Battle Cry of Freedom",
+    "G",
+    112,
+    `{section: Verse 1}
+Yes, we'll [G]rally round the flag, boys, we'll [C]rally once a[G]gain,
+Shouting the battle cry of [D]freedom;
+We will [G]rally from the hillside, we'll [C]gather from the [G]plain,
+Shouting the [D7]battle cry of [G]freedom.
+
+{section: Chorus}
+The [G]Union forever, hur[C]rah! boys, hur[G]rah!
+Down with the traitor, [A7]up with the [D]star;
+While we [G]rally round the flag, boys, [C]rally once a[G]gain,
+Shouting the [D7]battle cry of [G]freedom.
+
+{section: Verse 2}
+We are [G]springing to the call of our [C]brothers gone be[G]fore,
+Shouting the battle cry of [D]freedom;
+And we'll [G]fill the vacant ranks with a [C]million freemen [G]more,
+Shouting the [D7]battle cry of [G]freedom.
+
+{section: Verse 3}
+We will [G]welcome to our numbers the [C]loyal, true and [G]brave,
+Shouting the battle cry of [D]freedom;
+And al[G]though they may be poor, not a [C]man shall be a [G]slave,
+Shouting the [D7]battle cry of [G]freedom.
+
+{section: Chorus}
+The [G]Union forever, hur[C]rah! boys, hur[G]rah!
+Down with the traitor, [A7]up with the [D]star;
+While we [G]rally round the flag, boys, [C]rally once a[G]gain,
+Shouting the [D7]battle cry of [G]freedom.`,
+    "Words and music: George F. Root (1820–1895), 1862 (Union version). Text as in Heart Songs Dear to the American People, Chapple, 1909. Verses 1–3 of four, with the chorus. Source: https://archive.org/details/heartsongsdearto00chap ; https://archive.org/details/heartsongsdeart00chapgoog",
+  ],
+  [
+    "tenting-tonight",
+    "Tenting on the Old Camp Ground",
+    "G",
+    80,
+    `{section: Verse 1}
+We're [G]tenting tonight on the [C]old camp [G]ground,
+Give us a song to [D]cheer
+Our [G]weary hearts, a [C]song of [G]home,
+And [D7]friends we love so [G]dear.
+
+{section: Chorus}
+[G]Many are the hearts that are [C]weary to[G]night,
+Wishing for the war to [D]cease;
+[G]Many are the hearts looking [C]for the [G]right,
+To [D7]see the dawn of [G]peace.
+Tenting tonight, [C]tenting to[G]night,
+Tenting [D7]on the old camp [G]ground.
+
+{section: Verse 2}
+We're [G]tenting tonight on the [C]old camp [G]ground,
+Thinking of days gone [D]by,
+Of the [G]loved ones at home that [C]gave us the [G]hand,
+And the [D7]tear that said "Good[G]bye!"
+
+{section: Verse 3}
+We are [G]tired of war on the [C]old camp [G]ground;
+Many are dead and [D]gone
+Of the [G]brave and true who've [C]left their [G]homes,
+Others been [D7]wounded [G]long.
+
+{section: Chorus}
+[G]Many are the hearts that are [C]weary to[G]night,
+Wishing for the war to [D]cease;
+[G]Many are the hearts looking [C]for the [G]right,
+To [D7]see the dawn of [G]peace.
+Tenting tonight, [C]tenting to[G]night,
+Tenting [D7]on the old camp [G]ground.`,
+    "Words and music: Walter Kittredge (1834–1905), 1864. Text as in The Riverside Song Book, Houghton, Mifflin, 1893. Verses 1–3 of four, with the chorus. Source: https://en.wikisource.org/wiki/The_Riverside_song_book/Tenting_on_the_Old_Camp-Ground",
+  ],
+  [
+    "marching-georgia",
+    "Marching Through Georgia",
+    "G",
+    120,
+    `{section: Verse 1}
+[G]Bring the good old bugle, boys, we'll [C]sing another [G]song,
+Sing it with a spirit that will [A7]start the world a[D]long,
+[G]Sing it as we used to sing it, [C]fifty thousand [G]strong,
+While [D7]we were marching through [G]Georgia.
+
+{section: Chorus}
+"Hur[G]rah! Hurrah! we bring the [C]jubi[G]lee!
+Hurrah! Hurrah! the flag that [A7]makes us [D]free!"
+So we [G]sang the chorus from At[C]lanta to the [G]sea,
+While [D7]we were marching through [G]Georgia.
+
+{section: Verse 2}
+[G]Yes, and there were Union men who [C]wept with joyful [G]tears,
+When they saw the honor'd flag they [A7]had not seen for [D]years;
+[G]Hardly could they be restrained from [C]breaking forth in [G]cheers,
+While [D7]we were marching through [G]Georgia.
+
+{section: Verse 3}
+[G]So we made a thoroughfare for [C]freedom and her [G]train,
+Sixty miles in latitude, three [A7]hundred to the [D]main;
+[G]Treason fled before us, for re[C]sistance was in [G]vain,
+While [D7]we were marching through [G]Georgia.
+
+{section: Chorus}
+"Hur[G]rah! Hurrah! we bring the [C]jubi[G]lee!
+Hurrah! Hurrah! the flag that [A7]makes us [D]free!"
+So we [G]sang the chorus from At[C]lanta to the [G]sea,
+While [D7]we were marching through [G]Georgia.`,
+    "Words and music: Henry Clay Work (1832–1884), 1865. Text as in School Song Knapsack, ed. Henry Romaine Pattengill, 1899. Verse selection: verses 1, 3 and 5 with the chorus; verse 2 (which uses a racial slur) and verse 4 omitted. Source: https://en.wikisource.org/wiki/School_Song_Knapsack/Marching_Through_Georgia",
+  ],
+  [
+    "tramp-tramp",
+    "Tramp! Tramp! Tramp!",
+    "G",
+    100,
+    `{section: Verse 1}
+In the [G]prison cell I sit,
+Thinking, [C]mother dear, of [G]you,
+And our bright and happy home so [A7]far a[D]way,
+And the [G]tears they fill my eyes,
+Spite of [C]all that I can [G]do,
+Tho' I try to cheer my [D7]comrades and be [G]gay.
+
+{section: Chorus}
+[G]Tramp, tramp, tramp, the boys are [C]marching,
+O, [G]cheer up, comrades, [D]they will come,
+And be[G]neath the starry flag we shall [C]breathe the air a[G]gain,
+Of the free land in our [D7]own beloved [G]home.
+
+{section: Verse 2}
+In the [G]battle front we stood
+When the [C]fiercest charge they [G]made,
+And they swept us off a hundred [A7]men or [D]more,
+But be[G]fore we reached their lines
+They were [C]beaten back dis[G]mayed,
+And we heard the cry of [D7]victory, o'er and [G]o'er.
+
+{section: Chorus}
+[G]Tramp, tramp, tramp, the boys are [C]marching,
+O, [G]cheer up, comrades, [D]they will come,
+And be[G]neath the starry flag we shall [C]breathe the air a[G]gain,
+Of the free land in our [D7]own beloved [G]home.`,
+    "Words and music: George F. Root (1820–1895), 1864. Text as in School Song Knapsack, ed. Henry Romaine Pattengill, 1899. Complete two-verse text of that edition, with the chorus. Source: https://en.wikisource.org/wiki/School_Song_Knapsack/Tramp,_Tramp,_Tramp",
+  ],
+  [
+    "polly-wolly",
+    "Polly Wolly Doodle",
+    "G",
+    120,
+    `{section: Verse 1}
+[G]Oh, I went down South for to see my Sal,
+Sing Polly wolly doodle all the [D]day;
+My Sal, she's a spunky gal,
+Sing Polly wolly doodle all the [G]day.
+
+{section: Chorus}
+[G]Fare thee well, fare thee well,
+Fare thee [D7]well, my fairy fay,
+For I'm going to Lou'siana for to see my Susyanna,
+Sing Polly wolly [G]doodle all the day.
+
+{section: Verse 2}
+[G]Oh, my Sal, she is a maiden fair,
+Sing Polly wolly doodle all the [D]day;
+With laughing eyes and curly hair,
+Sing Polly wolly doodle all the [G]day.
+
+{section: Verse 3}
+[G]Behind the barn, down on my knees,
+Sing Polly wolly doodle all the [D]day;
+I thought I heard a chicken sneeze,
+Sing Polly wolly doodle all the [G]day.
+
+{section: Verse 4}
+[G]Oh, a grasshopper sittin' on a railroad track,
+Sing Polly wolly doodle all the [D]day;
+A-pickin' his teeth with a carpet tack,
+Sing Polly wolly doodle all the [G]day.
+
+{section: Chorus}
+[G]Fare thee well, fare thee well,
+Fare thee [D7]well, my fairy fay,
+For I'm going to Lou'siana for to see my Susyanna,
+Sing Polly wolly [G]doodle all the day.`,
+    "Words and music: American minstrel song (anonymous; sometimes attributed to Daniel Decatur Emmett), printed in Students' Songs, 1884. Text as in the Wikisource transcription of that song. Verse selection: verses 1, 2, 3 and 5 with the chorus, chosen from versions free of minstrel dialect. Source: https://en.wikisource.org/wiki/Polly_Wolly_Doodle",
+  ],
+  [
+    "girl-left-behind",
+    "The Girl I Left Behind Me",
+    "G",
+    120,
+    `{section: Verse 1}
+The [G]dames of France are fond and free,
+And [D]Flemish lips are [G]willing,
+And soft the maids of Italy,
+And [D]Spanish eyes are [G]thrilling;
+Still, though I bask be[C]neath their smile,
+Their [G]charms fail [D]to bind me,
+And my [G]heart falls back to [C]Erin's Isle,
+To the [G]girl I [D7]left be[G]hind me.
+
+{section: Verse 2}
+For [G]she's as fair as Shannon's side,
+And [D]purer than its [G]water,
+But she refused to be my bride
+Though [D]many a year I [G]sought her;
+Yet, since to France I [C]sailed away,
+Her [G]letters [D]oft remind me,
+That I [G]promised never to [C]gainsay
+The [G]girl I [D7]left be[G]hind me.
+
+{section: Verse 3}
+She [G]says, "My own dear love, come home,
+My [D]friends are rich and [G]many,
+Or else abroad with you I'll roam,
+A [D]soldier stout as [G]any;
+If you'll not come, nor [C]let me go,
+I'll [G]think you [D]have resigned me."
+My [G]heart nigh broke when I [C]answered "No"
+To the [G]girl I [D7]left be[G]hind me.`,
+    'Words: Irish, usually attributed to Thomas Davis (1814–1845) ("Author Unknown" in the source); music: the old Irish/English fife tune. Text as in Heart Songs Dear to the American People, Chapple, 1909. Verses 1–3 of four. Source: https://archive.org/details/heartsongsdeart00chapgoog ; https://archive.org/details/heartsongsdearto00chap',
+  ],
+  [
+    "buffalo-gals",
+    "Buffalo Gals",
+    "G",
+    110,
+    `{section: Verse 1}
+[G]As I went lumb'ring down the street,
+[D]Down the street, [G]down the street,
+A lovely gal I chanced to meet,
+[D]Oh! she was [G]fair to view.
+
+{section: Chorus}
+[G]Buffalo gals, will you come out tonight,
+[D]Come out tonight, [G]come out tonight,
+Buffalo gals, will you come out tonight,
+And [D]dance by the light of the [G]moon?
+
+{section: Verse 2}
+[G]I asked her if she'd have some talk,
+[D]Have some talk, [G]have some talk,
+Her feet covered up the whole sidewalk
+[D]As she stood [G]side by me.
+
+{section: Verse 3}
+[G]I'd like to make that gal my wife,
+[D]Gal my wife, [G]gal my wife;
+I would be happy all my life
+[D]If I had her [G]by my side.
+
+{section: Chorus}
+[G]Buffalo gals, will you come out tonight,
+[D]Come out tonight, [G]come out tonight,
+Buffalo gals, will you come out tonight,
+And [D]dance by the light of the [G]moon?`,
+    'Words and music: American minstrel song, published 1844 as "Lubly Fan" (attributed to John Hodges, "Cool White"). Text as in Heart Songs Dear to the American People, Chapple, 1909. Complete three-verse text of that edition with the chorus; the minstrel dialect rendered in standard spelling. Source: https://archive.org/details/heartsongsdeart00chapgoog ; https://archive.org/details/heartsongsdearto00chap',
+  ],
+  [
+    "careless-love",
+    "Careless Love",
+    "G",
+    80,
+    `{section: Verse 1}
+[G]Love, oh love, oh [D]careless love,
+[G]Love, oh love, oh [D]careless love,
+It's [G]love, oh love, oh [C]careless love,
+You [G]see what [D7]love has done for [G]me.
+
+{section: Verse 2}
+[G]Sorrow, sorrow, [D]to my heart,
+[G]Sorrow, sorrow, [D]to my heart,
+[G]Sorrow, sorrow, [C]to my heart,
+When [G]me and my [D7]true love have to [G]part.
+
+{section: Verse 3}
+It's a [G]pity that we [D]ever met,
+It's a [G]pity that we [D]ever met,
+It's a [G]pity that we [C]ever met,
+For those [G]good times [D7]we'll never for[G]get.
+
+{section: Verse 4}
+Oh, I [G]cried last night and the [D]night before,
+Oh, I [G]cried last night and the [D]night before,
+Oh, I [G]cried last night and the [C]night before,
+Going to [G]cry tonight and [D7]I'll cry no [G]more.`,
+    "Words and music: traditional American (anonymous), from the R. W. Gordon collection. Text as in Carl Sandburg, The American Songbag, Harcourt, Brace, 1927. Verses 1, 2, 3 and 6. Source: https://archive.org/details/americansongbag029895mbp",
+  ],
+  [
+    "john-henry",
+    "John Henry",
+    "G",
+    120,
+    `{section: Verse 1}
+[G]John Henry told his captain
+That a man was a natural man,
+And before he'd let that steam drill [C]run him [G]down,
+He'd fall dead with a [D7]hammer in his [G]hand,
+He'd fall dead with a [D7]hammer in his [G]hand.
+
+{section: Verse 2}
+[G]John Henry said to his captain:
+"Send me a twelve-pound hammer around,
+A twelve-pound hammer with a [C]four-foot [G]handle,
+And I beat your [D7]steam drill [G]down,
+And I beat your [D7]steam drill [G]down."
+
+{section: Verse 3}
+[G]John Henry went down the railroad
+With a twelve-pound hammer by his side,
+He walked down the track but he [C]didn't come [G]back,
+'Cause he laid down his [D7]hammer and he [G]died,
+'Cause he laid down his [D7]hammer and he [G]died.
+
+{section: Verse 4}
+[G]John Henry had a little baby,
+Held him in the palm of his hand.
+The last words I heard the [C]poor boy [G]say:
+"Son, you're going to be a [D7]steel-driving [G]man,
+Son, you're going to be a [D7]steel-driving [G]man!"`,
+    "Words and music: traditional African-American work song (anonymous). Text as in Carl Sandburg, The American Songbag, Harcourt, Brace, 1927. Verse selection: verses 1, 3, 5 and 7; verse 4 (which uses a racial slur) omitted, and the printed dialect rendered in standard spelling. Source: https://archive.org/details/americansongbag029895mbp",
+  ],
+  [
+    "frankie-johnny",
+    "Frankie and Johnny",
+    "G",
+    100,
+    `{section: Verse 1}
+[G]Frankie and Johnny were lovers, O lordy how they could love,
+[C]Swore to be true to each other, [G]true as the stars above;
+He was her [D7]man, but he done her [G]wrong, so wrong.
+
+{section: Verse 2}
+[G]Frankie and Johnny went walking, Johnny in his brand-new suit,
+[C]"O good Lord," says Frankie, [G]"Don't my Johnny look cute?"
+He was her [D7]man, but he done her [G]wrong, so wrong.
+
+{section: Verse 3}
+[G]Frankie went down to the hotel, looked in the window so high,
+[C]There she saw her lovin' Johnny [G]a-lovin' up Alice Bly;
+He was her [D7]man, but he done her [G]wrong, so wrong.
+
+{section: Verse 4}
+[G]Frankie threw back her kimono, she took out her forty-four.
+[C]Root-a-toot-toot, three times she shot, [G]right through that hardwood floor,
+She shot her [D7]man, 'cause he done her [G]wrong, so wrong.`,
+    "Words and music: traditional American ballad (anonymous), c. 1899–1904. Text as in Carl Sandburg, The American Songbag, Harcourt, Brace, 1927. Verses 1, 3, 7 and 9 of 24; spelling lightly standardized. Source: https://archive.org/details/americansongbag029895mbp",
+  ],
+  [
+    "casey-jones",
+    "Casey Jones",
+    "G",
+    120,
+    `{section: Verse 1}
+[G]Come all you rounders, for I want you to hear,
+The [C]story of a brave engi[G]neer.
+Casey Jones was the rounder's [A7]name,
+On a [D7]big eight-wheeler of a mighty [G]fame.
+
+{section: Verse 2}
+[G]Caller called Casey 'bout half-past four,
+He [C]kissed his wife at the station [G]door,
+Climbed to the cab with the orders in his [A7]hand,
+He says, [D7]"This is my trip to the holy [G]land."
+
+{section: Verse 3}
+[G]Out of South Memphis yard on the fly,
+Heard the [C]fireman say, "You got a white [G]eye."
+Well, the switchmen knew by the engine [A7]moan
+That the [D7]man at the throttle was Casey [G]Jones.
+
+{section: Verse 4}
+[G]Well, Casey Jones was all right,
+He [C]stuck to his duty day and [G]night.
+They loved his whistle and his ring number [A7]three,
+And he [D7]came into Memphis on the old I. [G]C.`,
+    'Words and music: traditional American railroad ballad (anonymous; after Wallace Saunders), on the 1900 wreck of engineer John Luther "Casey" Jones. Text as in Carl Sandburg, The American Songbag, Harcourt, Brace, 1927 (the traditional version, not the 1909 Newton–Seibert sheet-music text). Verses 1, 2, 3 and 9. Source: https://archive.org/details/americansongbag029895mbp',
+  ],
+  [
+    "old-joe-clark",
+    "Old Joe Clark",
+    "A",
+    120,
+    `{section: Verse 1}
+[A]Old Joe Clark, he killed a man
+And [G]buried him in the [A]sand;
+Said if he had another chance,
+He'd [G]kill an[E]other [A]man.
+
+{section: Chorus}
+[A]Goodbye, old Joe Clark!
+[G]Goodbye, I'm [A]gone!
+Goodbye, old Joe Clark!
+[G]Goodbye, [E]Betty [A]Brown!
+
+{section: Verse 2}
+[A]Old Joe Clark, he is a sharp,
+[G]Creeping through the [A]timber,
+Old Joe Clark shot at a lark
+And [G]killed my [E]wife in the [A]window.
+
+{section: Chorus}
+[A]Goodbye, old Joe Clark!
+[G]Goodbye, I'm [A]gone!
+Goodbye, old Joe Clark!
+[G]Goodbye, [E]Betty [A]Brown!`,
+    'Words and music: traditional Appalachian (anonymous). Text as in E. C. Perrow, "Songs and Rhymes from the South", Journal of American Folk-Lore, vol. 25, 1912 (versions A, from East Tennessee, 1905, and B, from Mississippi, 1908). Both printed stanzas with the chorus; dialect spelling standardized. Source: https://archive.org/details/jstor-534806',
+  ],
+  [
+    "cripple-creek",
+    "Cripple Creek",
+    "G",
+    120,
+    `{section: Chorus}
+[G]Going to Cripple Creek, [C]going to [G]roam,
+Going to Cripple Creek, [D7]going back [G]home.
+
+{section: Verse 1}
+[G]See them women laying [C]in the [G]shade,
+Waiting for the money [D7]them men have [G]made.
+
+{section: Verse 2}
+[G]Roll my breeches [C]to my [G]knees
+And wade old Cripple Creek [D7]when I [G]please.
+
+{section: Chorus}
+[G]Going to Cripple Creek, [C]going in a [G]run;
+Going to Cripple Creek [D7]to have my [G]fun.`,
+    'Words and music: traditional Appalachian fiddle song (anonymous). Text as in E. C. Perrow, "Songs and Rhymes from the South", Journal of American Folk-Lore, vol. 28, 1915 (version A, East Tennessee, 1909; closing couplet from version B, South Carolina, 1909). Complete printed text; dialect spelling standardized ("Rome [roam?]" read as roam). Source: https://archive.org/details/jstor-534506',
+  ],
+  [
+    "after-the-ball",
+    "After the Ball",
+    "C",
+    132,
+    `{section: Verse 1}
+[C]A little maiden climbed an old man's [G7]knee,
+Begged for a story—"Do, Uncle, [C]please.
+Why are you single; why live a[F]lone?
+Have you no [C]babies; have you no [G7]home?"
+"I had a [C]sweetheart years, years a[G7]go;
+Where she is now pet, you will soon [C]know.
+List' to my [F]story, I'll tell it [C]all,
+I found her [G7]faithless, after the [C]ball."
+
+{section: Refrain}
+[C]After the ball is over,
+After the break of [G7]morn—
+After the dancers' leaving;
+After the stars are [C]gone;
+Many a heart is [C7]aching,
+If you could [F]read them all;
+[D7]Many the hopes that have [C]vanished,
+[G7]After the [C]ball.
+
+{section: Verse 2}
+[C]Bright lights were flashing in the grand ball[G7]room,
+Softly the music playing sweet [C]tunes.
+There came my sweetheart, my love, my [F]own—
+"I wish some [C]water; leave me a[G7]lone."
+When I re[C]turned dear there stood a [G7]man,
+Kissing my sweetheart as lovers [C]can.
+Down fell the [F]glass dear, broken, that's [C]all,
+Just as my [G7]heart was after the [C]ball.
+
+{section: Refrain}
+[C]After the ball is over,
+After the break of [G7]morn—
+After the dancers' leaving;
+After the stars are [C]gone;
+Many a heart is [C7]aching,
+If you could [F]read them all;
+[D7]Many the hopes that have [C]vanished,
+[G7]After the [C]ball.
+
+{section: Verse 3}
+[C]Long years have passed child, I've never [G7]wed.
+True to my lost love though she is [C]dead.
+She tried to tell me, tried to ex[F]plain;
+I would not [C]listen, pleadings were [G7]vain.
+One day a [C]letter came from that [G7]man,
+He was her brother—the letter [C]ran.
+That's why I'm [F]lonely, no home at [C]all;
+I broke her [G7]heart dear, after the [C]ball.
+
+{section: Refrain}
+[C]After the ball is over,
+After the break of [G7]morn—
+After the dancers' leaving;
+After the stars are [C]gone;
+Many a heart is [C7]aching,
+If you could [F]read them all;
+[D7]Many the hopes that have [C]vanished,
+[G7]After the [C]ball.`,
+    "Words and music: Charles K. Harris (1867–1930), written 1891, published 1892. Complete original verses and refrain. Source: https://en.wikipedia.org/wiki/After_the_Ball_(song)",
+  ],
+  [
+    "sidewalks-new-york",
+    "The Sidewalks of New York",
+    "C",
+    138,
+    `{section: Chorus}
+[C]East Side, West Side, [C7]all around the [F]town,
+The [D7]tots sang "ring-around-rosie," "[G7]London Bridge is falling [C]down,"
+Boys and girls to[C7]gether, [F]me and Mamie O'[A7]Rourke,
+[D7]Tripped the light fan[G7]tastic on the [C]sidewalks of New York.
+
+{section: Verse}
+[C]That's where Johnny Casey, [G7]little Jimmy Crowe,
+Jakey Krause, the baker, who [C]always had the dough,
+Pretty Nellie [F]Shannon with a [C]dude as light as cork,
+She [D7]first picked up the waltz step [G7]on the sidewalks of New [C]York.
+
+{section: Chorus}
+[C]East Side, West Side, [C7]all around the [F]town,
+The [D7]tots sang "ring-around-rosie," "[G7]London Bridge is falling [C]down,"
+Boys and girls to[C7]gether, [F]me and Mamie O'[A7]Rourke,
+[D7]Tripped the light fan[G7]tastic on the [C]sidewalks of New York.
+
+{section: Verse}
+[C]Things have changed since those times, [G7]some are up in "G,"
+Others they are wand'rers but they [C]all feel just like me,
+They'd part with [F]all they've got, could they [C]once more walk
+With their [D7]best girl and have a twirl [G7]on the sidewalks of New [C]York.
+
+{section: Chorus}
+[C]East Side, West Side, [C7]all around the [F]town,
+The [D7]tots sang "ring-around-rosie," "[G7]London Bridge is falling [C]down,"
+Boys and girls to[C7]gether, [F]me and Mamie O'[A7]Rourke,
+[D7]Tripped the light fan[G7]tastic on the [C]sidewalks of New York.`,
+    "Words: James W. Blake (1862–1935). Music: Charles B. Lawlor (1852–1925), 1894. Chorus with the second and third verses (the first verse, which contains an ethnic slur, is omitted). Source: https://en.wikipedia.org/wiki/The_Sidewalks_of_New_York",
+  ],
+  [
+    "sweet-adeline",
+    "Sweet Adeline",
+    "C",
+    80,
+    `{section: Verse}
+[C]In the evening when I sit alone a-[G7]dreaming
+Of days gone by, love, to me so [C]dear,
+There's a picture that in fancy oft ap[F]pearing
+Brings back the [C]time, love, when [G7]you were [C]near.
+It is then I wonder [C7]where you are, my [F]darling,
+And if your [D7]heart to me is still the [G7]same,
+For the sighing wind and [C]nightingale a-[A7]singing
+Are [D7]breathing only your [G7]own sweet [C]name.
+
+{section: Chorus}
+[C]Sweet Adeline, my Adeline,
+At [G7]night, dear heart, for you I [C]pine;
+In [C7]all my [F]dreams, your fair face [A7]beams,
+You're the [D7]flower of my [G7]heart, sweet Ade[C]line.`,
+    "Words: Richard H. Gerard (1876–1948). Music: Harry Armstrong (1879–1951). Published by M. Witmark & Sons, 1903. First verse and chorus. Source: https://www.sheetmusicsinger.com/sweet-adeline/ ; https://en.wikipedia.org/wiki/Sweet_Adeline_(song)",
+  ],
+  [
+    "good-old-summertime",
+    "In the Good Old Summertime",
+    "C",
+    120,
+    `{section: Chorus}
+In the [C]good old summertime,
+In the [F]good old summer[C]time,
+Strolling thru' a shady lane
+With your [D7]baby [G7]mine.
+You [C]hold her hand and she holds yours,
+And that's a [F]very good [D7]sign
+That she's your [C]tootsie wootsie
+In the [G7]good, old summer[C]time.
+
+{section: Chorus (repeat)}
+In the [C]good old summertime,
+In the [F]good old summer[C]time,
+Strolling thru' a shady lane
+With your [D7]baby [G7]mine.
+You [C]hold her hand and she holds yours,
+And that's a [F]very good [D7]sign
+That she's your [C]tootsie wootsie
+In the [G7]good, old summer[C]time.`,
+    "Words: Ren Shields (1868–1913). Music: George Evans (1870–1915). Published by Howley, Haviland and Dresser, 1902. Chorus. Source: https://en.wikisource.org/wiki/In_the_Good_Old_Summertime ; https://en.wikipedia.org/wiki/In_the_Good_Old_Summer_Time",
+  ],
+  [
+    "regards-to-broadway",
+    "Give My Regards to Broadway",
+    "C",
+    120,
+    `{section: Chorus}
+Give my regards to [C]Broadway,
+Re[A7]member me to Herald [D7]Square,
+Tell [G7]all the gang at Forty Second Street
+That [C]I will soon be [G7]there;
+[C]Whisper of how I'm yearning
+To [A7]mingle with the old time [D7]throng;
+Give my re[F]gards to [Fm]old Broad[C]way
+And [A7]say that [D7]I'll be [G7]there e'er [C]long.
+
+{section: Chorus (repeat)}
+Give my regards to [C]Broadway,
+Re[A7]member me to Herald [D7]Square,
+Tell [G7]all the gang at Forty Second Street
+That [C]I will soon be [G7]there;
+[C]Whisper of how I'm yearning
+To [A7]mingle with the old time [D7]throng;
+Give my re[F]gards to [Fm]old Broad[C]way
+And [A7]say that [D7]I'll be [G7]there e'er [C]long.`,
+    "Words and music: George M. Cohan (1878–1942), from Little Johnny Jones; published by F. A. Mills, 1904. Chorus. Source: https://www.sheetmusicsinger.com/give-my-regards-to-broadway/ ; https://en.wikipedia.org/wiki/Give_My_Regards_to_Broadway",
+  ],
+  [
+    "meet-me-st-louis",
+    "Meet Me in St. Louis, Louis",
+    "C",
+    138,
+    `{section: Verse 1}
+[C]When Louis came home to the [G7]flat,
+He hung up his coat and his [C]hat,
+He gazed all around, but no [F]wifey he found,
+So he [D7]said, "Where can Flossie be [G7]at?"
+A [C]note on the table he [G7]spied,
+He read it just once, then he [C]cried.
+It [C7]ran, "Louis dear, it's too [F]slow for me here,
+So I [D7]think I will [G7]go for a [C]ride."
+
+{section: Chorus}
+[C]Meet me in St. Louis, Louis, [G7]meet me at the fair,
+Don't tell me the lights are shining [C]any place but there;
+We will [C7]dance the Hoochee [F]Koochee,
+[D7]I will be your tootsie [G7]wootsie,
+If you will [C]meet me in St. Louis, [A7]Louis,
+[D7]Meet me [G7]at the [C]fair.
+
+{section: Verse 2}
+[C]The dresses that hung in the [G7]hall
+Were gone, she had taken them [C]all;
+She took all his rings and the [F]rest of his things,
+The [D7]picture he missed from the [G7]wall.
+"What! [C]moving!" the janitor [G7]said,
+"Your rent is paid three months a[C]head."
+"What [C7]good is the flat?" said poor [F]Louis, "Read that."
+And the [D7]janitor [G7]smiled as he [C]read:
+
+{section: Chorus}
+[C]Meet me in St. Louis, Louis, [G7]meet me at the fair,
+Don't tell me the lights are shining [C]any place but there;
+We will [C7]dance the Hoochee [F]Koochee,
+[D7]I will be your tootsie [G7]wootsie,
+If you will [C]meet me in St. Louis, [A7]Louis,
+[D7]Meet me [G7]at the [C]fair.`,
+    "Words: Andrew B. Sterling (1874–1955). Music: Kerry Mills (1869–1948). Published by F. A. Mills, New York, 1904. First two verses and chorus. Source: https://www.sheetmusicsinger.com/meet-me-in-st-louis-louis/ ; https://en.wikipedia.org/wiki/Meet_Me_in_St._Louis,_Louis",
+  ],
+  [
+    "old-apple-tree",
+    "In the Shade of the Old Apple Tree",
+    "C",
+    90,
+    `{section: Chorus}
+In the [C]shade of the old apple tree,
+Where the [G7]love in your eyes I could see,
+Where the [C]voice that I heard,
+Like the [C7]song of a bird,
+Seemed to [F]whisper sweet [D7]music to [G7]me,
+I could [C]hear the dull buzz of the bee
+In the [E7]blossoms as you [Am]said to me,
+"With a [F]heart that is true,
+I'll be [C]waiting for [A7]you,
+In the [D7]shade of the [G7]old apple [C]tree."
+
+{section: Chorus (repeat)}
+In the [C]shade of the old apple tree,
+Where the [G7]love in your eyes I could see,
+Where the [C]voice that I heard,
+Like the [C7]song of a bird,
+Seemed to [F]whisper sweet [D7]music to [G7]me,
+I could [C]hear the dull buzz of the bee
+In the [E7]blossoms as you [Am]said to me,
+"With a [F]heart that is true,
+I'll be [C]waiting for [A7]you,
+In the [D7]shade of the [G7]old apple [C]tree."`,
+    "Words: Harry Williams (1879–1922). Music: Egbert Van Alstyne (1878–1951), 1905. Chorus. Source: https://en.wikipedia.org/wiki/In_the_Shade_of_the_Old_Apple_Tree",
+  ],
+  [
+    "sun-shines-nellie",
+    "Wait 'Till the Sun Shines, Nellie",
+    "C",
+    112,
+    `{section: Verse 1}
+[C]On a Sunday morn, sat a [G7]maid forlorn
+With her sweetheart by her [C]side;
+Through the window pane, she [G7]looked at the rain,
+"We must stay home, Joe," she [C]cried;
+"There's a [C7]picnic too, at the [F]Old Point View,
+It's a [D7]shame it rained to[G7]day."
+Then the [C]boy drew near, kissed a[A7]way each tear,
+And she [D7]heard him softly [G7]say:
+
+{section: Chorus}
+[C]Wait 'till the sun shines, Nellie, [G7]when the clouds go drifting [C]by,
+We will be happy, Nellie, [D7]don't you [G7]sigh;
+[C]Down lover's lane we'll [C7]wander, [F]sweethearts [D7]you and [G7]I,
+[C]Wait 'till the sun shines, [A7]Nellie, [D7]bye [G7]and [C]bye.
+
+{section: Verse 2}
+[C]"How I long," she sighed, "for a [G7]trolley ride
+Just to show my brand new [C]gown."
+Then she gazed on high, with a [G7]gladsome cry,
+For the sun came shining [C]down;
+And she [C7]looked so sweet, on the [F]big front seat,
+As the [D7]car sped on its [G7]way,
+And she [C]whispered low, "Say, you're [A7]all right, Joe,
+You just [D7]won my heart to[G7]day."
+
+{section: Chorus}
+[C]Wait 'till the sun shines, Nellie, [G7]when the clouds go drifting [C]by,
+We will be happy, Nellie, [D7]don't you [G7]sigh;
+[C]Down lover's lane we'll [C7]wander, [F]sweethearts [D7]you and [G7]I,
+[C]Wait 'till the sun shines, [A7]Nellie, [D7]bye [G7]and [C]bye.`,
+    "Words: Andrew B. Sterling (1874–1955). Music: Harry Von Tilzer (1872–1946). Published by Harry Von Tilzer Music, New York, 1905. Both verses and chorus. Source: https://sheetmusicsinger.com/wait-till-the-sun-shines-nellie ; https://en.wikipedia.org/wiki/Wait_Till_the_Sun_Shines,_Nellie",
+  ],
+  [
+    "grand-old-flag",
+    "You're a Grand Old Flag",
+    "C",
+    120,
+    `{section: Chorus}
+You're a [C]grand old flag,
+You're a high-flying flag,
+And for[G7]ever in peace may you wave.
+You're the emblem of the land I love,
+The [C]home of the free and the brave.
+Ev'ry [C7]heart beats true
+'Neath the [F]Red, White and Blue,
+Where there's [D7]never a boast or [G7]brag.
+But should [C]auld acquaintance be for[A7]got,
+Keep your [D7]eye on the [G7]grand old [C]flag.
+
+{section: Chorus (repeat)}
+You're a [C]grand old flag,
+You're a high-flying flag,
+And for[G7]ever in peace may you wave.
+You're the emblem of the land I love,
+The [C]home of the free and the brave.
+Ev'ry [C7]heart beats true
+'Neath the [F]Red, White and Blue,
+Where there's [D7]never a boast or [G7]brag.
+But should [C]auld acquaintance be for[A7]got,
+Keep your [D7]eye on the [G7]grand old [C]flag.`,
+    "Words and music: George M. Cohan (1878–1942), from George Washington, Jr., 1906. Chorus. Source: https://en.wikipedia.org/wiki/You%27re_a_Grand_Old_Flag ; https://en.wikisource.org/wiki/You%27re_A_Grand_Old_Flag",
+  ],
+  [
+    "shine-on-harvest-moon",
+    "Shine On, Harvest Moon",
+    "C",
+    100,
+    `{section: Verse}
+[C]The night was mighty dark so you could [G7]hardly see,
+For the moon refused to [C]shine.
+Couple sitting underneath a [G7]willow tree,
+For love they did [C]pine.
+Little maid was [F]kinda 'fraid of darkness
+So she [C]said, "I guess I'll [A7]go."
+[D7]Boy began to sigh, looked up at the sky,
+And [G7]told the moon his little tale of woe:
+
+{section: Chorus}
+Oh, [E7]shine on, shine on, harvest [A7]moon
+Up in the sky;
+[D7]I ain't had no lovin'
+Since [G7]April, January, June or July.
+[C]Snow time ain't no [C7]time to stay
+[F]Outdoors and [Fm]spoon;
+So [C]shine on, shine on, [A7]harvest moon,
+[D7]For me [G7]and my [C]gal.`,
+    "Words and music: Nora Bayes (1880–1928) and Jack Norworth (1879–1959), 1908. First verse and chorus. Source: https://en.wikipedia.org/wiki/Shine_On,_Harvest_Moon",
+  ],
+  [
+    "silvery-moon",
+    "By the Light of the Silvery Moon",
+    "C",
+    120,
+    `{section: Verse}
+[C]Place park, scene dark,
+Silv'ry moon is [G7]shining thro' the trees;
+Cast two, me, you,
+Sound of kisses [C]floating on the breeze.
+Act one, be[C7]gun,
+[F]Dialogue, "Where would you like to [D7]spoon?"
+[G7]My cue, with you,
+[D7]Underneath the [G7]silv'ry moon.
+
+{section: Chorus}
+By the [C]light of the silvery moon,
+I want to [G7]spoon,
+To my honey I'll croon love's [C]tune,
+Honey[C7]moon keep a-shining in [F]June,
+Your silv'ry [A7]beams will bring love [D7]dreams,
+We'll be [G7]cuddling soon
+By the silvery [C]moon.
+
+{section: Verse 2}
+[C]Act two, scene new,
+Roses blooming [G7]all around the place;
+Cast three, you, me,
+Preacher with a [C]solemn looking face.
+Choir sings, bell [C7]rings,
+[F]Preacher: "You are wed for[D7]evermore."
+[G7]Act two, all through,
+[D7]Ev'ry night the [G7]same encore.
+
+{section: Chorus}
+By the [C]light of the silvery moon,
+I want to [G7]spoon,
+To my honey I'll croon love's [C]tune,
+Honey[C7]moon keep a-shining in [F]June,
+Your silv'ry [A7]beams will bring love [D7]dreams,
+We'll be [G7]cuddling soon
+By the silvery [C]moon.`,
+    "Words: Edward Madden (1878–1952). Music: Gus Edwards (1879–1945), 1909. Complete verses and chorus. Source: https://en.wikisource.org/wiki/By_the_Light_of_the_Silvery_Moon",
+  ],
+  [
+    "call-you-sweetheart",
+    "Let Me Call You Sweetheart",
+    "C",
+    100,
+    `{section: Verse 1}
+[C]I am dreaming, Dear, of [G7]you, day by [C]day,
+Dreaming when the skies are [D7]blue, when they're [G7]gray;
+When the [C]silv'ry moonlight [C7]gleams, still I [F]wander on in dreams,
+In a [D7]land of love, it seems, [G7]just with you.
+
+{section: Chorus}
+Let me [C]call you "Sweetheart," I'm in [D7]love with you,
+[G7]Let me hear you whisper that you [C]love me [G7]too;
+[C]Keep the love-light glowing [E7]in your eyes so [Am]true,
+[D7]Let me call you "[G7]Sweetheart," I'm in love with [C]you.
+
+{section: Verse 2}
+[C]Longing for you all the [G7]while, more and [C]more,
+Longing for the sunny [D7]smile, I a[G7]dore;
+Birds are [C]singing far and [C7]near, roses [F]blooming everywhere,
+You a[D7]lone my heart can cheer, [G7]you, just you.
+
+{section: Chorus}
+Let me [C]call you "Sweetheart," I'm in [D7]love with you,
+[G7]Let me hear you whisper that you [C]love me [G7]too;
+[C]Keep the love-light glowing [E7]in your eyes so [Am]true,
+[D7]Let me call you "[G7]Sweetheart," I'm in love with [C]you.`,
+    "Words: Beth Slater Whitson (1879–1930). Music: Leo Friedman (1869–1927), 1910. Both verses and chorus. Source: https://en.wikipedia.org/wiki/Let_Me_Call_You_Sweetheart",
+  ],
+  [
+    "old-mill-stream",
+    "Down by the Old Mill Stream",
+    "C",
+    100,
+    `{section: Verse 1}
+[C]My darling I am dreaming of the [F]days gone [C]by,
+When you and I were sweethearts be[D7]neath the summer [G7]sky;
+Your [C]hair has turned to silver, the [F]gold has faded [C]too;
+But [A7]still I will remember, [D7]where I [G7]first met [C]you.
+
+{section: Chorus}
+Down by the [C]old mill stream
+Where I first met [G7]you,
+With your eyes of blue,
+Dressed in gingham too,
+It was [C]there I knew that you [C7]loved me [F]true,
+You were six[C]teen, my village [A7]queen,
+By the [D7]old [G7]mill [C]stream.
+
+{section: Verse 2}
+[C]The old mill wheel is silent and has [F]fallen [C]down,
+The old oak tree has withered and [D7]lies there on the [G7]ground;
+While [C]you and I are sweethearts the [F]same as days of [C]yore;
+Al[A7]though we've been together, [D7]forty [G7]years and [C]more.
+
+{section: Chorus}
+Down by the [C]old mill stream
+Where I first met [G7]you,
+With your eyes of blue,
+Dressed in gingham too,
+It was [C]there I knew that you [C7]loved me [F]true,
+You were six[C]teen, my village [A7]queen,
+By the [D7]old [G7]mill [C]stream.`,
+    "Words and music: Tell Taylor (1876–1937), 1910. Both verses and chorus. Source: https://en.wikipedia.org/wiki/Down_by_the_Old_Mill_Stream",
+  ],
+  [
+    "girl-like-dear-old-dad",
+    "I Want a Girl (Just Like the Girl That Married Dear Old Dad)",
+    "C",
+    110,
+    `{section: Verse 1}
+[C]When I was a boy my mother [G7]often said to me,
+Get married boy and see how [C]happy you will be;
+I have looked all over, but [F]no girlie can I find,
+Who [D7]seems to be just like the little [G7]girl I have in mind,
+I will [C]have to look around [D7]until the right one I have [G7]found.
+
+{section: Chorus}
+I [C]want a girl, just like the girl that [E7]married dear old [A7]Dad,
+She [D7]was a pearl and the [G7]only girl that [C]Daddy ever [G7]had,
+A [C]good old fashioned girl with [C7]heart so [F]true,
+[D7]One who loves nobody else but [G7]you,
+I [C]want a girl, just [A7]like the girl that [D7]married [G7]dear old [C]Dad.
+
+{section: Verse 2}
+[C]By the old mill stream there sit a [G7]couple old and gray,
+Though years have rolled away, their [C]hearts are young today.
+Mother dear looks up at Dad with [F]love light in her eye,
+He [D7]steals a kiss, a fond embrace, while [G7]ev'ning breezes sigh,
+They're as [C]happy as can be, so [D7]that's the kind of love for [G7]me.
+
+{section: Chorus}
+I [C]want a girl, just like the girl that [E7]married dear old [A7]Dad,
+She [D7]was a pearl and the [G7]only girl that [C]Daddy ever [G7]had,
+A [C]good old fashioned girl with [C7]heart so [F]true,
+[D7]One who loves nobody else but [G7]you,
+I [C]want a girl, just [A7]like the girl that [D7]married [G7]dear old [C]Dad.`,
+    "Words: William Dillon (1877–1966). Music: Harry Von Tilzer (1872–1946), 1911. Both verses and chorus, as in the 1911 sheet music. Source: https://en.wikipedia.org/wiki/I_Want_a_Girl_(Just_Like_the_Girl_That_Married_Dear_Old_Dad)",
+  ],
+  [
+    "irish-eyes-smiling",
+    "When Irish Eyes Are Smiling",
+    "C",
+    100,
+    `{section: Verse 1}
+[C]There's a tear in your eye and I'm [G7]wondering why,
+For it never should be there at [C]all;
+With such pow'r in your smile, sure a [G7]stone you'd beguile,
+So there's never a tear-drop should [C]fall;
+When your sweet lilting [C7]laughter's like [F]some fairy song,
+And your [D7]eyes twinkle bright as can [G7]be;
+You should [C]laugh all the while and all [A7]other times, smile,
+And [D7]now smile a smile for [G7]me.
+
+{section: Chorus}
+When [C]Irish eyes are smiling,
+Sure it's [G7]like a morn in [C]Spring,
+In the [C7]lilt of Irish [F]laughter
+You can [D7]hear the angels [G7]sing.
+When [C]Irish hearts are happy,
+[C7]All the world seems [F]bright and gay,
+And when [C]Irish eyes are [A7]smiling,
+Sure, they [D7]steal your [G7]heart a[C]way.
+
+{section: Verse 2}
+[C]For your smile is a part of the [G7]love in your heart,
+And it makes even sunshine more [C]bright;
+Like the linnet's sweet song, crooning [G7]all the day long,
+Comes your laughter so tender and [C]light;
+For the spring-time of [C7]life is the [F]sweetest of all,
+There is [D7]ne'er a real care or re[G7]gret;
+And while [C]spring-time is ours through[A7]out all of youth's hours,
+Let us [D7]smile each chance we [G7]get.
+
+{section: Chorus}
+When [C]Irish eyes are smiling,
+Sure it's [G7]like a morn in [C]Spring,
+In the [C7]lilt of Irish [F]laughter
+You can [D7]hear the angels [G7]sing.
+When [C]Irish hearts are happy,
+[C7]All the world seems [F]bright and gay,
+And when [C]Irish eyes are [A7]smiling,
+Sure, they [D7]steal your [G7]heart a[C]way.`,
+    "Words: Chauncey Olcott (1858–1932) and George Graff Jr. (1886–1973). Music: Ernest R. Ball (1878–1927), 1912. Both verses and chorus. Source: https://en.wikipedia.org/wiki/When_Irish_Eyes_Are_Smiling",
+  ],
+  [
+    "long-way-tipperary",
+    "It's a Long Way to Tipperary",
+    "C",
+    116,
+    `{section: Verse 1}
+[C]Up to mighty London
+Came an Irishman one [G7]day.
+All the streets were paved with gold,
+So everyone was [C]gay,
+Singing songs of [F]Piccadilly,
+[C]Strand and Leicester [A7]Square,
+Till [D7]Paddy got excited,
+And he [G7]shouted to them there:
+
+{section: Chorus}
+It's a [C]long way to Tipperary,
+It's a [F]long way to [C]go.
+It's a long way to Tipperary,
+To the [D7]sweetest girl I [G7]know!
+[C]Goodbye, Piccadilly,
+[F]Farewell, Leicester [E7]Square!
+It's a [F]long long way to [C]Tipperary,
+But my [D7]heart's [G7]right [C]there.
+
+{section: Verse 2}
+[C]Paddy wrote a letter
+To his Irish Molly-[G7]O,
+Saying, "Should you not receive it,
+Write and let me [C]know!"
+"If I make mis[F]takes in spelling,
+[C]Molly, dear," said [A7]he,
+"Re[D7]member, it's the pen that's bad,
+Don't [G7]lay the blame on me!"
+
+{section: Chorus}
+It's a [C]long way to Tipperary,
+It's a [F]long way to [C]go.
+It's a long way to Tipperary,
+To the [D7]sweetest girl I [G7]know!
+[C]Goodbye, Piccadilly,
+[F]Farewell, Leicester [E7]Square!
+It's a [F]long long way to [C]Tipperary,
+But my [D7]heart's [G7]right [C]there.`,
+    "Words and music: Jack Judge (1872–1938) and Harry Williams (1874–1924), 1912. First two verses and chorus. Source: https://en.wikipedia.org/wiki/It%27s_a_Long_Way_to_Tipperary",
+  ],
+  [
+    "pack-up-your-troubles",
+    "Pack Up Your Troubles in Your Old Kit-Bag",
+    "C",
+    120,
+    `{section: Verse 1}
+[C]Private Perks is a funny little codger
+With a [G7]smile—a funny smile.
+Five feet none, he's an artful little dodger
+With a [C]smile—a funny smile.
+[F]Flush or broke he'll [C]have his little joke,
+He [D7]can't be sup[G7]pressed.
+[C]All the other fellows [A7]have to grin
+When [D7]he gets this off his [G7]chest.
+
+{section: Refrain}
+[C]Pack up your troubles in your [G7]old kit-bag,
+And [C]smile, smile, smile.
+While you've a lucifer to [G7]light your fag,
+[A7]Smile, boys, [D7]that's the [G7]style.
+[C]What's the use of [F]worrying?
+It [C]never was [D7]worth while,—[G7]so
+[C]Pack up your troubles in your [G7]old kit-bag,
+And [C]smile, smile, smile.
+
+{section: Verse 2}
+[C]Private Perks went a marching into Flanders
+With his [G7]smile—his funny smile.
+He was loved by the privates and commanders
+For his [C]smile—his funny smile.
+[F]When a throng of [C]Bosches came along
+With a [D7]mighty [G7]swing,
+[C]Perks yelled out, "This [A7]little bunch is mine!
+Keep your [D7]hands down, boys, and [G7]sing."
+
+{section: Refrain}
+[C]Pack up your troubles in your [G7]old kit-bag,
+And [C]smile, smile, smile.
+While you've a lucifer to [G7]light your fag,
+[A7]Smile, boys, [D7]that's the [G7]style.
+[C]What's the use of [F]worrying?
+It [C]never was [D7]worth while,—[G7]so
+[C]Pack up your troubles in your [G7]old kit-bag,
+And [C]smile, smile, smile.`,
+    "Words: George Asaf (George Henry Powell, 1880–1951). Music: Felix Powell (1878–1942), 1915. First two verses and refrain, text as in The Army and Navy Hymnal, ed. Henry Augustine Smith, 1920. Source: https://en.wikisource.org/wiki/The_Army_and_Navy_Hymnal/Secular/Private_Perks_Is_a_Funny_Little_Codger",
+  ],
+  [
+    "home-fires-burning",
+    "Keep the Home Fires Burning",
+    "C",
+    96,
+    `{section: Verse 1}
+[C]They were summoned from the hillside,
+They were [G7]called in from the glen,
+And the [C]country found them ready
+At the [D7]stirring call for [G7]men.
+Let no [C]tears add to their hardship
+As the [F]soldiers pass a[C]long,
+And al[A7]though your heart is breaking,
+[D7]Make it sing this cheery [G7]song:
+
+{section: Chorus}
+[C]Keep the home fires burning,
+[G7]While your hearts are yearning,
+[C]Though your lads are [F]far away
+They [D7]dream of [G7]home;
+[C]There's a silver lining
+[E7]Through the dark cloud [Am]shining,
+[F]Turn the dark cloud [C]inside out
+[G7]Till the boys come [C]home.
+
+{section: Verse 2}
+[C]Overseas there came a pleading,
+"Help a [G7]nation in distress";
+And we [C]gave our glorious laddies,
+Honor [D7]made us do no [G7]less.
+For no [C]gallant Son of Freedom
+To a [F]tyrant's yoke should [C]bend,
+And a [A7]noble heart must answer
+[D7]To the sacred call of "[G7]Friend."
+
+{section: Chorus}
+[C]Keep the home fires burning,
+[G7]While your hearts are yearning,
+[C]Though your lads are [F]far away
+They [D7]dream of [G7]home;
+[C]There's a silver lining
+[E7]Through the dark cloud [Am]shining,
+[F]Turn the dark cloud [C]inside out
+[G7]Till the boys come [C]home.`,
+    'Words: Lena Guilbert Ford (1870–1918). Music: Ivor Novello (1893–1951). Published 1914 as "Till the Boys Come Home", retitled 1915. Both verses and chorus. Source: https://www.sheetmusicsinger.com/keep-the-home-fires-burning/ ; https://en.wikisource.org/wiki/The_Army_and_Navy_Hymnal/Secular/Keep_the_Home-Fires_Burning',
+  ],
+  [
+    "over-there",
+    "Over There",
+    "C",
+    120,
+    `{section: Verse}
+[C]Johnnie get your gun,
+Get your gun, get your gun,
+[G7]Take it on the run,
+On the run, on the run,
+[C]Hear them calling you and me,
+[G7]Every son of liberty.
+[C]Hurry right away,
+No delay, go today,
+[G7]Make your daddy glad
+To have had such a lad,
+[C]Tell your sweetheart [F]not to pine,
+To be [D7]proud her boy's in [G7]line.
+
+{section: Refrain}
+[C]Over there, over there,
+Send the [G7]word, send the word over there
+That the [C]Yanks are coming,
+The Yanks are coming,
+The [D7]drums rum-tumming every[G7]where.
+So pre[C]pare, say a pray'r,
+Send the [G7]word, send the word to be[C]ware.
+We'll be [F]over, we're coming [C]over,
+And we [D7]won't come back till it's [G7]over, over [C]there.`,
+    "Words and music: George M. Cohan (1878–1942), 1917. First verse and refrain. Source: https://en.wikisource.org/wiki/Over_There_(1917) ; https://en.wikipedia.org/wiki/Over_There",
+  ],
+  [
+    "forever-blowing-bubbles",
+    "I'm Forever Blowing Bubbles",
+    "C",
+    100,
+    `{section: Verse 1}
+[C]I'm dreaming dreams,
+I'm [G7]scheming schemes,
+I'm building castles [C]high.
+They're born anew,
+Their [D7]days are few,
+Just like a sweet butter[G7]fly.
+And as the [C]daylight is [C7]dawning,
+They [D7]come again in the [G7]morning.
+
+{section: Chorus}
+I'm [C]forever blowing bubbles,
+[G7]Pretty bubbles in the [C]air.
+They fly so [C7]high,
+Nearly [F]reach the sky,
+Then like my [D7]dreams,
+They fade and [G7]die.
+[C]Fortune's always hiding,
+I've [A7]looked every[D7]where,
+I'm forever blowing [G7]bubbles,
+Pretty bubbles in the [C]air.
+
+{section: Verse 2}
+[C]When shadows creep,
+When [G7]I'm asleep,
+To lands of hope I [C]stray.
+Then at daybreak
+When [D7]you awake,
+Your bluebird flutters a[G7]way.
+Happiness [C]new seemed so [C7]near me,
+Happiness [D7]come forth and [G7]heal me.
+
+{section: Chorus}
+I'm [C]forever blowing bubbles,
+[G7]Pretty bubbles in the [C]air.
+They fly so [C7]high,
+Nearly [F]reach the sky,
+Then like my [D7]dreams,
+They fade and [G7]die.
+[C]Fortune's always hiding,
+I've [A7]looked every[D7]where,
+I'm forever blowing [G7]bubbles,
+Pretty bubbles in the [C]air.`,
+    "Words: Jaan Kenbrovin (pen name of James Kendis, James Brockman and Nat Vincent). Music: John William Kellette (1873–1922), 1919 (The Passing Show of 1918). Both verses and chorus as first published. Source: https://en.wikipedia.org/wiki/I%27m_Forever_Blowing_Bubbles",
+  ],
+  [
+    "aint-we-got-fun",
+    "Ain't We Got Fun",
+    "C",
+    126,
+    `{section: Chorus}
+[C]Every morning,
+Every evening,
+[G7]Ain't we got fun?
+Not much money,
+Oh, but honey,
+[C]Ain't we got fun?
+The [F]rent's unpaid, dear,
+We [C]haven't a bus,
+But [D7]smiles were made, dear,
+For [G7]people like us.
+In the [C]winter, in the summer,
+[G7]Don't we have fun?
+Times are bum and getting bummer,
+[C]Still we have fun.
+There's [F]nothing surer,
+The [C]rich get rich and the [A7]poor get children;
+[D7]In the meantime,
+[G7]In the between time,
+[C]Ain't we got fun?`,
+    "Words: Raymond B. Egan (1890–1952) and Gus Kahn (1886–1941). Music: Richard A. Whiting (1891–1938), 1921. First chorus. Source: https://en.wikisource.org/wiki/Ain%27t_We_Got_Fun",
+  ],
+  [
+    "five-foot-two",
+    "Five Foot Two, Eyes of Blue",
+    "C",
+    132,
+    `{section: Chorus}
+[C]Five foot two, [E7]eyes of blue,
+But [A7]oh! what those five foot could do,
+Has [D7]anybody [G7]seen my [C]gal? [G7]
+[C]Turned-up nose, [E7]turned-down hose,
+[A7]Flapper, yes sir, one of those,
+Has [D7]anybody [G7]seen my [C]gal?
+Now if you [E7]run into a five-foot-two
+[A7]Covered with fur,
+[D7]Diamond rings, and all those things,
+[G7]Bet your life it isn't her,
+But [C]could she love, [E7]could she woo,
+[A7]Could she, could she, could she coo!
+Has [D7]anybody [G7]seen my [C]gal?`,
+    'Words: Sam M. Lewis (1885–1959) and Joe Young (1889–1939). Music: Ray Henderson (1896–1970), 1925, published as "Has Anybody Seen My Girl?". Chorus. Source: https://en.wikipedia.org/wiki/Five_Foot_Two,_Eyes_of_Blue',
+  ],
+  [
+    "bye-bye-blackbird",
+    "Bye Bye Blackbird",
+    "C",
+    120,
+    `{section: Verse 1}
+[C]Blackbird, blackbird,
+[Am]Singing the blues all day
+[D7]Right outside of my [G7]door.
+[C]Blackbird, blackbird,
+[Am]Why do you sit and say,
+"[D7]There's no sunshine in [G7]store"?
+[C]All through the winter you [F]hung around,
+[D7]Now I begin to feel [G7]homeward bound.
+[C]Blackbird, blackbird,
+[Am]Got to be on my way,
+[D7]Where there's sunshine ga[G7]lore.
+
+{section: Chorus}
+[C]Pack up all my care and woe,
+[Cdim]Here I go [G7]singing low,
+Bye bye [C]blackbird.
+Where's somebody [C7]waits for me,
+[F]Sugar is sweet, so is [D7]she,
+[G7]Bye bye [C]blackbird.
+No one here can [Gm]love and under[A7]stand me,
+[Dm]Oh! What hard luck [A7]stories they all [Dm]hand me. [G7]
+[C]Make my bed and [E7]light the light,
+[Am]I'll arrive [C7]late tonight,
+[F]Blackbird, [G7]bye [C]bye.
+
+{section: Verse 2}
+[C]Bluebird, bluebird,
+[Am]Calling me far away,
+[D7]I've been longing for [G7]you.
+[C]Bluebird, bluebird,
+[Am]What do I hear you say,
+"[D7]Skies are turning to [G7]blue"?
+[C]I'm like a flower that's [F]fading here,
+[D7]Where ev'ry hour is [G7]one long tear.
+[C]Bluebird, bluebird,
+[Am]This is my lucky day,
+[D7]Now my dreams will come [G7]true.
+
+{section: Chorus}
+[C]Pack up all my care and woe,
+[Cdim]Here I go [G7]singing low,
+Bye bye [C]blackbird.
+Where's somebody [C7]waits for me,
+[F]Sugar is sweet, so is [D7]she,
+[G7]Bye bye [C]blackbird.
+No one here can [Gm]love and under[A7]stand me,
+[Dm]Oh! What hard luck [A7]stories they all [Dm]hand me. [G7]
+[C]Make my bed and [E7]light the light,
+[Am]I'll arrive [C7]late tonight,
+[F]Blackbird, [G7]bye [C]bye.`,
+    "Words: Mort Dixon (1892–1956). Music: Ray Henderson (1896–1970), 1926. Both verses and chorus. Source: https://en.wikisource.org/wiki/Bye_Bye_Blackbird",
+  ],
 ];
 export const EXTRA_TRADITIONAL: Song[] = DATA.map(
   ([id, title, key, bpm, body, note]) => ({
