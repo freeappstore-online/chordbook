@@ -36,6 +36,7 @@ import {
 } from "./music";
 import { LIBRARY } from "./library";
 import { pwa } from "./pwa";
+import { PWA_ERROR } from "./fas-capabilities/pwa";
 export const fas = initApp({ appId: "chordbook" });
 const INITIAL = getPreference("chordbook", "songs", validSongs);
 // An unreadable library is replaced by the next save: keep a copy of it first.
@@ -126,6 +127,16 @@ export default function App() {
     () => pwa.addBusyGuard(() => Boolean(draft) || playing),
     [draft, playing],
   );
+  useEffect(() => {
+    const failed = (e: Event) => {
+      const error = (e as CustomEvent).detail;
+      setNotice(
+        `Update failed: ${error instanceof Error ? error.message : String(error)}. Close every Chordbook tab or window, then open it again.`,
+      );
+    };
+    window.addEventListener(PWA_ERROR, failed);
+    return () => window.removeEventListener(PWA_ERROR, failed);
+  }, []);
   useEffect(() => {
     if (!notice) return;
     const t = setTimeout(() => setNotice(""), 6500);
