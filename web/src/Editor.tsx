@@ -59,23 +59,37 @@ export default function Editor({
   const [custom, setCustom] = useState(""),
     [error, setError] = useState(""),
     [preview, setPreview] = useState(false);
+  // The AI reply arrives later: apply it to the song as it is then.
+  const latest = useRef(song);
+  latest.current = song;
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
-    dialog.current?.querySelector<HTMLInputElement>("input")?.focus();
+    // Visible controls only: a closed <details> holds inputs that can't take
+    // focus (and still report a size in Chrome, so check visibility).
+    const focusable = () =>
+      Array.from(
+        dialog.current?.querySelectorAll<HTMLElement>(
+          "button:not(:disabled),input,select,textarea,a[href]",
+        ) ?? [],
+      ).filter((el) =>
+        el.checkVisibility ? el.checkVisibility() : el.getClientRects().length,
+      );
+    focusable()
+      .find((el) => el instanceof HTMLInputElement)
+      ?.focus();
     const handle = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
         closeRef.current();
       }
       if (e.key === "Tab" && dialog.current) {
-        const items = Array.from(
-          dialog.current.querySelectorAll<HTMLElement>(
-            "button:not(:disabled),input,select,textarea,a[href]",
-          ),
-        ).filter((el) => el.getClientRects().length);
+        const items = focusable();
         const first = items[0],
           last = items[items.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
+        if (!dialog.current.contains(document.activeElement)) {
+          e.preventDefault();
+          first?.focus();
+        } else if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
           last?.focus();
         } else if (!e.shiftKey && document.activeElement === last) {
@@ -138,18 +152,19 @@ export default function Editor({
             onResult={(r, usedChart) => {
               // The AI result is the user's own lyrics-and-chords sheet. A song
               // that already has a title keeps it, so it still matches its chart.
-              onChange(
-                usedChart
-                  ? { ...song, body: r.body, kind: "original" }
+              const now = latest.current;
+              onChange({
+                ...now,
+                ...(usedChart
+                  ? {}
                   : {
-                      ...song,
-                      title: song.title.trim() || r.title,
-                      artist: song.artist.trim() || (r.artist ?? ""),
-                      key: r.key ?? song.key,
-                      body: r.body,
-                      kind: "original",
-                    },
-              );
+                      title: now.title.trim() || r.title,
+                      artist: now.artist.trim() || (r.artist ?? ""),
+                      key: r.key ?? now.key,
+                    }),
+                body: r.body,
+                kind: "original",
+              });
               setPreview(false);
             }}
           />

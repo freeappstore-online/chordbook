@@ -54,8 +54,12 @@ const PITCH: Record<string, number> = {
 };
 export const CHORD_RE =
   /^[A-G](?:#|b)?(?:m|maj|min|dim|aug|sus|add)?\d{0,2}(?:sus[24]|add\d{1,2})?(?:\/[A-G](?:#|b)?)?$/;
+const CHORD_TOKEN =
+  /^[A-G][#b]?(?:maj|min|dim|aug|sus|add|m|M|\+|°)?\d*(?:(?:sus|add|maj|[#b+-])\d+|sus)*(?:\([^)]+\))?(?:\/[A-G][#b]?)?$/;
 export function transpose(chord: string, steps: number, flats = false): string {
-  if (!CHORD_RE.test(chord)) return chord;
+  // No shift keeps the song's own spelling (Bb stays Bb). Any chord the
+  // importer accepts is transposed, extended ones like Dm7b5 included.
+  if (steps % 12 === 0 || !CHORD_TOKEN.test(chord)) return chord;
   return chord.replace(
     /(^|\/)([A-G](?:#|b)?)/g,
     (_, prefix: string, root: string) =>
@@ -183,8 +187,6 @@ export function toChordPro(song: Song) {
   return `{title: ${song.title}}\n{artist: ${song.artist}}\n{key: ${song.key}}\n{capo: ${song.capo}}\n{tempo: ${song.bpm}}\n\n${song.body}`;
 }
 // Looser than CHORD_RE: recognises chords such as Dm7b5 or E7#9 on a chord line.
-const CHORD_TOKEN =
-  /^[A-G][#b]?(?:maj|min|dim|aug|sus|add|m|M|\+|°)?\d*(?:(?:sus|add|maj|[#b+-])\d+|sus)*(?:\([^)]+\))?(?:\/[A-G][#b]?)?$/;
 const FILLER = /^(?:\|+|-+|%|\(?x\d+\)?|N\.?C\.?)$/i;
 const SECTION =
   /^(?:\[([^\]]+)\]|((?:intro|verse|pre-?chorus|chorus|bridge|outro|solo|instrumental|interlude|refrain)(?: ?\d+)?):?)$/i;
@@ -197,14 +199,14 @@ const isChordLine = (line: string) => {
 };
 // Chord sites put chords on their own line above the lyric. Fold each chord
 // line into the lyric below it; text that is already ChordPro passes through.
-export function inlineChords(text: string): string {
+export function inlineChords(text: string, sections = true): string {
   const lines = text.replace(/\r\n?/g, "\n").split("\n");
   const out: string[] = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const section = line.trim().match(SECTION);
     const label = section?.[1] ?? section?.[2];
-    if (label && !CHORD_TOKEN.test(label) && !FILLER.test(label)) {
+    if (sections && label && !CHORD_TOKEN.test(label) && !FILLER.test(label)) {
       out.push(`{section: ${label}}`);
       continue;
     }
@@ -238,7 +240,10 @@ export function fromChordPro(text: string): Song {
     throw new Error("Please use a file smaller than 200 KB.");
   const song = newSong();
   song.title = "Imported song";
-  song.body = inlineChords(text)
+  // In a ChordPro file sections are {section} directives, so a lyric line
+  // that reads "Intro" or "Chorus" stays a lyric line.
+  const chordPro = /^\s*\{[a-z_]+\s*:/im.test(text);
+  song.body = inlineChords(text, !chordPro)
     .replace(
       /\{(title|t|artist|subtitle|st|key|capo|tempo):\s*([^}]*)\}/gi,
       (_, tag: string, value: string) => {

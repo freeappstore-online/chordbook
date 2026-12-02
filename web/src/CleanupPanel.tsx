@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Loader2, Sparkles } from "lucide-react";
 import {
   CLEANUP_MESSAGES,
@@ -30,18 +30,25 @@ export default function CleanupPanel({
   const withChart = Boolean(chart && useChart);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<CleanupFailure | null>(null);
+  // A reply that arrives after the editor closed must not reopen it.
+  const alive = useRef(true);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
   const run = async () => {
     setBusy(true);
     setFailure(null);
     try {
-      onResult(
-        await cleanUpSong(text, withChart ? chart : undefined),
-        withChart,
-      );
+      const result = await cleanUpSong(text, withChart ? chart : undefined);
+      if (alive.current) onResult(result, withChart);
     } catch (e) {
-      setFailure(e instanceof CleanupError ? e.kind : "failed");
+      if (alive.current)
+        setFailure(e instanceof CleanupError ? e.kind : "failed");
     } finally {
-      setBusy(false);
+      if (alive.current) setBusy(false);
     }
   };
   return (

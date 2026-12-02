@@ -87,4 +87,14 @@ describe("guitar chord sheets", () => {
     expect(isEmptyBody("{section: Verse}\nHello")).toBe(false);
     expect(isEmptyBody("| [G] | [C] |")).toBe(false);
   });
+  it("keeps flats as written and transposes extended chords", () => {
+    expect(transpose("Bb", 0)).toBe("Bb");
+    expect(transpose("Dm7b5", 2)).toBe("Em7b5");
+    expect(transpose("E7#9/G#", -2, true)).toBe("D7#9/Gb");
+  });
+  it("keeps ChordPro lyric lines that read like section names", () => {
+    expect(
+      fromChordPro("{title: T}\n{section: Verse}\nIntro\n[G]Hi").body,
+    ).toBe("{section: Verse}\nIntro\n[G]Hi");
+  });
 });

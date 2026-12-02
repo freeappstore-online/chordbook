@@ -6,7 +6,12 @@ import Settings, { DEFAULT_PREFS, validPrefs } from "./Settings";
 import { useEffect, useRef, useState } from "react";
 import { initApp } from "@freeappstore/sdk";
 import { ProfilePage, Shell } from "@freeappstore/sdk/ui";
-import { getPreference, setPreference } from "@freeappstore/sdk/persist";
+import {
+  getPreference,
+  preferenceKey,
+  setPreference,
+  watchPreference,
+} from "@freeappstore/sdk/persist";
 import {
   ArrowDown,
   ArrowLeft,
@@ -33,6 +38,17 @@ import { LIBRARY } from "./library";
 import { pwa } from "./pwa";
 export const fas = initApp({ appId: "chordbook" });
 const INITIAL = getPreference("chordbook", "songs", validSongs);
+// An unreadable library is replaced by the next save: keep a copy of it first.
+if (!INITIAL.ok) {
+  try {
+    const key = preferenceKey("chordbook", "songs");
+    const raw = key.ok ? localStorage.getItem(key.value) : null;
+    if (key.ok && raw)
+      localStorage.setItem(`${key.value}.unreadable-${Date.now()}`, raw);
+  } catch {
+    // Storage is unavailable: there is nothing to keep.
+  }
+}
 const PREFS = getPreference("chordbook", "reader", validPrefs);
 
 export default function App() {
@@ -60,7 +76,7 @@ export default function App() {
   const [notice, setNotice] = useState(
     INITIAL.ok
       ? ""
-      : "Saved library could not be read. Export any recoverable data before saving changes.",
+      : "Saved library could not be read. A copy of it was kept on this device; the built-in songs are shown.",
   );
   const [playing, setPlaying] = useState(false);
   const [mobileSheet, setMobileSheet] = useState(false);
@@ -70,6 +86,16 @@ export default function App() {
   const readerMemory = useRef(new Map<string, ReaderMemory>());
   const saved = songs.find((s) => s.id === selected) ?? songs[0];
   const song = preview ?? saved;
+  // Another tab or the installed app saved the library: use its copy, so this
+  // tab's next save doesn't overwrite it.
+  useEffect(
+    () =>
+      watchPreference("chordbook", "songs", () => {
+        const next = getPreference("chordbook", "songs", validSongs);
+        if (next.ok && next.value) setSongs(next.value.map(withDefaultLabels));
+      }),
+    [],
+  );
   useEffect(() => {
     const sync = () => {
       setPath(location.pathname);
@@ -79,6 +105,8 @@ export default function App() {
     return () => window.removeEventListener("popstate", sync);
   }, []);
   const navigate = (href: string) => {
+    // Profile's song settings apply to a library song, not a Discover preview.
+    if (href === "/profile") setPreview(null);
     history.pushState(null, "", href);
     setPath(href);
     setPlaying(false);
