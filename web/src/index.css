@@ -157,8 +157,9 @@
     overflow-wrap: anywhere;
   }
   body {
-    padding: env(safe-area-inset-top) env(safe-area-inset-right)
-      env(safe-area-inset-bottom) env(safe-area-inset-left);
+    /* No bottom inset: the SDK Shell pads it (its status bar, or the frame). */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0
+      env(safe-area-inset-left);
   }
   img,
   video,
@@ -178,7 +179,12 @@
   }
   .chordbook {
     background: var(--cb-bg);
-    min-height: calc(100dvh - 49px);
+    min-height: calc(100dvh - 49px - env(safe-area-inset-bottom));
+  }
+  /* Installed, the 16px status bar takes the bottom too. */
+  :root:has([data-fas-status-bar]) .chordbook,
+  :root:has([data-fas-status-bar]) .sidebar {
+    min-height: calc(100dvh - 65px - env(safe-area-inset-bottom));
   }
   :root[data-theme="dark"] {
     --cb-orange: #f3a77c;
@@ -282,7 +288,7 @@
     padding: 29px 20px;
     display: flex;
     flex-direction: column;
-    min-height: calc(100dvh - 49px);
+    min-height: calc(100dvh - 49px - env(safe-area-inset-bottom));
   }
   .chordbook .primary {
     background: var(--cb-orange);
@@ -1670,10 +1676,15 @@
     flex-shrink: 1;
   }
   @media (max-width: 760px) {
+    /* The screen less the 49px top bar and the Shell's bottom inset... */
     .mobile-sheet .reader-pane {
-      height: calc(100dvh - 61px);
+      height: calc(100dvh - 49px - env(safe-area-inset-bottom));
       position: static;
-      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      padding-bottom: 12px;
+    }
+    /* ...and, installed, the 16px status bar. */
+    :root:has([data-fas-status-bar]) .mobile-sheet .reader-pane {
+      height: calc(100dvh - 65px - env(safe-area-inset-bottom));
     }
     .play-button span {
       white-space: nowrap;
