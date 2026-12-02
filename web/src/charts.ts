@@ -3,7 +3,8 @@
 // from chord sites. Keys and voicings are practice settings and may differ from
 // the recording.
 //
-// Body format: {time: 4/4}, {section: Name}, then bar lines like
+// Body format: {time: 4/4} (repeat it before the bars where the meter changes;
+// beats are the denominator's unit), {section: Name}, then bar lines like
 // "| [C] [G] | [Am] [F] |" (chords in a bar share its beats). In a sung section,
 // a cue line ending in "…" sits above the bar where each lyric line starts: at
 // most three words for the section's first line, one word for every other line.

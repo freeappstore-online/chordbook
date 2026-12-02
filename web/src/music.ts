@@ -93,20 +93,36 @@ export function parseLine(line: string): Piece[] {
 }
 // A chart bar line: "| [C] [G] | [Am] |". Chords in one bar share its beats.
 export const BAR_LINE = /^\s*\|/;
+const TIME_LINE = /^\{time:\s*(\d+)\s*\/\s*(\d+)\s*\}\s*$/i;
+// A "{time: n/d}" line: its beats per bar and its label, else undefined.
+export function meterOf(line: string) {
+  const m = line.trim().match(TIME_LINE);
+  const beats = Number(m?.[1]);
+  return m && beats >= 2 && beats <= 12
+    ? { beats, label: `${m[1]}/${m[2]}` }
+    : undefined;
+}
+// The song's first meter; a later {time:} line changes it from there on.
 export function beatsPerBar(body: string): number {
-  const n = Number(body.match(/^\{time:\s*(\d+)\s*\/\s*\d+\s*\}\s*$/im)?.[1]);
-  return n >= 2 && n <= 12 ? n : 4;
+  for (const line of body.split("\n")) {
+    const meter = meterOf(line);
+    if (meter) return meter.beats;
+  }
+  return 4;
 }
 // Chords in sheet order with how many beats each lasts. Chords on lyric lines
-// last one bar; bar lines split each bar between its chords.
+// last one bar; bar lines split each bar between its chords. "first" marks a
+// chord that starts a bar.
 export function chordTimeline(body: string) {
-  const bar = beatsPerBar(body);
-  const out: { chord: string; beats: number }[] = [];
+  let bar = beatsPerBar(body);
+  const out: { chord: string; beats: number; first: boolean }[] = [];
   for (const line of body.split("\n")) {
+    const meter = meterOf(line);
+    if (meter) bar = meter.beats;
     if (line.trim().startsWith("{")) continue;
     if (!BAR_LINE.test(line)) {
       for (const m of line.matchAll(/\[([^\]]+)\]/g))
-        out.push({ chord: m[1], beats: bar });
+        out.push({ chord: m[1], beats: bar, first: true });
       continue;
     }
     for (const { chords } of bars(line)) {
@@ -118,6 +134,7 @@ export function chordTimeline(body: string) {
             i === chords.length - 1
               ? Math.max(1, bar - each * (chords.length - 1))
               : each,
+          first: i === 0,
         }),
       );
     }

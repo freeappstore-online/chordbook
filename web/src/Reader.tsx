@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import {
   bassPitch,
-  beatsPerBar,
   chordTimeline,
   chordsIn,
   isEmptyBody,
@@ -87,7 +86,6 @@ export default function Reader({
     [beat, setBeat] = useState(-1);
   const bpm = Math.round((song.bpm * rate) / 100);
   const timeline = chordTimeline(song.body);
-  const perBar = beatsPerBar(song.body);
   const sequence = timeline.map((t) => transpose(t.chord, shift, flats));
   // The chord playing on this beat, and the beat it started on.
   let current = -1,
@@ -161,8 +159,12 @@ export default function Reader({
   // The beat each chord starts on, for the bass note.
   const chordAt = useRef(new Map<number, { chord: string; beats: number }>());
   chordAt.current = new Map();
+  // The beats a bar starts on, for the metronome's accent.
+  const downbeats = useRef(new Set<number>());
+  downbeats.current = new Set();
   timeline.reduce((at, t, i) => {
     chordAt.current.set(at, { chord: sequence[i], beats: t.beats });
+    if (t.first) downbeats.current.add(at);
     return at + t.beats;
   }, 0);
   const lastSeek = useRef(seek);
@@ -192,7 +194,8 @@ export default function Reader({
     let n = beatRef.current;
     const tick = () => {
       n += 1;
-      if (metronome) sound(n % perBar === 0 ? 1300 : 900, "sine", 0.12, 0.06);
+      if (metronome)
+        sound(downbeats.current.has(n) ? 1300 : 900, "sine", 0.12, 0.06);
       const next = bass ? chordAt.current.get(n) : undefined;
       const pitch = next && bassPitch(next.chord);
       // Sounding pitch (capo raises it) between E2 and D#3.
@@ -214,7 +217,7 @@ export default function Reader({
       clearInterval(timer);
       void audio?.close();
     };
-  }, [playing, bpm, perBar, active, notify, bass, metronome, seek, song.capo]);
+  }, [playing, bpm, active, notify, bass, metronome, seek, song.capo]);
   // Play from a chord (index in sheet order): its first beat comes next.
   const playFrom = (index: number) => {
     setBeat(timeline.slice(0, index).reduce((b, t) => b + t.beats, 0) - 1);

@@ -83,12 +83,22 @@ describe("guitar chord sheets", () => {
     expect(beatsPerBar(chart)).toBe(3);
     expect(beatsPerBar("| [C] |")).toBe(4);
     expect(chordTimeline(chart)).toEqual([
-      { chord: "C", beats: 3 },
-      { chord: "G", beats: 1 },
-      { chord: "D", beats: 2 },
-      { chord: "Am", beats: 3 },
-      { chord: "F", beats: 3 },
+      { chord: "C", beats: 3, first: true },
+      { chord: "G", beats: 1, first: true },
+      { chord: "D", beats: 2, first: false },
+      { chord: "Am", beats: 3, first: true },
+      { chord: "F", beats: 3, first: true },
     ]);
+  });
+  it("follows a meter change in the body", () => {
+    const chart = "{time: 4/4}\n| [C] |\n{time: 3/4}\n| [G] [D] |\n[Am]la";
+    expect(chordTimeline(chart)).toEqual([
+      { chord: "C", beats: 4, first: true },
+      { chord: "G", beats: 1, first: true },
+      { chord: "D", beats: 2, first: false },
+      { chord: "Am", beats: 3, first: true },
+    ]);
+    expect(beatsPerBar(chart)).toBe(4);
   });
   it("treats a body of only section headers as empty", () => {
     expect(isEmptyBody(newSong().body)).toBe(true);

@@ -1,4 +1,11 @@
-import { BAR_LINE, VOICINGS, bars, parseLine, transpose } from "./music";
+import {
+  BAR_LINE,
+  VOICINGS,
+  bars,
+  meterOf,
+  parseLine,
+  transpose,
+} from "./music";
 export function ChordDiagram({
   chord,
   active = false,
@@ -92,7 +99,8 @@ export function Sheet({
   onChord?: (chord: string) => void;
   onSeek?: (index: number) => void;
 }) {
-  let index = -1;
+  let index = -1,
+    meterLabel = "";
   const chord = (name: string, key: number, inBar = false) => {
     const on = ++index === active;
     const shown = transpose(name, shift, flats);
@@ -132,6 +140,17 @@ export function Sheet({
           );
         if (/^\{(?:end_of_chorus|eoc|end_of_verse|eov)\}$/.test(line))
           return null;
+        // A change from the meter in force shows like a heading.
+        const meter = meterOf(line);
+        if (meter) {
+          const changed = meterLabel && meter.label !== meterLabel;
+          meterLabel = meter.label;
+          return changed ? (
+            <h3 className="sheet-section" key={i}>
+              {meter.label}
+            </h3>
+          ) : null;
+        }
         if (/^\{(?:time|key|tempo|capo|title|artist)\s*:/i.test(line.trim()))
           return null;
         // A chart cue: the first words of a section, ending in "…".
