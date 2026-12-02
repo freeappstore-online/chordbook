@@ -9,7 +9,9 @@
 // a cue line ending in "…" sits above the bar where each lyric line starts: at
 // most three words for the section's first line, one word for every other line.
 // A chord in a bar may be followed by the one word it lands on, shown under
-// the chord: "| [Am] | [C] late |", "| [C] find [G] times |".
+// the chord: "| [Am] | [C] late |", "| [C] find [G] times |". Where every
+// chord in a row has its word, the row has no cue line: the words sung before
+// its first chord lead the row instead, "When I | [C] find [G] times |".
 export interface Chart {
   title: string;
   artist: string;
@@ -242,33 +244,23 @@ You're…
 | [C] [G] | [Am] [F] | [C] [G] | [F] [C] |
 
 {section: Verse 1}
-When I find…
-| [C] find [G] times | [Am] Mother [F] Mary | [C] comes [G] speaking | [F] wisdom [C] be |
-And…
-| [C] hour [G] darkness | [Am] standing [F] right | [C] front [G] speaking | [F] wisdom [C] be |
+When I | [C] find [G] times | [Am] Mother [F] Mary | [C] comes [G] speaking | [F] wisdom [C] be |
+And in my | [C] hour [G] darkness | [Am] standing [F] right | [C] front [G] speaking | [F] wisdom [C] be |
 
 {section: Chorus}
-Let it be…
-| [Am] be [G] be | [F] be [C] be |
-Whisper…
+Let it | [Am] be [G] be | [F] be [C] be |
 | [C] whisper [G] wisdom | [F] be [C] |
 
 {section: Verse 2}
-And when the…
-| [C] broken [G] people | [Am] living [F] world | [C] agree [G] there | [F] answer [C] be |
-For…
-| [C] though [G] parted | [Am] still [F] they | [C] see [G] there | [F] answer [C] be |
+And when the | [C] broken [G] people | [Am] living [F] world | [C] agree [G] there | [F] answer [C] be |
+For | [C] though [G] parted | [Am] still [F] they | [C] see [G] there | [F] answer [C] be |
 
 {section: Chorus}
-Let it be…
-| [Am] be [G] be | [F] be [C] be |
-There…
+Let it | [Am] be [G] be | [F] be [C] be |
 | [C] there [G] answer | [F] be [C] |
 
 {section: Chorus}
-Let it be…
-| [Am] be [G] be | [F] be [C] be |
-Whisper…
+Let it | [Am] be [G] be | [F] be [C] be |
 | [C] whisper [G] wisdom | [F] be [C] |
 
 {section: Interlude}
@@ -279,21 +271,15 @@ Whisper…
 | [C] [G] | [Am] [F] | [C] [G] | [F] [C] |
 
 {section: Chorus}
-Let it be…
-| [Am] be [G] be | [F] be [C] be |
-Whisper…
+Let it | [Am] be [G] be | [F] be [C] be |
 | [C] whisper [G] wisdom | [F] be [C] |
 
 {section: Verse 3}
-And when the…
-| [C] night [G] cloudy | [Am] still [F] light | [C] shines [G] shine | [F] tomorrow [C] be |
-I…
-| [C] wake [G] sound | [Am] Mother [F] Mary | [C] comes [G] speaking | [F] wisdom [C] be |
+And when the | [C] night [G] cloudy | [Am] still [F] light | [C] shines [G] shine | [F] tomorrow [C] be |
+I | [C] wake [G] sound | [Am] Mother [F] Mary | [C] comes [G] speaking | [F] wisdom [C] be |
 
 {section: Chorus}
-Let it be…
-| [Am] be [G] be | [F] be [C] be |
-There…
+Let it | [Am] be [G] be | [F] be [C] be |
 | [C] there [G] answer | [F] be [C] |
 
 {section: Outro}

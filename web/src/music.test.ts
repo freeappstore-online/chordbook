@@ -13,6 +13,8 @@ import {
   newSong,
   bassPitch,
   bars,
+  BAR_LINE,
+  leadIn,
 } from "./music";
 import { LIBRARY, POPULAR, popularStarter } from "./library";
 describe("guitar chord sheets", () => {
@@ -77,6 +79,14 @@ describe("guitar chord sheets", () => {
       { chords: ["G", "D"], words: ["", ""] },
       { chords: ["C", "G"], words: ["find", "times"] },
     ]);
+  });
+  it("reads a bar line's lead-in words", () => {
+    const row = "When I | [C] find [G] times |";
+    expect(BAR_LINE.test(row)).toBe(true);
+    expect(leadIn(row)).toBe("When I");
+    expect(leadIn("| [C] |")).toBe("");
+    expect(BAR_LINE.test("a | b")).toBe(false);
+    expect(chordTimeline(row).map((t) => t.chord)).toEqual(["C", "G"]);
   });
   it("times chart bars and lyric chords for play-along", () => {
     const chart =

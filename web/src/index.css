@@ -791,6 +791,27 @@
     font-weight: 600;
     font-size: 0.7em;
   }
+  /* Words sung before a row's first chord, on the word line. */
+  .bar-lead {
+    align-self: flex-end;
+    padding: 0.15em 0.4em 0.25em 0;
+    color: var(--cb-muted);
+    font-style: italic;
+    font-size: 0.7em;
+  }
+  .section-seek {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  .section-seek:hover {
+    color: var(--cb-orange);
+  }
   .bar-line {
     display: flex;
     flex-wrap: wrap;

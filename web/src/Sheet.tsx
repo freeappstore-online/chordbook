@@ -1,5 +1,6 @@
 import {
   BAR_LINE,
+  leadIn,
   VOICINGS,
   bars,
   meterOf,
@@ -132,12 +133,27 @@ export function Sheet({
         const section = line.match(
           /^\{(?:section|comment|c|start_of_chorus|soc|start_of_verse|sov):?\s*(.*?)\}$/i,
         );
-        if (section)
+        if (section) {
+          // Tapping a section's name plays from its first chord.
+          const from = index + 1;
+          const name = section[1] || "Chorus";
           return (
             <h3 className="sheet-section" key={i}>
-              {section[1] || "Chorus"}
+              {onSeek ? (
+                <button
+                  type="button"
+                  className="section-seek"
+                  aria-label={`Play from ${name}`}
+                  onClick={() => onSeek(from)}
+                >
+                  {name}
+                </button>
+              ) : (
+                name
+              )}
             </h3>
           );
+        }
         if (/^\{(?:end_of_chorus|eoc|end_of_verse|eov)\}$/.test(line))
           return null;
         // A change from the meter in force shows like a heading.
@@ -163,6 +179,14 @@ export function Sheet({
         if (BAR_LINE.test(line))
           return (
             <div className="bar-line" key={i}>
+              {leadIn(line) && (
+                <span
+                  className="bar-lead"
+                  onClick={onSeek && (() => onSeek(index + 1))}
+                >
+                  {leadIn(line)}
+                </span>
+              )}
               {bars(line).map(({ chords, words }, j) => {
                 const from = index + 1;
                 return (

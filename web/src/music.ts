@@ -92,7 +92,10 @@ export function parseLine(line: string): Piece[] {
   return parts.filter((p) => p.chord || p.text);
 }
 // A chart bar line: "| [C] [G] | [Am] |". Chords in one bar share its beats.
-export const BAR_LINE = /^\s*\|/;
+// Words before the first "|" are a lead-in: what's sung before the first
+// chord, "When I | [C] find [G] times |".
+export const BAR_LINE = /^[^[|]*\|\s*\[/;
+export const leadIn = (line: string) => line.slice(0, line.indexOf("|")).trim();
 const TIME_LINE = /^\{time:\s*(\d+)\s*\/\s*(\d+)\s*\}\s*$/i;
 // A "{time: n/d}" line: its beats per bar and its label, else undefined.
 export function meterOf(line: string) {
