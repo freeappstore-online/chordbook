@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from "react";
+import { useAuth } from "@freeappstore/sdk/hooks";
+import { fas } from "./App";
 import { ArrowLeft, Minus, Plus, X } from "lucide-react";
 import { transpose, type Song } from "./music";
 
@@ -75,6 +77,7 @@ export default function Settings({
   setPrefs: (p: ReaderPrefs) => void;
   back: () => void;
 }) {
+  const { user } = useAuth(fas);
   // Older saved sizes may sit between presets: select the closest one.
   const nearestSize = TEXT_SIZES.reduce(
     (a, [px]) =>
@@ -100,6 +103,28 @@ export default function Settings({
       >
         <ArrowLeft size={18} /> Back to songs
       </button>
+      <Section title="Signed-in account for API keys">
+        {user ? (
+          <div className="flex items-center gap-3">
+            <img
+              src={user.avatarUrl ?? undefined}
+              alt=""
+              className="h-10 w-10 rounded-full bg-panel"
+            />
+            <div className="min-w-0">
+              <strong className="[overflow-wrap:anywhere] text-ink">{user.login}</strong>
+              <p className="text-[0.85rem] text-muted">
+                AI cleanup uses the Anthropic key attached to this FreeAppStore account.
+              </p>
+            </div>
+          </div>
+        ) : (
+          <p className="text-[0.85rem] text-muted">
+            You are signed out. Sign in under Account below to use the API key
+            stored for your FreeAppStore account.
+          </p>
+        )}
+      </Section>
       {song && (
         <Section title={song.title}>
           <Label>Transpose</Label>
