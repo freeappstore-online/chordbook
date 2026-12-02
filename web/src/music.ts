@@ -109,7 +109,7 @@ export function chordTimeline(body: string) {
         out.push({ chord: m[1], beats: bar });
       continue;
     }
-    for (const chords of barChords(line)) {
+    for (const { chords } of bars(line)) {
       const each = Math.max(1, Math.floor(bar / chords.length));
       chords.forEach((chord, i) =>
         out.push({
@@ -124,13 +124,17 @@ export function chordTimeline(body: string) {
   }
   return out;
 }
-// The chords of each non-empty bar on a bar line.
-export function barChords(line: string): string[][] {
+// Each non-empty bar on a bar line: its chords, and the word (if any) after
+// them that the bar's chord lands on: "| [Am] | [C] late |".
+export function bars(line: string): { chords: string[]; word: string }[] {
   return line
     .split("|")
     .slice(1)
-    .map((bar) => [...bar.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]))
-    .filter((chords) => chords.length > 0);
+    .map((bar) => ({
+      chords: [...bar.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]),
+      word: bar.replace(/\[[^\]]+\]/g, "").trim(),
+    }))
+    .filter((bar) => bar.chords.length > 0);
 }
 export function chordsIn(body: string): string[] {
   return [

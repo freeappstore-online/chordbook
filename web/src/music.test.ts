@@ -12,6 +12,7 @@ import {
   isEmptyBody,
   newSong,
   bassPitch,
+  bars,
 } from "./music";
 import { LIBRARY, POPULAR, popularStarter } from "./library";
 describe("guitar chord sheets", () => {
@@ -68,6 +69,13 @@ describe("guitar chord sheets", () => {
     expect(
       fromChordPro("{capo: 99}\n{tempo: -1}\n{key: banana}\n[C]Hello").capo,
     ).toBe(0);
+  });
+  it("reads a bar's chords and the word its chord lands on", () => {
+    expect(bars("| [Am] | [C] late | [G] [D] |")).toEqual([
+      { chords: ["Am"], word: "" },
+      { chords: ["C"], word: "late" },
+      { chords: ["G", "D"], word: "" },
+    ]);
   });
   it("times chart bars and lyric chords for play-along", () => {
     const chart =

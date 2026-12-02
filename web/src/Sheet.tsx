@@ -1,4 +1,4 @@
-import { BAR_LINE, VOICINGS, barChords, parseLine, transpose } from "./music";
+import { BAR_LINE, VOICINGS, bars, parseLine, transpose } from "./music";
 export function ChordDiagram({
   chord,
   active = false,
@@ -144,7 +144,7 @@ export function Sheet({
         if (BAR_LINE.test(line))
           return (
             <div className="bar-line" key={i}>
-              {barChords(line).map((chords, j) => {
+              {bars(line).map(({ chords, word }, j) => {
                 const from = index + 1;
                 return (
                   <span
@@ -153,6 +153,7 @@ export function Sheet({
                     onClick={onSeek && (() => onSeek(from))}
                   >
                     {chords.map((c, k) => chord(c, k, true))}
+                    {word && <span className="bar-word">{word}</span>}
                   </span>
                 );
               })}

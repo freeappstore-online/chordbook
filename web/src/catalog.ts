@@ -353,7 +353,7 @@ export function catalogSong(entry: CatalogEntry): Song {
       body: entry.chart.body,
       kind: "chart",
       labels,
-      note: "Practice chart: the song's sections and chords, bar by bar, with the first word of each lyric line as a cue (up to three for a section's first line). Key, capo and chords are practice settings and may differ from the recording. Paste or type the lyrics to sing along.",
+      note: "Practice chart: the song's sections and chords, bar by bar, with the first word of each lyric line as a cue (up to three for a section's first line), and in some charts the word a mid-line chord change lands on. Key, capo and chords are practice settings and may differ from the recording. Paste or type the lyrics to sing along.",
     };
   if (entry.starter) return { ...popularStarter(entry.starter), labels };
   return {

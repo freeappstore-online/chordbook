@@ -702,6 +702,13 @@
     font-style: italic;
     font-size: 0.7em;
   }
+  /* The word a mid-line chord change lands on. */
+  .bar-word {
+    color: var(--cb-muted);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 0.7em;
+  }
   .bar-line {
     display: flex;
     flex-wrap: wrap;
