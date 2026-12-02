@@ -141,16 +141,19 @@ export function chordTimeline(body: string) {
   }
   return out;
 }
-// Each non-empty bar on a bar line: its chords, and the word (if any) after
-// them that the bar's chord lands on: "| [Am] | [C] late |".
-export function bars(line: string): { chords: string[]; word: string }[] {
+// Each non-empty bar on a bar line: its chords, each with the word (if any)
+// after it that the chord lands on: "| [C] find [G] times | [Am] |".
+export function bars(line: string): { chords: string[]; words: string[] }[] {
   return line
     .split("|")
     .slice(1)
-    .map((bar) => ({
-      chords: [...bar.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1]),
-      word: bar.replace(/\[[^\]]+\]/g, "").trim(),
-    }))
+    .map((bar) => {
+      const beats = [...bar.matchAll(/\[([^\]]+)\]([^[]*)/g)];
+      return {
+        chords: beats.map((m) => m[1]),
+        words: beats.map((m) => m[2].trim()),
+      };
+    })
     .filter((bar) => bar.chords.length > 0);
 }
 export function chordsIn(body: string): string[] {

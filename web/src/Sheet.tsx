@@ -163,7 +163,7 @@ export function Sheet({
         if (BAR_LINE.test(line))
           return (
             <div className="bar-line" key={i}>
-              {bars(line).map(({ chords, word }, j) => {
+              {bars(line).map(({ chords, words }, j) => {
                 const from = index + 1;
                 return (
                   <span
@@ -171,8 +171,14 @@ export function Sheet({
                     key={j}
                     onClick={onSeek && (() => onSeek(from))}
                   >
-                    {chords.map((c, k) => chord(c, k, true))}
-                    {word && <span className="bar-word">{word}</span>}
+                    {chords.map((c, k) => (
+                      <span className="bar-beat" key={k}>
+                        {chord(c, k, true)}
+                        {words[k] && (
+                          <span className="bar-word">{words[k]}</span>
+                        )}
+                      </span>
+                    ))}
                   </span>
                 );
               })}

@@ -71,10 +71,11 @@ describe("guitar chord sheets", () => {
     ).toBe(0);
   });
   it("reads a bar's chords and the word its chord lands on", () => {
-    expect(bars("| [Am] | [C] late | [G] [D] |")).toEqual([
-      { chords: ["Am"], word: "" },
-      { chords: ["C"], word: "late" },
-      { chords: ["G", "D"], word: "" },
+    expect(bars("| [Am] | [C] late | [G] [D] | [C] find [G] times |")).toEqual([
+      { chords: ["Am"], words: [""] },
+      { chords: ["C"], words: ["late"] },
+      { chords: ["G", "D"], words: ["", ""] },
+      { chords: ["C", "G"], words: ["find", "times"] },
     ]);
   });
   it("times chart bars and lyric chords for play-along", () => {

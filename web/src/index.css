@@ -702,7 +702,12 @@
     font-style: italic;
     font-size: 0.7em;
   }
-  /* The word a mid-line chord change lands on. */
+  /* A chord in a bar, above the word it lands on. */
+  .bar-beat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .bar-word {
     color: var(--cb-muted);
     font-style: italic;
