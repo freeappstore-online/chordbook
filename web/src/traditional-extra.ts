@@ -9786,6 +9786,939 @@ The goose she then flew up on the [D]wall,
 And old [G]tom cat put a [C]stop to it all, h'm, [D]h'm. [G]`,
     "Words: traditional, sung by Mrs. Jane Gentry, Hot Springs, N.C., 1916; printed in Olive Dame Campbell (1882–1954) and Cecil J. Sharp (1859–1924), English Folk Songs from the Southern Appalachians, 1917 (No. 119, version B). Verses 1–10 and 12 of 12 (verse 11 nearly repeats 12); each first line is repeated and the h'm refrain added as in the printed tune for verse 1. Source: https://archive.org/download/englishfolksongs00camp/englishfolksongs00camp_djvu.txt",
   ],
+  [
+    "pop-goes-weasel",
+    "Pop! Goes the Weasel",
+    "C",
+    120,
+    `{section: Verse 1}
+[C]Half a pound of tuppenny rice,
+Half a pound of [G]treacle,
+[C]That's the way the money goes,
+[G]Pop! goes the [C]weasel.
+
+{section: Verse 2}
+[C]Up and down the City Road,
+In and out the [G]Eagle,
+[C]That's the way the money goes,
+[G]Pop! goes the [C]weasel.`,
+    "Traditional English nursery rhyme and dance tune, nineteenth century.",
+  ],
+  [
+    "farmer-in-the-dell",
+    "The Farmer in the Dell",
+    "G",
+    110,
+    `{section: Verse 1}
+The [G]farmer in the dell,
+The [D]farmer in the dell,
+Heigh-[G]ho, the derry-o,
+The [D]farmer in the [G]dell.
+
+{section: Verse 2}
+The [G]farmer takes a wife,
+The [D]farmer takes a wife,
+Heigh-[G]ho, the derry-o,
+The [D]farmer takes a [G]wife.
+
+{section: Verse 3}
+The [G]wife takes the child,
+The [D]wife takes the child,
+Heigh-[G]ho, the derry-o,
+The [D]wife takes the [G]child.`,
+    "Traditional German children's singing game, brought to America in the nineteenth century. First three verses.",
+  ],
+  [
+    "this-old-man",
+    "This Old Man",
+    "C",
+    120,
+    `{section: Verse 1}
+This old [C]man, he played one,
+He played knick-knack on my [G]thumb;
+With a [C]knick-knack paddywhack,
+Give a dog a [G]bone,
+This old [C]man came rolling [G]home.
+
+{section: Verse 2}
+This old [C]man, he played two,
+He played knick-knack on my [G]shoe;
+With a [C]knick-knack paddywhack,
+Give a dog a [G]bone,
+This old [C]man came rolling [G]home.
+
+{section: Verse 3}
+This old [C]man, he played three,
+He played knick-knack on my [G]knee;
+With a [C]knick-knack paddywhack,
+Give a dog a [G]bone,
+This old [C]man came rolling [G]home.`,
+    "Traditional English counting song, collected in the early twentieth century. First three verses.",
+  ],
+  [
+    "hush-little-baby",
+    "Hush, Little Baby",
+    "C",
+    80,
+    `{section: Verse 1}
+Hush, little [C]baby, don't say a word,
+Papa's gonna [G]buy you a mockingbird.
+And if that [C]mockingbird won't sing,
+Papa's gonna [G]buy you a diamond [C]ring.
+
+{section: Verse 2}
+And if that [C]diamond ring turns brass,
+Papa's gonna [G]buy you a looking glass.
+And if that [C]looking glass gets broke,
+Papa's gonna [G]buy you a billy [C]goat.`,
+    "Traditional American lullaby, collected in the southern United States in the nineteenth century. First two verses.",
+  ],
+  [
+    "bingo",
+    "Bingo",
+    "G",
+    110,
+    `{section: Verse}
+There was a [G]farmer had a dog,
+And [D]Bingo was his name-o.
+B-I-[G]N-G-O,
+B-I-[D]N-G-O,
+B-I-[G]N-G-[D]O,
+And [G]Bingo was his [D]name-[G]o.`,
+    "Traditional children's song, first printed in English in 1780 (as 'The Farmer's Dog'). Words as commonly sung.",
+  ],
+  [
+    "baa-baa-black-sheep",
+    "Baa, Baa, Black Sheep",
+    "C",
+    100,
+    `{section: Verse 1}
+Baa, baa, [C]black sheep, have you any [G]wool?
+Yes sir, yes sir, three bags [C]full.
+One for the [F]master, one for the [C]dame,
+And one for the little boy who [G]lives down the [C]lane.`,
+    "Traditional English nursery rhyme, first printed about 1744. Melody traditional.",
+  ],
+  [
+    "polly-put-the-kettle-on",
+    "Polly Put the Kettle On",
+    "C",
+    120,
+    `{section: Verse}
+[C]Polly put the kettle on,
+Polly put the [G]kettle on,
+Polly put the [C]kettle on,
+We'll all have [G]tea. [C]
+
+{section: Verse 2}
+[C]Sukey take it off again,
+Sukey take it [G]off again,
+Sukey take it [C]off again,
+They've all gone [G]away. [C]`,
+    "Traditional English nursery rhyme, late eighteenth century.",
+  ],
+  [
+    "sing-a-song-of-sixpence",
+    "Sing a Song of Sixpence",
+    "G",
+    110,
+    `{section: Verse 1}
+Sing a [G]song of sixpence, a [C]pocket full of [G]rye,
+Four and twenty [C]blackbirds baked in a [D]pie.
+When the [G]pie was opened, the [C]birds began to [G]sing,
+Wasn't that a [C]dainty dish to [D]set before the [G]king?
+
+{section: Verse 2}
+The [G]king was in his counting-house, [C]counting out his [G]money,
+The queen was in the [C]parlour, eating [D]bread and honey.
+The [G]maid was in the garden, [C]hanging out the [G]clothes,
+When down came a [C]blackbird and [D]pecked off her [G]nose.`,
+    "Traditional English nursery rhyme, printed 1744 (Tommy Thumb's Pretty Song Book).",
+  ],
+  [
+    "old-king-cole",
+    "Old King Cole",
+    "G",
+    120,
+    `{section: Verse}
+Old King [G]Cole was a merry old [D]soul,
+And a [G]merry old soul was [D]he;
+He called for his [G]pipe and he called for his [C]bowl,
+And he called for his [D]fiddlers [G]three.
+
+{section: Chorus}
+Every fiddler, he had a fiddle,
+And a [C]very fine fiddle had [G]he;
+Oh, there's none so rare as can compare
+With King [D]Cole and his fiddlers [G]three.`,
+    "Traditional English nursery rhyme, eighteenth century.",
+  ],
+  [
+    "hot-cross-buns",
+    "Hot Cross Buns",
+    "C",
+    100,
+    `{section: Verse}
+Hot cross [C]buns, hot cross [G]buns,
+One a penny, two a [C]penny, hot cross [G]buns.
+If you have no daughters, give them to your sons,
+One a penny, two a penny, hot cross [C]buns.`,
+    "Traditional English street cry and nursery rhyme, eighteenth century.",
+  ],
+  [
+    "three-little-kittens",
+    "Three Little Kittens",
+    "C",
+    100,
+    `{section: Verse 1}
+Three little [C]kittens, they lost their mittens,
+And they began to [G]cry,
+Oh, mother [C]dear, we sadly fear
+Our mittens we have [G]lost.
+What! Lost your [C]mittens, you naughty kittens,
+Then you shall have no [G]pie.
+Mee-ow, mee-ow, mee-ow, mee-ow,
+No, you shall have no [C]pie.`,
+    "Words: Eliza Lee Follen, 1843 (Little Songs for Little Folks). First verse.",
+  ],
+  [
+    "shell-be-coming-round-the-mountain",
+    "She'll Be Coming Round the Mountain",
+    "C",
+    120,
+    `{section: Verse 1}
+She'll be [C]coming round the mountain when she comes,
+She'll be [G]coming round the mountain when she comes,
+She'll be [C]coming round the mountain,
+She'll be [F]coming round the mountain,
+She'll be [C]coming round the [G]mountain when she [C]comes.
+
+{section: Verse 2}
+She'll be [C]driving six white horses when she comes,
+She'll be [G]driving six white horses when she comes,
+She'll be [C]driving six white horses,
+She'll be [F]driving six white horses,
+She'll be [C]driving six white [G]horses when she [C]comes.`,
+    "Traditional American song adapted from the spiritual 'When the Chariot Comes', about 1890s. First two verses.",
+  ],
+  [
+    "turkey-in-the-straw",
+    "Turkey in the Straw",
+    "G",
+    130,
+    `{section: Verse}
+As I was [G]going down the road,
+With a [C]tired team and a [G]heavy load,
+I [G]cracked my whip and the [C]leader sprung,
+I [G]says day-day to the [D]wagon tongue.
+
+{section: Chorus}
+Turkey in the [G]straw, haw haw haw,
+Turkey in the [D]hay, hey hey hey,
+Roll 'em up and twist 'em up a [G]high tuck-a-haw,
+And hit 'em up a tune called [D]Turkey in the [G]Straw.`,
+    "Traditional American folk song and fiddle tune, early nineteenth century (descended from 'Old Zip Coon', 1830s).",
+  ],
+  [
+    "yellow-rose-of-texas",
+    "The Yellow Rose of Texas",
+    "C",
+    100,
+    `{section: Verse 1}
+There's a [C]yellow rose of Texas that I'm [G]going to see,
+No other [C]fellow knows her, nobody only [G]me.
+She [C]cried so when I left her, it like to broke my [F]heart,
+And if I [C]ever find her, we never more will [G]part.
+
+{section: Chorus}
+She's the [C]sweetest little rosebud that Texas ever [G]knew,
+Her eyes are bright as diamonds, they sparkle like the [C]dew.
+You may [F]talk about your dearest May, and sing of Rosa [C]Lee,
+But the [F]yellow rose of [C]Texas is the [G]only girl for [C]me.`,
+    "Traditional American song, published 1858 (by 'J.K.'); the 1836 origin is legendary. Words adapted from the commonly sung version.",
+  ],
+  [
+    "my-old-kentucky-home",
+    "My Old Kentucky Home",
+    "G",
+    80,
+    `{section: Verse 1}
+The sun shines [G]bright in the old Kentucky [D]home,
+'Tis summer, the people are [G]gay;
+The corn-top's ripe and the meadow's in the [C]bloom,
+While the birds make music [G]all the [D]day.
+The young folks [G]roll on the little cabin [D]floor,
+All merry, all happy and [G]bright;
+By'n by hard [C]times comes a-knocking at the [G]door,
+Then my old Kentucky [D]home, good [G]night!
+
+{section: Chorus}
+Weep no more, my [C]lady, oh weep no more to[G]day;
+We will sing one song for my old Kentucky [D]home,
+For my old Kentucky [G]home, far a[D]way.`,
+    "Words and music: Stephen C. Foster, 1853. Public domain. Kentucky state song (revised words in modern use).",
+  ],
+  [
+    "working-on-the-railroad",
+    "I've Been Working on the Railroad",
+    "C",
+    120,
+    `{section: Verse 1}
+I've been [C]working on the railroad,
+All the live-long [F]day.
+I've been [C]working on the railroad,
+Just to pass the [G]time away.
+Can't you [C]hear the whistle blowing?
+Rise up so early in the [F]morn;
+Can't you [C]hear the captain shouting,
+"[G]Dinah, blow your [C]horn!"
+
+{section: Chorus}
+Dinah, won't you [F]blow, Dinah, won't you [C]blow,
+Dinah, won't you blow your [G]horn?
+Dinah, won't you [F]blow, Dinah, won't you [C]blow,
+Dinah, won't you blow your [G]horn?`,
+    "American traditional song, published 1894 (Lawrence Gellert / Princeton Songs). Public domain.",
+  ],
+  [
+    "in-the-garden",
+    "In the Garden",
+    "G",
+    70,
+    `{section: Verse 1}
+I [G]come to the garden alone,
+While the [C]dew is still on the [G]roses;
+And the [G]voice I hear, falling on my [C]ear,
+The [G]Son of God [D]discloses.
+
+{section: Chorus}
+And He [G]walks with me, and He [C]talks with me,
+And He [G]tells me I am His [D]own;
+And the [G]joy we share as we [C]tarry there,
+None [G]other has ever [D]known. [G]`,
+    "Words and music: C. Austin Miles, 1912. Public domain in the United States.",
+  ],
+  [
+    "just-as-i-am",
+    "Just As I Am",
+    "G",
+    70,
+    `{section: Verse 1}
+Just as I [G]am, without one [C]plea,
+But that Thy [G]blood was shed for [D]me,
+And that Thou [G]bidd'st me [C]come to [G]Thee,
+O Lamb of [D]God, I [G]come, I come.
+
+{section: Verse 2}
+Just as I [G]am, and waiting [C]not
+To rid my [G]soul of one dark [D]blot,
+To Thee whose [G]blood can [C]cleanse each [G]spot,
+O Lamb of [D]God, I [G]come, I come.`,
+    "Words: Charlotte Elliott, 1835. Tune 'Woodworth' by William B. Bradbury, 1849. First two verses.",
+  ],
+  [
+    "bringing-in-the-sheaves",
+    "Bringing in the Sheaves",
+    "G",
+    90,
+    `{section: Verse 1}
+Sowing in the [G]morning, sowing seeds of kindness,
+Sowing in the [D]noontide and the dewy eve;
+Waiting for the [G]harvest, and the time of reaping,
+We shall come re[D]joicing, bringing in the [G]sheaves.
+
+{section: Chorus}
+Bringing in the [G]sheaves, bringing in the sheaves,
+We shall come re[D]joicing, bringing in the [G]sheaves;
+Bringing in the [G]sheaves, bringing in the sheaves,
+We shall come re[D]joicing, bringing in the [G]sheaves.`,
+    "Words: Knowles Shaw, 1874. Music: George A. Minor, 1880. Public domain.",
+  ],
+  [
+    "standing-on-the-promises",
+    "Standing on the Promises",
+    "G",
+    90,
+    `{section: Verse 1}
+Standing on the [G]promises of Christ my King,
+Through eternal [D]ages let His praises ring;
+Glory in the [G]highest, I will shout and sing,
+Standing on the [D]promises of [G]God.
+
+{section: Chorus}
+Standing, standing, standing on the [G]promises of Christ my Savior;
+Standing, standing, I'm standing on the [D]promises of [G]God.`,
+    "Words and music: R. Kelso Carter, 1886. Public domain. First verse and chorus.",
+  ],
+  [
+    "softly-and-tenderly",
+    "Softly and Tenderly",
+    "G",
+    70,
+    `{section: Verse 1}
+Softly and [G]tenderly Jesus is [D]calling,
+Calling for [G]you and for [C]me;
+See, on the [G]portals He's waiting and [D]watching,
+Watching for [G]you and for [D]me. [G]
+
+{section: Chorus}
+Come home, come [G]home, ye who are [D]weary, come [G]home;
+Earnestly, [C]tenderly, Jesus is [G]calling,
+Calling, O [D]sinner, come [G]home!`,
+    "Words and music: Will L. Thompson, 1880. Public domain. First verse and chorus.",
+  ],
+  [
+    "fairest-lord-jesus",
+    "Fairest Lord Jesus",
+    "F",
+    70,
+    `{section: Verse 1}
+[F]Fairest Lord Jesus, [Bb]Ruler of all [F]nature,
+O Thou of [C]God and man the [F]Son,
+Thee will I [Bb]cherish, [F]Thee will I [C]honor,
+Thou, my soul's [F]glory, [Bb]joy and [F]crown.
+
+{section: Verse 2}
+[F]Fair are the meadows, [Bb]fairer still the [F]woodlands,
+Robed in the [C]blooming garb of [F]spring;
+Jesus is [Bb]fairer, [F]Jesus is [C]purer,
+Who makes the [F]woeful [Bb]heart to [F]sing.`,
+    "German hymn 'Schönster Herr Jesu', 1677; English translation 1850s. Traditional melody (Crusader's Hymn). First two verses.",
+  ],
+  [
+    "joshua-fit-the-battle",
+    "Joshua Fit the Battle of Jericho",
+    "Am",
+    120,
+    `{section: Chorus}
+Joshua [Am]fit the battle of Jericho, Jericho, Jericho,
+Joshua fit the battle of Jericho, and the [E]walls came tumbling [Am]down.
+
+{section: Verse 1}
+You may [Am]talk about the men of Gideon,
+You may talk about the men of Saul,
+But [Am]there's none like good old Joshua
+At the [E]battle of [Am]Jericho.`,
+    "Traditional African-American spiritual, nineteenth century (first published 1865 in Slave Songs of the United States, with later variants). Public domain.",
+  ],
+  [
+    "oh-mary-dont-you-weep",
+    "Oh, Mary, Don't You Weep",
+    "G",
+    90,
+    `{section: Verse 1}
+If I could, I surely would,
+Stand on the rock where [G]Moses stood.
+Pharaoh's army got drownded,
+Oh, [D]Mary, don't you [G]weep.
+
+{section: Chorus}
+Oh, Mary, don't you [G]weep, don't you mourn,
+Oh, Mary, don't you [C]weep, don't you mourn,
+Pharaoh's army got [G]drownded,
+Oh, [D]Mary, don't you [G]weep.`,
+    "Traditional African-American spiritual, nineteenth century. Public domain.",
+  ],
+  [
+    "break-bread-together",
+    "Let Us Break Bread Together",
+    "G",
+    70,
+    `{section: Verse 1}
+Let us [G]break bread together on our [C]knees,
+Let us [G]break bread together on our [D]knees;
+When I [G]fall on my knees, with my [C]face to the rising sun,
+Oh, [G]Lord, have mercy on [D]me. [G]
+
+{section: Verse 2}
+Let us [G]drink wine together on our [C]knees,
+Let us [G]drink wine together on our [D]knees;
+When I [G]fall on my knees, with my [C]face to the rising sun,
+Oh, [G]Lord, have mercy on [D]me. [G]`,
+    "Traditional African-American spiritual, nineteenth century. Public domain.",
+  ],
+  [
+    "we-wish-you-a-merry-christmas",
+    "We Wish You a Merry Christmas",
+    "G",
+    120,
+    `{section: Verse 1}
+We [G]wish you a merry [C]Christmas, we [D]wish you a merry [G]Christmas,
+We wish you a merry [Em]Christmas and a [D]happy New [G]Year.
+
+{section: Chorus}
+Good [G]tidings we [C]bring to [D]you and your [G]kin,
+We wish you a merry [Em]Christmas and a [D]happy New [G]Year.`,
+    "Traditional English carol from the West Country, sixteenth to nineteenth century arrangements. First verse and chorus.",
+  ],
+  [
+    "boars-head-carol",
+    "The Boar's Head Carol",
+    "Am",
+    90,
+    `{section: Verse 1}
+The [Am]boar's head in hand bear I,
+Be[G]decked with bays and rosemary;
+And I [Am]pray you, my masters, be merry,
+[G]Quot estis in convivio.
+
+{section: Chorus}
+[Am]Caput apri defero,
+Red[G]dens laudes Domino.`,
+    "Traditional English carol, printed by Wynkyn de Worde, 1521. Public domain.",
+  ],
+  [
+    "see-amid-the-winters-snow",
+    "See Amid the Winter's Snow",
+    "G",
+    80,
+    `{section: Verse 1}
+See a[G]mid the winter's snow,
+Born for [D]us on earth be[G]low,
+See the [C]tender Lamb ap[G]pears,
+Promised [D]from eternal [G]years.
+
+{section: Chorus}
+Hail, thou [G]ever-blessed morn,
+Hail, re[D]demption's happy [G]dawn,
+Sing through [C]all Jerusa[G]lem,
+Christ is [D]born in Beth[G]lehem.`,
+    "Words: Edward Caswall, 1858. Music: John Goss, 1871. Public domain. First verse and chorus.",
+  ],
+  [
+    "bring-a-torch-jeanette-isabella",
+    "Bring a Torch, Jeanette, Isabella",
+    "Am",
+    100,
+    `{section: Verse 1}
+Bring a [Am]torch, Jeanette, Isabella,
+Bring a [E]torch, to the cradle run!
+It is [Am]Jesus, good folk of the village,
+Christ is [E]born and Mary's calling.
+[Am]Ah! Ah! beautiful is the Mother,
+[E]Ah! Ah! beautiful is her Son!`,
+    "Traditional Provençal carol, sixteenth century (published 1553). English words, 1902. Public domain.",
+  ],
+  [
+    "sussex-carol",
+    "On Christmas Night All Christians Sing (Sussex Carol)",
+    "G",
+    110,
+    `{section: Verse 1}
+On [G]Christmas night all [C]Christians [G]sing,
+To [G]hear the news the [D]angels [G]bring,
+News of great [C]joy, news of great [G]mirth,
+News of our [D]merciful King's [G]birth.`,
+    "Traditional English carol, first printed by Luke Wadding, 1684. Sussex tune collected by Ralph Vaughan Williams, 1904. Public domain. First verse.",
+  ],
+  [
+    "santiana",
+    "Santiana",
+    "Am",
+    100,
+    `{section: Verse 1}
+O [Am]Santiana gained the day,
+Away, Santiana!
+He [G]gained the day at Monterey,
+All [Am]on the plains of Mexico.
+
+{section: Chorus}
+Heave [Am]away, Santiana,
+Around Cape Horn in a [G]gale,
+All [Am]on the plains of Mexico.`,
+    "Traditional sea shanty about General Santa Anna and the Mexican War, nineteenth century. Words after versions in Joanna Colcord, Roll and Go (1924). Chorus simplified.",
+  ],
+  [
+    "cape-cod-girls",
+    "Cape Cod Girls",
+    "G",
+    110,
+    `{section: Verse 1}
+Cape Cod [G]girls ain't got no combs,
+Haul away, [D]haul away.
+They comb their hair with codfish [G]bones,
+We're bound for [D]Australia.
+
+{section: Chorus}
+Heave a[G]way, you rolling kings,
+Heave away, [D]haul away.
+Heave away, [G]you'll hear me sing,
+We're bound for [D]Australia.`,
+    "Traditional American sea shanty, nineteenth century. First verse and chorus; see Joanna Colcord, Roll and Go (1924).",
+  ],
+  [
+    "lowlands-away",
+    "Lowlands Away",
+    "Am",
+    80,
+    `{section: Verse 1}
+I [Am]dreamed a dream the other [Dm]night,
+Lowlands, [Am]lowlands away, my [E]John;
+My [Am]love she came all dressed in [Dm]white,
+My [Am]lowlands a[E]way, [Am]
+
+{section: Chorus}
+Lowlands, [Am]lowlands away, my [E]John,
+My [Am]lowlands a[E]way. [Am]`,
+    "Traditional sea shanty, probably from the Scottish lowlands, nineteenth century. First verse and chorus.",
+  ],
+  [
+    "fire-down-below",
+    "Fire Down Below",
+    "Am",
+    100,
+    `{section: Verse 1}
+There's a [Am]fire in the galley and [E]nothing to [Am]cook it,
+Fire, [Am]fire, fire down be[E]low.
+Fetch a [Am]bucket of water, [E]fire's in the [Am]cabin,
+Fire, [Am]fire, fire down be[E]low.`,
+    "Traditional sea shanty, nineteenth century, sung at the pumps. Words adapted from versions in Joanna Colcord, Roll and Go (1924).",
+  ],
+  [
+    "randy-dandy-o",
+    "Randy Dandy-O",
+    "G",
+    110,
+    `{section: Verse 1}
+Now we are [G]ready to sail for the Horn,
+Way [D]hay, and a-away we'll go,
+Our [G]boots and our clothes are all in [D]pawn,
+[G]Away, [D]you randy dandy-[G]o!
+
+{section: Chorus}
+So heave a[G]way, you jolly boys,
+Way [D]hay, and a-away we'll go,
+So heave a[G]way, you jolly boys,
+[G]Away, [D]you randy dandy-[G]o!`,
+    "Traditional sea shanty, nineteenth century. First verse and chorus.",
+  ],
+  [
+    "pay-me-my-money-down",
+    "Pay Me My Money Down",
+    "G",
+    110,
+    `{section: Verse 1}
+I thought I heard the [G]captain say,
+Pay me my money [D]down,
+Tomorrow is our sailing [G]day,
+Pay me my money [D]down.
+
+{section: Chorus}
+Pay me, oh, pay me,
+Pay me my money [G]down,
+Pay me or go to [D]jail,
+Pay me my money [G]down.`,
+    "Traditional work song and shanty from the Georgia Sea Islands and the Caribbean, nineteenth century. First verse and chorus.",
+  ],
+  [
+    "oh-dear-what-can-the-matter-be",
+    "Oh Dear, What Can the Matter Be?",
+    "C",
+    110,
+    `{section: Verse}
+Oh dear, what can the [C]matter be?
+Oh dear, what can the [G]matter be?
+Oh dear, what can the [C]matter be?
+Johnny's so long at the [G]fair.
+He promised to [C]buy me a bunch of blue ribbons,
+He promised to [G]buy me a bunch of blue ribbons,
+He promised to [C]buy me a bunch of blue [F]ribbons
+To tie up my [G]bonny brown [C]hair.`,
+    "Traditional English folk song, published about 1792 (the first version is credited to a broadside of the 1770s).",
+  ],
+  [
+    "widecombe-fair",
+    "Widecombe Fair",
+    "G",
+    110,
+    `{section: Verse 1}
+Tom Pearce, Tom Pearce, lend me your grey mare,
+All along, down along, out along lee,
+For I want for to go to Widecombe Fair,
+Wi' Bill Brewer, Jan Stewer, Peter Gurney, Peter Davy,
+Dan'l Whiddon, Harry Hawke,
+Old Uncle Tom Cobley and all,
+Old Uncle Tom [G]Cobley and [D]all.`,
+    "Traditional English (Devon) folk song, first published 1889 by Sabine Baring-Gould (English Songs of the West). Public domain. First verse.",
+  ],
+  [
+    "lincolnshire-poacher",
+    "The Lincolnshire Poacher",
+    "G",
+    110,
+    `{section: Verse 1}
+When I was [G]bound apprentice in famous Lincolnshire,
+Full well I [D]served my master for [G]more than seven year,
+Till I took up to poaching, as you shall quickly [C]hear:
+Oh, 'tis my [G]delight on a [D]shiny [G]night,
+In the season of the [D]year.`,
+    "Traditional English folk song, published about 1776 (broadside) and collected in the nineteenth century. First verse.",
+  ],
+  [
+    "bobby-shafto",
+    "Bobby Shafto",
+    "G",
+    110,
+    `{section: Verse}
+Bobby Shafto's [G]gone to sea,
+Silver [D]buckles on his [G]knee;
+He'll come [C]back and marry [G]me,
+Bonny Bobby [D]Shafto[G]!`,
+    "Traditional English folk song and nursery rhyme from Northumberland, eighteenth century.",
+  ],
+  [
+    "the-keel-row",
+    "The Keel Row",
+    "G",
+    110,
+    `{section: Verse 1}
+As I came [G]thro' Sandgate,
+Thro' Sandgate, thro' [D]Sandgate,
+As I came thro' [G]Sandgate,
+I heard a [D]lassie [G]sing.
+
+{section: Chorus}
+[G]Weel may the [C]keel row,
+The keel row, the [D]keel row,
+[G]Weel may the [C]keel row
+That my [D]laddie's [G]in.`,
+    "Traditional Northumbrian folk song, Newcastle upon Tyne, eighteenth century (published 1770). Public domain.",
+  ],
+  [
+    "blow-the-wind-southerly",
+    "Blow the Wind Southerly",
+    "Am",
+    80,
+    `{section: Verse 1}
+They told me last night there were ships in the offing,
+And I [Am]hurried down to the deep rolling sea;
+But my eye could not find it, though ever so [Dm]searching,
+[Am]Nor [E]ship [Am]was there for me.
+
+{section: Chorus}
+Blow the wind [Am]southerly, southerly, southerly,
+Blow the wind [Dm]south o'er the bonnie blue [Am]sea;
+Blow the wind southerly, southerly, southerly,
+Blow bonnie [E]breeze, [Am]my lover to me.`,
+    "Words: Caroline Maria Gray, c. 1870s (Northumbrian tradition; traditional air, nineteenth century). Public domain.",
+  ],
+  [
+    "green-grow-the-rushes-o",
+    "Green Grow the Rushes, O",
+    "G",
+    100,
+    `{section: Verse 1}
+I'll sing you [G]one, O,
+Green grow the [D]rushes, O.
+What is your [G]one, O?
+One is one and all alone and ever more shall be [D]so.
+ 
+{section: Verse 2}
+I'll sing you [G]two, O,
+Green grow the [D]rushes, O.
+What is your [G]two, O?
+Two, two, the lily-white boys, clothed all in green, O,
+One is one and all alone and ever more shall be [D]so.`,
+    "Traditional English counting song, collected nineteenth century. First two verses.",
+  ],
+  [
+    "little-brown-jug",
+    "Little Brown Jug",
+    "G",
+    120,
+    `{section: Verse 1}
+My wife and I live all alone,
+In a little log hut we call our own;
+She loves gin and I love rum,
+And don't we have a lot of fun!
+
+{section: Chorus}
+Ha, ha, ha, you and [G]me,
+Little brown [C]jug, don't I love [G]thee!
+Ha, ha, ha, you and [G]me,
+Little brown [D]jug, don't I [G]love thee!`,
+    "Words and music: Joseph Winner (as 'Eddy Wilder'), 1869. Public domain. First verse and chorus.",
+  ],
+  [
+    "boll-weevil",
+    "The Boll Weevil",
+    "G",
+    100,
+    `{section: Verse 1}
+Oh, the boll weevil is a little black bug,
+Come from Mexico, they say,
+Came all the way to Texas, just a-lookin' for a place to stay,
+Just a-lookin' for a [G]home, just a-lookin' for a [D]home.`,
+    "Traditional American folk and blues ballad, collected about 1908-1910 in Texas and Mississippi. First verse.",
+  ],
+  [
+    "sourwood-mountain",
+    "Sourwood Mountain",
+    "G",
+    130,
+    `{section: Verse 1}
+[G]Chickens a-crowin' on Sourwood [D]Mountain,
+Hey-ho-[G]diddle-um-day,
+So many pretty girls I [D]can't count 'em,
+Hey-ho-[G]diddle-um-day.`,
+    "Traditional Appalachian fiddle tune and song, nineteenth century; collected by Cecil Sharp, 1917. Public domain. First verse.",
+  ],
+  [
+    "colorado-trail",
+    "The Colorado Trail",
+    "Am",
+    80,
+    `{section: Verse 1}
+Eyes like the morning star, cheek like a rose,
+Laura was a pretty girl, God almighty knows,
+Weep, all ye little rains, wail, winds, wail,
+All along, along, along the Colorado [Am]Trail.`,
+    "Traditional American cowboy song, c. 1900, published in John Lomax, Cowboy Songs, 1910. Public domain. First verse.",
+  ],
+  [
+    "the-band-played-on",
+    "The Band Played On",
+    "C",
+    120,
+    `{section: Chorus}
+Casey would [C]waltz with the strawberry blonde,
+And the [G]band played on.
+He'd glide 'cross the floor with the girl he adored,
+And the [C]band played on.
+But his [F]brain was so loaded it nearly ex[C]ploded,
+The [G]poor girl would shake with alarm;
+He'd [C]ne'er leave the girl with the strawberry [F]curls,
+And the [C]band played [G]on, [C]on.`,
+    "Words: John F. Palmer. Music: Charles B. Ward. 1895. Public domain. Chorus only.",
+  ],
+  [
+    "little-annie-rooney",
+    "Little Annie Rooney",
+    "G",
+    100,
+    `{section: Chorus}
+She's my [G]sweetheart, I'm her beau,
+She's my [D]Annie, I'm her Joe,
+Soon we'll [G]marry, never to part,
+Little [D]Annie Rooney is my sweetheart.`,
+    "Words and music: Michael Nolan, 1889. Public domain. Chorus only.",
+  ],
+  [
+    "silver-threads-among-the-gold",
+    "Silver Threads Among the Gold",
+    "G",
+    70,
+    `{section: Chorus}
+Darling, I am [G]growing old,
+Silver threads among the [D]gold
+Shine upon my [G]brow today;
+Life is [D]fading fast a[G]way.
+But, my darling, [G]you will be,
+Always young and fair to [D]me,
+Yes, my darling, [G]you will be,
+Always [D]young and fair to [G]me.`,
+    "Words: Eben E. Rexford. Music: H. P. Danks. 1873. Public domain. Chorus only.",
+  ],
+  [
+    "bird-in-a-gilded-cage",
+    "A Bird in a Gilded Cage",
+    "C",
+    80,
+    `{section: Chorus}
+She's only a [C]bird in a gilded [G]cage,
+A beautiful sight to [C]see;
+You may think she's happy and [F]free from care,
+She's not, though she seems to [G]be.
+'Tis sad when you [C]think of her wasted [G]life,
+For youth cannot mate with [C]age,
+And her beauty was sold for an [F]old man's gold,
+She's a [G]bird in a gilded [C]cage.`,
+    "Words: Arthur J. Lamb. Music: Harry von Tilzer. 1900. Public domain. Chorus only.",
+  ],
+  [
+    "hello-ma-baby",
+    "Hello! Ma Baby",
+    "C",
+    130,
+    `{section: Chorus}
+Hello! ma baby, hello! ma honey, hello! ma [C]ragtime gal,
+Send me a kiss by wire, baby, my heart's on [G]fire!
+If you refuse me, honey, you'll lose me, then you'll be [C]left alone;
+Oh baby, telephone and tell me I'm your [G]own.`,
+    "Words: Ida Emerson and Joseph E. Howard. 1899. Public domain. Chorus only.",
+  ],
+  [
+    "ta-ra-ra-boom-de-ay",
+    "Ta-ra-ra Boom-de-ay",
+    "G",
+    130,
+    `{section: Chorus}
+Ta-ra-ra [G]Boom-de-ay! Ta-ra-ra [D]Boom-de-ay!
+Ta-ra-ra [G]Boom-de-ay! Ta-ra-ra [D]Boom-de-[G]ay!`,
+    "Popular song, published 1891 (Henry J. Sayers, from earlier American sources). Public domain. Refrain only.",
+  ],
+  [
+    "sweet-genevieve",
+    "Sweet Genevieve",
+    "G",
+    80,
+    `{section: Chorus}
+Sweet Gene[G]vieve, the days may come, the days may [D]go,
+But still the hands of mem'ry [G]weave
+The blissful dreams of long [C]ago;
+And my [G]hear[D]t [G]is [D]sighing [G]for thee,
+Sweet Genevieve.`,
+    "Words: George Cooper. Music: Henry Tucker. 1869. Public domain. Chorus only.",
+  ],
+  [
+    "oh-you-beautiful-doll",
+    "Oh! You Beautiful Doll",
+    "C",
+    120,
+    `{section: Chorus}
+Oh! you beautiful [C]doll, you great big beautiful doll!
+Let me put my [G]arms about you,
+I could never [C]live without you;
+Oh! you beautiful [C]doll, you great big beautiful doll!
+If you ever [G]leave me, how my heart will [C]ache,
+I want to [F]hug you, but I fear you'd [C]break,
+Oh, oh, oh, [G]oh, oh, you beautiful [C]doll.`,
+    "Words: Seymour Brown. Music: Nat D. Ayer. 1911. Public domain. Chorus only (adapted).",
+  ],
+  [
+    "smiles",
+    "Smiles",
+    "C",
+    90,
+    `{section: Chorus}
+There are [C]smiles that make us happy,
+There are [G]smiles that make us blue,
+There are [C]smiles that steal away the teardrops
+As the sunbeams steal away the [G]dew.
+There are [C]smiles that have a tender meaning
+That the [G]eyes of love alone may see,
+And the [C]smiles that fill my life with sunshine
+Are the [G]smiles that you [C]give to me.`,
+    "Words: J. Will Callahan. Music: Lee S. Roberts. 1917. Public domain. Chorus only.",
+  ],
+  [
+    "take-you-home-again-kathleen",
+    "I'll Take You Home Again, Kathleen",
+    "G",
+    70,
+    `{section: Verse 1}
+I'll [G]take you home again, Kathleen,
+Across the ocean wild and [D]wide,
+To where your [G]heart has ever [C]been,
+Since first you were [G]my bonny [D]bride. [G]
+
+{section: Verse 2}
+The [G]roses all have left your cheek,
+I've watched them fade away and [D]die;
+Your voice is [G]sad whene'er you [C]speak,
+And tears bedim your [G]loving [D]eyes. [G]`,
+    "Words and music: Thomas Westendorf, 1875. Public domain. First two verses.",
+  ],
 ];
 export const EXTRA_TRADITIONAL: Song[] = DATA.map(
   ([id, title, key, bpm, body, note]) => ({

@@ -72,6 +72,11 @@ for (const entry of modern) {
   if (chart) Object.assign(entry, { kind: "chart", chart });
 }
 const CAROLS = new Set([
+  "we-wish-you-a-merry-christmas",
+  "boars-head-carol",
+  "see-amid-the-winters-snow",
+  "bring-a-torch-jeanette-isabella",
+  "sussex-carol",
   "o-come-faithful",
   "hark-herald",
   "away-manger",
@@ -108,6 +113,17 @@ const CAROLS = new Set([
   "while-shepherds",
 ]);
 const CHILDREN = new Set([
+  "pop-goes-weasel",
+  "farmer-in-the-dell",
+  "this-old-man",
+  "hush-little-baby",
+  "bingo",
+  "baa-baa-black-sheep",
+  "polly-put-the-kettle-on",
+  "sing-a-song-of-sixpence",
+  "old-king-cole",
+  "hot-cross-buns",
+  "three-little-kittens",
   "mary-lamb",
   "twinkle-star",
   "row-boat",
@@ -131,6 +147,12 @@ const CHILDREN = new Set([
   "frog-courting",
 ]);
 const SHANTIES = new Set([
+  "santiana",
+  "cape-cod-girls",
+  "lowlands-away",
+  "fire-down-below",
+  "randy-dandy-o",
+  "pay-me-my-money-down",
   "drunken-sailor",
   "leave-her-johnny",
   "shenandoah",
@@ -153,6 +175,15 @@ const SHANTIES = new Set([
   "bonnie-ship-the-diamond",
 ]);
 const HYMNS = new Set([
+  "in-the-garden",
+  "just-as-i-am",
+  "bringing-in-the-sheaves",
+  "standing-on-the-promises",
+  "softly-and-tenderly",
+  "fairest-lord-jesus",
+  "joshua-fit-the-battle",
+  "oh-mary-dont-you-weep",
+  "break-bread-together",
   "gather-river",
   "what-a-friend",
   "it-is-well",
@@ -200,6 +231,16 @@ const HYMNS = new Set([
   "love-divine",
 ]);
 const TIN_PAN_ALLEY = new Set([
+  "the-band-played-on",
+  "little-annie-rooney",
+  "silver-threads-among-the-gold",
+  "bird-in-a-gilded-cage",
+  "hello-ma-baby",
+  "ta-ra-ra-boom-de-ay",
+  "sweet-genevieve",
+  "oh-you-beautiful-doll",
+  "smiles",
+  "take-you-home-again-kathleen",
   "after-the-ball",
   "sidewalks-new-york",
   "sweet-adeline",
