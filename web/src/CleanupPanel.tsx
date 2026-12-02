@@ -7,7 +7,6 @@ import {
   cleanUpSong,
   manageKey,
   type CleanSong,
-  type CleanupFailure,
 } from "./ai";
 import { SignInPrompt } from "@freeappstore/sdk/ui";
 import { fas } from "./App";
@@ -30,7 +29,7 @@ export default function CleanupPanel({
   const [useChart, setUseChart] = useState(Boolean(chart && chartFirst));
   const withChart = Boolean(chart && useChart);
   const [busy, setBusy] = useState(false);
-  const [failure, setFailure] = useState<CleanupFailure | null>(null);
+  const [failure, setFailure] = useState<CleanupError | null>(null);
   // A reply that arrives after the editor closed must not reopen it.
   const alive = useRef(true);
   useEffect(() => {
@@ -47,7 +46,9 @@ export default function CleanupPanel({
       if (alive.current) onResult(result, withChart);
     } catch (e) {
       if (alive.current)
-        setFailure(e instanceof CleanupError ? e.kind : "failed");
+        setFailure(
+          e instanceof CleanupError ? e : new CleanupError("failed", String(e)),
+        );
     } finally {
       if (alive.current) setBusy(false);
     }
@@ -117,10 +118,15 @@ export default function CleanupPanel({
         <div role="status" aria-live="polite">
           {failure && (
             <p className="field-error">
-              {CLEANUP_MESSAGES[failure]}{" "}
-              {failure === "no_key" && (
+              {CLEANUP_MESSAGES[failure.kind]}
+              {failure.detail && <> ({failure.detail})</>}
+              {fas.auth.user &&
+                (failure.kind === "no_key" || failure.kind === "bad_key") && (
+                  <> Signed in as {fas.auth.user.login}.</>
+                )}{" "}
+              {(failure.kind === "no_key" || failure.kind === "bad_key") && (
                 <button type="button" className="underline" onClick={manageKey}>
-                  Add a key
+                  {failure.kind === "no_key" ? "Add a key" : "Manage keys"}
                 </button>
               )}
             </p>

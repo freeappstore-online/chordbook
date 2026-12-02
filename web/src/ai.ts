@@ -1,4 +1,3 @@
-import { ProxyNoGrantError } from "@freeappstore/sdk";
 import { fas } from "./App";
 import { KEY_RE, MAX_BODY, inlineChords } from "./music";
 
@@ -42,12 +41,17 @@ export type CleanupFailure =
   | "rate_limit"
   | "not_enabled"
   | "signed_out"
+  | "bad_key"
   | "invalid"
   | "failed";
 
 export class CleanupError extends Error {
-  constructor(readonly kind: CleanupFailure) {
-    super(kind);
+  // detail: the server's own reason, shown after the message.
+  constructor(
+    readonly kind: CleanupFailure,
+    readonly detail = "",
+  ) {
+    super(detail ? `${kind}: ${detail}` : kind);
   }
 }
 
@@ -58,7 +62,9 @@ export const CLEANUP_MESSAGES: Record<CleanupFailure, string> = {
   rate_limit: "You have reached today's AI limit. Try again tomorrow.",
   not_enabled: "AI clean-up is not enabled for this app yet.",
   signed_out:
-    "Sign in to use your saved Anthropic key: open Settings (gear, top right), sign in under Account, then come back. Your key is not lost.",
+    "Your Chordbook sign-in is no longer valid. Sign in again under Settings → Account, then come back. Your key is not lost.",
+  bad_key:
+    "Anthropic rejected the API key saved on this account. Replace it under Settings → Account → Manage API Keys.",
   invalid:
     "The AI reply could not be turned into a song. Your text is still here, so try again.",
   failed: "AI clean-up failed. Your text is still here, so try again.",
@@ -124,37 +130,59 @@ export function parseCleanup(response: unknown): CleanSong {
   };
 }
 
+const PROXY =
+  "https://api.freeappstore.online/v1/apps/chordbook/proxy/api.anthropic.com/v1/messages";
+
+// The proxy passes Anthropic's status through, and the SDK's proxy.fetch turns
+// any 401 into "unauthorized" and signs the user out, so a rejected API key
+// looked like being signed out. Call the proxy directly and read the reply.
 export async function cleanUpSong(
   text: string,
   chart?: string,
 ): Promise<CleanSong> {
+  const token = fas.auth.token;
+  if (!token) throw new CleanupError("signed_out");
+  let res: Response;
   try {
-    // No key pre-check: keys.has() reads "no keys" when signed out, which sent
-    // signed-out users with a saved key to add it again. The proxy reports a
-    // missing key (403 no_key) and a missing session itself.
-    const res = await fas.proxy.fetch("api.anthropic.com/v1/messages", {
+    res = await fetch(PROXY, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify(buildRequest(text, chart)),
     });
-    if (!res.ok) {
-      const body = (await res.json().catch(() => null)) as {
-        error?: unknown;
-      } | null;
-      if (res.status === 429) throw new CleanupError("rate_limit");
-      if (res.status === 403 && body?.error === "no_key")
-        throw new CleanupError("no_key");
-      if (res.status === 403) throw new CleanupError("not_enabled");
-      throw new CleanupError("failed");
-    }
-    return parseCleanup(await res.json().catch(() => null));
   } catch (e) {
-    if (e instanceof CleanupError) throw e;
-    if (e instanceof ProxyNoGrantError) throw new CleanupError("no_grant");
-    if (e instanceof Error && /not signed in|unauthorized/i.test(e.message))
-      throw new CleanupError("signed_out");
-    throw new CleanupError("failed");
+    throw new CleanupError("failed", e instanceof Error ? e.message : "");
   }
+  if (res.ok) return parseCleanup(await res.json().catch(() => null));
+  const body = (await res.json().catch(() => null)) as {
+    type?: unknown;
+    error?: unknown;
+    message?: unknown;
+  } | null;
+  // Anthropic's errors are {type: "error", error: {type, message}}; the
+  // platform's are {error: "reason", message?}.
+  const upstream =
+    body?.type === "error" && body.error && typeof body.error === "object"
+      ? (body.error as { type?: unknown; message?: unknown })
+      : null;
+  const reason = String(
+    upstream?.message ?? body?.message ?? body?.error ?? res.statusText,
+  );
+  if (res.status === 401 && upstream) throw new CleanupError("bad_key", reason);
+  if (res.status === 401) {
+    // The platform rejected this session: drop it so Sign in shows.
+    if (fas.auth.token === token) fas.auth.signOut();
+    throw new CleanupError("signed_out", reason);
+  }
+  if (res.status === 403 && body?.error === "no_key")
+    throw new CleanupError("no_key");
+  if (res.status === 403 && body?.error === "no_grant")
+    throw new CleanupError("no_grant");
+  if (res.status === 403) throw new CleanupError("not_enabled", reason);
+  if (res.status === 429) throw new CleanupError("rate_limit", reason);
+  throw new CleanupError("failed", `HTTP ${res.status}: ${reason}`);
 }
 
 export const manageKey = () => fas.keys.manage("anthropic");

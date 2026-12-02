@@ -61,28 +61,54 @@ describe("AI clean-up parsing", () => {
 
 describe("AI clean-up errors", () => {
   afterEach(() => vi.restoreAllMocks());
-  it("doesn't ask for a key when the user is only signed out", async () => {
-    const has = vi.spyOn(fas.keys, "has");
-    vi.spyOn(fas.proxy, "fetch").mockRejectedValue(
-      new Error("proxy.fetch: not signed in. Call fas.auth.signIn() first."),
-    );
+  const reply = (status: number, body: unknown) =>
+    vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(JSON.stringify(body), { status }));
+  const signedIn = () => {
+    vi.spyOn(fas.auth, "token", "get").mockReturnValue("t");
+    return vi.spyOn(fas.auth, "signOut").mockImplementation(() => {});
+  };
+  it("says signed out without calling the proxy when there is no session", async () => {
+    vi.spyOn(fas.auth, "token", "get").mockReturnValue(null);
+    const call = vi.spyOn(globalThis, "fetch");
     await expect(cleanUpSong("x")).rejects.toMatchObject({
       kind: "signed_out",
     });
-    expect(has).not.toHaveBeenCalled();
+    expect(call).not.toHaveBeenCalled();
   });
-  it("treats an expired session as signed out", async () => {
-    vi.spyOn(fas.proxy, "fetch").mockRejectedValue(
-      new Error("proxy.fetch: request was unauthorized."),
-    );
+  it("reports a rejected API key without signing the user out", async () => {
+    const signOut = signedIn();
+    reply(401, {
+      type: "error",
+      error: { type: "authentication_error", message: "invalid x-api-key" },
+    });
+    await expect(cleanUpSong("x")).rejects.toMatchObject({
+      kind: "bad_key",
+      detail: "invalid x-api-key",
+    });
+    expect(signOut).not.toHaveBeenCalled();
+  });
+  it("signs out and shows the reason when the platform rejects the session", async () => {
+    const signOut = signedIn();
+    reply(401, { error: "session revoked" });
     await expect(cleanUpSong("x")).rejects.toMatchObject({
       kind: "signed_out",
+      detail: "session revoked",
     });
+    expect(signOut).toHaveBeenCalled();
   });
   it("asks for a key only when the proxy says there is none", async () => {
-    vi.spyOn(fas.proxy, "fetch").mockResolvedValue(
-      new Response(JSON.stringify({ error: "no_key" }), { status: 403 }),
-    );
+    signedIn();
+    reply(403, { error: "no_key" });
     await expect(cleanUpSong("x")).rejects.toMatchObject({ kind: "no_key" });
+  });
+  it("shows the status and reason of any other failure", async () => {
+    signedIn();
+    reply(502, { error: "upstream response too large" });
+    await expect(cleanUpSong("x")).rejects.toMatchObject({
+      kind: "failed",
+      detail: "HTTP 502: upstream response too large",
+    });
   });
 });
