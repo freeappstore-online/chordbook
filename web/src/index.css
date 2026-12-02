@@ -258,7 +258,7 @@
     background: var(--cb-soft);
   }
   .header-song strong {
-    font-size: 14px;
+    font-size: 0.875rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -295,7 +295,7 @@
     gap: 8px;
     padding: 12px 17px;
     min-height: 46px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 700;
   }
   .chordbook .primary:hover {
@@ -316,12 +316,12 @@
     border-radius: 8px;
     background: transparent;
     color: var(--cb-muted);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 600;
   }
   .collection-nav button span {
     margin-left: auto;
-    font-size: 10px;
+    font-size: 0.625rem;
   }
   .collection-nav button.active {
     background: var(--cb-soft);
@@ -332,7 +332,7 @@
   }
   .device-note {
     color: var(--cb-muted);
-    font-size: 8px;
+    font-size: 0.625rem;
     line-height: 1.7;
     display: flex;
     align-items: center;
@@ -360,7 +360,7 @@
     background: transparent;
     border: 0;
     outline: none;
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: var(--ink);
   }
   .search-box button {
@@ -372,7 +372,7 @@
   .list-label {
     display: flex;
     justify-content: space-between;
-    font-size: 7px;
+    font-size: 0.625rem;
     letter-spacing: 1px;
     color: var(--cb-muted);
     margin: 30px 0 12px;
@@ -412,17 +412,17 @@
   }
   .song-info strong {
     display: block;
-    font-size: 12px;
+    font-size: 0.75rem;
     line-height: 1.5;
   }
   .song-info small {
     display: block;
     color: var(--cb-muted);
-    font-size: 9px;
+    font-size: 0.625rem;
     margin: 3px 0;
   }
   .song-detail {
-    font-size: 8px;
+    font-size: 0.625rem;
     color: var(--cb-muted);
   }
   .song-detail i {
@@ -451,7 +451,7 @@
     border-radius: 16px;
     background: var(--paper);
     color: var(--cb-muted);
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .label-filter button.active {
     border-color: var(--cb-orange);
@@ -463,7 +463,7 @@
     background: var(--cb-soft);
     padding: 4px 7px;
     border-radius: 4px;
-    font-size: 9px;
+    font-size: 0.625rem;
     margin: 0 3px;
   }
   .favorite {
@@ -497,14 +497,14 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .library-bottom {
     text-align: center;
     margin: 32px 0;
   }
   .library-bottom > span {
-    font-size: 10px;
+    font-size: 0.625rem;
     color: var(--cb-muted);
   }
   .library-bottom button {
@@ -513,7 +513,7 @@
     color: var(--cb-orange);
     background: none;
     border: 0;
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
   }
   .library-bottom button span {
@@ -559,7 +559,7 @@
     text-align: center;
   }
   .diagram strong {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .diagram svg {
     width: 50px;
@@ -568,7 +568,7 @@
     margin-top: 3px;
   }
   .no-voicing {
-    font-size: 8px;
+    font-size: 0.625rem;
     display: grid;
     place-items: center;
     height: 64px;
@@ -584,7 +584,7 @@
   }
   .sheet-section {
     font-family: inherit;
-    font-size: 8px;
+    font-size: 0.625rem;
     font-weight: 800;
     letter-spacing: 1.8px;
     text-transform: uppercase;
@@ -669,12 +669,12 @@
   .end-mark {
     color: var(--cb-orange);
     text-align: center;
-    font-size: 22px;
+    font-size: 1.375rem;
     margin: 30px 0 15px;
   }
   .arrangement-note {
     color: var(--cb-muted);
-    font-size: 8px;
+    font-size: 0.625rem;
     line-height: 1.9;
     overflow-wrap: anywhere;
     max-width: 450px;
@@ -698,7 +698,7 @@
     border: 0;
     border-radius: 7px;
     padding: 11px;
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 700;
     min-height: 41px;
   }
@@ -725,10 +725,10 @@
     color: var(--ink);
   }
   .tempo-readout strong {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .tempo-readout small {
-    font-size: 9px;
+    font-size: 0.625rem;
     color: var(--cb-muted);
   }
   .tempo-readout small.changed {
@@ -771,7 +771,7 @@
     background: none;
     border: 0;
     color: var(--cb-muted);
-    font-size: 24px;
+    font-size: 1.5rem;
     position: relative;
     min-height: 40px;
     min-width: 30px;
@@ -796,11 +796,11 @@
     border: 0;
     background: none;
     color: var(--cb-muted);
-    font-size: 9px;
+    font-size: 0.625rem;
     min-height: 40px;
   }
   .library-footnote {
-    font-size: 10px;
+    font-size: 0.625rem;
     color: var(--cb-muted);
     line-height: 1.8;
   }
@@ -813,7 +813,7 @@
   }
   .song-number {
     color: var(--cb-orange);
-    font-size: 10px;
+    font-size: 0.625rem;
     align-self: flex-start;
     padding-top: 4px;
   }
@@ -822,22 +822,22 @@
     min-width: 0;
   }
   .popular-card strong {
-    font-size: 12px;
+    font-size: 0.75rem;
     display: block;
   }
   .popular-card small {
-    font-size: 10px;
+    font-size: 0.625rem;
     color: var(--cb-muted);
     display: block;
     margin: 4px 0;
   }
   .popular-chords {
     color: var(--cb-orange);
-    font-size: 9px;
+    font-size: 0.625rem;
     display: block;
   }
   .popular-card a {
-    font-size: 8px;
+    font-size: 0.625rem;
     color: var(--cb-muted);
     display: block;
     margin-top: 7px;
@@ -845,7 +845,7 @@
     text-underline-offset: 3px;
   }
   .section-heading {
-    font-size: 16px;
+    font-size: 1rem;
     margin: 25px 0 15px;
   }
   .traditional-add {
@@ -857,7 +857,7 @@
     border-bottom: 1px solid var(--cb-border);
     background: none;
     padding: 14px 0;
-    font-size: 11px;
+    font-size: 0.6875rem;
     color: inherit;
     text-align: left;
   }
@@ -883,11 +883,11 @@
   .starter-note strong {
     display: block;
     font-family: var(--font-display);
-    font-size: 20px;
+    font-size: 1.25rem;
     color: var(--ink);
   }
   .starter-note p {
-    font-size: 11px;
+    font-size: 0.6875rem;
     line-height: 1.8;
   }
   .starter-note button {
@@ -897,7 +897,7 @@
     border: 0;
     background: none;
     color: var(--cb-orange);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
   }
   .find-chords {
@@ -907,12 +907,12 @@
     padding: 20px;
     margin: 20px 0;
     color: var(--cb-muted);
-    font-size: 12px;
+    font-size: 0.75rem;
     line-height: 1.7;
   }
   .find-chords h3 {
     font-family: var(--font-display);
-    font-size: 20px;
+    font-size: 1.25rem;
     color: var(--ink);
     margin: 0 0 4px;
   }
@@ -959,7 +959,7 @@
     margin: 2px 0 8px;
   }
   .import-ways code {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .import-ways button {
     display: inline-flex;
@@ -987,11 +987,11 @@
     color: var(--cb-orange);
   }
   .empty-state h2 {
-    font-size: 24px;
+    font-size: 1.5rem;
     color: var(--ink);
   }
   .empty-state p {
-    font-size: 12px;
+    font-size: 0.75rem;
     line-height: 1.8;
   }
   .notice {
@@ -1007,7 +1007,7 @@
     color: var(--paper);
     border-radius: 10px;
     box-shadow: 0 8px 30px var(--cb-detail-10);
-    font-size: 12px;
+    font-size: 0.75rem;
     display: flex;
     gap: 16px;
     align-items: center;
@@ -1060,7 +1060,7 @@
   }
   .editor-header h2 {
     margin: 0;
-    font-size: 16px;
+    font-size: 1rem;
   }
   .editor-header .icon-button {
     min-width: 44px;
@@ -1080,7 +1080,7 @@
     display: flex;
     flex-direction: column;
     gap: 7px;
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 700;
     color: var(--cb-muted);
   }
@@ -1095,7 +1095,7 @@
     background: var(--cb-bg);
     color: var(--ink);
     border-radius: 7px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .editor-meta {
     display: grid;
@@ -1114,7 +1114,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
     color: var(--cb-muted);
     border: 0;
@@ -1129,13 +1129,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 700;
     gap: 10px;
     margin-bottom: 13px;
   }
   .body-label span {
-    font-size: 10px;
+    font-size: 0.625rem;
     font-weight: 400;
     color: var(--cb-muted);
   }
@@ -1153,7 +1153,7 @@
     color: var(--cb-orange);
     border: 1px solid color-mix(in srgb, var(--cb-orange) 15%, transparent);
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 700;
   }
   .chord-palette button:active {
@@ -1172,7 +1172,7 @@
     background: transparent;
     color: inherit;
     padding: 8px 10px;
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .custom-chord button {
     display: flex;
@@ -1183,7 +1183,7 @@
     background: var(--cb-bg);
     padding: 10px;
     color: var(--cb-orange);
-    font-size: 10px;
+    font-size: 0.625rem;
   }
   .editor-body textarea {
     width: 100%;
@@ -1195,7 +1195,7 @@
     border-radius: 8px;
     line-height: 1.9;
     font-family: ui-monospace, monospace;
-    font-size: 13px;
+    font-size: 0.8125rem;
     resize: vertical;
   }
   .section-palette {
@@ -1210,11 +1210,11 @@
     border-radius: 4px;
     color: var(--cb-muted);
     background: var(--cb-bg);
-    font-size: 10px;
+    font-size: 0.625rem;
     min-height: 34px;
   }
   .editor-help {
-    font-size: 10px;
+    font-size: 0.625rem;
     line-height: 1.9;
     color: var(--cb-muted);
   }
@@ -1236,17 +1236,17 @@
     border-radius: 8px;
     padding: 10px 16px;
     color: inherit;
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .draft-note {
-    font-size: 9px;
+    font-size: 0.625rem;
     color: var(--cb-muted);
   }
   .delete-song {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 11px;
+    font-size: 0.6875rem;
     background: none;
     border: 0;
     color: var(--danger);
@@ -1254,7 +1254,7 @@
   }
   .field-error {
     color: var(--danger);
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .editor-preview {
     min-height: 300px;
@@ -1304,10 +1304,10 @@
       gap: 6px;
     }
     .next-song {
-      font-size: 8px;
+      font-size: 0.625rem;
     }
     .song-info strong {
-      font-size: 11px;
+      font-size: 0.6875rem;
     }
   }
   @media (max-width: 980px) and (min-width: 761px) {
@@ -1331,7 +1331,7 @@
       gap: 4px;
     }
     .collection-nav button {
-      font-size: 10px;
+      font-size: 0.625rem;
       gap: 7px;
     }
     .collection-nav button span {
@@ -1344,7 +1344,7 @@
       padding: 27px 13px;
     }
     .song-info small {
-      font-size: 8px;
+      font-size: 0.625rem;
     }
     .song-select {
       gap: 7px;
@@ -1379,7 +1379,7 @@
       justify-content: center;
       border-radius: 0;
       gap: 7px;
-      font-size: 11px;
+      font-size: 0.6875rem;
       border-bottom: 2px solid transparent;
       min-height: 46px;
     }
@@ -1389,7 +1389,7 @@
     }
     .collection-nav button span {
       margin-left: 0;
-      font-size: 9px;
+      font-size: 0.625rem;
     }
     .collection-nav svg {
       width: 17px;
@@ -1402,10 +1402,10 @@
       height: 46px;
     }
     .search-box input {
-      font-size: 13px;
+      font-size: 0.8125rem;
     }
     .list-label {
-      font-size: 8px;
+      font-size: 0.625rem;
       margin-top: 26px;
     }
     .song-select {
@@ -1413,17 +1413,17 @@
       gap: 14px;
     }
     .song-info strong {
-      font-size: 14px;
+      font-size: 0.875rem;
     }
     .song-info small {
-      font-size: 10px;
+      font-size: 0.625rem;
       margin: 4px 0;
     }
     .song-detail {
-      font-size: 9px;
+      font-size: 0.625rem;
     }
     .key-badge {
-      font-size: 11px;
+      font-size: 0.6875rem;
       padding: 5px 8px;
       margin-right: 8px;
     }
@@ -1496,10 +1496,10 @@
       height: 53px;
     }
     .diagram strong {
-      font-size: 10px;
+      font-size: 0.625rem;
     }
     .sheet-section {
-      font-size: 8px;
+      font-size: 0.625rem;
       margin-top: 22px;
     }
     .transport {
@@ -1507,32 +1507,32 @@
       padding: 8px;
     }
     .play-button {
-      font-size: 10px;
+      font-size: 0.625rem;
       padding: 11px 9px;
     }
     .next-song {
-      font-size: 9px;
+      font-size: 0.625rem;
     }
     .popular-card {
       padding: 19px 0;
     }
     .popular-card strong {
-      font-size: 15px;
+      font-size: 0.9375rem;
     }
     .popular-card small {
-      font-size: 12px;
+      font-size: 0.75rem;
     }
     .popular-chords {
-      font-size: 11px;
+      font-size: 0.6875rem;
     }
     .popular-card a {
-      font-size: 10px;
+      font-size: 0.625rem;
     }
     .library-footnote {
-      font-size: 12px;
+      font-size: 0.75rem;
     }
     .traditional-add {
-      font-size: 13px;
+      font-size: 0.8125rem;
       min-height: 50px;
     }
     .modal-backdrop {
@@ -1556,11 +1556,11 @@
     .editor-meta select,
     .custom-chord input,
     .editor-body textarea {
-      font-size: 16px;
+      font-size: 1rem;
     }
     .editor-fields label,
     .editor-meta label {
-      font-size: 11px;
+      font-size: 0.6875rem;
     }
     .editor-meta {
       gap: 8px;
@@ -1569,11 +1569,11 @@
       padding: 0 7px;
     }
     .body-label {
-      font-size: 12px;
+      font-size: 0.75rem;
       flex-wrap: wrap;
     }
     .body-label span {
-      font-size: 10px;
+      font-size: 0.625rem;
     }
     .chord-palette {
       gap: 7px;
@@ -1584,10 +1584,10 @@
     }
     .editor-body textarea {
       min-height: 220px;
-      font-size: 14px;
+      font-size: 0.875rem;
     }
     .custom-chord button {
-      font-size: 10px;
+      font-size: 0.625rem;
     }
     .editor-footer {
       padding: 13px 20px max(13px, env(safe-area-inset-bottom));
@@ -1597,7 +1597,7 @@
       line-height: 1.8;
     }
     .editor-help {
-      font-size: 11px;
+      font-size: 0.6875rem;
     }
     .sheet-scroll:focus-visible {
       outline-offset: 1px;
@@ -1612,7 +1612,7 @@
       padding: 6px;
     }
     .collection-nav button {
-      font-size: 10px;
+      font-size: 0.625rem;
       gap: 5px;
     }
     .sidebar {
@@ -1711,7 +1711,7 @@
     background: var(--paper);
     color: var(--cb-muted);
     padding: 10px 8px;
-    font-size: 10px;
+    font-size: 0.625rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1724,7 +1724,7 @@
     background: var(--cb-soft);
   }
   .catalog-types button span {
-    font-size: 9px;
+    font-size: 0.625rem;
     opacity: 0.8;
   }
   .catalog-toolbar {
@@ -1736,7 +1736,7 @@
   .catalog-toolbar label {
     display: flex;
     flex-direction: column;
-    font-size: 9px;
+    font-size: 0.625rem;
     gap: 6px;
     color: var(--cb-muted);
   }
@@ -1748,7 +1748,7 @@
     border-radius: 7px;
     background: var(--paper);
     color: var(--ink);
-    font-size: 10px;
+    font-size: 0.625rem;
     padding: 0 7px;
   }
   .catalog-results {
@@ -1756,7 +1756,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 9px;
+    font-size: 0.625rem;
     color: var(--cb-muted);
     margin: 18px 0 4px;
   }
@@ -1764,7 +1764,7 @@
     border: 0;
     background: none;
     color: var(--cb-orange);
-    font-size: 9px;
+    font-size: 0.625rem;
     min-height: 32px;
   }
   .catalog-card {
@@ -1809,13 +1809,13 @@
   .catalog-card-content > strong,
   .catalog-open strong {
     display: block;
-    font-size: 12px;
+    font-size: 0.75rem;
     line-height: 1.7;
   }
   .catalog-card-content > small,
   .catalog-open small {
     display: block;
-    font-size: 9px;
+    font-size: 0.625rem;
     color: var(--cb-muted);
     margin: 3px 0 7px;
   }
@@ -1823,7 +1823,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
-    font-size: 7px;
+    font-size: 0.625rem;
     color: var(--cb-muted);
     align-items: center;
     margin-bottom: 7px;
@@ -1852,7 +1852,7 @@
     align-items: center;
     gap: 4px;
     color: var(--cb-orange);
-    font-size: 9px;
+    font-size: 0.625rem;
     min-height: 32px;
   }
   .catalog-card-actions a {
@@ -1880,49 +1880,49 @@
     border-radius: 6px;
     padding: 8px;
     color: var(--ink);
-    font-size: 9px;
+    font-size: 0.625rem;
     min-height: 40px;
   }
   .catalog-pagination > span {
-    font-size: 9px;
+    font-size: 0.625rem;
     color: var(--cb-muted);
   }
   @media (max-width: 760px) {
     .catalog-types button {
-      font-size: 12px;
+      font-size: 0.75rem;
       padding: 12px;
       min-height: 45px;
     }
     .catalog-types button span {
-      font-size: 10px;
+      font-size: 0.625rem;
     }
     .catalog-toolbar label {
-      font-size: 11px;
+      font-size: 0.6875rem;
     }
     .catalog-toolbar select {
-      font-size: 13px;
+      font-size: 0.8125rem;
       height: 44px;
     }
     .catalog-results {
-      font-size: 11px;
+      font-size: 0.6875rem;
     }
     .catalog-results button {
-      font-size: 11px;
+      font-size: 0.6875rem;
     }
     .catalog-card-content > strong,
     .catalog-open strong {
-      font-size: 15px;
+      font-size: 0.9375rem;
     }
     .catalog-card-content > small,
     .catalog-open small {
-      font-size: 11px;
+      font-size: 0.6875rem;
     }
     .catalog-tags {
-      font-size: 9px;
+      font-size: 0.625rem;
     }
     .catalog-card-actions a,
     .catalog-card-actions button {
-      font-size: 11px;
+      font-size: 0.6875rem;
       min-height: 40px;
     }
     .catalog-art {
@@ -1931,7 +1931,7 @@
     }
     .catalog-pagination button,
     .catalog-pagination > span {
-      font-size: 11px;
+      font-size: 0.6875rem;
     }
   }
 }

@@ -81,12 +81,12 @@ export default function CleanupPanel({
           />
         </label>
         {!fas.auth.token && (
-          <p className="text-[11px] font-semibold text-ink">
+          <p className="text-[0.6875rem] font-semibold text-ink">
             You're signed out. Sign in from Profile (top right) to use your
             saved Anthropic key.
           </p>
         )}
-        <p className="text-[10px] text-[var(--cb-muted)]">
+        <p className="text-[0.625rem] text-[var(--cb-muted)]">
           Uses your own Anthropic key. The result opens below for you to review.
           Nothing is saved until you tap Save song.
         </p>
