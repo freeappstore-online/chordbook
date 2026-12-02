@@ -10,8 +10,10 @@ import {
   Play,
   Plus,
   Sparkles,
+  X,
 } from "lucide-react";
 import {
+  bassPitch,
   beatsPerBar,
   chordTimeline,
   chordsIn,
@@ -75,10 +77,12 @@ export default function Reader({
   next: () => void;
 }) {
   const shift = song.shift ?? 0,
-    { size, flats, diagrams, wake } = prefs;
-  const [metro, setMetro] = useState(false),
-    // Playback speed as a percentage of the song's own tempo.
-    [rate, setRate] = useState(100),
+    { size, flats, wake, bass, metronome } = prefs;
+  // The chord whose shapes pop-up is open.
+  const [shape, setShape] = useState<string | null>(null);
+  // Bumped by a tap on a word or bar, so playback restarts from there.
+  const [seek, setSeek] = useState(0);
+  const [rate, setRate] = useState(100),
     // Beats played since the start.
     [beat, setBeat] = useState(-1);
   const bpm = Math.round((song.bpm * rate) / 100);
@@ -106,10 +110,7 @@ export default function Reader({
     return () => el.removeEventListener("scroll", record);
   }, [memory, song.id]);
   useEffect(() => {
-    if (!active) {
-      setPlaying(false);
-      setMetro(false);
-    }
+    if (!active) setPlaying(false);
   }, [active, setPlaying]);
   useEffect(() => {
     if (current >= sequence.length) {
@@ -147,10 +148,8 @@ export default function Reader({
     };
     void acquire();
     const visibility = () => {
-      if (document.hidden) {
-        setPlaying(false);
-        setMetro(false);
-      } else void acquire();
+      if (document.hidden) setPlaying(false);
+      else void acquire();
     };
     document.addEventListener("visibilitychange", visibility);
     return () => {
@@ -159,39 +158,69 @@ export default function Reader({
       document.removeEventListener("visibilitychange", visibility);
     };
   }, [playing, wake, active, notify, setPlaying]);
+  // The beat each chord starts on, for the bass note.
+  const chordAt = useRef(new Map<number, { chord: string; beats: number }>());
+  chordAt.current = new Map();
+  timeline.reduce((at, t, i) => {
+    chordAt.current.set(at, { chord: sequence[i], beats: t.beats });
+    return at + t.beats;
+  }, 0);
+  const lastSeek = useRef(seek);
   useEffect(() => {
-    if (!active || (!playing && !metro)) return;
-    const audio = metro ? new AudioContext() : undefined;
-    void audio?.resume().catch(() => {
-      setMetro(false);
-      notify("Audio could not start. Tap the metronome again.");
-    });
-    const click = (accent: boolean) => {
+    if (!active || !playing) return;
+    const audio = bass || metronome ? new AudioContext() : undefined;
+    void audio?.resume().catch(() => notify("Audio could not start."));
+    const sound = (
+      frequency: number,
+      type: OscillatorType,
+      volume: number,
+      seconds: number,
+    ) => {
       if (!audio) return;
       const o = audio.createOscillator(),
-        g = audio.createGain();
-      o.frequency.value = accent ? 1300 : 900;
-      g.gain.setValueAtTime(0.12, audio.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.06);
+        g = audio.createGain(),
+        t = audio.currentTime;
+      o.type = type;
+      o.frequency.value = frequency;
+      g.gain.setValueAtTime(volume, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + seconds);
       o.connect(g);
       g.connect(audio.destination);
       o.start();
-      o.stop(audio.currentTime + 0.07);
+      o.stop(t + seconds + 0.01);
     };
-    let n = playing ? beatRef.current : -1;
+    let n = beatRef.current;
     const tick = () => {
       n += 1;
-      click(n % perBar === 0);
-      if (playing) setBeat(n);
+      if (metronome) sound(n % perBar === 0 ? 1300 : 900, "sine", 0.12, 0.06);
+      const next = bass ? chordAt.current.get(n) : undefined;
+      const pitch = next && bassPitch(next.chord);
+      // Sounding pitch (capo raises it) between E2 and D#3.
+      if (pitch !== undefined)
+        sound(
+          440 * 2 ** ((40 + ((pitch + song.capo + 8) % 12) - 69) / 12),
+          "triangle",
+          0.35,
+          Math.min(2.5, (next!.beats * 60) / bpm),
+        );
+      setBeat(n);
     };
-    // A fresh start plays its first beat at once; a tempo change keeps time.
-    if (!playing || n < 0) tick();
+    // Starting, or jumping to a tapped word, plays that beat at once; a tempo
+    // change keeps time.
+    if (n < 0 || seek !== lastSeek.current) tick();
+    lastSeek.current = seek;
     const timer = setInterval(tick, 60000 / bpm);
     return () => {
       clearInterval(timer);
       void audio?.close();
     };
-  }, [metro, playing, bpm, perBar, active, notify]);
+  }, [playing, bpm, perBar, active, notify, bass, metronome, seek, song.capo]);
+  // Play from a chord (index in sheet order): its first beat comes next.
+  const playFrom = (index: number) => {
+    setBeat(timeline.slice(0, index).reduce((b, t) => b + t.beats, 0) - 1);
+    setSeek((s) => s + 1);
+    setPlaying(true);
+  };
   const chordList = chordsIn(song.body).map((c) => transpose(c, shift, flats));
   const exportSong = () => {
     const transposed = {
@@ -257,12 +286,13 @@ export default function Reader({
           actionsSlot,
         )}
       <h2 className="visually-hidden">{song.title}</h2>
-      {diagrams && chordList.length > 0 && (
-        <div className="chord-diagrams" aria-label="Guitar chord shapes">
-          {chordList.map((c) => (
-            <ChordDiagram key={c} chord={c} active={c === sequence[current]} />
-          ))}
-        </div>
+      {shape && (
+        <ChordShapes
+          chords={chordList}
+          selected={shape}
+          select={setShape}
+          close={() => setShape(null)}
+        />
       )}
       <div
         ref={scroll}
@@ -278,6 +308,8 @@ export default function Reader({
           active={current}
           beat={beat}
           downbeat={beat === start}
+          onChord={setShape}
+          onSeek={playFrom}
         />
         {song.kind === "chart" && (
           <div className="starter-note">
@@ -388,18 +420,9 @@ export default function Reader({
           </button>
         </div>
         <button
-          className={metro ? "metronome active" : "metronome"}
-          aria-label={metro ? "Mute beat click" : "Click on the beat"}
-          aria-pressed={metro}
-          onClick={() => setMetro((v) => !v)}
-        >
-          <span className="metro-dot" />♩
-        </button>
-        <button
           className="next-song"
           onClick={() => {
             setPlaying(false);
-            setMetro(false);
             setBeat(-1);
             next();
           }}
@@ -409,5 +432,62 @@ export default function Reader({
         </button>
       </div>
     </article>
+  );
+}
+// The song's chord shapes, the tapped one selected. A native modal <dialog>
+// traps focus and closes on Escape.
+function ChordShapes({
+  chords,
+  selected,
+  select,
+  close,
+}: {
+  chords: string[];
+  selected: string;
+  select: (chord: string) => void;
+  close: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = dialog.current!;
+    d.showModal();
+    d.querySelector(".diagram-choice.active")?.scrollIntoView({
+      block: "nearest",
+      inline: "center",
+    });
+    return () => d.close();
+  }, []);
+  return (
+    <dialog
+      ref={dialog}
+      className="chord-shapes"
+      aria-label="Chord shapes"
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+      // A click on the backdrop lands on the dialog itself.
+      onClick={(e) => e.target === e.currentTarget && close()}
+    >
+      <header>
+        <strong>Chord shapes</strong>
+        <button type="button" aria-label="Close chord shapes" onClick={close}>
+          <X size={20} />
+        </button>
+      </header>
+      <div className="chord-shapes-list">
+        {chords.map((c) => (
+          <button
+            type="button"
+            key={c}
+            className={`diagram-choice ${c === selected ? "active" : ""}`}
+            aria-pressed={c === selected}
+            onClick={() => select(c)}
+          >
+            <ChordDiagram chord={c} active={c === selected} />
+          </button>
+        ))}
+      </div>
+    </dialog>
   );
 }

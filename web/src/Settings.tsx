@@ -5,25 +5,31 @@ import { transpose, type Song } from "./music";
 export interface ReaderPrefs {
   size: number;
   flats: boolean;
-  diagrams: boolean;
   wake: boolean;
+  // Sound each chord's bass note, and a click on every beat, while playing.
+  bass: boolean;
+  metronome: boolean;
 }
 export const DEFAULT_PREFS: ReaderPrefs = {
   size: 19,
   flats: false,
-  diagrams: true,
   wake: false,
+  bass: false,
+  metronome: false,
 };
-export function validPrefs(value: unknown): value is ReaderPrefs {
-  const p = value as ReaderPrefs | null;
+// Settings saved before an option existed lack it; App fills in the default.
+export function validPrefs(value: unknown): value is Partial<ReaderPrefs> {
+  const p = value as Partial<ReaderPrefs> | null;
+  const flag = (v: unknown) => v === undefined || typeof v === "boolean";
   return (
     !!p &&
     Number.isInteger(p.size) &&
-    p.size >= 14 &&
-    p.size <= 34 &&
-    typeof p.flats === "boolean" &&
-    typeof p.diagrams === "boolean" &&
-    typeof p.wake === "boolean"
+    p.size! >= 14 &&
+    p.size! <= 34 &&
+    flag(p.flats) &&
+    flag(p.wake) &&
+    flag(p.bass) &&
+    flag(p.metronome)
   );
 }
 
@@ -244,7 +250,8 @@ export default function Settings({
         </fieldset>
         {(
           [
-            ["diagrams", "Chord diagrams"],
+            ["bass", "Play the bass note of each chord"],
+            ["metronome", "Metronome click on every beat"],
             ["flats", "Prefer flats (♭)"],
             ["wake", "Keep screen awake"],
           ] as const

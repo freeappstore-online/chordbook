@@ -76,6 +76,8 @@ export function Sheet({
   active = -1,
   beat = -1,
   downbeat = false,
+  onChord,
+  onSeek,
 }: {
   body: string;
   shift?: number;
@@ -85,17 +87,34 @@ export function Sheet({
   beat?: number;
   // The active chord has just started, so it pulses harder.
   downbeat?: boolean;
+  // Tapping a chord name: show its shape. Tapping a word or bar: play from
+  // that chord (its index in sheet order).
+  onChord?: (chord: string) => void;
+  onSeek?: (index: number) => void;
 }) {
   let index = -1;
   const chord = (name: string, key: number, inBar = false) => {
     const on = ++index === active;
-    return (
-      <span
-        // Remounted on each beat so the pulse animation replays.
-        key={on ? `b${beat}` : key}
-        className={`chord-name ${inBar ? "in-bar" : ""} ${on ? "active" : ""} ${on && downbeat ? "downbeat" : ""}`}
+    const shown = transpose(name, shift, flats);
+    const className = `chord-name ${inBar ? "in-bar" : ""} ${on ? "active" : ""} ${on && downbeat ? "downbeat" : ""}`;
+    // Remounted on each beat so the pulse animation replays.
+    const k = on ? `b${beat}` : key;
+    return onChord ? (
+      <button
+        type="button"
+        key={k}
+        className={className}
+        aria-label={`${shown} chord shape`}
+        onClick={(e) => {
+          e.stopPropagation();
+          onChord(shown);
+        }}
       >
-        {transpose(name, shift, flats)}
+        {shown}
+      </button>
+    ) : (
+      <span key={k} className={className}>
+        {shown}
       </span>
     );
   };
@@ -125,21 +144,34 @@ export function Sheet({
         if (BAR_LINE.test(line))
           return (
             <div className="bar-line" key={i}>
-              {barChords(line).map((chords, j) => (
-                <span className="bar" key={j}>
-                  {chords.map((c, k) => chord(c, k, true))}
-                </span>
-              ))}
+              {barChords(line).map((chords, j) => {
+                const from = index + 1;
+                return (
+                  <span
+                    className="bar"
+                    key={j}
+                    onClick={onSeek && (() => onSeek(from))}
+                  >
+                    {chords.map((c, k) => chord(c, k, true))}
+                  </span>
+                );
+              })}
             </div>
           );
         if (!line.trim()) return <div className="sheet-space" key={i} />;
         return (
           <div className="lyric-line" key={i}>
             {parseLine(line).map((p, j) => {
+              const name = p.chord && chord(p.chord, -1);
+              // A word plays from the chord sounding on it: the last one before.
+              const from = Math.max(index, 0);
               return (
                 <span className="lyric-piece" key={j}>
-                  {p.chord && chord(p.chord, -1)}
-                  <span className="lyric-text">
+                  {name}
+                  <span
+                    className="lyric-text"
+                    onClick={onSeek && (() => onSeek(from))}
+                  >
                     {p.text
                       ? p.text.split(URL_RE).map((part, k) =>
                           k % 2 ? (

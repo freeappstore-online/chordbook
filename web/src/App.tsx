@@ -2,7 +2,11 @@ import Discover from "./Discover";
 import { CATALOG, GENRES, withDefaultLabels } from "./catalog";
 import Reader from "./Reader";
 import Editor from "./Editor";
-import Settings, { DEFAULT_PREFS, validPrefs } from "./Settings";
+import Settings, {
+  DEFAULT_PREFS,
+  validPrefs,
+  type ReaderPrefs,
+} from "./Settings";
 import { useEffect, useRef, useState } from "react";
 import { initApp } from "@freeappstore/sdk";
 import { ProfilePage, Shell } from "@freeappstore/sdk/ui";
@@ -73,8 +77,10 @@ export default function App() {
   const [tab, setTab] = useState<"library" | "discover" | "setlist">("library");
   const [search, setSearch] = useState("");
   const [label, setLabel] = useState("all");
-  const [prefs, setPrefs] = useState(
-    PREFS.ok && PREFS.value ? PREFS.value : DEFAULT_PREFS,
+  const [prefs, setPrefs] = useState<ReaderPrefs>(
+    PREFS.ok && PREFS.value
+      ? { ...DEFAULT_PREFS, ...PREFS.value }
+      : DEFAULT_PREFS,
   );
   const [draft, setDraft] = useState<Song | null>(null);
   // Open the editor with the AI paste box open.

@@ -70,6 +70,11 @@ export function transpose(chord: string, steps: number, flats = false): string {
       (flats ? FLATS : SHARPS)[(((PITCH[root] + steps) % 12) + 12) % 12],
   );
 }
+// Pitch class (0 = C) of a chord's bass note: the slash bass, else the root.
+export function bassPitch(chord: string): number | undefined {
+  const m = chord.match(/^([A-G][#b]?)(?:[^/]*\/([A-G][#b]?))?/);
+  return m ? PITCH[m[2] ?? m[1]] : undefined;
+}
 export interface Piece {
   chord: string;
   text: string;

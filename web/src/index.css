@@ -550,14 +550,6 @@
     background: var(--cb-soft);
     color: var(--cb-orange);
   }
-  .chord-diagrams {
-    display: flex;
-    gap: 22px;
-    overflow-x: auto;
-    flex-shrink: 0;
-    border-bottom: 1px solid var(--cb-border);
-    padding: 4px 0 15px;
-  }
   .diagram {
     color: var(--cb-orange);
     width: 50px;
@@ -630,6 +622,80 @@
     padding-right: 0.65em;
     white-space: nowrap;
   }
+  /* In the reader a chord name is a button that opens its shapes. */
+  button.chord-name {
+    /* .chordbook button would otherwise give it the lyric font. */
+    font-family: "Manrope", sans-serif;
+    border: 0;
+    background: none;
+    padding-block: 0;
+    padding-left: 0;
+    cursor: pointer;
+  }
+  button.chord-name.in-bar {
+    padding-right: 0;
+  }
+  /* Tapping a word or a bar plays from there. */
+  .song-reader .lyric-text,
+  .song-reader .bar {
+    cursor: pointer;
+  }
+  .chord-shapes {
+    border: 1px solid var(--cb-border);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0;
+    width: min(32rem, calc(100% - 24px));
+    box-shadow: var(--shadow);
+  }
+  .chord-shapes::backdrop {
+    background: rgba(0, 0, 0, 0.35);
+  }
+  .chord-shapes header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 6px 6px 16px;
+    border-bottom: 1px solid var(--cb-border);
+  }
+  .chord-shapes header button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+  }
+  .chord-shapes-list {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 14px 16px 16px;
+  }
+  .diagram-choice {
+    flex-shrink: 0;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: none;
+    padding: 6px;
+    color: var(--cb-muted);
+  }
+  .diagram-choice.active {
+    border-color: var(--cb-orange);
+    background: var(--cb-soft);
+  }
+  .diagram-choice .diagram {
+    width: 64px;
+  }
+  .diagram-choice .diagram strong {
+    font-size: 0.875rem;
+  }
+  .diagram-choice .diagram svg {
+    width: 64px;
+    height: 78px;
+  }
   .sheet-cue {
     margin: 0.2em 0 0.1em;
     color: var(--cb-muted);
@@ -684,15 +750,16 @@
     overflow-wrap: anywhere;
     max-width: 450px;
   }
+  /* One slim row: Play, tempo, Next. */
   .transport {
     border: 1px solid var(--cb-border);
     background: var(--cb-bg);
     border-radius: 9px;
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 9px;
-    margin-top: 9px;
+    gap: 8px;
+    padding: 2px 4px;
+    margin-top: 6px;
   }
   .play-button {
     background: var(--cb-orange);
@@ -702,10 +769,10 @@
     align-items: center;
     border: 0;
     border-radius: 7px;
-    padding: 11px;
-    font-size: 0.625rem;
+    padding: 0 12px;
+    font-size: 0.75rem;
     font-weight: 700;
-    min-height: 41px;
+    min-height: 36px;
   }
   .tempo-rate {
     margin-left: auto;
@@ -715,8 +782,8 @@
   .tempo-rate button {
     display: grid;
     place-items: center;
-    min-width: 40px;
-    min-height: 40px;
+    min-width: 36px;
+    min-height: 36px;
     border: 0;
     background: none;
     color: var(--cb-muted);
@@ -724,9 +791,12 @@
   .tempo-rate button:disabled {
     opacity: 0.35;
   }
+  /* "80 BPM" on one line. */
   .tempo-rate .tempo-readout {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
     min-width: 46px;
-    line-height: 1.1;
     color: var(--ink);
   }
   .tempo-readout strong {
@@ -771,31 +841,6 @@
     .chord-name.active {
       animation: none;
     }
-  }
-  .metronome {
-    background: none;
-    border: 0;
-    color: var(--cb-muted);
-    font-size: 1.5rem;
-    position: relative;
-    min-height: 40px;
-    min-width: 30px;
-  }
-  .metronome.active {
-    color: var(--cb-orange);
-  }
-  .metro-dot {
-    display: none;
-  }
-  .metronome.active .metro-dot {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: currentColor;
-    display: block;
-    top: 5px;
-    left: 12px;
   }
   .next-song {
     border: 0;
@@ -1424,10 +1469,6 @@
       flex: 1;
       min-width: 0;
     }
-    .chord-diagrams {
-      gap: 19px;
-      padding-bottom: 10px;
-    }
     .diagram {
       width: 43px;
     }
@@ -1443,12 +1484,7 @@
       margin-top: 22px;
     }
     .transport {
-      gap: 8px;
-      padding: 8px;
-    }
-    .play-button {
-      font-size: 0.625rem;
-      padding: 11px 9px;
+      gap: 6px;
     }
     .next-song {
       font-size: 0.625rem;
@@ -1532,8 +1568,7 @@
       padding: 13px;
     }
     .transport {
-      gap: 5px;
-      padding: 6px;
+      gap: 4px;
     }
     .collection-nav button {
       font-size: 0.625rem;

@@ -11,6 +11,7 @@ import {
   beatsPerBar,
   isEmptyBody,
   newSong,
+  bassPitch,
 } from "./music";
 import { LIBRARY, POPULAR, popularStarter } from "./library";
 describe("guitar chord sheets", () => {
@@ -96,5 +97,12 @@ describe("guitar chord sheets", () => {
     expect(
       fromChordPro("{title: T}\n{section: Verse}\nIntro\n[G]Hi").body,
     ).toBe("{section: Verse}\nIntro\n[G]Hi");
+  });
+  it("finds a chord's bass note: the slash bass, else the root", () => {
+    expect(bassPitch("C")).toBe(0);
+    expect(bassPitch("F#m7")).toBe(6);
+    expect(bassPitch("D/F#")).toBe(6);
+    expect(bassPitch("Bbmaj7/Ab")).toBe(8);
+    expect(bassPitch("N.C.")).toBeUndefined();
   });
 });
