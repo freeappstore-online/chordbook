@@ -51,6 +51,10 @@ if (!INITIAL.ok) {
 }
 const PREFS = getPreference("chordbook", "reader", validPrefs);
 
+// The SDK's Settings page lives at /settings; /profile is the old address.
+const isSettings = (href: string) =>
+  /^\/(settings|profile)(?:[?#]|$)/.test(href);
+
 export default function App() {
   const [path, setPath] = useState(location.pathname);
   const [songs, setSongs] = useState<Song[]>(
@@ -104,9 +108,10 @@ export default function App() {
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
+  const onSettings = isSettings(path);
   const navigate = (href: string) => {
     // Profile's song settings apply to a library song, not a Discover preview.
-    if (href === "/profile") setPreview(null);
+    if (isSettings(href)) setPreview(null);
     history.pushState(null, "", href);
     setPath(href);
     setPlaying(false);
@@ -221,10 +226,10 @@ export default function App() {
       app={fas}
       appName="Chordbook"
       onNavigate={navigate}
-      profileHref="/profile"
+      profileHref="/settings"
       headerAppearance={false}
       headerActions={
-        path !== "/profile" && (
+        !onSettings && (
           <>
             {song && (
               <span className={`header-song ${mobileSheet ? "" : "list-view"}`}>
@@ -286,7 +291,7 @@ export default function App() {
         )
       }
     >
-      {path === "/profile" && (
+      {onSettings && (
         <>
           <Settings
             song={saved}
@@ -299,12 +304,12 @@ export default function App() {
             }}
             back={() => navigate("/")}
           />
-          <ProfilePage app={fas} />
+          <ProfilePage app={fas} signIn />
         </>
       )}
       <div
         className={`chordbook ${playing ? "is-playing" : ""}`}
-        hidden={path === "/profile"}
+        hidden={onSettings}
       >
         {notice && (
           <div className="notice" role="status">
@@ -515,7 +520,7 @@ export default function App() {
                 key={song.id}
                 song={song}
                 prefs={prefs}
-                active={path !== "/profile" && !draft}
+                active={!onSettings && !draft}
                 playing={playing}
                 setPlaying={setPlaying}
                 edit={(paste) => {

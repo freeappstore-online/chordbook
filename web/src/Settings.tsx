@@ -59,7 +59,7 @@ function Label({ children }: { children: ReactNode }) {
   );
 }
 
-// Song and display controls, shown above the account sections on /profile.
+// Song and display controls, shown above the account sections on /settings.
 export default function Settings({
   song,
   update,

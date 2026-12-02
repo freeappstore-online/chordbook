@@ -59,7 +59,7 @@ export const CLEANUP_MESSAGES: Record<CleanupFailure, string> = {
   rate_limit: "You have reached today's AI limit. Try again tomorrow.",
   not_enabled: "AI clean-up is not enabled for this app yet.",
   signed_out:
-    "Sign in to use your saved Anthropic key: open Profile (top right), sign in, then come back. Your key is not lost.",
+    "Sign in to use your saved Anthropic key: open Settings (gear, top right), sign in under Account, then come back. Your key is not lost.",
   invalid:
     "The AI reply could not be turned into a song. Your text is still here, so try again.",
   failed: "AI clean-up failed. Your text is still here, so try again.",

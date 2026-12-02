@@ -1972,3 +1972,30 @@
     gap: 4px;
   }
 }
+/* The SDK's update/offline panel is appended at the end of <body>, which here
+   is below hundreds of songs, or behind the editor (#41). Pin it under the
+   49px top bar, above everything, clear of Play and Save at the bottom; it has
+   its own Later button. !important because the SDK styles it inline. */
+aside[aria-label="App installation and updates"] {
+  position: fixed !important;
+  z-index: 100;
+  inset-inline: 0;
+  top: calc(env(safe-area-inset-top, 0px) + 57px);
+  margin: 0 auto !important;
+  width: calc(100% - 24px);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+aside[aria-label="App installation and updates"] button {
+  padding: 8px 14px;
+  border: 1px solid var(--cb-orange);
+  border-radius: 8px;
+  background: none;
+  color: var(--cb-orange);
+  font-weight: 700;
+  cursor: pointer;
+}
+aside[aria-label="App installation and updates"] button:first-of-type {
+  background: var(--cb-orange);
+  color: var(--paper);
+}

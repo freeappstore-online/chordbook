@@ -9,6 +9,7 @@ import {
   type CleanSong,
   type CleanupFailure,
 } from "./ai";
+import { SignInPrompt } from "@freeappstore/sdk/ui";
 import { fas } from "./App";
 
 export default function CleanupPanel({
@@ -87,12 +88,7 @@ export default function CleanupPanel({
             placeholder="Paste everything you copied. Ads and menus are removed for you."
           />
         </label>
-        {!fas.auth.token && (
-          <p className="text-[0.6875rem] font-semibold text-ink">
-            You're signed out. Sign in from Profile (top right) to use your
-            saved Anthropic key.
-          </p>
-        )}
+        <SignInPrompt app={fas} action="use your saved Anthropic key" />
         <p className="text-[0.625rem] text-[var(--cb-muted)]">
           Uses your own Anthropic key. The result opens below for you to review.
           Nothing is saved until you tap Save song.
