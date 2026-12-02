@@ -5,8 +5,7 @@ import Editor from "./Editor";
 import Settings, { DEFAULT_PREFS, validPrefs } from "./Settings";
 import { useEffect, useRef, useState } from "react";
 import { initApp } from "@freeappstore/sdk";
-import { Avatar, ProfilePage, Shell } from "@freeappstore/sdk/ui";
-import { useAuth } from "@freeappstore/sdk/hooks";
+import { ProfilePage, Shell } from "@freeappstore/sdk/ui";
 import {
   getPreference,
   preferenceKey,
@@ -64,7 +63,6 @@ const isSettings = (href: string) =>
   /^\/(settings|profile)(?:[?#]|$)/.test(href);
 
 export default function App() {
-  const { user } = useAuth(fas);
   const [path, setPath] = useState(location.pathname);
   const [songs, setSongs] = useState<Song[]>(
     (INITIAL.ok && INITIAL.value ? INITIAL.value : LIBRARY).map(
@@ -125,30 +123,6 @@ export default function App() {
     setPath(href);
     setPlaying(false);
   };
-  const shellProfile = onSettings ? (
-    <button
-      type="button"
-      className="header-icon"
-      aria-label="Back to songs"
-      title="Back to songs"
-      onClick={() => navigate("/")}
-    >
-      <ArrowLeft size={20} />
-    </button>
-  ) : (
-    <a
-      href="/settings"
-      aria-label={user ? `Settings for ${user.login}` : "Settings"}
-      title={user ? user.login : "Settings"}
-      onClick={(event) => {
-        event.preventDefault();
-        navigate("/settings");
-      }}
-      className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-    >
-      {user ? <Avatar user={user} size={32} /> : <span aria-hidden="true">⚙</span>}
-    </a>
-  );
   useEffect(
     () => pwa.addBusyGuard(() => Boolean(draft) || playing),
     [draft, playing],
@@ -272,11 +246,10 @@ export default function App() {
       app={fas}
       appName="Chordbook"
       onNavigate={navigate}
+      profileHref="/settings"
       headerAppearance={false}
       headerActions={
-        <>
-          {shellProfile}
-        {!onSettings && (
+        !onSettings && (
           <>
             {song && (
               <span className={`header-song ${mobileSheet ? "" : "list-view"}`}>
@@ -335,8 +308,7 @@ export default function App() {
               </button>
             </span>
           </>
-        )}
-        </>
+        )
       }
     >
       {onSettings && (
