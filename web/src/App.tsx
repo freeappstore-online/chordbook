@@ -1,4 +1,5 @@
 import Discover from "./Discover";
+import SearchBar from "./SearchBar";
 import { CATALOG, GENRES, withDefaultLabels } from "./catalog";
 import Reader from "./Reader";
 import Editor from "./Editor";
@@ -27,7 +28,6 @@ import {
   ListPlus,
   Music2,
   Plus,
-  Search,
   Upload,
   X,
 } from "lucide-react";
@@ -75,7 +75,6 @@ export default function App() {
   );
   const [selected, setSelected] = useState("amazing-grace");
   const [tab, setTab] = useState<"library" | "discover" | "setlist">("library");
-  const [search, setSearch] = useState("");
   const [label, setLabel] = useState("all");
   const [prefs, setPrefs] = useState<ReaderPrefs>(
     PREFS.ok && PREFS.value
@@ -201,6 +200,12 @@ export default function App() {
       setNotice("Added to your library.");
     }
   };
+  // A Discover song opened before it is added to the library.
+  const openPreview = (s: Song) => {
+    setPreview(s);
+    setPlaying(false);
+    setMobileSheet(true);
+  };
   const choose = (s: Song) => {
     setPreview(null);
     setSelected(s.id);
@@ -242,10 +247,7 @@ export default function App() {
   const visible = songs.filter(
     (s) =>
       (tab !== "setlist" || s.favorite) &&
-      (activeLabel === "all" || s.labels?.includes(activeLabel)) &&
-      `${s.title} ${s.artist} ${s.labels?.join(" ") ?? ""}`
-        .toLowerCase()
-        .includes(search.toLowerCase()),
+      (activeLabel === "all" || s.labels?.includes(activeLabel)),
   );
   return (
     <Shell
@@ -257,6 +259,7 @@ export default function App() {
       headerActions={
         !onSettings && (
           <>
+            <SearchBar songs={songs} choose={choose} open={openPreview} />
             {song && (
               <span className={`header-song ${mobileSheet ? "" : "list-view"}`}>
                 <button
@@ -376,32 +379,12 @@ export default function App() {
             <h1 className="visually-hidden">
               {tabs.find((t) => t.id === tab)?.label}
             </h1>
-            <label className="search-box">
-              <Search size={18} />
-              <input
-                aria-label="Search songs"
-                placeholder="Search songs or artists"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-              {search && (
-                <button aria-label="Clear search" onClick={() => setSearch("")}>
-                  <X size={15} />
-                </button>
-              )}
-            </label>
             {tab === "discover" ? (
               <Discover
                 songs={songs}
-                query={search}
-                setQuery={setSearch}
                 add={add}
                 choose={choose}
-                open={(s) => {
-                  setPreview(s);
-                  setPlaying(false);
-                  setMobileSheet(true);
-                }}
+                open={openPreview}
                 draft={setDraft}
               />
             ) : (
@@ -490,12 +473,8 @@ export default function App() {
                 {!visible.length && (
                   <div className="empty-state">
                     <Music2 size={30} />
-                    <h2>{search ? "No matching songs" : "Build your set"}</h2>
-                    <p>
-                      {search
-                        ? "Try another title or artist."
-                        : "Tap the heart on any song to add it here."}
-                    </p>
+                    <h2>Build your set</h2>
+                    <p>Tap the heart on any song to add it here.</p>
                   </div>
                 )}
                 <button
@@ -506,12 +485,7 @@ export default function App() {
                 </button>
                 <div className="library-bottom">
                   <span>Something familiar?</span>
-                  <button
-                    onClick={() => {
-                      setTab("discover");
-                      setSearch("");
-                    }}
-                  >
+                  <button onClick={() => setTab("discover")}>
                     Explore {CATALOG.length} songs <span>↗</span>
                   </button>
                 </div>

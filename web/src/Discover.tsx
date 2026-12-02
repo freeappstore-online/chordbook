@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -42,16 +42,12 @@ const COUNTS = Object.fromEntries(
 ) as Record<keyof typeof TYPES, number>;
 export default function Discover({
   songs,
-  query,
-  setQuery,
   add,
   choose,
   open,
   draft,
 }: {
   songs: Song[];
-  query: string;
-  setQuery: (s: string) => void;
   add: (s: Song) => void;
   choose: (s: Song) => void;
   open: (s: Song) => void;
@@ -61,10 +57,9 @@ export default function Discover({
     [kind, setKind] = useState<CatalogKind | "all">("all"),
     [sort, setSort] = useState("featured"),
     [page, setPage] = useState(1);
-  useEffect(() => setPage(1), [query]);
   const filtered = useMemo(
-    () => filterCatalog(query, genre, kind, sort),
-    [query, genre, kind, sort],
+    () => filterCatalog("", genre, kind, sort),
+    [genre, kind, sort],
   );
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, pages);
@@ -141,10 +136,9 @@ export default function Discover({
         {filtered.length
           ? `${(current - 1) * PAGE_SIZE + 1}–${Math.min(current * PAGE_SIZE, filtered.length)} of ${filtered.length} songs`
           : "No songs found"}
-        {(query || genre !== "all" || kind !== "all") && (
+        {(genre !== "all" || kind !== "all") && (
           <button
             onClick={() => {
-              setQuery("");
               setGenre("all");
               setKind("all");
               setPage(1);
@@ -226,7 +220,7 @@ export default function Discover({
         <div className="empty-state">
           <Search size={30} />
           <h3>No matching songs</h3>
-          <p>Try fewer words, another artist, or a different genre.</p>
+          <p>Try another genre or song type.</p>
         </div>
       )}
       {pages > 1 && (
