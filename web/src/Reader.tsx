@@ -48,9 +48,6 @@ const CHORD_SITES: [string, (q: string) => string][] = [
       `https://www.google.com/search?q=${encodeURIComponent(q + " chords")}`,
   ],
 ];
-export interface ReaderMemory {
-  position: number;
-}
 export default function Reader({
   song,
   prefs,
@@ -65,7 +62,8 @@ export default function Reader({
 }: {
   song: Song;
   prefs: ReaderPrefs;
-  memory: Map<string, ReaderMemory>;
+  // Scroll position per song id.
+  memory: Map<string, number>;
   active: boolean;
   playing: boolean;
   setPlaying: (v: boolean) => void;
@@ -77,7 +75,6 @@ export default function Reader({
   next: () => void;
 }) {
   const shift = song.shift ?? 0,
-    capo = song.capo,
     { size, flats, diagrams, wake } = prefs;
   const [metro, setMetro] = useState(false),
     // Playback speed as a percentage of the song's own tempo.
@@ -100,20 +97,13 @@ export default function Reader({
   beatRef.current = beat;
   const scroll = useRef<HTMLDivElement>(null);
   const reader = useRef<HTMLElement>(null);
-  const snapshot = useRef<ReaderMemory>({
-    position: memory.get(song.id)?.position ?? 0,
-  });
+  // Each song reopens where it was last scrolled to.
   useEffect(() => {
-    const el = scroll.current;
-    if (el) el.scrollTop = snapshot.current.position;
-    const record = () => {
-      if (el) snapshot.current.position = el.scrollTop;
-    };
-    el?.addEventListener("scroll", record);
-    return () => {
-      memory.set(song.id, snapshot.current);
-      el?.removeEventListener("scroll", record);
-    };
+    const el = scroll.current!;
+    el.scrollTop = memory.get(song.id) ?? 0;
+    const record = () => memory.set(song.id, el.scrollTop);
+    el.addEventListener("scroll", record);
+    return () => el.removeEventListener("scroll", record);
   }, [memory, song.id]);
   useEffect(() => {
     if (!active) {
@@ -207,17 +197,19 @@ export default function Reader({
     const transposed = {
       ...song,
       key: transpose(song.key, shift, flats),
-      capo,
       body: song.body.replace(
         /\[([^\]]+)\]/g,
         (_, c: string) => `[${transpose(c, shift, flats)}]`,
       ),
     };
-    download(
-      toChordPro(transposed),
-      `${song.title.replace(/[^a-z0-9]/gi, "-")}.cho`,
-      "text/plain",
+    const url = URL.createObjectURL(
+      new Blob([toChordPro(transposed)], { type: "text/plain" }),
     );
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${song.title.replace(/[^a-z0-9]/gi, "-")}.cho`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     notify("ChordPro file exported with your current transpose and capo.");
   };
   return (
@@ -229,11 +221,7 @@ export default function Reader({
               className="header-icon"
               aria-label="Edit song"
               title="Edit song"
-              onClick={() => {
-                setPlaying(false);
-                setMetro(false);
-                edit();
-              }}
+              onClick={() => edit()}
             >
               <Edit3 size={19} />
             </button>
@@ -422,12 +410,4 @@ export default function Reader({
       </div>
     </article>
   );
-}
-function download(text: string, name: string, type: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

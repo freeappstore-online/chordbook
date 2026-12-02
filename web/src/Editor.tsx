@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, Check, Edit3, Plus, Trash2, X } from "lucide-react";
-import {
-  CHORD_RE,
-  SHARPS,
-  inlineChords,
-  isEmptyBody,
-  type Song,
-} from "./music";
+import { CHORD_RE, MAX_BODY, SHARPS, inlineChords, type Song } from "./music";
 import { Sheet } from "./Sheet";
 import CleanupPanel from "./CleanupPanel";
 import { CHARTS } from "./charts";
@@ -117,6 +111,13 @@ export default function Editor({
       area.current?.focus();
       area.current?.setSelectionRange(pos, pos);
     });
+  };
+  const addCustom = () => {
+    if (CHORD_RE.test(custom)) {
+      insert(`[${custom}]`);
+      setCustom("");
+      setError("");
+    } else setError("Use a chord like F#m7, Bb, Dsus4 or C/G.");
   };
   const select = () => {
     if (area.current)
@@ -289,24 +290,11 @@ export default function Editor({
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
-                      if (CHORD_RE.test(custom)) {
-                        insert(`[${custom}]`);
-                        setCustom("");
-                        setError("");
-                      } else
-                        setError("Use a chord like F#m7, Bb, Dsus4 or C/G.");
+                      addCustom();
                     }
                   }}
                 />
-                <button
-                  onClick={() => {
-                    if (CHORD_RE.test(custom)) {
-                      insert(`[${custom}]`);
-                      setCustom("");
-                      setError("");
-                    } else setError("Use a chord like F#m7, Bb, Dsus4 or C/G.");
-                  }}
-                >
+                <button onClick={addCustom}>
                   <Plus size={15} />
                   Add chord
                 </button>
@@ -320,11 +308,9 @@ export default function Editor({
                 id="lyrics"
                 ref={area}
                 value={song.body}
-                maxLength={199999}
+                maxLength={MAX_BODY}
                 spellCheck={false}
                 onSelect={select}
-                onClick={select}
-                onKeyUp={select}
                 onChange={(e) => {
                   onChange({ ...song, body: e.target.value });
                   selection.current = {
@@ -337,7 +323,7 @@ export default function Editor({
                   const converted = inlineChords(text);
                   if (
                     converted === text ||
-                    song.body.length + converted.length > 199999
+                    song.body.length + converted.length > MAX_BODY
                   )
                     return;
                   e.preventDefault();

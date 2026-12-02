@@ -287,24 +287,22 @@ const CLASSICAL = new Set([
   "gaudeamus-igitur",
   "la-golondrina",
 ]);
+// A traditional sheet's genre: the first set that holds its id.
+const SHEET_GENRES: [Set<string>, string][] = [
+  [CAROLS, "Christmas"],
+  [CHILDREN, "Children & rounds"],
+  [SHANTIES, "Sea shanties"],
+  [HYMNS, "Hymns & spirituals"],
+  [CLASSICAL, "Classical & opera"],
+  [TIN_PAN_ALLEY, "Parlour & Tin Pan Alley"],
+];
 export const CATALOG: CatalogEntry[] = [
   ...LIBRARY.map((song) => ({
     id: song.id,
     title: song.title,
     artist: song.artist,
-    genre: CAROLS.has(song.id)
-      ? "Christmas"
-      : CHILDREN.has(song.id)
-        ? "Children & rounds"
-        : SHANTIES.has(song.id)
-          ? "Sea shanties"
-          : HYMNS.has(song.id)
-            ? "Hymns & spirituals"
-            : CLASSICAL.has(song.id)
-              ? "Classical & opera"
-              : TIN_PAN_ALLEY.has(song.id)
-                ? "Parlour & Tin Pan Alley"
-                : "Traditional folk",
+    genre:
+      SHEET_GENRES.find(([ids]) => ids.has(song.id))?.[1] ?? "Traditional folk",
     kind: "sheet" as const,
     song,
   })),
@@ -328,16 +326,9 @@ export function filterCatalog(
   );
   if (sort === "featured") {
     const featured = new Set(POPULAR.map((s) => identity(s.title, s.artist)));
+    const order: CatalogKind[] = ["chart", "starter", "sheet", "reference"];
     const rank = (entry: CatalogEntry) =>
-      featured.has(entry.id)
-        ? 0
-        : entry.kind === "chart"
-          ? 1
-          : entry.kind === "starter"
-            ? 2
-            : entry.kind === "sheet"
-              ? 3
-              : 4;
+      featured.has(entry.id) ? 0 : 1 + order.indexOf(entry.kind);
     entries.sort((a, b) => rank(a) - rank(b));
   }
   if (sort === "title") entries.sort((a, b) => a.title.localeCompare(b.title));

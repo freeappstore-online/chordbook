@@ -26,6 +26,20 @@ const LABELS = {
   starter: "Chord starter",
   reference: "Chart reference",
 };
+// Availability filters, in button order.
+const TYPES = {
+  all: "All songs",
+  chart: "Song charts",
+  sheet: "Ready to play",
+  starter: "Chord starters",
+  reference: "Chart links",
+};
+const COUNTS = Object.fromEntries(
+  Object.keys(TYPES).map((k) => [
+    k,
+    k === "all" ? CATALOG.length : CATALOG.filter((s) => s.kind === k).length,
+  ]),
+) as Record<keyof typeof TYPES, number>;
 export default function Discover({
   songs,
   query,
@@ -58,13 +72,6 @@ export default function Discover({
     (current - 1) * PAGE_SIZE,
     current * PAGE_SIZE,
   );
-  const counts = {
-    all: CATALOG.length,
-    sheet: CATALOG.filter((s) => s.kind === "sheet").length,
-    chart: CATALOG.filter((s) => s.kind === "chart").length,
-    starter: CATALOG.filter((s) => s.kind === "starter").length,
-    reference: CATALOG.filter((s) => s.kind === "reference").length,
-  };
   const saved = useMemo(
     () => new Map(songs.map((s) => [identity(s.title, s.artist), s])),
     [songs],
@@ -82,30 +89,20 @@ export default function Discover({
         role="group"
         aria-label="Song availability"
       >
-        {(["all", "chart", "sheet", "starter", "reference"] as const).map(
-          (value) => (
-            <button
-              key={value}
-              aria-pressed={kind === value}
-              className={kind === value ? "active" : ""}
-              onClick={() => {
-                setKind(value);
-                setPage(1);
-              }}
-            >
-              {value === "all"
-                ? "All songs"
-                : value === "chart"
-                  ? "Song charts"
-                  : value === "sheet"
-                    ? "Ready to play"
-                    : value === "starter"
-                      ? "Chord starters"
-                      : "Chart links"}
-              <span>{counts[value]}</span>
-            </button>
-          ),
-        )}
+        {(Object.keys(TYPES) as (keyof typeof TYPES)[]).map((value) => (
+          <button
+            key={value}
+            aria-pressed={kind === value}
+            className={kind === value ? "active" : ""}
+            onClick={() => {
+              setKind(value);
+              setPage(1);
+            }}
+          >
+            {TYPES[value]}
+            <span>{COUNTS[value]}</span>
+          </button>
+        ))}
       </div>
       <div className="catalog-toolbar">
         <label>
@@ -159,10 +156,9 @@ export default function Discover({
       </div>
       <div className="catalog-list">
         {visible.map((entry) => {
-          const existing = entry.song
-            ? songs.find((s) => s.id === entry.song!.id) ||
-              saved.get(identity(entry.title, entry.artist))
-            : saved.get(identity(entry.title, entry.artist));
+          const existing =
+            (entry.song && songs.find((s) => s.id === entry.song!.id)) ||
+            saved.get(identity(entry.title, entry.artist));
           return (
             <div className="catalog-card" key={entry.id}>
               <div className={`catalog-art ${entry.kind}`} aria-hidden="true">

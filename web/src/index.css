@@ -581,7 +581,6 @@
     color: var(--cb-muted);
   }
   .sheet-scroll {
-    height: clamp(300px, 48dvh, 650px);
     overflow: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -810,68 +809,10 @@
     color: var(--cb-muted);
     line-height: 1.8;
   }
-  .popular-card {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--cb-border);
-  }
-  .song-number {
-    color: var(--cb-orange);
-    font-size: 0.625rem;
-    align-self: flex-start;
-    padding-top: 4px;
-  }
-  .popular-card > div {
-    flex: 1;
-    min-width: 0;
-  }
-  .popular-card strong {
-    font-size: 0.75rem;
-    display: block;
-  }
-  .popular-card small {
-    font-size: 0.625rem;
-    color: var(--cb-muted);
-    display: block;
-    margin: 4px 0;
-  }
   .popular-chords {
     color: var(--cb-orange);
     font-size: 0.625rem;
     display: block;
-  }
-  .popular-card a {
-    font-size: 0.625rem;
-    color: var(--cb-muted);
-    display: block;
-    margin-top: 7px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .section-heading {
-    font-size: 1rem;
-    margin: 25px 0 15px;
-  }
-  .traditional-add {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    gap: 10px;
-    border: 0;
-    border-bottom: 1px solid var(--cb-border);
-    background: none;
-    padding: 14px 0;
-    font-size: 0.6875rem;
-    color: inherit;
-    text-align: left;
-  }
-  .traditional-add span {
-    flex: 1;
-  }
-  .traditional-add svg {
-    color: var(--cb-orange);
   }
   .starter-note {
     background: var(--cb-bg);
@@ -1283,9 +1224,6 @@
     .reader-pane {
       padding: 30px 50px;
     }
-    .sheet-scroll {
-      height: 52dvh;
-    }
     .sidebar {
       padding: 32px 24px;
     }
@@ -1486,10 +1424,6 @@
       flex: 1;
       min-width: 0;
     }
-    .sheet-scroll {
-      height: calc(100dvh - 475px);
-      min-height: 230px;
-    }
     .chord-diagrams {
       gap: 19px;
       padding-bottom: 10px;
@@ -1519,27 +1453,11 @@
     .next-song {
       font-size: 0.625rem;
     }
-    .popular-card {
-      padding: 19px 0;
-    }
-    .popular-card strong {
-      font-size: 0.9375rem;
-    }
-    .popular-card small {
-      font-size: 0.75rem;
-    }
     .popular-chords {
       font-size: 0.6875rem;
     }
-    .popular-card a {
-      font-size: 0.625rem;
-    }
     .library-footnote {
       font-size: 0.75rem;
-    }
-    .traditional-add {
-      font-size: 0.8125rem;
-      min-height: 50px;
     }
     .modal-backdrop {
       padding: 0;
@@ -1695,19 +1613,9 @@
 :root {
   --cb-detail-0: #719073;
   --cb-detail-1: #30241404;
-  --cb-detail-2: #ece9dc;
-  --cb-detail-3: #7c8065;
-  --cb-detail-4: #e8eaf0;
-  --cb-detail-5: #6d7e96;
-  --cb-detail-6: #f3e6dd;
-  --cb-detail-7: #ac785e;
-  --cb-detail-8: #e9e9de;
-  --cb-detail-9: #8a8758;
   --cb-detail-10: #0002;
   --cb-detail-11: #20190f80;
   --cb-detail-12: #0004;
-}
-@layer components {
 }
 @layer components {
   .catalog-types {
@@ -1817,13 +1725,11 @@
   .catalog-open:hover strong {
     color: var(--cb-orange);
   }
-  .catalog-card-content > strong,
   .catalog-open strong {
     display: block;
     font-size: 0.75rem;
     line-height: 1.7;
   }
-  .catalog-card-content > small,
   .catalog-open small {
     display: block;
     font-size: 0.625rem;
@@ -1857,7 +1763,6 @@
     gap: 12px;
     margin-top: 8px;
   }
-  .catalog-card-actions a,
   .catalog-card-actions button {
     display: inline-flex;
     align-items: center;
@@ -1865,10 +1770,6 @@
     color: var(--cb-orange);
     font-size: 0.625rem;
     min-height: 32px;
-  }
-  .catalog-card-actions a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
   .catalog-card-actions button {
     padding: 0;
@@ -1920,18 +1821,15 @@
     .catalog-results button {
       font-size: 0.6875rem;
     }
-    .catalog-card-content > strong,
     .catalog-open strong {
       font-size: 0.9375rem;
     }
-    .catalog-card-content > small,
     .catalog-open small {
       font-size: 0.6875rem;
     }
     .catalog-tags {
       font-size: 0.625rem;
     }
-    .catalog-card-actions a,
     .catalog-card-actions button {
       font-size: 0.6875rem;
       min-height: 40px;
@@ -1944,10 +1842,6 @@
     .catalog-pagination > span {
       font-size: 0.6875rem;
     }
-  }
-}
-@layer components {
-  @media (max-width: 760px) {
   }
 }
 @layer components {

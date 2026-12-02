@@ -14,6 +14,9 @@ export interface Song {
   // Labels used to group and filter songs (genre by default).
   labels?: string[];
 }
+// A song key such as G, F#m or Bb, and the longest song body.
+export const KEY_RE = /^[A-G](?:#|b)?m?$/;
+export const MAX_BODY = 199999;
 export const SHARPS = [
   "C",
   "C#",
@@ -161,9 +164,9 @@ export function validSongs(value: unknown): value is Song[] {
         typeof s.title === "string" &&
         typeof s.artist === "string" &&
         typeof s.body === "string" &&
-        s.body.length < 200000 &&
+        s.body.length <= MAX_BODY &&
         typeof s.key === "string" &&
-        /^[A-G](?:#|b)?m?$/.test(s.key) &&
+        KEY_RE.test(s.key) &&
         Number.isInteger(s.capo) &&
         s.capo >= 0 &&
         s.capo <= 12 &&
@@ -251,7 +254,7 @@ export function fromChordPro(text: string): Song {
         value = value.trim();
         if (["title", "t"].includes(k)) song.title = value;
         if (["artist", "subtitle", "st"].includes(k)) song.artist = value;
-        if (k === "key" && /^[A-G](?:#|b)?m?$/.test(value)) song.key = value;
+        if (k === "key" && KEY_RE.test(value)) song.key = value;
         if (k === "capo" && /^\d+$/.test(value) && +value <= 12)
           song.capo = +value;
         if (k === "tempo" && +value >= 30 && +value <= 240) song.bpm = +value;

@@ -1,6 +1,6 @@
 import Discover from "./Discover";
 import { CATALOG, GENRES, withDefaultLabels } from "./catalog";
-import Reader, { type ReaderMemory } from "./Reader";
+import Reader from "./Reader";
 import Editor from "./Editor";
 import Settings, { DEFAULT_PREFS, validPrefs } from "./Settings";
 import { useEffect, useRef, useState } from "react";
@@ -51,6 +51,12 @@ if (!INITIAL.ok) {
 }
 const PREFS = getPreference("chordbook", "reader", validPrefs);
 
+const KIND_LABELS: Record<Song["kind"], string> = {
+  chart: "Song chart",
+  starter: "Chord starter",
+  traditional: "Traditional",
+  original: "Your song",
+};
 // The SDK's Settings page lives at /settings; /profile is the old address.
 const isSettings = (href: string) =>
   /^\/(settings|profile)(?:[?#]|$)/.test(href);
@@ -87,7 +93,7 @@ export default function App() {
   // Top-bar spot where the reader puts its song actions.
   const [readerSlot, setReaderSlot] = useState<HTMLElement | null>(null);
   const input = useRef<HTMLInputElement>(null);
-  const readerMemory = useRef(new Map<string, ReaderMemory>());
+  const readerMemory = useRef(new Map<string, number>());
   const saved = songs.find((s) => s.id === selected) ?? songs[0];
   const song = preview ?? saved;
   // Another tab or the installed app saved the library: use its copy, so this
@@ -138,6 +144,14 @@ export default function App() {
   };
   const update = (next: Song) =>
     persist(songs.map((s) => (s.id === next.id ? next : s)));
+  // Swap two songs' places in the library (setlist reordering).
+  const swap = (a: Song, b: Song) => {
+    const next = [...songs];
+    const i = next.indexOf(a),
+      j = next.indexOf(b);
+    [next[i], next[j]] = [next[j], next[i]];
+    persist(next);
+  };
   const save = (next: Song) => {
     if (!next.title.trim()) {
       setNotice("Give your song a title before saving.");
@@ -159,19 +173,14 @@ export default function App() {
           : [...songs, cleaned],
       )
     ) {
-      setSelected(next.id);
-      setPreview(null);
+      choose(cleaned);
       setDraft(null);
-      setMobileSheet(true);
       setNotice("Song saved on this device.");
     }
   };
   const add = (next: Song) => {
-    setPlaying(false);
     if (persist([...songs, next])) {
-      setPreview(null);
-      setSelected(next.id);
-      setMobileSheet(true);
+      choose(next);
       setNotice("Added to your library.");
     }
   };
@@ -421,13 +430,7 @@ export default function App() {
                           <small>{s.artist || "Your original"}</small>
                           <span className="song-detail">
                             {chordsIn(s.body).length} chords <i>·</i>{" "}
-                            {s.kind === "chart"
-                              ? "Song chart"
-                              : s.kind === "starter"
-                                ? "Chord starter"
-                                : s.kind === "traditional"
-                                  ? "Traditional"
-                                  : "Your song"}
+                            {KIND_LABELS[s.kind]}
                             {s.labels?.map((l) => (
                               <span key={l} className="song-label">
                                 {l}
@@ -452,28 +455,14 @@ export default function App() {
                           <button
                             aria-label={`Move ${s.title} up`}
                             disabled={i === 0}
-                            onClick={() => {
-                              const other = visible[i - 1];
-                              const next = [...songs];
-                              const a = next.indexOf(s),
-                                b = next.indexOf(other);
-                              [next[a], next[b]] = [next[b], next[a]];
-                              persist(next);
-                            }}
+                            onClick={() => swap(s, visible[i - 1])}
                           >
                             <ArrowUp size={14} />
                           </button>
                           <button
                             aria-label={`Move ${s.title} down`}
                             disabled={i === visible.length - 1}
-                            onClick={() => {
-                              const other = visible[i + 1];
-                              const next = [...songs];
-                              const a = next.indexOf(s),
-                                b = next.indexOf(other);
-                              [next[a], next[b]] = [next[b], next[a]];
-                              persist(next);
-                            }}
+                            onClick={() => swap(s, visible[i + 1])}
                           >
                             <ArrowDown size={14} />
                           </button>
