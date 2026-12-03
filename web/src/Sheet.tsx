@@ -176,15 +176,18 @@ export function Sheet({
               {line}
             </p>
           );
-        if (BAR_LINE.test(line))
+        if (BAR_LINE.test(line)) {
+          // Read now: `index` has moved past this row by the time of a tap.
+          const first = index + 1;
+          const lead = leadIn(line);
           return (
             <div className="bar-line" key={i}>
-              {leadIn(line) && (
+              {lead && (
                 <span
                   className="bar-lead"
-                  onClick={onSeek && (() => onSeek(index + 1))}
+                  onClick={onSeek && (() => onSeek(first))}
                 >
-                  {leadIn(line)}
+                  {lead}
                 </span>
               )}
               {bars(line).map(({ chords, words }, j) => {
@@ -208,6 +211,7 @@ export function Sheet({
               })}
             </div>
           );
+        }
         if (!line.trim()) return <div className="sheet-space" key={i} />;
         return (
           <div className="lyric-line" key={i}>

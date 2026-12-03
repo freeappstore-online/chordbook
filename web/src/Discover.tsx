@@ -132,10 +132,12 @@ export default function Discover({
           </select>
         </label>
       </div>
-      <div className="catalog-results" role="status">
-        {filtered.length
-          ? `${(current - 1) * PAGE_SIZE + 1}–${Math.min(current * PAGE_SIZE, filtered.length)} of ${filtered.length} songs`
-          : "No songs found"}
+      <div className="catalog-results">
+        <span role="status">
+          {filtered.length
+            ? `${(current - 1) * PAGE_SIZE + 1}–${Math.min(current * PAGE_SIZE, filtered.length)} of ${filtered.length} songs`
+            : "No songs found"}
+        </span>
         {(genre !== "all" || kind !== "all") && (
           <button
             onClick={() => {

@@ -66,9 +66,11 @@ for (const starter of POPULAR) {
     });
   }
 }
-const charts = new Map(CHARTS.map((c) => [identity(c.title, c.artist), c]));
+export const CHART_BY_ID = new Map(
+  CHARTS.map((c) => [identity(c.title, c.artist), c]),
+);
 for (const entry of modern) {
-  const chart = charts.get(entry.id);
+  const chart = CHART_BY_ID.get(entry.id);
   if (chart) Object.assign(entry, { kind: "chart", chart });
 }
 const CAROLS = new Set([
@@ -366,6 +368,7 @@ export function songSlug(song: Song) {
 export function catalogBySlug(slug: string) {
   return CATALOG.find((e) => urlSlug(e.id) === slug);
 }
+const featured = new Set(POPULAR.map((s) => identity(s.title, s.artist)));
 export function filterCatalog(
   query: string,
   genre: string,
@@ -382,7 +385,6 @@ export function filterCatalog(
       ),
   );
   if (sort === "featured") {
-    const featured = new Set(POPULAR.map((s) => identity(s.title, s.artist)));
     const order: CatalogKind[] = ["chart", "starter", "sheet", "reference"];
     const rank = (entry: CatalogEntry) =>
       featured.has(entry.id) ? 0 : 1 + order.indexOf(entry.kind);
@@ -410,7 +412,7 @@ export function catalogSong(entry: CatalogEntry): Song {
       body: entry.chart.body,
       kind: "chart",
       labels,
-      note: "Practice chart: the song's sections and chords, bar by bar, with the first word of each lyric line as a cue (up to three for a section's first line), and in some charts the word a mid-line chord change lands on. Key, capo and chords are practice settings and may differ from the recording. Paste or type the lyrics to sing along.",
+      note: "Practice chart: the song's sections and chords, bar by bar, with the first word of each lyric line as a cue (up to three for a section's first line), and in some charts the word each chord lands on. Key, capo and chords are practice settings and may differ from the recording. Paste or type the lyrics to sing along.",
     };
   if (entry.starter) return { ...popularStarter(entry.starter), labels };
   return {
@@ -426,6 +428,6 @@ export function catalogSong(entry: CatalogEntry): Song {
 export function withDefaultLabels(song: Song): Song {
   if (song.labels) return song;
   const id = identity(song.title, song.artist);
-  const entry = CATALOG.find((e) => e.id === song.id || e.id === id);
+  const entry = BY_ID.get(song.id) ?? BY_ID.get(id);
   return { ...song, labels: entry ? [entry.genre] : [] };
 }

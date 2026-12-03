@@ -162,7 +162,9 @@ export default function Reader({
   // The beats a bar starts on, for the metronome's accent.
   const downbeats = useRef(new Set<number>());
   downbeats.current = new Set();
-  timeline.reduce((at, t, i) => {
+  // Beats in the whole song: the tick past the last one only ends playback.
+  const total = useRef(0);
+  total.current = timeline.reduce((at, t, i) => {
     chordAt.current.set(at, { chord: sequence[i], beats: t.beats });
     if (t.first) downbeats.current.add(at);
     return at + t.beats;
@@ -194,6 +196,7 @@ export default function Reader({
     let n = beatRef.current;
     const tick = () => {
       n += 1;
+      if (n >= total.current) return setBeat(n);
       if (metronome)
         sound(downbeats.current.has(n) ? 1300 : 900, "sine", 0.12, 0.06);
       const next = bass ? chordAt.current.get(n) : undefined;
@@ -291,7 +294,8 @@ export default function Reader({
       <h2 className="visually-hidden">{song.title}</h2>
       {shape && (
         <ChordShapes
-          chords={chordList}
+          // A tapped chord without a known name (Dm7b5) still gets a slot.
+          chords={chordList.includes(shape) ? chordList : [...chordList, shape]}
           selected={shape}
           select={setShape}
           close={() => setShape(null)}

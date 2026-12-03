@@ -169,8 +169,7 @@ export default function App() {
   const navigate = (href: string) => {
     // Profile's song settings apply to a library song, not a Discover preview.
     if (isSettings(href)) setPreview(null);
-    history.pushState(null, "", href);
-    setPath(href);
+    go(href);
     setPlaying(false);
   };
   useEffect(

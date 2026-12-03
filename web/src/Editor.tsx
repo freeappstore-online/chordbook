@@ -3,8 +3,7 @@ import { BookOpen, Check, Edit3, Plus, Trash2, X } from "lucide-react";
 import { CHORD_RE, MAX_BODY, SHARPS, inlineChords, type Song } from "./music";
 import { Sheet } from "./Sheet";
 import CleanupPanel from "./CleanupPanel";
-import { CHARTS } from "./charts";
-import { identity } from "./catalog";
+import { CHART_BY_ID, identity } from "./catalog";
 const KEYS = [
   ...SHARPS,
   ...SHARPS.map((k) => k + "m"),
@@ -41,10 +40,7 @@ export default function Editor({
   const chart =
     song.kind === "chart"
       ? song.body
-      : CHARTS.find(
-          (c) =>
-            identity(c.title, c.artist) === identity(song.title, song.artist),
-        )?.body;
+      : CHART_BY_ID.get(identity(song.title, song.artist))?.body;
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   const area = useRef<HTMLTextAreaElement>(null),
@@ -68,9 +64,11 @@ export default function Editor({
       ).filter((el) =>
         el.checkVisibility ? el.checkVisibility() : el.getClientRects().length,
       );
-    focusable()
-      .find((el) => el instanceof HTMLInputElement)
-      ?.focus();
+    // Opened to paste with AI: start in the paste box.
+    (paste
+      ? dialog.current?.querySelector<HTMLElement>("#cleanup-text")
+      : focusable().find((el) => el instanceof HTMLInputElement)
+    )?.focus();
     const handle = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -196,6 +194,8 @@ export default function Editor({
                 value={song.key}
                 onChange={(e) => onChange({ ...song, key: e.target.value })}
               >
+                {/* A valid key outside the list (Gbm from an import) shows as is. */}
+                {!KEYS.includes(song.key) && <option>{song.key}</option>}
                 {KEYS.map((k) => (
                   <option key={k}>{k}</option>
                 ))}
@@ -221,7 +221,13 @@ export default function Editor({
                 min="30"
                 max="240"
                 value={tempoText}
-                onChange={(e) => setTempoText(e.target.value)}
+                onChange={(e) => {
+                  setTempoText(e.target.value);
+                  // Kept as typed, so closing without leaving the field keeps it.
+                  const typed = Number(e.target.value);
+                  if (typed >= 30 && typed <= 240)
+                    onChange({ ...song, bpm: typed });
+                }}
                 onBlur={() => {
                   const next = Math.min(
                     240,
@@ -323,7 +329,11 @@ export default function Editor({
                   const converted = inlineChords(text);
                   if (
                     converted === text ||
-                    song.body.length + converted.length > MAX_BODY
+                    song.body.length -
+                      (e.currentTarget.selectionEnd -
+                        e.currentTarget.selectionStart) +
+                      converted.length >
+                      MAX_BODY
                   )
                     return;
                   e.preventDefault();
