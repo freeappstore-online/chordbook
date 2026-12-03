@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { CATALOG, filterCatalog, catalogSong, identity } from "./catalog";
+import {
+  CATALOG,
+  filterCatalog,
+  catalogSong,
+  catalogBySlug,
+  identity,
+  songSlug,
+} from "./catalog";
 import { CHORD_RE, chordsIn, validSongs } from "./music";
 describe("expanded catalog", () => {
   it("contains a large unique collection with real playable sheets and practice palettes", () => {
@@ -65,5 +72,13 @@ describe("expanded catalog", () => {
     const starters = filterCatalog("radiohead", "all", "starter", "title");
     expect(starters.length).toBeGreaterThan(0);
     expect(starters.every((s) => s.kind === "starter")).toBe(true);
+  });
+  it("gives every catalog song a unique address that survives adding it", () => {
+    const slugs = CATALOG.map((e) => songSlug(catalogSong(e)));
+    expect(new Set(slugs).size).toBe(slugs.length);
+    const entry = CATALOG.find((e) => e.title === "Shake It Off")!;
+    const added = catalogSong(entry);
+    expect(songSlug(added)).toBe("taylor-swift-shake-it-off");
+    expect(catalogBySlug(songSlug(added))).toBe(entry);
   });
 });

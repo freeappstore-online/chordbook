@@ -1,6 +1,13 @@
 import Discover from "./Discover";
 import SearchBar from "./SearchBar";
-import { CATALOG, GENRES, withDefaultLabels } from "./catalog";
+import {
+  CATALOG,
+  GENRES,
+  catalogBySlug,
+  catalogSong,
+  songSlug,
+  withDefaultLabels,
+} from "./catalog";
 import Reader from "./Reader";
 import Editor from "./Editor";
 import Settings, {
@@ -54,6 +61,7 @@ if (!INITIAL.ok) {
     // Storage is unavailable: there is nothing to keep.
   }
 }
+const TITLE = "Chordbook — Your guitar songbook";
 const PREFS = getPreference("chordbook", "reader", validPrefs);
 
 const KIND_LABELS: Record<Song["kind"], string> = {
@@ -62,6 +70,20 @@ const KIND_LABELS: Record<Song["kind"], string> = {
   traditional: "Traditional",
   original: "Your song",
 };
+// Each song has its own address, so a reload or a home-screen link opens it.
+const songRoute = (path: string) => {
+  const m = path.match(/^\/song\/([^/?#]+)/);
+  return m ? decodeURIComponent(m[1]) : null;
+};
+// The library song or catalog preview a song address points at.
+function resolveSong(path: string, songs: Song[]) {
+  const slug = songRoute(path);
+  if (!slug) return null;
+  const saved = songs.find((s) => songSlug(s) === slug);
+  if (saved) return { saved, preview: null };
+  const entry = catalogBySlug(slug);
+  return entry ? { saved: null, preview: catalogSong(entry) } : null;
+}
 // The SDK's Settings page lives at /settings; /profile is the old address.
 const isSettings = (href: string) =>
   /^\/(settings|profile)(?:[?#]|$)/.test(href);
@@ -73,7 +95,11 @@ export default function App() {
       withDefaultLabels,
     ),
   );
-  const [selected, setSelected] = useState("amazing-grace");
+  // The song the address points at when the app opens.
+  const [opened] = useState(() => resolveSong(location.pathname, songs));
+  const [selected, setSelected] = useState(
+    opened?.saved?.id ?? "amazing-grace",
+  );
   const [tab, setTab] = useState<"library" | "discover" | "setlist">("library");
   const [label, setLabel] = useState("all");
   const [prefs, setPrefs] = useState<ReaderPrefs>(
@@ -88,18 +114,20 @@ export default function App() {
     if (!draft) setPasteOpen(false);
   }, [draft]);
   // A Discover song opened before it is added to the library.
-  const [preview, setPreview] = useState<Song | null>(null);
+  const [preview, setPreview] = useState<Song | null>(opened?.preview ?? null);
   const [notice, setNotice] = useState(
     INITIAL.ok
       ? ""
       : "Saved library could not be read. A copy of it was kept on this device; the built-in songs are shown.",
   );
   const [playing, setPlaying] = useState(false);
-  const [mobileSheet, setMobileSheet] = useState(false);
+  const [mobileSheet, setMobileSheet] = useState(Boolean(opened));
   // Top-bar spot where the reader puts its song actions.
   const [readerSlot, setReaderSlot] = useState<HTMLElement | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const readerMemory = useRef(new Map<string, number>());
+  const songsRef = useRef(songs);
+  songsRef.current = songs;
   const saved = songs.find((s) => s.id === selected) ?? songs[0];
   const song = preview ?? saved;
   // Another tab or the installed app saved the library: use its copy, so this
@@ -116,11 +144,28 @@ export default function App() {
     const sync = () => {
       setPath(location.pathname);
       setPlaying(false);
+      const found = resolveSong(location.pathname, songsRef.current);
+      if (found) {
+        setPreview(found.preview);
+        if (found.saved) setSelected(found.saved.id);
+        setMobileSheet(true);
+      } else if (location.pathname === "/") setMobileSheet(false);
     };
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
   const onSettings = isSettings(path);
+  // A song's address names it, also for a home-screen shortcut.
+  const songTitle = songRoute(path) && song?.title;
+  useEffect(() => {
+    document.title = songTitle ? `${songTitle} · Chordbook` : TITLE;
+  }, [songTitle]);
+  // Put an address in the bar without adding a history entry for the same one.
+  const go = (href: string) => {
+    if (location.pathname === href) return;
+    history.pushState(null, "", href);
+    setPath(href);
+  };
   const navigate = (href: string) => {
     // Profile's song settings apply to a library song, not a Discover preview.
     if (isSettings(href)) setPreview(null);
@@ -202,11 +247,13 @@ export default function App() {
   };
   // A Discover song opened before it is added to the library.
   const openPreview = (s: Song) => {
+    go(`/song/${songSlug(s)}`);
     setPreview(s);
     setPlaying(false);
     setMobileSheet(true);
   };
   const choose = (s: Song) => {
+    go(`/song/${songSlug(s)}`);
     setPreview(null);
     setSelected(s.id);
     setPlaying(false);
@@ -266,6 +313,7 @@ export default function App() {
                   className="header-icon header-back"
                   aria-label="Back to songs"
                   onClick={() => {
+                    go("/");
                     setMobileSheet(false);
                     setPlaying(false);
                   }}
@@ -331,7 +379,7 @@ export default function App() {
               setPrefs(next);
               setPreference("chordbook", "reader", next, validPrefs);
             }}
-            back={() => navigate("/")}
+            back={() => navigate(`/song/${songSlug(saved)}`)}
           />
         </ProfilePage>
       )}
@@ -551,6 +599,7 @@ export default function App() {
                 persist(songs.filter((s) => s.id !== draft.id))
               ) {
                 setDraft(null);
+                go("/");
                 setMobileSheet(false);
               }
             }}

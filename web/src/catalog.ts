@@ -350,6 +350,22 @@ export const CATALOG: CatalogEntry[] = [
   ...modern,
 ];
 export const GENRES = [...new Set(CATALOG.map((s) => s.genre))].sort();
+const urlSlug = (id: string) =>
+  id
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+const BY_ID = new Map(CATALOG.map((e) => [e.id, e]));
+// A song's address (/song/<slug>): its catalog entry's, so a catalog song keeps
+// its address once added to the library; otherwise its own id.
+export function songSlug(song: Song) {
+  const entry =
+    BY_ID.get(song.id) ?? BY_ID.get(identity(song.title, song.artist));
+  return urlSlug(entry?.id ?? song.id);
+}
+export function catalogBySlug(slug: string) {
+  return CATALOG.find((e) => urlSlug(e.id) === slug);
+}
 export function filterCatalog(
   query: string,
   genre: string,
