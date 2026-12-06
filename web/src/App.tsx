@@ -9,6 +9,7 @@ import {
   withDefaultLabels,
 } from "./catalog";
 import Reader from "./Reader";
+import { songPlayback, validPlayback, type PlaybackPrefs, type SongPlayback } from "./playback";
 import Editor from "./Editor";
 import Settings, {
   DEFAULT_PREFS,
@@ -63,6 +64,7 @@ if (!INITIAL.ok) {
 }
 const TITLE = "Chordbook — Your guitar songbook";
 const PREFS = getPreference("chordbook", "reader", validPrefs);
+const PLAYBACK = getPreference("chordbook", "playback", validPlayback);
 
 const KIND_LABELS: Record<Song["kind"], string> = {
   chart: "Song chart",
@@ -107,6 +109,10 @@ export default function App() {
       ? { ...DEFAULT_PREFS, ...PREFS.value }
       : DEFAULT_PREFS,
   );
+  const [playback, setPlayback] = useState<SongPlayback>(
+    PLAYBACK.ok && PLAYBACK.value ? PLAYBACK.value : {},
+  );
+  const playbackFor = (s: Song) => songPlayback(playback, songSlug(s), s);
   const [draft, setDraft] = useState<Song | null>(null);
   // Open the editor with the AI paste box open.
   const [pasteOpen, setPasteOpen] = useState(false);
@@ -140,6 +146,10 @@ export default function App() {
       }),
     [],
   );
+  useEffect(() => watchPreference("chordbook", "playback", () => {
+    const next = getPreference("chordbook", "playback", validPlayback);
+    if (next.ok) setPlayback(next.value ?? {});
+  }), []);
   useEffect(() => {
     const sync = () => {
       setPath(location.pathname);
@@ -204,6 +214,15 @@ export default function App() {
   };
   const update = (next: Song) =>
     persist(songs.map((s) => (s.id === next.id ? next : s)));
+  const changePlayback = (s: Song, value: PlaybackPrefs) => {
+    const latest = getPreference("chordbook", "playback", validPlayback);
+    const next = { ...(latest.ok ? latest.value : playback), [songSlug(s)]: value };
+    const result = setPreference("chordbook", "playback", next, validPlayback);
+    // Keep the controls useful even when this browser cannot save preferences.
+    setPlayback(next);
+    if (!result.ok)
+      setNotice(`Your playback settings apply now but could not be remembered (${result.reason}).`);
+  };
   // Swap two songs' places in the library (setlist reordering).
   const swap = (a: Song, b: Song) => {
     const next = [...songs];
@@ -371,6 +390,8 @@ export default function App() {
         <ProfilePage app={fas} signIn appName="Chordbook">
           <Settings
             song={saved}
+            shift={saved ? playbackFor(saved).shift : 0}
+            setShift={(shift) => saved && changePlayback(saved, { ...playbackFor(saved), shift })}
             update={update}
             labels={[...new Set([...GENRES, ...allLabels])].sort()}
             prefs={prefs}
@@ -545,6 +566,8 @@ export default function App() {
                 memory={readerMemory.current}
                 key={song.id}
                 song={song}
+                playback={playbackFor(song)}
+                setPlayback={(value) => changePlayback(song, value)}
                 prefs={prefs}
                 active={!onSettings && !draft}
                 playing={playing}

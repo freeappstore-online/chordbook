@@ -68,6 +68,8 @@ function Label({ children }: { children: ReactNode }) {
 // Song and display controls, shown above the account sections on /settings.
 export default function Settings({
   song,
+  shift,
+  setShift,
   update,
   labels,
   prefs,
@@ -75,6 +77,8 @@ export default function Settings({
   back,
 }: {
   song?: Song;
+  shift: number;
+  setShift: (shift: number) => void;
   update: (s: Song) => boolean;
   labels: string[];
   prefs: ReaderPrefs;
@@ -87,7 +91,6 @@ export default function Settings({
       Math.abs(px - prefs.size) < Math.abs(a - prefs.size) ? px : a,
     TEXT_SIZES[0][0] as number,
   );
-  const shift = song?.shift ?? 0;
   const [newLabel, setNewLabel] = useState("");
   const songLabels = song?.labels ?? [];
   const addLabel = () => {
@@ -114,7 +117,7 @@ export default function Settings({
               type="button"
               className={STEP}
               aria-label="Transpose down"
-              onClick={() => update({ ...song, shift: (shift - 1) % 12 })}
+              onClick={() => setShift((shift - 1) % 12)}
             >
               <Minus size={16} />
             </button>
@@ -128,7 +131,7 @@ export default function Settings({
               type="button"
               className={STEP}
               aria-label="Transpose up"
-              onClick={() => update({ ...song, shift: (shift + 1) % 12 })}
+              onClick={() => setShift((shift + 1) % 12)}
             >
               <Plus size={16} />
             </button>

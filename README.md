@@ -6,6 +6,8 @@ Built with React, TypeScript and the FreeAppStore SDK. Library persistence uses 
 
 Live: https://chordbook.freeappstore.online
 
+On a song page, tap the key beside Play to open transpose and tempo controls. Changes apply immediately and are remembered for each song on this device, including Discover previews, without editing or saving the song. Reset restores the song's saved defaults.
+
 ## Song library
 
 The searchable catalog contains **1,188 entries** across classic rock, rock and roll, pop, indie, country, folk, soul, blues, reggae, sea shanties, carols, opera and more:

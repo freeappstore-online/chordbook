@@ -23,6 +23,7 @@ import {
 } from "./music";
 import { ChordDiagram, Sheet } from "./Sheet";
 import type { ReaderPrefs } from "./Settings";
+import { playbackDefaults, type PlaybackPrefs } from "./playback";
 // Song search on the popular chord and tab sites.
 const CHORD_SITES: [string, (q: string) => string][] = [
   [
@@ -51,6 +52,8 @@ const CHORD_SITES: [string, (q: string) => string][] = [
 ];
 export default function Reader({
   song,
+  playback,
+  setPlayback,
   prefs,
   memory,
   active,
@@ -62,6 +65,8 @@ export default function Reader({
   next,
 }: {
   song: Song;
+  playback: PlaybackPrefs;
+  setPlayback: (value: PlaybackPrefs) => void;
   prefs: ReaderPrefs;
   // Scroll position per song id.
   memory: Map<string, number>;
@@ -75,15 +80,17 @@ export default function Reader({
   notify: (s: string) => void;
   next: () => void;
 }) {
-  const shift = song.shift ?? 0,
+  const { shift, rate } = playback,
     { size, flats, wake, bass, metronome } = prefs;
+  const setRate = (rate: number) => setPlayback({ ...playback, rate: Math.max(50, Math.min(150, rate)) });
+  const [controls, setControls] = useState(false);
+  const controlsTrigger = useRef<HTMLButtonElement>(null);
   // The chord whose shapes pop-up is open.
   const [shape, setShape] = useState<string | null>(null);
   // Bumped by a tap on a word or bar, so playback restarts from there.
   const [seek, setSeek] = useState(0);
-  const [rate, setRate] = useState(100),
-    // Beats played since the start.
-    [beat, setBeat] = useState(-1);
+  // Beats played since the start.
+  const [beat, setBeat] = useState(-1);
   const bpm = Math.round((song.bpm * rate) / 100);
   const timeline = chordTimeline(song.body);
   const sequence = timeline.map((t) => transpose(t.chord, shift, flats));
@@ -292,6 +299,18 @@ export default function Reader({
           actionsSlot,
         )}
       <h2 className="visually-hidden">{song.title}</h2>
+      {controls && (
+        <PlaybackControls
+          song={song}
+          playback={playback}
+          flats={flats}
+          change={setPlayback}
+          close={() => {
+            setControls(false);
+            controlsTrigger.current?.focus();
+          }}
+        />
+      )}
       {shape && (
         <ChordShapes
           // A tapped chord without a known name (Dm7b5) still gets a slot.
@@ -398,6 +417,18 @@ export default function Reader({
           )}
           <span>{playing ? "Pause" : "Play"}</span>
         </button>
+        <button
+          ref={controlsTrigger}
+          className="playback-summary"
+          title="Transpose and tempo"
+          aria-label={`Transpose and tempo: key ${transpose(song.key, shift, flats)}, ${shift > 0 ? "+" : ""}${shift} semitones, ${bpm} BPM`}
+          aria-haspopup="dialog"
+          aria-expanded={controls}
+          onClick={() => setControls(true)}
+        >
+          <strong>{transpose(song.key, shift, flats)}</strong>
+          <small>{shift > 0 ? "+" : ""}{shift} st</small>
+        </button>
         <div className="tempo-rate" role="group" aria-label="Playback tempo">
           <button
             aria-label="Slower"
@@ -439,6 +470,73 @@ export default function Reader({
         </button>
       </div>
     </article>
+  );
+}
+// Native modal provides focus trapping, Escape and focus return to its trigger.
+function PlaybackControls({ song, playback, flats, change, close }: {
+  song: Song;
+  playback: PlaybackPrefs;
+  flats: boolean;
+  change: (value: PlaybackPrefs) => void;
+  close: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = dialog.current!;
+    d.showModal();
+    return () => d.close();
+  }, []);
+  const { shift, rate } = playback;
+  const dismiss = () => {
+    dialog.current?.close();
+    close();
+  };
+  return (
+    <dialog
+      ref={dialog}
+      className="chord-shapes playback-controls"
+      aria-label="Transpose and tempo"
+      onCancel={(e) => { e.preventDefault(); dismiss(); }}
+      onClick={(e) => e.target === e.currentTarget && dismiss()}
+    >
+      <header>
+        <strong>Transpose and tempo</strong>
+        <button type="button" aria-label="Close transpose and tempo" onClick={dismiss}>
+          <X size={20} />
+        </button>
+      </header>
+      <div className="playback-options">
+        <div className="playback-option" role="group" aria-label="Transpose">
+          <span>Transpose</span>
+          <button type="button" aria-label="Transpose down" onClick={() => change({ ...playback, shift: (shift - 1) % 12 })}>
+            <Minus size={18} />
+          </button>
+          <output aria-live="polite">
+            <strong>{transpose(song.key, shift, flats)}</strong>
+            <small>{shift > 0 ? "+" : ""}{shift} semitones</small>
+          </output>
+          <button type="button" aria-label="Transpose up" onClick={() => change({ ...playback, shift: (shift + 1) % 12 })}>
+            <Plus size={18} />
+          </button>
+        </div>
+        <div className="playback-option" role="group" aria-label="Tempo">
+          <span>Tempo</span>
+          <button type="button" aria-label="Slower tempo" disabled={rate <= 50} onClick={() => change({ ...playback, rate: Math.max(50, rate - 5) })}>
+            <Minus size={18} />
+          </button>
+          <output aria-live="polite">
+            <strong>{Math.round(song.bpm * rate / 100)} BPM</strong>
+            <small>{rate}% of {song.bpm} BPM</small>
+          </output>
+          <button type="button" aria-label="Faster tempo" disabled={rate >= 150} onClick={() => change({ ...playback, rate: Math.min(150, rate + 5) })}>
+            <Plus size={18} />
+          </button>
+        </div>
+        <button type="button" className="playback-reset" onClick={() => change(playbackDefaults(song))}>
+          Reset to song defaults
+        </button>
+      </div>
+    </dialog>
   );
 }
 // The song's chord shapes, the tapped one selected. A native modal <dialog>
