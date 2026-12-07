@@ -42,7 +42,7 @@ export default function SongInfo({ song, hint, source, holdHint = false }: {
   };
   const comments = songComments(song.body);
   return <>
-    <button ref={trigger} type="button" className="song-info-trigger"
+    <button ref={trigger} type="button" className="header-icon song-info-trigger"
       aria-label="Song information" title="Song information" aria-haspopup="dialog"
       aria-expanded={open} onClick={() => setOpen(true)}>
       <Info size={18} aria-hidden="true" />

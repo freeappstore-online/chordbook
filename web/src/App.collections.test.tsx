@@ -41,7 +41,7 @@ async function render() {
   await act(async () => { root.render(<App />); await import("./Reader"); });
 }
 async function click(text: string) {
-  const button = [...host.querySelectorAll<HTMLButtonElement>(".song-collections button")].find((b) => b.textContent === text);
+  const button = [...host.querySelectorAll<HTMLButtonElement>(".song-collections button")].find((b) => b.getAttribute("aria-label") === text);
   if (!button) throw new Error(`Missing collection action ${text}`);
   await act(() => button.click());
 }
@@ -51,7 +51,7 @@ const saved = () => storage.values.get("songs") as Song[];
 // Allow compiler startup headroom when the complete suite runs in parallel.
 it("saves a linked preview directly to both collections, removes only setlist membership, and reloads", async () => {
   await render();
-  expect(host.textContent).toContain("Save to My library");
+  expect(host.querySelector('[aria-label="Save to My library"]')).not.toBeNull();
   await click("Add to My setlist");
   expect(saved()).toHaveLength(1);
   expect(saved()[0].favorite).toBe(true);
@@ -64,7 +64,7 @@ it("saves a linked preview directly to both collections, removes only setlist me
   await act(() => root.unmount()); vi.resetModules(); root = createRoot(host);
   await render();
   expect(host.querySelector<HTMLButtonElement>(".song-collections button")!.disabled).toBe(true);
-  expect(host.textContent).toContain("Add to My setlist");
+  expect(host.querySelector('[aria-label="Add to My setlist"]')).not.toBeNull();
   expect(saved()).toHaveLength(1);
 }, 15000);
 
@@ -85,6 +85,6 @@ it("keeps preview membership unchanged when storage fails and explains the failu
   await click("Add to My setlist");
   expect(saved()).toEqual([]);
   expect(host.textContent).toContain("Could not save (quota exceeded)");
-  expect(host.textContent).toContain("Add to My setlist");
+  expect(host.querySelector('[aria-label="Add to My setlist"]')).not.toBeNull();
   expect(host.querySelector<HTMLButtonElement>(".song-collections button")!.disabled).toBe(false);
 });

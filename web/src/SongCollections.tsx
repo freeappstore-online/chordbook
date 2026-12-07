@@ -1,4 +1,4 @@
-import { Check, Library, ListMusic } from "lucide-react";
+import { BookmarkCheck, Library, ListChecks, ListMusic } from "lucide-react";
 
 export default function SongCollections({ inLibrary, inSetlist, save, setlist }: {
   inLibrary: boolean;
@@ -6,18 +6,16 @@ export default function SongCollections({ inLibrary, inSetlist, save, setlist }:
   save: () => void;
   setlist: () => void;
 }) {
-  return <div className="song-collections">
-    <div role="group" aria-label="Save song to your collections" className="collection-actions">
-      <button type="button" disabled={inLibrary} onClick={save}>
-        {inLibrary ? <Check size={16} aria-hidden="true" /> : <Library size={16} aria-hidden="true" />}
-        <span>{inLibrary ? "In My library" : "Save to My library"}</span>
-      </button>
-      <button type="button" aria-pressed={inSetlist} onClick={setlist}
-        aria-label={inSetlist ? "Remove from My setlist" : "Add to My setlist"}>
-        <ListMusic size={16} aria-hidden="true" />
-        <span>{inSetlist ? "Remove from My setlist" : "Add to My setlist"}</span>
-      </button>
-    </div>
-    <p>{inSetlist ? "Saved in My library and My setlist." : "Setlist songs are also kept in My library."}</p>
-  </div>;
+  const libraryLabel = inLibrary ? "In My library" : "Save to My library";
+  const setlistLabel = inSetlist ? "Remove from My setlist" : "Add to My setlist";
+  return <span role="group" aria-label="Song collections" className="song-collections">
+    <button type="button" className={`header-icon collection-action ${inLibrary ? "selected" : ""}`}
+      disabled={inLibrary} aria-label={libraryLabel} title={libraryLabel} onClick={save}>
+      {inLibrary ? <BookmarkCheck size={19} aria-hidden="true" /> : <Library size={19} aria-hidden="true" />}
+    </button>
+    <button type="button" className={`header-icon collection-action ${inSetlist ? "selected" : ""}`}
+      aria-pressed={inSetlist} aria-label={setlistLabel} title={setlistLabel} onClick={setlist}>
+      {inSetlist ? <ListChecks size={19} aria-hidden="true" /> : <ListMusic size={19} aria-hidden="true" />}
+    </button>
+  </span>;
 }

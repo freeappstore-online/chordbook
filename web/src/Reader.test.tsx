@@ -20,6 +20,19 @@ async function openControls(host: HTMLElement) {
   });
 }
 
+async function openSongActions() {
+  if (document.querySelector(".song-menu")) return;
+  await act(() => document.querySelector<HTMLButtonElement>('[aria-label="Song actions"]')!.click());
+}
+async function songAction(label: string) {
+  await openSongActions();
+  await act(() => document.querySelector<HTMLButtonElement>(`.song-menu [aria-label="${label}"]`)!.click());
+}
+async function sourceChoice(name: string) {
+  await openSongActions();
+  return [...document.querySelectorAll<HTMLButtonElement>(".source-choice button")].find((b) => b.textContent === name)!;
+}
+
 it("keeps main-beat tempo, source selection and saved Hallelujah preferences consistent", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const standard = catalogSong(catalogBySlug("leonard-cohen-hallelujah")!);
@@ -30,13 +43,12 @@ it("keeps main-beat tempo, source selection and saved Hallelujah preferences con
     const original = JSON.stringify(saved);
     const lesson = beatLesson(saved, "leonard-cohen-hallelujah")!;
     let playback: PlaybackPrefs = { shift: 2, rate: 100 };
-    const host = document.createElement("div"); document.body.append(host);
+    const host = document.createElement("div"), actions = document.createElement("div"); document.body.append(host, actions);
     let root = createRoot(host);
     const render = () => root.render(<Reader song={saved} beatChart={lesson} playback={playback}
       setPlayback={(next) => { playback = next; render(); }} prefs={DEFAULT_PREFS}
       memory={new Map()} active playing={false} setPlaying={() => {}}
-      edit={() => {}} lookedUp={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />);
-    const source = (name: string) => [...host.querySelectorAll<HTMLButtonElement>(".source-choice button")].find((b) => b.textContent === name)!;
+      edit={() => {}} lookedUp={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />);
     try {
       await act(render);
       expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "24" : "56");
@@ -49,19 +61,21 @@ it("keeps main-beat tempo, source selection and saved Hallelujah preferences con
       expect(playback).toEqual({ shift: 2, rate: 95 });
       expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "23" : "53");
       await act(() => host.querySelector<HTMLButtonElement>('[aria-label="Close transpose and tempo"]')!.click());
-      await act(() => source("My saved lyrics").click());
+      const personalSource = await sourceChoice("My saved lyrics");
+      await act(() => personalSource.click());
       expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "68" : "57");
       expect(host.querySelector(".chord-name")?.querySelectorAll("i")).toHaveLength(4);
       await act(() => root.unmount());
       root = createRoot(host);
       await act(render);
-      expect(source("My saved lyrics").getAttribute("aria-pressed")).toBe("true");
+      expect((await sourceChoice("My saved lyrics")).getAttribute("aria-pressed")).toBe("true");
       expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "68" : "57");
-      await act(() => source("Chord chart").click());
+      const standardSource = await sourceChoice("Chord chart");
+      await act(() => standardSource.click());
       expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "23" : "53");
       expect(JSON.stringify(saved)).toBe(original);
       expect(playback).toEqual({ shift: 2, rate: 95, source: "beats" });
-    } finally { await act(() => root.unmount()); host.remove(); }
+    } finally { await act(() => root.unmount()); host.remove(); actions.remove(); }
   }
 });
 
@@ -82,7 +96,7 @@ it("exports the displayed Hallelujah tempo with portable main-beat counting and 
       memory={new Map()} active playing={false} setPlaying={() => {}}
       edit={() => {}} lookedUp={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />));
     expect(host.querySelector(".tempo-readout strong")?.textContent).toBe("50");
-    await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Export song"]')!.click());
+    await songAction("Export song");
     const text = await exported!.text();
     expect(text).toContain("{tempo: 151}");
     expect(text).toContain("ChordPro tempo and beat durations remain in eighth-note clock ticks");
@@ -256,6 +270,7 @@ it("copies the displayed song from its toolbar and reports clipboard success or 
     await act(() => root.render(<Reader song={song} playback={{ shift: 2, rate: 90 }} setPlayback={() => {}}
       prefs={DEFAULT_PREFS} memory={new Map()} active playing={false} setPlaying={() => {}}
       edit={() => {}} lookedUp={() => {}} actionsSlot={actions} notify={notify} next={() => {}} />));
+    await openSongActions();
     const button = actions.querySelector<HTMLButtonElement>('[aria-label="Copy song"]')!;
     expect(button).not.toBeNull();
     await act(() => button.click());
@@ -263,7 +278,7 @@ it("copies the displayed song from its toolbar and reports clipboard success or 
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining("{tempo: 72}"));
     expect(notify).toHaveBeenLastCalledWith(expect.stringContaining("Song copied"));
     writeText.mockRejectedValue(new Error("Denied"));
-    await act(() => button.click());
+    await songAction("Copy song");
     expect(notify).toHaveBeenLastCalledWith(expect.stringContaining("Could not copy"));
     expect(JSON.stringify(song)).toBe(original);
   } finally {
@@ -287,20 +302,20 @@ it("defaults old saved copies to the current beat lesson and preserves the selec
     setPlayback={(next) => { playback = next; render(); }} prefs={DEFAULT_PREFS}
     memory={new Map()} active playing={false} setPlaying={() => {}}
     edit={edit} lookedUp={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />);
-  const source = (name: string) => [...host.querySelectorAll<HTMLButtonElement>(".source-choice button")].find((b) => b.textContent === name)!;
   try {
     await act(render);
-    expect(source("Chord chart").getAttribute("aria-pressed")).toBe("true");
+    expect((await sourceChoice("Chord chart")).getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelectorAll(".chord-name")).toHaveLength(88);
     expect(host.querySelectorAll(".lyric-text")[8].textContent?.trim()).toBe("saved a");
     expect(host.querySelectorAll(".chord-name")[7].textContent).toBe("D");
-    await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Copy song"]')!.click());
+    await songAction("Copy song");
     expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("View source: Standard chord chart: Amazing Grace; lesson version: amazing-grace-bar-changes-4"));
     expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("[D]saved"));
-    await act(() => source("My saved lyrics").click());
+    const personalSource = await sourceChoice("My saved lyrics");
+    await act(() => personalSource.click());
     expect(playback.source).toBe("saved");
     expect(host.querySelectorAll(".chord-name")).toHaveLength(5);
-    await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Copy song"]')!.click());
+    await songAction("Copy song");
     expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("View source: My saved lyrics"));
     expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("Am[D]azing gr[D]ace"));
     await openControls(host);
@@ -310,12 +325,13 @@ it("defaults old saved copies to the current beat lesson and preserves the selec
     await act(() => root.unmount());
     root = createRoot(host);
     await act(render);
-    expect(source("My saved lyrics").getAttribute("aria-pressed")).toBe("true");
+    expect((await sourceChoice("My saved lyrics")).getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelectorAll(".chord-name")).toHaveLength(5);
-    await act(() => source("Chord chart").click());
-    await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Edit saved lyrics"]')!.click());
+    const standardSource = await sourceChoice("Chord chart");
+    await act(() => standardSource.click());
+    await songAction("Edit saved lyrics");
     expect(edit).toHaveBeenCalledTimes(1);
-    expect(source("My saved lyrics").getAttribute("aria-pressed")).toBe("true");
+    expect((await sourceChoice("My saved lyrics")).getAttribute("aria-pressed")).toBe("true");
     expect(JSON.stringify(saved)).toBe(original);
   } finally { await act(() => root.unmount()); }
 });

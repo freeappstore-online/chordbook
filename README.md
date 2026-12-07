@@ -6,13 +6,13 @@ Built with React, TypeScript and the FreeAppStore SDK. Library persistence uses 
 
 Live: https://chordbook.freeappstore.online
 
-The song toolbar's **Copy song** action copies the displayed chords, lyrics and tempo as ChordPro text, with timing directives and concise song/view context for sharing or diagnosing differences. Copying does not change the saved song.
+The song toolbar's **⋯** menu holds **Copy song**, which copies the displayed chords, lyrics and tempo as ChordPro text, with timing directives and concise song/view context for sharing or diagnosing differences. Copying does not change the saved song.
 
 On a song page, tap the key or BPM beside Play to open transpose, tempo and the displayed song's chord fingerings. Changes apply immediately and are remembered for each song on this device, including Discover previews, without editing or saving the song. Reset restores the song's saved defaults. Bass follows the transposed chord and capo immediately, including while a chord is held, without restarting the beat clock.
 
 Tap a chord or its dots on the song to play from that exact occurrence. Chord-shape browsing is in the playbar settings. The **ⓘ Song information** button holds chart guidance, explanatory comments and arrangement/source notes; the sheet keeps its playable section headings. Copy/export retains the underlying notes and timing directives.
 
-Song pages have explicit **Save to My library** and **Add to My setlist** actions. Adding to a setlist also saves the song to the library; **Remove from My setlist** keeps the library copy. Membership states remain visible. Existing personal arrangements are reused by song identity, so adding a catalog preview does not overwrite lyrics or create a second copy.
+Song pages keep their controls in one compact header and one bottom playbar. The library and setlist icons show membership through their checked/accented states, with accessible names and tooltips. Adding to a setlist also saves the song to the library; removing it from the setlist keeps the library copy. The **⋯** menu holds source selection, edit, copy, export and fullscreen; the **ⓘ** icon opens Song information. Existing personal arrangements are reused by song identity, so adding a catalog preview does not overwrite lyrics or create a second copy.
 
 ## Song library
 
@@ -46,7 +46,7 @@ MIT license covers app source code and the original simple practice arrangements
 
 Prepared songs open in **Chord chart**. Repeat the chord at the start of every bar; add another box only when the harmony changes inside that bar. Dots show how many beats each chord lasts and fill during playback. A full 3/4 bar has one three-dot box; a G-for-two-beats/D7-for-one-beat bar has two boxes with two dots and one dot.
 
-**My saved lyrics** opens the device-local arrangement unchanged. Source choice is remembered per song with transpose and tempo. Viewing the standard chart never replaces saved text; **Edit saved lyrics** explicitly names its edit destination. Copy includes the displayed source and lesson version.
+Choose **Chord chart** or **My saved lyrics** in the **⋯** menu. **My saved lyrics** opens the device-local arrangement unchanged. Source choice is remembered per song with transpose and tempo. Viewing the standard chart never replaces saved text; **Edit saved lyrics** explicitly names its edit destination. Copy includes the displayed source and lesson version.
 
 Amazing Grace's version-4 trial uses whole-chord parentheses for four optional passing changes: `(D7)` on the first lyric line of each verse (or its transposed equivalent). If omitted, hold the preceding chord and count the same beat; the following chord stays on time. Cadential changes remain unmarked, and playback still sounds the full written arrangement. The original four-line verse layout, 88 boxes and 192 quarter-note ticks are unchanged. ChordPro writes the marker as `[(D7)]`; outer optional parentheses are distinct from extensions such as `C(add9)`. The convention and omission rule are explained in Song information, with a [publisher notation guide](https://www.churchofjesuschrist.org/study/manual/using-the-songbook/using-the-songbook?lang=eng).
 
@@ -66,6 +66,8 @@ The next checked batch uses these practice settings:
 | Auld Lang Syne | 4/4 | 28 / 96 | 90 quarter notes/min | Richards Liederseiten and North Atlantic Tune List; existing three-section lyric selection |
 | House of the Rising Sun | 6/8 | 128 / 768 | 219 eighth notes/min | Publisher-checked intro and opening cues; later six-verse/solo practice form retained, without a recording-sync claim |
 | Hallelujah | 12/8 | 95 / 672 | 168 eighth notes/min | Publisher-checked opening and 6+3+3 C/F/G bar; four existing sparse-cue verse/refrain practice cycles and tonic outro |
+| Stand by Me (Ben E. King) | 4/4 | 88 / 352 | 118 quarter notes/min | Source-checked recording form with eight-bar early choruses, instrumental solo and final chorus; G shapes with capo 2, sparse checked cues |
+| Three Little Birds | 4/4 | 52 / 208 | 74 quarter notes/min | Four tonic intro bars and eight-bar choruses/verses; source-checked three-chord reduction with a finite practice outro |
 
 In 6/8, each dot is an eighth-note subdivision: count 1–2–3, 4–5–6. Thus Greensleeves' 180 ticks/min is a dotted-quarter pulse of 60, and House of the Rising Sun's 219 is a dotted-quarter pulse of 73. Hallelujah's 12/8 now shows one dot per main dotted-quarter beat: two dots for a half-bar chord, four for a full bar and one for a short F/G change. Its displayed tempo and metronome count those main beats at 56 BPM by default. The portable `{pulse: 3}` directive groups three eighth-note ticks into one dot without changing chord durations or playback speed; ChordPro retains the internal 168-eighth-note tempo with a counting-unit comment. Song information explains the counting unit, provenance and exact scope of each arrangement.
 

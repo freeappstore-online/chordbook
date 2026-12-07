@@ -12,6 +12,8 @@ interface PreparedChart {
 export const PREPARED_CHARTS: Readonly<Record<string, PreparedChart>> = {
   "amazing-grace": { version: 4, cueOnly: false },
   "the-beatles-let-it-be": { version: 3, cueOnly: true },
+  "ben-e-king-stand-by-me": { version: 1, cueOnly: true },
+  "bob-marley-the-wailers-three-little-birds": { version: 1, cueOnly: true },
   "scarborough-fair": { version: 1, cueOnly: false },
   "greensleeves": { version: 1, cueOnly: false },
   "when-the-saints": { version: 1, cueOnly: false },

@@ -1,4 +1,6 @@
 import { LET_IT_BE_BODY } from "./let-it-be";
+import { STAND_BY_ME_BODY, STAND_BY_ME_NOTE } from "./stand-by-me";
+import { THREE_LITTLE_BIRDS_BODY, THREE_LITTLE_BIRDS_NOTE } from "./three-little-birds";
 import { HALLELUJAH_BODY, HALLELUJAH_BPM, HALLELUJAH_NOTE } from "./hallelujah";
 import { HOUSE_OF_THE_RISING_SUN_BODY, HOUSE_OF_THE_RISING_SUN_NOTE, HOUSE_OF_THE_RISING_SUN_BPM } from "./house-of-the-rising-sun";
 
@@ -79,54 +81,8 @@ Knock…
     key: "G",
     capo: 2,
     bpm: 118,
-    body: `{time: 4/4}
-{section: Intro}
-| [G] | [G] | [Em] | [Em] |
-| [C] | [D] | [G] | [G] |
-
-{section: Verse 1}
-When the night…
-| [G] | [G] |
-And…
-| [Em] | [Em] |
-And…
-| [C] | [D] | [G] | [G] |
-No…
-| [G] | [G] |
-Oh…
-| [Em] | [Em] |
-Just…
-| [C] | [D] | [G] | [G] |
-
-{section: Chorus}
-So darlin', darlin'…
-| [G] | [G] | [Em] | [Em] |
-| [C] | [D] | [G] | [G] |
-Oh…
-| [G] | [G] | [Em] | [Em] |
-| [C] | [D] | [G] | [G] |
-
-{section: Verse 2}
-If the sky…
-| [G] | [G] |
-Should…
-| [Em] | [Em] |
-Or…
-| [C] | [D] | [G] | [G] |
-I…
-| [G] | [G] |
-No…
-| [Em] | [Em] |
-Just…
-| [C] | [D] | [G] | [G] |
-
-{section: Chorus}
-So darlin', darlin'…
-| [G] | [G] | [Em] | [Em] |
-| [C] | [D] | [G] | [G] |
-Oh…
-| [G] | [G] | [Em] | [Em] |
-| [C] | [D] | [G] | [G] |`,
+    body: STAND_BY_ME_BODY,
+    note: STAND_BY_ME_NOTE,
   },
   {
     title: "Wonderwall",
@@ -5685,44 +5641,8 @@ Redemption…
     key: "A",
     capo: 0,
     bpm: 74,
-    body: `{time: 4/4}
-{section: Intro}
-| [A] | [A] | [D] | [A] |
-
-{section: Chorus}
-Don't worry about…
-| [A] | [A] | [D] | [A] |
-| [A] | [A] | [D] | [A] |
-| [A] | [A] | [D] | [A] |
-| [A] | [A] | [D] | [A] |
-
-{section: Verse 1}
-Rise up this…
-| [A] | [E] | [A] | [D] |
-| [A] | [E] | [D] | [A] |
-
-{section: Chorus 2}
-Don't worry about…
-| [A] | [A] | [D] | [A] |
-| [A] | [A] | [D] | [A] |
-| [A] | [A] | [D] | [A] |
-| [A] | [A] | [D] | [A] |
-
-{section: Verse 2}
-Rise up this…
-| [A] | [E] | [A] | [D] |
-| [A] | [E] | [D] | [A] |
-
-{section: Chorus 3}
-Don't worry about…
-| [A] | [A] | [D] | [A] |
-| [A] | [A] | [D] | [A] |
-| [A] | [A] | [D] | [A] |
-| [A] | [A] | [D] | [A] |
-
-{section: Outro}
-| [A] | [A] | [D] | [A] |
-| [A] | [A] | [D] | [A] |`,
+    body: THREE_LITTLE_BIRDS_BODY,
+    note: THREE_LITTLE_BIRDS_NOTE,
   },
   {
     title: "No Woman, No Cry",

@@ -1,16 +1,14 @@
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
-  Copy,
-  Download,
   Edit3,
   ExternalLink,
-  Maximize,
   Minus,
   Pause,
   Play,
   Plus,
   Sparkles,
+  SkipForward,
 } from "lucide-react";
 import {
   bassPitch,
@@ -29,6 +27,7 @@ import type { Lookup } from "./agent";
 import type { BeatLesson } from "./beat-lessons";
 import { copyText, displayedSong, songCopyText } from "./song-copy";
 import SongInfo from "./SongInfo";
+import SongMenu from "./SongMenu";
 const LookupPanel = lazy(() => import("./LookupPanel"));
 const PlaybackControls = lazy(() => import("./PlaybackControls"));
 // Song search on the popular chord and tab sites.
@@ -340,65 +339,26 @@ export default function Reader({
       {actionsSlot &&
         createPortal(
           <>
-            <button
-              className="header-icon"
-              aria-label={standardView ? "Edit saved lyrics" : "Edit song"}
-              title={standardView ? "Edit saved lyrics" : "Edit song"}
-              onClick={() => { if (standardView) chooseSource(true); edit(); }}
-            >
-              <Edit3 size={19} />
-            </button>
-            <button
-              className="header-icon"
-              aria-label="Copy song"
-              title="Copy song"
-              onClick={() => void copySong()}
-            >
-              <Copy size={19} />
-            </button>
-            <button
-              className="header-icon"
-              aria-label="Export song"
-              title="Export ChordPro"
-              onClick={exportSong}
-            >
-              <Download size={19} />
-            </button>
-            <button
-              className="header-icon header-fullscreen"
-              aria-label="Fullscreen song"
-              title="Fullscreen"
-              onClick={() => {
+            {collectionActions}
+            <SongInfo song={song}
+              source={beatChart ? standardView ? beatChart.source : "My saved lyrics" : undefined}
+              hint={beatChart ? standardView ? beatChart.hint : "Your device’s saved arrangement. Edit changes this copy." : undefined}
+              holdHint={song.id === "amazing-grace" && song.body.includes("]—")} />
+            <SongMenu standardView={standardView} hasChart={!!beatChart}
+              chooseSource={chooseSource}
+              edit={() => { if (standardView) chooseSource(true); edit(); }}
+              copy={() => void copySong()}
+              exportSong={exportSong}
+              fullscreen={() => {
                 if (document.fullscreenElement) void document.exitFullscreen();
                 else if (reader.current?.requestFullscreen)
-                  void reader.current
-                    .requestFullscreen()
-                    .catch(() =>
-                      notify("Fullscreen is unavailable in this browser."),
-                    );
-                else
-                  notify(
-                    "Fullscreen is unavailable. Use the play view as your music stand.",
-                  );
-              }}
-            >
-              <Maximize size={19} />
-            </button>
+                  void reader.current.requestFullscreen().catch(() => notify("Fullscreen is unavailable in this browser."));
+                else notify("Fullscreen is unavailable. Use the play view as your music stand.");
+              }} />
           </>,
           actionsSlot,
         )}
       <h2 className="visually-hidden">{song.title}</h2>
-      {collectionActions}
-      <div className="song-source">
-        {beatChart && <div role="group" aria-label="Song source" className="source-choice">
-          <button type="button" aria-pressed={standardView} onClick={() => chooseSource(false)}>Chord chart</button>
-          <button type="button" aria-pressed={!standardView} onClick={() => chooseSource(true)}>My saved lyrics</button>
-        </div>}
-        <SongInfo song={song}
-          source={beatChart ? standardView ? beatChart.source : "My saved lyrics" : undefined}
-          hint={beatChart ? standardView ? beatChart.hint : "Your device’s saved arrangement. Edit changes this copy." : undefined}
-          holdHint={song.id === "amazing-grace" && song.body.includes("]—")} />
-      </div>
       {controls && (
         <Suspense fallback={<p role="status">Loading song controls…</p>}>
           <PlaybackControls
@@ -523,7 +483,6 @@ export default function Reader({
           ) : (
             <Play size={19} fill="currentColor" />
           )}
-          <span>{playing ? "Pause" : "Play"}</span>
         </button>
         <button
           className="playback-summary"
@@ -579,7 +538,7 @@ export default function Reader({
           }}
           aria-label="Next song"
         >
-          Next →
+          <SkipForward size={19} aria-hidden="true" />
         </button>
       </div>
     </article>
