@@ -7,6 +7,7 @@ import { songCopyText } from "./song-copy";
 import { PREPARED_CHARTS } from "./prepared-charts";
 import legacy from "./fixtures/amazing-grace-legacy.cho?raw";
 import longHolds from "./fixtures/amazing-grace-long-holds.cho?raw";
+import legacyHallelujah from "./fixtures/hallelujah-legacy.cho?raw";
 
 it("shows the current standard lesson independently of old, imported and customized saved bodies", () => {
   for (const body of [legacy, longHolds, "Am[C]azing gr[C]ace, how [F]sweet the [C]sound,\nThat saved a wretch like [G]me!"]) {
@@ -75,4 +76,13 @@ it("explains eighth-note dots and preserves the checked chart's source note", ()
   const approved = beatLesson(LIBRARY[0], "amazing-grace")!;
   expect(approved.version).toBe("amazing-grace-bar-changes-3");
   expect(approved.song.body).toBe(LIBRARY[0].body);
+});
+
+it("uses the checked Hallelujah tick tempo for its exact old default without rewriting personal data", () => {
+  const standard = catalogSong(catalogBySlug("leonard-cohen-hallelujah")!);
+  const saved = Object.freeze({ ...standard, body: legacyHallelujah, bpm: 60, capo: 2 });
+  expect(beatLesson(saved, "leonard-cohen-hallelujah")?.song).toMatchObject({ bpm: 168, capo: 2 });
+  expect(saved).toMatchObject({ bpm: 60, body: legacyHallelujah });
+  expect(beatLesson({ ...saved, bpm: 72 }, "leonard-cohen-hallelujah")?.song.bpm).toBe(72);
+  expect(beatLesson({ ...saved, body: "[C]My own arrangement" }, "leonard-cohen-hallelujah")?.song.bpm).toBe(60);
 });

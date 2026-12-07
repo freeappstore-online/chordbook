@@ -2,7 +2,14 @@
 // retain their existing personal/import workflow instead of gaining a guessed
 // standard chart. Versions are per song, so a batch never changes an approved
 // chart's diagnostic identity.
-export const PREPARED_CHARTS: Readonly<Record<string, { version: number; cueOnly: boolean }>> = {
+interface PreparedChart {
+  version: number;
+  cueOnly: boolean;
+  // Match only an unchanged old built-in arrangement/default. Personal tempo
+  // edits and customized bodies keep their own BPM when viewing the standard.
+  legacyTempo?: { bpm: number; bodyHash: number };
+}
+export const PREPARED_CHARTS: Readonly<Record<string, PreparedChart>> = {
   "amazing-grace": { version: 3, cueOnly: false },
   "the-beatles-let-it-be": { version: 3, cueOnly: true },
   "scarborough-fair": { version: 1, cueOnly: false },
@@ -10,4 +17,6 @@ export const PREPARED_CHARTS: Readonly<Record<string, { version: number; cueOnly
   "when-the-saints": { version: 1, cueOnly: false },
   "auld-lang-syne": { version: 1, cueOnly: false },
   "the-animals-house-of-the-rising-sun": { version: 1, cueOnly: true },
+  "leonard-cohen-hallelujah": { version: 1, cueOnly: true,
+    legacyTempo: { bpm: 60, bodyHash: 3141846127 } },
 };

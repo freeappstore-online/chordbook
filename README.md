@@ -8,7 +8,11 @@ Live: https://chordbook.freeappstore.online
 
 The song toolbar's **Copy song** action copies the displayed chords, lyrics and tempo as ChordPro text, with timing directives and concise song/view context for sharing or diagnosing differences. Copying does not change the saved song.
 
-On a song page, tap the key beside Play to open transpose and tempo controls. Changes apply immediately and are remembered for each song on this device, including Discover previews, without editing or saving the song. Reset restores the song's saved defaults.
+On a song page, tap the key or BPM beside Play to open transpose, tempo and the displayed song's chord fingerings. Changes apply immediately and are remembered for each song on this device, including Discover previews, without editing or saving the song. Reset restores the song's saved defaults. Bass follows the transposed chord and capo immediately, including while a chord is held, without restarting the beat clock.
+
+Tap a chord or its dots on the song to play from that exact occurrence. Chord-shape browsing is in the playbar settings. The **ⓘ Song information** button holds chart guidance, explanatory comments and arrangement/source notes; the sheet keeps its playable section headings. Copy/export retains the underlying notes and timing directives.
+
+Song pages have explicit **Save to My library** and **Add to My setlist** actions. Adding to a setlist also saves the song to the library; **Remove from My setlist** keeps the library copy. Membership states remain visible. Existing personal arrangements are reused by song identity, so adding a catalog preview does not overwrite lyrics or create a second copy.
 
 ## Song library
 
@@ -59,7 +63,10 @@ The next checked batch uses these practice settings:
 | When the Saints Go Marching In | 4/4 | 52 / 192 | 105 quarter notes/min | Carnegie Hall and Musica Viva melody; two verses and a practice instrumental |
 | Auld Lang Syne | 4/4 | 28 / 96 | 90 quarter notes/min | Richards Liederseiten and North Atlantic Tune List; existing three-section lyric selection |
 | House of the Rising Sun | 6/8 | 128 / 768 | 219 eighth notes/min | Publisher-checked intro and opening cues; later six-verse/solo practice form retained, without a recording-sync claim |
+| Hallelujah | 12/8 | 95 / 672 | 168 eighth notes/min | Publisher-checked opening and 6+3+3 C/F/G bar; four existing sparse-cue verse/refrain practice cycles and tonic outro |
 
-In 6/8, each dot is an eighth-note subdivision: count 1–2–3, 4–5–6. Thus Greensleeves' 180 ticks/min is a dotted-quarter pulse of 60, and House of the Rising Sun's 219 is a dotted-quarter pulse of 73. The source hint and song note explain this unit. Provenance and the exact scope of each arrangement are retained in its source module and displayed song note.
+In 6/8, each dot is an eighth-note subdivision: count 1–2–3, 4–5–6. Thus Greensleeves' 180 ticks/min is a dotted-quarter pulse of 60, and House of the Rising Sun's 219 is a dotted-quarter pulse of 73. Hallelujah's 12/8 has four groups of three eighths; 168 ticks/min is a dotted-quarter pulse of 56. Song information explains the counting unit, provenance and exact scope of each arrangement.
+
+An exact unchanged copy of the old Hallelujah 4/4 chart at its old default 60 BPM uses the checked chart's 168-eighth-note tempo in **Chord chart**. A compatibility fingerprint recognizes that single bundled default without rewriting stored data. Tempo-edited or customized arrangements keep their saved BPM, and **My saved lyrics** always keeps the original copy and tempo.
 
 Jingle Bells remains outside the prepared registry: its source research and lyrics-free timing plan are tracked in [#70](https://github.com/freeappstore-online/chordbook/issues/70), but a tool content filter blocked the lyric-chart write. No revised Jingle Bells chart is shipped in this batch.

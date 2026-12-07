@@ -10,6 +10,15 @@ export interface BeatLesson {
   cueOnly: boolean;
 }
 
+// A compatibility fingerprint, not a security or song-identity hash. This
+// recognizes the exact old bundled chart without shipping a second copy.
+function bodyHash(body: string) {
+  const text = body.trim().replace(/\r\n/g, "\n");
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
+  return hash >>> 0;
+}
+
 // Published lessons are separate from device-local personal arrangements.
 // Match their canonical address, not a saved copy's possibly imported id.
 export function beatLesson(saved: Song, slug: string): BeatLesson | undefined {
@@ -30,8 +39,11 @@ export function beatLesson(saved: Song, slug: string): BeatLesson | undefined {
   const key = saved.key.endsWith("m") === standard.key.endsWith("m") ? saved.key : standard.key;
   const steps = ((bassPitch(key) ?? 0) - (bassPitch(standard.key) ?? 0) + 12) % 12;
   const dotHint = initialMeter(standard.body).label.endsWith("/8") ? "dots count eighth notes" : "dots count beats";
+  const legacy = preparedChart.legacyTempo;
+  const bpm = legacy && saved.bpm === legacy.bpm && bodyHash(saved.body) === legacy.bodyHash
+    ? standard.bpm : saved.bpm;
   return {
-    song: { ...saved, key,
+    song: { ...saved, key, bpm,
       body: standard.body.replace(/\[([^\]]+)\]/g, (_, chord: string) => `[${transpose(chord, steps, key.includes("b"))}]`),
       note: entry.song?.note ?? entry.chart?.note ?? "Beginner chord chart: one box per bar or chord change. Word cues identify the song without reproducing its lyrics; — means no new word cue.",
     },
