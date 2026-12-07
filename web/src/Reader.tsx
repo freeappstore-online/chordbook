@@ -353,7 +353,7 @@ export default function Reader({
       <h2 className="visually-hidden">{song.title}</h2>
       {beatChart && <div className="song-source">
         <div role="group" aria-label="Song source" className="source-choice">
-          <button type="button" aria-pressed={standardView} onClick={() => chooseSource(false)}>Beat chart</button>
+          <button type="button" aria-pressed={standardView} onClick={() => chooseSource(false)}>Chord chart</button>
           <button type="button" aria-pressed={!standardView} onClick={() => chooseSource(true)}>My saved lyrics</button>
         </div>
         <p className="source-hint">{standardView

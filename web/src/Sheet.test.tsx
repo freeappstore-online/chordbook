@@ -47,39 +47,39 @@ it("restores the standard arrangement only through an explicit action", () => {
   expect(custom.body).toBe("[D]My arrangement");
 });
 
-it("shows exactly one chord at every individual beat, including That saved a wretch like", () => {
+it("shows one box per bar or chord change while dots count all 192 beats", () => {
   const timeline = chordTimeline(amazing.body);
-  expect(timeline).toHaveLength(192);
-  expect(timeline.every(({ beats }) => beats === 1)).toBe(true);
-  const cells = amazing.body.split("\n").flatMap(bars).flatMap(({ chords, words }) => chords.map((chord, i) => [chord, words[i]]));
-  expect(cells.slice(0, 13)).toEqual([
-    ["G", "A-"], ["G", "maz-"], ["G", "—"], ["G", "ing"],
-    ["G", "grace,"], ["G", "—"], ["D7", "how"], ["Em", "sweet"],
-    ["Em", "—"], ["C", "the"], ["G", "sound,"], ["G", "—"], ["G", "That"],
-  ]);
-  expect(cells.slice(13, 20)).toEqual([
-    ["G", "saved"], ["G", "—"], ["G", "a"], ["G", "wretch"],
-    ["G", "—"], ["D7", "like"], ["G", "me!"],
-  ]);
+  const durations = [1, 3, 2, 1, 2, 1, 3, 3, 2, 1, 3, 3, 3, 3, 3, 3, 2, 1, 2, 1, 3, 2];
+  expect(timeline).toHaveLength(88);
+  expect(timeline.reduce((n, { beats }) => n + beats, 0)).toBe(192);
   for (let verse = 0; verse < 4; verse++) {
-    const events = timeline.slice(verse * 48, (verse + 1) * 48);
-    expect(events.reduce((sum, { beats }) => sum + beats, 0)).toBe(48);
+    const events = timeline.slice(verse * 22, (verse + 1) * 22);
+    expect(events.map(({ beats }) => beats)).toEqual(durations);
+    expect(events.reduce((n, { beats }) => n + beats, 0)).toBe(48);
     expect(events[0].barBeat).toBe(2);
-    expect(events[0].first).toBe(false);
-    for (let beat = 1; beat < 48; beat += 3) expect(events[beat].first).toBe(true);
+    let at = 0;
+    const starts = events.map(({ beats }) => { const start = at; at += beats; return start; });
+    for (let beat = 1; beat < 48; beat += 3) expect(starts).toContain(beat);
   }
-  expect(cells[48]).toEqual(["G", "'Twas"]);
-  expect(cells[96]).toEqual(["G", "Through"]);
-  expect(cells[144]).toEqual(["G", "The"]);
-  const host = document.createElement("div");
-  host.innerHTML = renderToStaticMarkup(<Sheet body={amazing.body} beat={13} active={13} shift={5} />);
-  expect(host.textContent).not.toContain("{beats:");
-  expect(host.textContent).not.toContain("{pickup:");
-  expect(host.querySelectorAll(".chord-name")[13].textContent).toBe("C");
-  expect(host.querySelectorAll(".bar-word")[13].textContent).toBe("saved");
-  expect(counts(amazing.body, 13, 13).slice(12, 15)).toEqual([
-    { dots: 1, filled: 1 }, { dots: 1, filled: 1 }, { dots: 1, filled: 0 },
+  const rows = amazing.body.split("\n").flatMap(bars);
+  expect(rows).toHaveLength(68); // pickup + 15 full bars + final partial bar per verse.
+  for (const { chords } of rows)
+    for (let n = 1; n < chords.length; n++) expect(chords[n]).not.toBe(chords[n - 1]);
+  expect(rows[1]).toEqual({ chords: ["G"], words: ["mazing"] });
+  expect(rows[2]).toEqual({ chords: ["G", "D7"], words: ["grace,", "how"] });
+  expect(rows[5]).toEqual({ chords: ["G"], words: ["saved a"] });
+  expect(rows[8].words).toEqual(["— (beat 3) I"]);
+  expect(timeline.slice(0, 7).reduce((n, { beats }) => n + beats, 0)).toBe(13);
+  for (let beat = 13; beat <= 15; beat++)
+    expect(counts(amazing.body, beat, 7)[7]).toEqual({ dots: 3, filled: beat - 12 });
+  expect(counts(amazing.body, 16, 8).slice(7, 10)).toEqual([
+    { dots: 3, filled: 3 }, { dots: 2, filled: 1 }, { dots: 1, filled: 0 },
   ]);
+  const host = document.createElement("div");
+  host.innerHTML = renderToStaticMarkup(<Sheet body={amazing.body} beat={13} active={7} shift={5} />);
+  expect(host.querySelectorAll(".chord-name")[7].textContent).toBe("C");
+  expect(host.querySelectorAll(".bar-word")[7].textContent).toBe("saved a");
+  expect(host.textContent).not.toContain("{beats:");
   expect(fromChordPro(toChordPro(amazing)).body).toBe(amazing.body);
 });
 

@@ -156,7 +156,7 @@ it("offers an explicit restore for a personal arrangement and updates its key co
     expect(song.key).toBe("G");
     expect(song.favorite).toBe(true);
     expect(host.querySelector(".playback-summary")?.getAttribute("aria-label")).toContain("key A");
-    expect(host.querySelectorAll(".chord-name")).toHaveLength(192);
+    expect(host.querySelectorAll(".chord-name")).toHaveLength(88);
     expect(host.querySelector("dialog")).toBeNull();
     expect(host.querySelectorAll("i.filled")).toHaveLength(0);
   } finally {
@@ -211,12 +211,12 @@ it("defaults old saved copies to the current beat lesson and preserves the selec
   const source = (name: string) => [...host.querySelectorAll<HTMLButtonElement>(".source-choice button")].find((b) => b.textContent === name)!;
   try {
     await act(render);
-    expect(source("Beat chart").getAttribute("aria-pressed")).toBe("true");
-    expect(host.querySelectorAll(".chord-name")).toHaveLength(192);
-    expect(host.querySelectorAll(".bar-word")[13].textContent).toBe("saved");
-    expect(host.querySelectorAll(".chord-name")[13].textContent).toBe("D");
+    expect(source("Chord chart").getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelectorAll(".chord-name")).toHaveLength(88);
+    expect(host.querySelectorAll(".bar-word")[7].textContent).toBe("saved a");
+    expect(host.querySelectorAll(".chord-name")[7].textContent).toBe("D");
     await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Copy song"]')!.click());
-    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("View source: Standard beat chart: Amazing Grace; lesson version: amazing-grace-quarter-beats-1"));
+    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("View source: Standard chord chart: Amazing Grace; lesson version: amazing-grace-bar-changes-2"));
     expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("[D] saved"));
     await act(() => source("My saved lyrics").click());
     expect(playback.source).toBe("saved");
@@ -233,7 +233,7 @@ it("defaults old saved copies to the current beat lesson and preserves the selec
     await act(render);
     expect(source("My saved lyrics").getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelectorAll(".chord-name")).toHaveLength(5);
-    await act(() => source("Beat chart").click());
+    await act(() => source("Chord chart").click());
     await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Edit saved lyrics"]')!.click());
     expect(edit).toHaveBeenCalledTimes(1);
     expect(source("My saved lyrics").getAttribute("aria-pressed")).toBe("true");
