@@ -7,7 +7,6 @@ import {
   songSlug,
   withDefaultLabels,
 } from "./catalog";
-import Reader from "./Reader";
 import { songPlayback, validPlayback, type PlaybackPrefs, type SongPlayback } from "./playback";
 import { applyLookup, takeConnectResult, type Lookup } from "./agent";
 import Settings, {
@@ -45,12 +44,14 @@ import {
   validSongs,
   type Song,
 } from "./music";
-import { AMAZING_GRACE_BODY, correctedAmazingGrace, LIBRARY, withBuiltinUpdates } from "./library";
+import { AMAZING_GRACE_BODY, correctedAmazingGrace, LIBRARY } from "./library";
+import { beatLesson } from "./beat-lessons";
 import { pwa } from "./pwa";
 import { PWA_ERROR } from "./fas-capabilities/pwa";
 // Opened on demand: keeps the first load small.
 const Editor = lazy(() => import("./Editor"));
 const Discover = lazy(() => import("./Discover"));
+const Reader = lazy(() => import("./Reader"));
 export const fas = initApp({ appId: "chordbook" });
 const INITIAL = getPreference("chordbook", "songs", validSongs);
 // An unreadable library is replaced by the next save: keep a copy of it first.
@@ -96,7 +97,7 @@ export default function App() {
   const [path, setPath] = useState(location.pathname);
   const [songs, setSongs] = useState<Song[]>(
     (INITIAL.ok && INITIAL.value ? INITIAL.value : LIBRARY).map(
-      (song) => withDefaultLabels(withBuiltinUpdates(song)),
+      withDefaultLabels,
     ),
   );
   // The song the address points at when the app opens.
@@ -144,7 +145,7 @@ export default function App() {
     () =>
       watchPreference("chordbook", "songs", () => {
         const next = getPreference("chordbook", "songs", validSongs);
-        if (next.ok && next.value) setSongs(next.value.map((song) => withDefaultLabels(withBuiltinUpdates(song))));
+        if (next.ok && next.value) setSongs(next.value.map(withDefaultLabels));
       }),
     [],
   );
@@ -583,10 +584,11 @@ export default function App() {
           </section>
           <div className="reader-pane">
             {song ? (
-              <Reader
+              <Suspense fallback={<p role="status">Loading song…</p>}><Reader
                 memory={readerMemory.current}
                 key={song.id}
                 song={song}
+                beatChart={beatLesson(song, songSlug(song))}
                 restore={song.id === "amazing-grace" && (song.body !== AMAZING_GRACE_BODY || song.key !== "G") ? () => {
                   const corrected = correctedAmazingGrace(song);
                   if (preview) setPreview(corrected);
@@ -616,7 +618,7 @@ export default function App() {
                     ];
                   if (n) choose(n);
                 }}
-              />
+              /></Suspense>
             ) : (
               <div className="empty-state">
                 <Guitar size={40} />

@@ -157,21 +157,22 @@ export function chordTimeline(body: string) {
       });
       continue;
     }
+    const row = bars(line);
+    const count = row.reduce((n, { chords }) => n + chords.length, 0);
+    const timing = durations?.length === count ? durations : undefined;
     durations = undefined;
-    for (const { chords } of bars(line)) {
+    let timedIndex = 0;
+    for (const { chords } of row) {
       const each = Math.max(1, Math.floor(bar / chords.length));
-      chords.forEach((chord, i) =>
-        out.push({
-          chord,
-          beats:
-            i === chords.length - 1
+      chords.forEach((chord, i) => {
+        const beats = timing?.[timedIndex++] ?? (i === chords.length - 1
               ? Math.max(1, bar - each * (chords.length - 1))
-              : each,
-          first: i === 0,
-          meter: meter.label,
-        }),
-      );
-      position = 0;
+              : each);
+        out.push({ chord, beats, first: timing ? position === 0 : i === 0,
+          meter: meter.label, ...(timing ? { barBeat: position } : {}) });
+        position = (position + beats) % bar;
+      });
+      if (!timing) position = 0;
     }
   }
   return out;

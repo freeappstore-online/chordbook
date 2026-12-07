@@ -3,6 +3,7 @@ import type { Song } from "./music";
 export interface PlaybackPrefs {
   shift: number;
   rate: number;
+  source?: "beats" | "saved";
 }
 export type SongPlayback = Record<string, PlaybackPrefs>;
 
@@ -11,7 +12,8 @@ export function validPlayback(value: unknown): value is SongPlayback {
   return Object.values(value).every((p) =>
     p && typeof p === "object" && Number.isInteger(p.shift) &&
     Math.abs(p.shift) < 12 && Number.isInteger(p.rate) &&
-    p.rate >= 50 && p.rate <= 150,
+    p.rate >= 50 && p.rate <= 150 &&
+    (p.source === undefined || p.source === "beats" || p.source === "saved"),
   );
 }
 

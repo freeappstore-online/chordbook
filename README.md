@@ -38,8 +38,12 @@ Pushes to `main` deploy through the FAS keyless workflow.
 
 MIT license covers app source code and the original simple practice arrangements. Traditional lyric texts are public domain; song titles and artist names are descriptive references.
 
-## Timed lyric sheets
+## Beat charts and saved lyrics
 
-Ordinary lyric chords still last one bar. A `{beats: 6,1,2}` line immediately before a lyric line assigns quarter-note durations to that line's three chord occurrences. Each duration must be an integer from 1 to 12, and the number of durations must match the number of chords; invalid timing falls back to one bar per chord. `{pickup: 1}` starts a timed sheet on its one-beat anacrusis. The time signature, beat dots, metronome accents, and bass changes use the same clock. These optional directives remain in ChordPro exports while chord tokens stay ordinary `[G]` names.
+Prepared songs open in **Beat chart**: one chord box for every individual playback beat, including repeated chords. **My saved lyrics** opens the device-local arrangement unchanged. The source choice is remembered separately for each song with transpose and tempo. Viewing the current standard chart never replaces saved text; the toolbar says **Edit saved lyrics** when that is the edit destination. Copy includes the displayed source and lesson version.
 
-Amazing Grace follows the public-domain Excell setting of NEW BRITAIN from the [Open Hymnal score](https://openhymnal.org/Pdf/Amazing_Grace-New_Britain.pdf) and [ABC source](https://openhymnal.org/Abc/Amazing_Grace-New_Britain.abc), reduced to simple G, D7, Em and C guitar chords by omitting bass inversions. Each verse has 48 quarter-note beats, including its pickup and held endings. Every bar starts a visible chord box even when its harmony repeats; shorter boxes retain changes inside the bar, and `—` means continue the previous sung word. No Amazing Grace box lasts more than three beats. This is a named simple arrangement; other harmonizations are possible.
+Amazing Grace follows the public-domain Excell setting of NEW BRITAIN from the [Open Hymnal score](https://openhymnal.org/Pdf/Amazing_Grace-New_Britain.pdf) and [ABC source](https://openhymnal.org/Abc/Amazing_Grace-New_Britain.abc), reduced to G, D7, Em and C. Each verse has 48 quarter-note beat boxes including its pickup and held endings. `—` holds the previous syllable. Its standard chart is transposed to the saved song's major base key, then the personal transpose is applied; saved tempo and capo are retained.
+
+Modern cue-only charts keep short source-checked word cues. Their `—` means play the chord shown without a new word cue, rather than claiming the previous lyric is still held.
+
+Ordinary lyric chords retain their earlier one-bar timing. Optional `{beats: 1,1}` directives immediately before lyric or bar lines provide durations for exactly that line's chord occurrences. Durations must be integers 1–12 and match the chord count; invalid annotations fall back to the existing timing. `{pickup: 1}` places the first event on the one-beat anacrusis. These directives remain in ChordPro export, with ordinary `[G]` chord tokens.

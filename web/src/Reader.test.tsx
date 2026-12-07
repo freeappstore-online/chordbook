@@ -6,7 +6,8 @@ import Reader from "./Reader";
 import { DEFAULT_PREFS } from "./Settings";
 import { newSong } from "./music";
 import { LIBRARY, correctedAmazingGrace } from "./library";
-import { playbackDefaults } from "./playback";
+import { playbackDefaults, type PlaybackPrefs } from "./playback";
+import { beatLesson } from "./beat-lessons";
 
 afterEach(() => { document.body.innerHTML = ""; vi.unstubAllGlobals(); });
 
@@ -155,7 +156,7 @@ it("offers an explicit restore for a personal arrangement and updates its key co
     expect(song.key).toBe("G");
     expect(song.favorite).toBe(true);
     expect(host.querySelector(".playback-summary")?.getAttribute("aria-label")).toContain("key A");
-    expect(host.querySelectorAll(".chord-name")).toHaveLength(96);
+    expect(host.querySelectorAll(".chord-name")).toHaveLength(192);
     expect(host.querySelector("dialog")).toBeNull();
     expect(host.querySelectorAll("i.filled")).toHaveLength(0);
   } finally {
@@ -188,5 +189,82 @@ it("copies the displayed song from its toolbar and reports clipboard success or 
     expect(JSON.stringify(song)).toBe(original);
   } finally {
     await act(() => root.unmount());
+  }
+});
+
+it("defaults old saved copies to the current beat lesson and preserves the selected source on reopen", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal("navigator", { clipboard: { writeText } });
+  const host = document.createElement("div"), actions = document.createElement("div");
+  document.body.append(host, actions);
+  let root = createRoot(host);
+  const saved = Object.freeze({ ...LIBRARY[0], key: "C", body: "Am[C]azing gr[C]ace, how [F]sweet the [C]sound,\nThat saved a wretch like [G]me!", favorite: true, bpm: 80 });
+  const original = JSON.stringify(saved);
+  const lesson = beatLesson(saved, "amazing-grace")!;
+  let playback: PlaybackPrefs = { shift: 2, rate: 90 };
+  const edit = vi.fn();
+  const render = () => root.render(<Reader song={saved} beatChart={lesson} playback={playback}
+    setPlayback={(next) => { playback = next; render(); }} prefs={DEFAULT_PREFS}
+    memory={new Map()} active playing={false} setPlaying={() => {}}
+    edit={edit} lookedUp={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />);
+  const source = (name: string) => [...host.querySelectorAll<HTMLButtonElement>(".source-choice button")].find((b) => b.textContent === name)!;
+  try {
+    await act(render);
+    expect(source("Beat chart").getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelectorAll(".chord-name")).toHaveLength(192);
+    expect(host.querySelectorAll(".bar-word")[13].textContent).toBe("saved");
+    expect(host.querySelectorAll(".chord-name")[13].textContent).toBe("D");
+    await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Copy song"]')!.click());
+    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("View source: Standard beat chart: Amazing Grace; lesson version: amazing-grace-quarter-beats-1"));
+    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("[D] saved"));
+    await act(() => source("My saved lyrics").click());
+    expect(playback.source).toBe("saved");
+    expect(host.querySelectorAll(".chord-name")).toHaveLength(5);
+    await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Copy song"]')!.click());
+    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("View source: My saved lyrics"));
+    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("Am[D]azing gr[D]ace"));
+    await openControls(host);
+    await act(() => [...host.querySelectorAll<HTMLButtonElement>("button")].find((b) => b.textContent === "Reset to song defaults")!.click());
+    expect(playback.source).toBe("saved");
+    await act(() => host.querySelector<HTMLButtonElement>('[aria-label="Close transpose and tempo"]')!.click());
+    await act(() => root.unmount());
+    root = createRoot(host);
+    await act(render);
+    expect(source("My saved lyrics").getAttribute("aria-pressed")).toBe("true");
+    expect(host.querySelectorAll(".chord-name")).toHaveLength(5);
+    await act(() => source("Beat chart").click());
+    await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Edit saved lyrics"]')!.click());
+    expect(edit).toHaveBeenCalledTimes(1);
+    expect(source("My saved lyrics").getAttribute("aria-pressed")).toBe("true");
+    expect(JSON.stringify(saved)).toBe(original);
+  } finally { await act(() => root.unmount()); }
+});
+
+it("pauses and resets playback when another tab changes the selected source", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  vi.useFakeTimers();
+  const host = document.createElement("div"); document.body.append(host);
+  const root = createRoot(host);
+  const saved = { ...LIBRARY[0], bpm: 60, body: "[C]Different saved words" };
+  const lesson = beatLesson(saved, "amazing-grace")!;
+  let playback: PlaybackPrefs = { shift: 0, rate: 100 }, playing = true;
+  const setPlaying = vi.fn((next: boolean) => { playing = next; render(); });
+  const render = () => root.render(<Reader song={saved} beatChart={lesson} playback={playback}
+    setPlayback={() => {}} prefs={DEFAULT_PREFS} memory={new Map()} active playing={playing}
+    setPlaying={setPlaying} edit={() => {}} lookedUp={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />);
+  try {
+    await act(render);
+    await act(() => vi.advanceTimersByTime(2000));
+    expect(host.querySelector(".chord-name.active")).not.toBeNull();
+    playback = { ...playback, source: "saved" };
+    await act(render);
+    expect(setPlaying).toHaveBeenCalledWith(false);
+    expect(host.querySelector(".chord-name.active")).toBeNull();
+    await act(() => vi.advanceTimersByTime(2000));
+    expect(host.querySelector(".chord-name.active")).toBeNull();
+  } finally {
+    await act(() => root.unmount());
+    vi.useRealTimers();
   }
 });

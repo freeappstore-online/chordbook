@@ -1,4 +1,4 @@
-import { meterOf, type Song } from "./music";
+import type { Song } from "./music";
 import { EXTRA_TRADITIONAL } from "./traditional-extra";
 const traditional = (
   id: string,
@@ -19,77 +19,20 @@ const traditional = (
   kind: "traditional",
   note,
 });
-// The old bundled sheet is kept only to recognize and upgrade its unchanged
-// copies. Personal arrangements with different chords or lyrics are preserved.
-const LEGACY_AMAZING_GRACE_BODY = `{section: Verse 1}
-[G]Amazing grace, how [C]sweet the [G]sound,
-That saved a wretch like [D]me!
-I [G]once was lost, but [C]now am [G]found,
-Was [Em]blind, but [D]now I [G]see.
-
-{section: Verse 2}
-'Twas [G]grace that taught my [C]heart to [G]fear,
-And grace my fears re[D]lieved;
-How [G]precious did that [C]grace ap[G]pear
-The [Em]hour I [D]first be[G]lieved!
-
-{section: Verse 3}
-Through [G]many dangers, [C]toils and [G]snares,
-I have already [D]come;
-'Tis [G]grace hath brought me [C]safe thus [G]far,
-And [Em]grace will [D]lead me [G]home.
-
-{section: Verse 4}
-The [G]Lord has promised [C]good to [G]me,
-His word my hope se[D]cures;
-He [G]will my shield and [C]portion [G]be,
-As [Em]long as [D]life en[G]dures.`;
-
-// A simple guitar reduction of Excell's public-domain NEW BRITAIN setting.
-// G/B and G/D are played as G, and D7/C as D7. Quarter-note durations follow
-// the score, including its one-beat pickup and the held phrase endings.
-const graceBody = (verses: string[], beats: string[]) => "{time: 3/4}\n{pickup: 1}\n" +
-  verses.map((verse, i) => `{section: Verse ${i + 1}}\n${verse.split("\n").map((line, n) => `{beats: ${beats[n]}}\n${line}`).join("\n")}`).join("\n\n");
-// Retain the previously shipped long-hold version only for saved-copy migration.
-const PREVIOUS_AMAZING_GRACE_BODY = graceBody([
-  `[G]Amazing grace, [D7]how [Em]sweet [C]the [G]sound,
-That saved a wretch [D7]like [G]me!
-[G]I once was lost, but [C]now am [G]found,
-[G]Was [Em]blind, [G]but now [D7]I [G]see.`,
-  `[G]'Twas grace that taught [D7]my [Em]heart [C]to [G]fear,
-And grace my fears [D7]re[G]lieved;
-[G]How precious did that [C]grace ap[G]pear
-[G]The [Em]hour [G]I first [D7]be[G]lieved!`,
-  `[G]Through many dan[D7]gers, [Em]toils [C]and [G]snares,
-I have alrea[D7]dy [G]come;
-[G]'Tis grace hath brought me [C]safe thus [G]far,
-[G]And [Em]grace [G]will lead [D7]me [G]home.`,
-  `[G]The Lord has pro[D7]mised [Em]good [C]to [G]me,
-His word my hope [D7]se[G]cures;
-[G]He will my shield and [C]portion [G]be,
-[G]As [Em]long [G]as life [D7]en[G]dures.`
-], ["6,1,2,1,8", "1,5", "7,3,2", "1,2,3,1,5"]);
-
-// Every bar now starts a new box, even when its harmony repeats. A dash holds
-// the previous lyric across the bar; shorter boxes retain within-bar changes.
-export const AMAZING_GRACE_BODY = graceBody([
-  `[G]A-[G]mazing [G]grace, [D7]how [Em]sweet [C]the [G]sound,
-That [G]saved a [G]wretch [D7]like [G]me! [G]—
-[G]I [G]once was [G]lost, but [C]now am [G]found,
-[G]Was [Em]blind, [G]but [G]now [D7]I [G]see. [G]—`,
-  `[G]'Twas [G]grace that [G]taught [D7]my [Em]heart [C]to [G]fear,
-And [G]grace my [G]fears [D7]re-[G]lieved; [G]—
-[G]How [G]precious [G]did that [C]grace ap-[G]pear
-[G]The [Em]hour [G]I [G]first [D7]be-[G]lieved! [G]—`,
-  `[G]Through [G]many [G]dan-[D7]gers, [Em]toils [C]and [G]snares,
-I [G]have al-[G]rea-[D7]dy [G]come; [G]—
-[G]'Tis [G]grace hath [G]brought me [C]safe thus [G]far,
-[G]And [Em]grace [G]will [G]lead [D7]me [G]home. [G]—`,
-  `[G]The [G]Lord has [G]pro-[D7]mised [Em]good [C]to [G]me,
-His [G]word my [G]hope [D7]se-[G]cures; [G]—
-[G]He [G]will my [G]shield and [C]portion [G]be,
-[G]As [Em]long [G]as [G]life [D7]en-[G]dures. [G]—`
-], ["1,3,2,1,2,1,3", "3,2,1,3,2", "1,3,3,3,2", "1,2,1,2,1,3,2"]);
+// Excell's public-domain NEW BRITAIN setting, reduced to G/D7/Em/C. Each
+// bracketed chord is exactly one playback beat, including repeated harmony.
+// The short first/last measures complete the one-beat pickup across verses.
+const GRACE_HARMONY = "G|G G G|G G D7|Em Em C|G G G|G G G|G G D7|G G G|G G G|G G G|G G G|C C C|G G G|Em Em G|G G D7|G G G|G G".split("|");
+export const AMAZING_GRACE_BODY = "{time: 3/4}\n{pickup: 1}\n" + [
+  "A-|maz- — ing|grace, — how|sweet — the|sound, — That|saved — a|wretch — like|me! — —|— — I|once — was|lost, — but|now — am|found, — Was|blind, — but|now — I|see. — —|— —",
+  "'Twas|grace — that|taught — my|heart — to|fear, — And|grace — my|fears — re-|lieved; — —|— — How|pre- — cious|did — that|grace — ap-|pear — The|hour — I|first — be-|lieved! — —|— —",
+  "Through|ma- — ny|dan- — gers,|toils — and|snares, — I|have — al-|rea- — dy|come; — —|— — 'Tis|grace — hath|brought — me|safe — thus|far, — And|grace — will|lead — me|home. — —|— —",
+  "The|Lord — has|pro- — mised|good — to|me, — His|word — my|hope — se-|cures; — —|— — He|will — my|shield — and|por- — tion|be, — As|long — as|life — en-|dures. — —|— —"
+].map((verse, v) => `{section: Verse ${v + 1}}\n${verse.split("|").map((words, bar) => {
+  const lyric = words.split(" "), chords = GRACE_HARMONY[bar].split(" ");
+  const timing = chords.length === 3 ? "" : `{beats: ${chords.map(() => 1).join(",")}}\n`;
+  return `${timing}| ${chords.map((chord, n) => `[${chord}] ${lyric[n]}`).join(" ")} |`;
+}).join("\n")}`).join("\n\n");
 export const correctedAmazingGrace = (song: Song): Song => ({
   ...song, key: "G", body: AMAZING_GRACE_BODY,
 });
@@ -101,7 +44,7 @@ export const LIBRARY: Song[] = [
     "G",
     80,
     AMAZING_GRACE_BODY,
-    "Words: John Newton, 1779. NEW BRITAIN, Excell setting (public domain), beginner bar-by-bar guitar harmony in G; repeated chords mark each bar and — means hold the previous word; bass inversions omitted. Sources: https://openhymnal.org/Pdf/Amazing_Grace-New_Britain.pdf and https://openhymnal.org/Abc/Amazing_Grace-New_Britain.abc",
+    "Words: John Newton, 1779. NEW BRITAIN, Excell setting (public domain), beginner beat-by-beat guitar harmony in G; every chord box is one beat and — means hold the previous syllable; bass inversions omitted. Sources: https://openhymnal.org/Pdf/Amazing_Grace-New_Britain.pdf and https://openhymnal.org/Abc/Amazing_Grace-New_Britain.abc",
   ),
   traditional(
     "scarborough-fair",
@@ -319,16 +262,4 @@ export function popularStarter(item: PopularSong): Song {
     note: "Simplified practice chord palette, not a complete transcription. Key and capo are practice settings, not a claim about the recording. Add your own lyrics and arrangement.",
     body: `{section: Chord practice}\n${item.chords.map((c) => "[" + c + "]").join("    ")}\n\n{section: Verse}\n\n{section: Chorus}\n`,
   };
-}
-
-// Recognize the old bundled arrangement, with or without the later meter fix.
-// Never replace a personalized arrangement merely because its title matches.
-export function withBuiltinUpdates(song: Song): Song {
-  if (song.id !== "amazing-grace") return song;
-  const oldBody = song.body.replace(/\r/g, "").replace(/^\{time:\s*3\/4\}\n?/i, "").trim();
-  if (song.key === "G" && (oldBody === LEGACY_AMAZING_GRACE_BODY || oldBody === PREVIOUS_AMAZING_GRACE_BODY.replace("{time: 3/4}\n", "")))
-    return correctedAmazingGrace(song);
-  return !song.body.split("\n").some(meterOf)
-    ? { ...song, body: "{time: 3/4}\n" + song.body }
-    : song;
 }

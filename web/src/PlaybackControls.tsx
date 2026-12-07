@@ -66,7 +66,7 @@ export default function PlaybackControls({ song, playback, meter, restore, flats
             <Plus size={18} />
           </button>
         </div>
-        <button type="button" className="playback-reset" onClick={() => change(playbackDefaults(song))}>
+        <button type="button" className="playback-reset" onClick={() => change({ ...playback, ...playbackDefaults(song) })}>
           Reset to song defaults
         </button>
         {restore && <>

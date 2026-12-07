@@ -880,6 +880,22 @@
     overflow-wrap: anywhere;
     max-width: 450px;
   }
+  .song-source { margin: 4px 0; }
+  .source-choice { display: flex; gap: 6px; }
+  .source-choice button {
+    min-height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--cb-border);
+    border-radius: 5px;
+    background: none;
+    color: var(--ink);
+    font-size: 0.75rem;
+  }
+  .source-choice button[aria-pressed="true"] {
+    background: var(--cb-soft);
+    border-color: var(--cb-orange);
+  }
+  .source-hint { font-size: 0.7rem; color: var(--cb-muted); margin: 4px 0; }
   /* One slim row: Play, key, tempo, Next. */
   .transport {
     border: 1px solid var(--cb-border);

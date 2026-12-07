@@ -1,0 +1,9 @@
+# Chordbook working instructions
+
+- Beginner song charts must show a chord at the start of **every individual playback beat** (one clock tick), even when the chord is unchanged. A 3/4 bar normally has three visible chord boxes; a 4/4 bar has four. Do not substitute one box per bar or one box per harmonic change.
+- Align each beat's chord with the provided word or syllable cue accurately. For full public-domain lyric sheets, use `—` for a held syllable. For modern cue-only charts, `—` means no new word cue; it does not assert that the prior word is still sung. Never invent or copy full modern lyrics. Keep pickups, partial bars, time signatures, and playback timing accurate.
+- Apply this rule to Amazing Grace, Let It Be, and future song-chart corrections. Verify the arrangement against reliable sources; retain the repository's existing lyric and attribution rules.
+- Clearly distinguish the current standard **Beat chart** from **My saved lyrics**. A saved personal arrangement must not silently hide an updated standard lesson, and viewing a standard lesson must not overwrite the user's saved text or playback preferences.
+- Copy/export must describe and contain the source actually displayed, including a lesson version in copied diagnostic context where available. Bump the lesson version when its chart changes.
+- Before reporting a song correction live, test the reported song URL with old and customized saved copies, key/transpose/tempo settings, and the source choice. Verify every individual beat in the rendered chart and the resulting production deployment, rather than only a clean default library.
+- Follow Serge's standing delivery workflow: implement, run appropriate checks, commit, integrate into the target branch, push, deploy, and verify. Use a separate repository issue and dedicated agent for each distinct feature; reuse its issue for follow-up corrections.

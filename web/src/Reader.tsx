@@ -27,6 +27,7 @@ import { ChordDiagram, Sheet } from "./Sheet";
 import type { ReaderPrefs } from "./Settings";
 import type { PlaybackPrefs } from "./playback";
 import type { Lookup } from "./agent";
+import type { BeatLesson } from "./beat-lessons";
 import { copyText, displayedSong, songCopyText } from "./song-copy";
 const LookupPanel = lazy(() => import("./LookupPanel"));
 const PlaybackControls = lazy(() => import("./PlaybackControls"));
@@ -57,7 +58,8 @@ const CHORD_SITES: [string, (q: string) => string][] = [
   ],
 ];
 export default function Reader({
-  song,
+  song: savedSong,
+  beatChart,
   playback,
   setPlayback,
   prefs,
@@ -73,6 +75,7 @@ export default function Reader({
   next,
 }: {
   song: Song;
+  beatChart?: BeatLesson;
   playback: PlaybackPrefs;
   setPlayback: (value: PlaybackPrefs) => void;
   prefs: ReaderPrefs;
@@ -92,6 +95,10 @@ export default function Reader({
   notify: (s: string) => void;
   next: () => void;
 }) {
+  const savedView = playback.source === "saved";
+  const standardView = !!beatChart && !savedView;
+  const song = standardView ? beatChart!.song : savedSong;
+  const readingId = beatChart ? `${song.id}:${standardView ? "beats" : "saved"}` : song.id;
   const { shift, rate } = playback,
     { size, flats, wake, bass, metronome } = prefs;
   const setRate = (rate: number) => setPlayback({ ...playback, rate: Math.max(50, Math.min(150, rate)) });
@@ -103,6 +110,13 @@ export default function Reader({
   const [seek, setSeek] = useState(0);
   // Beats played since the start.
   const [beat, setBeat] = useState(-1);
+  const chooseSource = (saved: boolean) => {
+    if (saved === savedView) return;
+    setPlayback({ ...playback, source: saved ? "saved" : "beats" });
+    setPlaying(false);
+    setBeat(-1);
+    setShape(null);
+  };
   const bpm = Math.round((song.bpm * rate) / 100);
   const timeline = chordTimeline(song.body);
   const sequence = timeline.map((t) => transpose(t.chord, shift, flats));
@@ -118,14 +132,22 @@ export default function Reader({
   beatRef.current = beat;
   const scroll = useRef<HTMLDivElement>(null);
   const reader = useRef<HTMLElement>(null);
+  const previousReading = useRef(readingId);
+  useEffect(() => {
+    if (previousReading.current === readingId) return;
+    previousReading.current = readingId;
+    setPlaying(false);
+    setBeat(-1);
+    setShape(null);
+  }, [readingId, setPlaying]);
   // Each song reopens where it was last scrolled to.
   useEffect(() => {
     const el = scroll.current!;
-    el.scrollTop = memory.get(song.id) ?? 0;
-    const record = () => memory.set(song.id, el.scrollTop);
+    el.scrollTop = memory.get(readingId) ?? 0;
+    const record = () => memory.set(readingId, el.scrollTop);
     el.addEventListener("scroll", record);
     return () => el.removeEventListener("scroll", record);
-  }, [memory, song.id]);
+  }, [memory, readingId]);
   useEffect(() => {
     if (!active) setPlaying(false);
   }, [active, setPlaying]);
@@ -258,6 +280,8 @@ export default function Reader({
       url: location.href,
       bundle: document.head.querySelector<HTMLScriptElement>('script[type="module"][src]')?.src,
       meter,
+      source: standardView ? beatChart!.source : "My saved lyrics",
+      lessonVersion: standardView ? beatChart!.version : undefined,
     });
     notify(await copyText(text)
       ? "Song copied with the chords and tempo shown here. Paste it into your message."
@@ -281,9 +305,9 @@ export default function Reader({
           <>
             <button
               className="header-icon"
-              aria-label="Edit song"
-              title="Edit song"
-              onClick={() => edit()}
+              aria-label={standardView ? "Edit saved lyrics" : "Edit song"}
+              title={standardView ? "Edit saved lyrics" : "Edit song"}
+              onClick={() => { if (standardView) chooseSource(true); edit(); }}
             >
               <Edit3 size={19} />
             </button>
@@ -327,13 +351,22 @@ export default function Reader({
           actionsSlot,
         )}
       <h2 className="visually-hidden">{song.title}</h2>
+      {beatChart && <div className="song-source">
+        <div role="group" aria-label="Song source" className="source-choice">
+          <button type="button" aria-pressed={standardView} onClick={() => chooseSource(false)}>Beat chart</button>
+          <button type="button" aria-pressed={!standardView} onClick={() => chooseSource(true)}>My saved lyrics</button>
+        </div>
+        <p className="source-hint">{standardView
+          ? beatChart.hint
+          : "Your device’s saved arrangement. Edit changes this copy."}</p>
+      </div>}
       {controls && (
         <Suspense fallback={<p role="status">Loading song controls…</p>}>
           <PlaybackControls
             song={song}
             playback={playback}
             meter={meter}
-            restore={restore && (() => { restore(); setBeat(-1); })}
+            restore={!standardView && restore ? (() => { restore(); setBeat(-1); }) : undefined}
             flats={flats}
             change={setPlayback}
             close={() => {
@@ -361,6 +394,7 @@ export default function Reader({
       >
         <Sheet
           body={song.body}
+          cueOnly={standardView ? beatChart!.cueOnly : song.kind === "chart"}
           shift={shift}
           flats={flats}
           active={current}
@@ -369,7 +403,7 @@ export default function Reader({
           onChord={setShape}
           onSeek={playFrom}
         />
-        {song.kind === "chart" && (
+        {!standardView && song.kind === "chart" && (
           <div className="starter-note">
             <Edit3 size={20} />
             <strong>Know the words?</strong>
@@ -387,7 +421,7 @@ export default function Reader({
             /></Suspense>
           </div>
         )}
-        {(song.kind === "starter" || isEmptyBody(song.body)) && (
+        {!standardView && (song.kind === "starter" || isEmptyBody(song.body)) && (
           <section className="find-chords" aria-labelledby="find-chords">
             <h3 id="find-chords">Find the chords</h3>
             <p>

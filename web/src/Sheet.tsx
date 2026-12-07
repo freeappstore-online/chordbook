@@ -85,6 +85,7 @@ export function Sheet({
   active = -1,
   beat = -1,
   downbeat = false,
+  cueOnly = false,
   onChord,
   onSeek,
 }: {
@@ -96,6 +97,7 @@ export function Sheet({
   beat?: number;
   // This beat starts a bar, so the active chord pulses harder.
   downbeat?: boolean;
+  cueOnly?: boolean;
   // Tapping a chord name: show its shape. Tapping a word or bar: play from
   // that chord (its index in sheet order).
   onChord?: (chord: string) => void;
@@ -212,14 +214,15 @@ export function Sheet({
                     key={j}
                     onClick={onSeek && (() => onSeek(from))}
                   >
-                    {chords.map((c, k) => (
-                      <span className="bar-beat" key={k}>
+                    {chords.map((c, k) => {
+                      const at = index + 1;
+                      return <span className="bar-beat" key={k} onClick={onSeek && ((e) => { e.stopPropagation(); onSeek(at); })}>
                         {chord(c, k, true)}
                         {words[k] && (
-                          <span className="bar-word">{words[k]}</span>
+                          <span className="bar-word" title={words[k] === "—" ? (cueOnly ? "Continue chord; no new word cue" : "Hold previous syllable") : undefined}>{words[k]}</span>
                         )}
-                      </span>
-                    ))}
+                      </span>;
+                    })}
                   </span>
                 );
               })}

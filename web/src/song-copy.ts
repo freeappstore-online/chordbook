@@ -15,13 +15,14 @@ export function songCopyText(
   song: Song,
   playback: PlaybackPrefs,
   flats: boolean,
-  context: { url: string; bundle?: string; meter?: string },
+  context: { url: string; bundle?: string; meter?: string; source?: string; lessonVersion?: string },
 ): string {
   const url = new URL(context.url);
   const bundle = context.bundle ? new URL(context.bundle, url).pathname : "unavailable";
   const view = displayedSong(song, playback, flats);
   const details = [
     `Song ID: ${song.id}`,
+    `View source: ${context.source ?? "My saved lyrics"}${context.lessonVersion ? `; lesson version: ${context.lessonVersion}` : ""}`,
     `Base key: ${song.key}; transpose: ${playback.shift > 0 ? "+" : ""}${playback.shift} semitones; tempo: ${playback.rate}% of ${song.bpm} BPM; displayed time: ${context.meter ?? initialMeter(song.body).label}`,
     `Page: ${url.origin}${url.pathname}`,
     `App bundle: ${bundle}`,

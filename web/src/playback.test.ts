@@ -3,14 +3,14 @@ import { afterEach, expect, it } from "vitest";
 import { getPreference, setPreference } from "@freeappstore/sdk/persist";
 import { CATALOG, catalogSong, songSlug } from "./catalog";
 import { newSong } from "./music";
-import { playbackDefaults, songPlayback, validPlayback } from "./playback";
+import { playbackDefaults, songPlayback, validPlayback, type SongPlayback } from "./playback";
 
 afterEach(() => localStorage.clear());
 
 it("restores independent song preferences without changing saved song defaults", () => {
   const song = Object.freeze({ ...newSong(), shift: -2, bpm: 120 });
   expect(songPlayback({}, "song-a", song)).toEqual({ shift: -2, rate: 100 });
-  const preferences = {
+  const preferences: SongPlayback = {
     "song-a": { shift: 3, rate: 80 },
     "song-b": { shift: -1, rate: 125 },
   };
@@ -35,7 +35,7 @@ it("uses a stable identity when a catalog preview is recreated or added to the l
   expect(first.id).not.toBe(reopened.id);
   const identity = songSlug(first);
   expect(songSlug(reopened)).toBe(identity);
-  const preferences = { [identity]: { shift: 5, rate: 75 } };
+  const preferences: SongPlayback = { [identity]: { shift: 5, rate: 75 } };
   expect(songPlayback(preferences, songSlug(reopened), reopened)).toEqual({ shift: 5, rate: 75 });
   expect(songPlayback(preferences, songSlug({ ...first }), first)).toEqual({ shift: 5, rate: 75 });
 });
@@ -46,4 +46,13 @@ it("rejects corrupt preference shapes and out-of-range playback values", () => {
     { song: { shift: 0, rate: 151 } }, { song: { shift: 0, rate: "100" } }])
     expect(validPlayback(value)).toBe(false);
   expect(validPlayback({ song: { shift: -11, rate: 51 } })).toBe(true);
+});
+
+it("remembers source choices per song while accepting older shift/rate preferences", () => {
+  const preferences: SongPlayback = { "amazing-grace": { shift: 5, rate: 90, source: "saved" as const }, "the-beatles-let-it-be": { shift: 0, rate: 100 } };
+  expect(setPreference("chordbook", "playback", preferences, validPlayback).ok).toBe(true);
+  const result = getPreference("chordbook", "playback", validPlayback);
+  expect(result.ok && result.value?.["amazing-grace"]).toEqual(preferences["amazing-grace"]);
+  expect(result.ok && result.value?.["the-beatles-let-it-be"]).toEqual(preferences["the-beatles-let-it-be"]);
+  expect(validPlayback({ song: { shift: 0, rate: 100, source: "unknown" } })).toBe(false);
 });

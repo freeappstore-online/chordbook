@@ -151,3 +151,10 @@ it("validates lyric-line durations and does not carry mismatched timing into ano
     expect(chordTimeline(`{beats: ${bad}}\n[C]one [G]two`).map(({ beats }) => beats)).toEqual([4, 4]);
   }
 });
+
+it("times one-beat pickup and partial bar cells without changing ordinary full bars", () => {
+  const body = "{time: 3/4}\n{pickup: 1}\n{beats: 1}\n| [G] A- |\n| [G] maz- [G] — [G] ing |\n{beats: 1,1}\n| [G] — [G] — |";
+  expect(chordTimeline(body).map(({ beats }) => beats)).toEqual([1, 1, 1, 1, 1, 1]);
+  expect(chordTimeline(body).map(({ first }) => first)).toEqual([false, true, false, false, true, false]);
+  expect(chordTimeline("{time: 3/4}\n{beats: 1}\n| [G] one [D] two |").map(({ beats }) => beats)).toEqual([1, 2]);
+});
