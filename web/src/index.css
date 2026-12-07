@@ -911,11 +911,33 @@
   }
   .playback-summary {
     display: flex;
-    align-items: baseline;
-    gap: 4px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
     min-height: 36px;
     border: 0;
     background: none;
+    color: var(--ink);
+  }
+  .playback-key {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .meter-readout {
+    color: var(--cb-muted);
+    font-size: 0.625rem;
+    line-height: 1;
+  }
+  .playback-meter {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 12px;
+    font-size: 0.875rem;
+    color: var(--cb-muted);
+  }
+  .playback-meter strong {
     color: var(--ink);
   }
   .playback-summary small {

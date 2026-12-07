@@ -9,6 +9,7 @@ import {
   chordsIn,
   chordTimeline,
   beatsPerBar,
+  initialMeter,
   isEmptyBody,
   newSong,
   bassPitch,
@@ -94,20 +95,26 @@ describe("guitar chord sheets", () => {
     expect(beatsPerBar(chart)).toBe(3);
     expect(beatsPerBar("| [C] |")).toBe(4);
     expect(chordTimeline(chart)).toEqual([
-      { chord: "C", beats: 3, first: true },
-      { chord: "G", beats: 1, first: true },
-      { chord: "D", beats: 2, first: false },
-      { chord: "Am", beats: 3, first: true },
-      { chord: "F", beats: 3, first: true },
+      { chord: "C", beats: 3, first: true, meter: "3/4" },
+      { chord: "G", beats: 1, first: true, meter: "3/4" },
+      { chord: "D", beats: 2, first: false, meter: "3/4" },
+      { chord: "Am", beats: 3, first: true, meter: "3/4" },
+      { chord: "F", beats: 3, first: true, meter: "3/4" },
     ]);
+  });
+  it("reports a default meter and preserves the denominator", () => {
+    expect(initialMeter("[C]Hello")).toEqual({ beats: 4, label: "4/4" });
+    expect(initialMeter("{time: 6/8}\n[C]Hello")).toEqual({ beats: 6, label: "6/8" });
+    expect(chordTimeline("[C]Hello")[0].meter).toBe("4/4");
+    expect(chordTimeline("{time: 6/8}\n[C]Hello")[0].meter).toBe("6/8");
   });
   it("follows a meter change in the body", () => {
     const chart = "{time: 4/4}\n| [C] |\n{time: 3/4}\n| [G] [D] |\n[Am]la";
     expect(chordTimeline(chart)).toEqual([
-      { chord: "C", beats: 4, first: true },
-      { chord: "G", beats: 1, first: true },
-      { chord: "D", beats: 2, first: false },
-      { chord: "Am", beats: 3, first: true },
+      { chord: "C", beats: 4, first: true, meter: "4/4" },
+      { chord: "G", beats: 1, first: true, meter: "3/4" },
+      { chord: "D", beats: 2, first: false, meter: "3/4" },
+      { chord: "Am", beats: 3, first: true, meter: "3/4" },
     ]);
     expect(beatsPerBar(chart)).toBe(4);
   });

@@ -57,3 +57,40 @@ it("applies popup transpose/tempo immediately, resets to saved defaults, and cla
     await act(() => root.unmount());
   }
 });
+
+it("shows the time signature by the key and in the popup, including playback meter changes", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  vi.useFakeTimers();
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  let song = { ...newSong(), bpm: 60, body: "{time: 3/4}\n[C]Hello" };
+  const setPlaying = vi.fn();
+  const render = (playing = false) => root.render(<Reader
+    song={song} playback={playbackDefaults(song)} setPlayback={() => {}}
+    prefs={DEFAULT_PREFS} memory={new Map()} active playing={playing}
+    setPlaying={setPlaying} edit={() => {}} lookedUp={() => {}} actionsSlot={null}
+    notify={() => {}} next={() => {}}
+  />);
+  try {
+    await act(() => render());
+    expect(host.querySelector(".meter-readout")?.textContent).toBe("3/4");
+    expect(host.querySelector(".playback-summary")?.getAttribute("aria-label")).toContain("3/4 time signature");
+    await act(() => host.querySelector<HTMLButtonElement>(".playback-summary")!.click());
+    expect(host.querySelector(".playback-meter")?.textContent).toBe("Time signature 3/4");
+    await act(() => host.querySelector<HTMLButtonElement>('[aria-label="Close transpose and tempo"]')!.click());
+    song = { ...song, body: "[C]Hello" };
+    await act(() => render());
+    expect(host.querySelector(".meter-readout")?.textContent).toBe("4/4");
+    song = { ...song, body: "{time: 4/4}\n| [C] |\n{time: 3/4}\n| [G] |" };
+    await act(() => render(true));
+    expect(host.querySelector(".meter-readout")?.textContent).toBe("4/4");
+    await act(() => vi.advanceTimersByTime(4000));
+    expect(host.querySelector(".meter-readout")?.textContent).toBe("3/4");
+    await act(() => render(false));
+    expect(host.querySelector(".meter-readout")?.textContent).toBe("3/4");
+  } finally {
+    await act(() => root.unmount());
+    vi.useRealTimers();
+  }
+});

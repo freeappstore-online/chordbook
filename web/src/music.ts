@@ -106,26 +106,29 @@ export function meterOf(line: string) {
     : undefined;
 }
 // The song's first meter; a later {time:} line changes it from there on.
-export function beatsPerBar(body: string): number {
+export function initialMeter(body: string) {
   for (const line of body.split("\n")) {
     const meter = meterOf(line);
-    if (meter) return meter.beats;
+    if (meter) return meter;
   }
-  return 4;
+  return { beats: 4, label: "4/4" };
+}
+export function beatsPerBar(body: string): number {
+  return initialMeter(body).beats;
 }
 // Chords in sheet order with how many beats each lasts. Chords on lyric lines
 // last one bar; bar lines split each bar between its chords. "first" marks a
 // chord that starts a bar.
 export function chordTimeline(body: string) {
-  let bar = beatsPerBar(body);
-  const out: { chord: string; beats: number; first: boolean }[] = [];
+  let meter = initialMeter(body);
+  const out: { chord: string; beats: number; first: boolean; meter: string }[] = [];
   for (const line of body.split("\n")) {
-    const meter = meterOf(line);
-    if (meter) bar = meter.beats;
+    meter = meterOf(line) ?? meter;
+    const bar = meter.beats;
     if (line.trim().startsWith("{")) continue;
     if (!BAR_LINE.test(line)) {
       for (const m of line.matchAll(/\[([^\]]+)\]/g))
-        out.push({ chord: m[1], beats: bar, first: true });
+        out.push({ chord: m[1], beats: bar, first: true, meter: meter.label });
       continue;
     }
     for (const { chords } of bars(line)) {
@@ -138,6 +141,7 @@ export function chordTimeline(body: string) {
               ? Math.max(1, bar - each * (chords.length - 1))
               : each,
           first: i === 0,
+          meter: meter.label,
         }),
       );
     }

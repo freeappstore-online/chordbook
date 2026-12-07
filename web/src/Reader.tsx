@@ -17,6 +17,7 @@ import {
   chordTimeline,
   chordsIn,
   isEmptyBody,
+  initialMeter,
   transpose,
   toChordPro,
   type Song,
@@ -107,6 +108,7 @@ export default function Reader({
     if (current < 0) current = timeline.length;
     else start -= timeline[current].beats;
   }
+  const meter = timeline[Math.max(current, 0)]?.meter ?? initialMeter(song.body).label;
   const beatRef = useRef(beat);
   beatRef.current = beat;
   const scroll = useRef<HTMLDivElement>(null);
@@ -308,6 +310,7 @@ export default function Reader({
         <PlaybackControls
           song={song}
           playback={playback}
+          meter={meter}
           flats={flats}
           change={setPlayback}
           close={() => {
@@ -439,13 +442,16 @@ export default function Reader({
           ref={controlsTrigger}
           className="playback-summary"
           title="Transpose and tempo"
-          aria-label={`Transpose and tempo: key ${transpose(song.key, shift, flats)}, ${shift > 0 ? "+" : ""}${shift} semitones, ${bpm} BPM`}
+          aria-label={`Transpose and tempo: key ${transpose(song.key, shift, flats)}, ${shift > 0 ? "+" : ""}${shift} semitones, ${bpm} BPM, ${meter} time signature`}
           aria-haspopup="dialog"
           aria-expanded={controls}
           onClick={() => setControls(true)}
         >
-          <strong>{transpose(song.key, shift, flats)}</strong>
-          <small>{shift > 0 ? "+" : ""}{shift} st</small>
+          <span className="playback-key">
+            <strong>{transpose(song.key, shift, flats)}</strong>
+            <small>{shift > 0 ? "+" : ""}{shift} st</small>
+          </span>
+          <span className="meter-readout" title="Time signature">{meter}</span>
         </button>
         <div className="tempo-rate" role="group" aria-label="Playback tempo">
           <button
@@ -491,9 +497,10 @@ export default function Reader({
   );
 }
 // Native modal provides focus trapping, Escape and focus return to its trigger.
-function PlaybackControls({ song, playback, flats, change, close }: {
+function PlaybackControls({ song, playback, meter, flats, change, close }: {
   song: Song;
   playback: PlaybackPrefs;
+  meter: string;
   flats: boolean;
   change: (value: PlaybackPrefs) => void;
   close: () => void;
@@ -524,6 +531,7 @@ function PlaybackControls({ song, playback, flats, change, close }: {
         </button>
       </header>
       <div className="playback-options">
+        <p className="playback-meter">Time signature <strong>{meter}</strong></p>
         <div className="playback-option" role="group" aria-label="Transpose">
           <span>Transpose</span>
           <button type="button" aria-label="Transpose down" onClick={() => change({ ...playback, shift: (shift - 1) % 12 })}>
