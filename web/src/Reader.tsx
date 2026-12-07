@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import {
   Download,
@@ -25,8 +25,8 @@ import {
 import { ChordDiagram, Sheet } from "./Sheet";
 import type { ReaderPrefs } from "./Settings";
 import { playbackDefaults, type PlaybackPrefs } from "./playback";
-import LookupPanel from "./LookupPanel";
 import type { Lookup } from "./agent";
+const LookupPanel = lazy(() => import("./LookupPanel"));
 // Song search on the popular chord and tab sites.
 const CHORD_SITES: [string, (q: string) => string][] = [
   [
@@ -64,6 +64,7 @@ export default function Reader({
   setPlaying,
   edit,
   lookedUp,
+  restore,
   actionsSlot,
   notify,
   next,
@@ -81,6 +82,8 @@ export default function Reader({
   edit: (paste?: boolean) => void;
   // The song's agent lookup finished: save it.
   lookedUp: (song: Song, found: Lookup) => void;
+  // Explicitly replace a personal Amazing Grace arrangement with the standard.
+  restore?: () => void;
   // Top-bar element that holds this song's actions.
   actionsSlot: HTMLElement | null;
   notify: (s: string) => void;
@@ -106,7 +109,6 @@ export default function Reader({
   if (beat >= 0) {
     current = timeline.findIndex((t) => beat < (start += t.beats));
     if (current < 0) current = timeline.length;
-    else start -= timeline[current].beats;
   }
   const meter = timeline[Math.max(current, 0)]?.meter ?? initialMeter(song.body).label;
   const beatRef = useRef(beat);
@@ -180,7 +182,13 @@ export default function Reader({
   const total = useRef(0);
   total.current = timeline.reduce((at, t, i) => {
     chordAt.current.set(at, { chord: sequence[i], beats: t.beats });
-    if (t.first) downbeats.current.add(at);
+    if (t.barBeat === undefined) {
+      if (t.first) downbeats.current.add(at);
+    } else {
+      const bar = Number(t.meter.split("/")[0]);
+      for (let b = (bar - t.barBeat) % bar; b < t.beats; b += bar)
+        downbeats.current.add(at + b);
+    }
     return at + t.beats;
   }, 0);
   const lastSeek = useRef(seek);
@@ -311,6 +319,7 @@ export default function Reader({
           song={song}
           playback={playback}
           meter={meter}
+          restore={restore && (() => { restore(); setBeat(-1); })}
           flats={flats}
           change={setPlayback}
           close={() => {
@@ -341,7 +350,7 @@ export default function Reader({
           flats={flats}
           active={current}
           beat={beat}
-          downbeat={beat === start}
+          downbeat={downbeats.current.has(beat)}
           onChord={setShape}
           onSeek={playFrom}
         />
@@ -356,11 +365,11 @@ export default function Reader({
             <button onClick={() => edit()}>
               Add lyrics <Plus size={15} />
             </button>
-            <LookupPanel
+            <Suspense fallback={<p role="status">Loading song tools…</p>}><LookupPanel
               song={song}
               onResult={(found) => lookedUp(song, found)}
               onPaste={() => edit(true)}
-            />
+            /></Suspense>
           </div>
         )}
         {(song.kind === "starter" || isEmptyBody(song.body)) && (
@@ -388,11 +397,11 @@ export default function Reader({
             <ol className="import-ways">
               <li>
                 <strong>Ask your agent, one tap.</strong>
-                <LookupPanel
+                <Suspense fallback={<p role="status">Loading song tools…</p>}><LookupPanel
                   song={song}
                   onResult={(found) => lookedUp(song, found)}
                   onPaste={() => edit(true)}
-                />
+                /></Suspense>
               </li>
               <li>
                 <strong>Paste the whole page, AI imports it.</strong>
@@ -497,10 +506,11 @@ export default function Reader({
   );
 }
 // Native modal provides focus trapping, Escape and focus return to its trigger.
-function PlaybackControls({ song, playback, meter, flats, change, close }: {
+function PlaybackControls({ song, playback, meter, restore, flats, change, close }: {
   song: Song;
   playback: PlaybackPrefs;
   meter: string;
+  restore?: () => void;
   flats: boolean;
   change: (value: PlaybackPrefs) => void;
   close: () => void;
@@ -561,6 +571,12 @@ function PlaybackControls({ song, playback, meter, flats, change, close }: {
         <button type="button" className="playback-reset" onClick={() => change(playbackDefaults(song))}>
           Reset to song defaults
         </button>
+        {restore && <>
+          <p>Replace this song’s lyrics and chords with the corrected standard arrangement in G.</p>
+          <button type="button" className="playback-reset" onClick={() => { dismiss(); restore(); }}>
+            Use corrected standard arrangement in G
+          </button>
+        </>}
       </div>
     </dialog>
   );

@@ -116,21 +116,48 @@ export function initialMeter(body: string) {
 export function beatsPerBar(body: string): number {
   return initialMeter(body).beats;
 }
-// Chords in sheet order with how many beats each lasts. Chords on lyric lines
-// last one bar; bar lines split each bar between its chords. "first" marks a
-// chord that starts a bar.
+// Optional durations for the chords on the following lyric line. Keeping these
+// outside [chord] tokens preserves ordinary ChordPro transpose/import/export.
+function lyricBeats(line: string): number[] | undefined {
+  const match = line.trim().match(/^\{beats:\s*([\d,\s]+)\}$/i);
+  if (!match) return;
+  const beats = match[1].trim().split(/[\s,]+/).map(Number);
+  return beats.every((n) => Number.isInteger(n) && n >= 1 && n <= 12)
+    ? beats : undefined;
+}
+// Chords in sheet order with how many beats each lasts. Lyric chords last one
+// bar unless a matching {beats:} directive supplies durations. Bar charts split
+// each bar between its chords. "first" marks a chord that starts a bar.
 export function chordTimeline(body: string) {
   let meter = initialMeter(body);
-  const out: { chord: string; beats: number; first: boolean; meter: string }[] = [];
+  let position = 0, durations: number[] | undefined;
+  const out: { chord: string; beats: number; first: boolean; meter: string; barBeat?: number }[] = [];
   for (const line of body.split("\n")) {
-    meter = meterOf(line) ?? meter;
+    const nextMeter = meterOf(line);
+    if (nextMeter && nextMeter.label !== meter.label) position = 0;
+    meter = nextMeter ?? meter;
     const bar = meter.beats;
-    if (line.trim().startsWith("{")) continue;
-    if (!BAR_LINE.test(line)) {
-      for (const m of line.matchAll(/\[([^\]]+)\]/g))
-        out.push({ chord: m[1], beats: bar, first: true, meter: meter.label });
+    const pickup = line.trim().match(/^\{pickup:\s*(\d+)\}$/i);
+    if (pickup && +pickup[1] > 0 && +pickup[1] < bar)
+      position = bar - +pickup[1];
+    if (/^\s*\{beats:/i.test(line)) {
+      durations = lyricBeats(line);
       continue;
     }
+    if (line.trim().startsWith("{")) continue;
+    if (!BAR_LINE.test(line)) {
+      const chords = [...line.matchAll(/\[([^\]]+)\]/g)];
+      const timing = durations?.length === chords.length ? durations : undefined;
+      durations = undefined;
+      chords.forEach((m, i) => {
+        const beats = timing?.[i] ?? bar;
+        out.push({ chord: m[1], beats, first: timing ? position === 0 : true,
+          meter: meter.label, ...(timing ? { barBeat: position } : {}) });
+        position = (position + beats) % bar;
+      });
+      continue;
+    }
+    durations = undefined;
     for (const { chords } of bars(line)) {
       const each = Math.max(1, Math.floor(bar / chords.length));
       chords.forEach((chord, i) =>
@@ -144,6 +171,7 @@ export function chordTimeline(body: string) {
           meter: meter.label,
         }),
       );
+      position = 0;
     }
   }
   return out;

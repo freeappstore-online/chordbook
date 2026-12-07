@@ -5,6 +5,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import Reader from "./Reader";
 import { DEFAULT_PREFS } from "./Settings";
 import { newSong } from "./music";
+import { LIBRARY, correctedAmazingGrace } from "./library";
 import { playbackDefaults } from "./playback";
 
 afterEach(() => { document.body.innerHTML = ""; vi.unstubAllGlobals(); });
@@ -92,5 +93,65 @@ it("shows the time signature by the key and in the popup, including playback met
   } finally {
     await act(() => root.unmount());
     vi.useRealTimers();
+  }
+});
+
+
+it("accents actual bar starts through the pickup and sustained lyric chords", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  vi.useFakeTimers();
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  const song = { ...LIBRARY[0], bpm: 60 };
+  try {
+    await act(() => root.render(<Reader song={song} playback={playbackDefaults(song)} setPlayback={() => {}}
+      prefs={DEFAULT_PREFS} memory={new Map()} active playing setPlaying={() => {}}
+      edit={() => {}} lookedUp={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />));
+    const active = () => host.querySelector(".chord-name.active")!;
+    expect(active().querySelectorAll("i")).toHaveLength(6);
+    expect(active().classList.contains("downbeat")).toBe(false); // The opening A- is a pickup.
+    await act(() => vi.advanceTimersByTime(1000));
+    expect(active().classList.contains("downbeat")).toBe(true); // -maz- is bar one.
+    expect(active().querySelectorAll("i.filled")).toHaveLength(2);
+    await act(() => vi.advanceTimersByTime(2000));
+    expect(active().classList.contains("downbeat")).toBe(false);
+    await act(() => vi.advanceTimersByTime(1000));
+    expect(active().classList.contains("downbeat")).toBe(true); // The held G spans this bar too.
+    await act(() => vi.advanceTimersByTime(2000));
+    expect(active().getAttribute("aria-label")).toBe("D7 chord shape"); // how
+    expect(active().querySelectorAll("i")).toHaveLength(1);
+    await act(() => vi.advanceTimersByTime(1000));
+    expect(active().getAttribute("aria-label")).toBe("Em chord shape"); // sweet
+    expect(active().classList.contains("downbeat")).toBe(true);
+  } finally {
+    await act(() => root.unmount());
+    vi.useRealTimers();
+  }
+});
+
+it("offers an explicit restore for a personal arrangement and updates its key consistently", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const host = document.createElement("div");
+  document.body.append(host);
+  const root = createRoot(host);
+  let song = { ...LIBRARY[0], key: "D", body: "[D]My words", favorite: true };
+  const render = () => root.render(<Reader song={song} playback={{shift: 2, rate: 90}} setPlayback={() => {}}
+    restore={() => { song = correctedAmazingGrace(song); render(); }}
+    prefs={DEFAULT_PREFS} memory={new Map()} active playing={false} setPlaying={() => {}}
+    edit={() => {}} lookedUp={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />);
+  try {
+    await act(render);
+    await act(() => host.querySelector<HTMLButtonElement>(".playback-summary")!.click());
+    const restore = [...host.querySelectorAll("button")].find((b) => b.textContent === "Use corrected standard arrangement in G")!;
+    await act(() => restore.click());
+    expect(song.key).toBe("G");
+    expect(song.favorite).toBe(true);
+    expect(host.querySelector(".playback-summary")?.getAttribute("aria-label")).toContain("key A");
+    expect(host.querySelectorAll(".chord-name")).toHaveLength(60);
+    expect(host.querySelector("dialog")).toBeNull();
+    expect(host.querySelectorAll("i.filled")).toHaveLength(0);
+  } finally {
+    await act(() => root.unmount());
   }
 });

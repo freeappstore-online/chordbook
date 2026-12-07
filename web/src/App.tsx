@@ -1,4 +1,3 @@
-import Discover from "./Discover";
 import SearchBar from "./SearchBar";
 import {
   CATALOG,
@@ -46,11 +45,12 @@ import {
   validSongs,
   type Song,
 } from "./music";
-import { LIBRARY, withDefaultMeter } from "./library";
+import { AMAZING_GRACE_BODY, correctedAmazingGrace, LIBRARY, withBuiltinUpdates } from "./library";
 import { pwa } from "./pwa";
 import { PWA_ERROR } from "./fas-capabilities/pwa";
 // Opened on demand: keeps the first load small.
 const Editor = lazy(() => import("./Editor"));
+const Discover = lazy(() => import("./Discover"));
 export const fas = initApp({ appId: "chordbook" });
 const INITIAL = getPreference("chordbook", "songs", validSongs);
 // An unreadable library is replaced by the next save: keep a copy of it first.
@@ -96,7 +96,7 @@ export default function App() {
   const [path, setPath] = useState(location.pathname);
   const [songs, setSongs] = useState<Song[]>(
     (INITIAL.ok && INITIAL.value ? INITIAL.value : LIBRARY).map(
-      (song) => withDefaultLabels(withDefaultMeter(song)),
+      (song) => withDefaultLabels(withBuiltinUpdates(song)),
     ),
   );
   // The song the address points at when the app opens.
@@ -144,7 +144,7 @@ export default function App() {
     () =>
       watchPreference("chordbook", "songs", () => {
         const next = getPreference("chordbook", "songs", validSongs);
-        if (next.ok && next.value) setSongs(next.value.map((song) => withDefaultLabels(withDefaultMeter(song))));
+        if (next.ok && next.value) setSongs(next.value.map((song) => withDefaultLabels(withBuiltinUpdates(song))));
       }),
     [],
   );
@@ -469,13 +469,13 @@ export default function App() {
               {tabs.find((t) => t.id === tab)?.label}
             </h1>
             {tab === "discover" ? (
-              <Discover
+              <Suspense fallback={<p role="status">Loading songs…</p>}><Discover
                 songs={songs}
                 add={add}
                 choose={choose}
                 open={openPreview}
                 draft={setDraft}
-              />
+              /></Suspense>
             ) : (
               <>
                 {allLabels.length > 0 && (
@@ -587,6 +587,12 @@ export default function App() {
                 memory={readerMemory.current}
                 key={song.id}
                 song={song}
+                restore={song.id === "amazing-grace" && (song.body !== AMAZING_GRACE_BODY || song.key !== "G") ? () => {
+                  const corrected = correctedAmazingGrace(song);
+                  if (preview) setPreview(corrected);
+                  else if (!update(corrected)) return;
+                  setPlaying(false);
+                } : undefined}
                 playback={playbackFor(song)}
                 setPlayback={(value) => changePlayback(song, value)}
                 prefs={prefs}

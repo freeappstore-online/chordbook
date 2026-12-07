@@ -35,3 +35,9 @@ fas check
 Pushes to `main` deploy through the FAS keyless workflow.
 
 MIT license covers app source code and the original simple practice arrangements. Traditional lyric texts are public domain; song titles and artist names are descriptive references.
+
+## Timed lyric sheets
+
+Ordinary lyric chords still last one bar. A `{beats: 6,1,2}` line immediately before a lyric line assigns quarter-note durations to that line's three chord occurrences. Each duration must be an integer from 1 to 12, and the number of durations must match the number of chords; invalid timing falls back to one bar per chord. `{pickup: 1}` starts a timed sheet on its one-beat anacrusis. The time signature, beat dots, metronome accents, and bass changes use the same clock. These optional directives remain in ChordPro exports while chord tokens stay ordinary `[G]` names.
+
+Amazing Grace follows the public-domain Excell setting of NEW BRITAIN from the [Open Hymnal score](https://openhymnal.org/Pdf/Amazing_Grace-New_Britain.pdf) and [ABC source](https://openhymnal.org/Abc/Amazing_Grace-New_Britain.abc), reduced to simple G, D7, Em and C guitar chords by omitting bass inversions. Each verse has 48 quarter-note beats, including its pickup and held endings. This is a named simple arrangement; other harmonizations are possible.

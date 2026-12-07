@@ -94,7 +94,7 @@ export function Sheet({
   // Index of the chord being played, counted in sheet order.
   active?: number;
   beat?: number;
-  // The active chord has just started, so it pulses harder.
+  // This beat starts a bar, so the active chord pulses harder.
   downbeat?: boolean;
   // Tapping a chord name: show its shape. Tapping a word or bar: play from
   // that chord (its index in sheet order).
@@ -181,7 +181,7 @@ export function Sheet({
             </h3>
           ) : null;
         }
-        if (/^\{(?:time|key|tempo|capo|title|artist)\s*:/i.test(line.trim()))
+        if (/^\{(?:time|beats|pickup|key|tempo|capo|title|artist)\s*:/i.test(line.trim()))
           return null;
         // A chart cue: the first words of a section, ending in "…".
         if (/…\s*$/.test(line) && !line.includes("["))

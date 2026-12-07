@@ -19,14 +19,9 @@ const traditional = (
   kind: "traditional",
   note,
 });
-export const LIBRARY: Song[] = [
-  traditional(
-    "amazing-grace",
-    "Amazing Grace",
-    "G",
-    80,
-    `{time: 3/4}
-{section: Verse 1}
+// The old bundled sheet is kept only to recognize and upgrade its unchanged
+// copies. Personal arrangements with different chords or lyrics are preserved.
+const LEGACY_AMAZING_GRACE_BODY = `{section: Verse 1}
 [G]Amazing grace, how [C]sweet the [G]sound,
 That saved a wretch like [D]me!
 I [G]once was lost, but [C]now am [G]found,
@@ -48,8 +43,42 @@ And [Em]grace will [D]lead me [G]home.
 The [G]Lord has promised [C]good to [G]me,
 His word my hope se[D]cures;
 He [G]will my shield and [C]portion [G]be,
-As [Em]long as [D]life en[G]dures.`,
-    "Words: John Newton, 1779. Traditional melody. Simple chord arrangement for practice. Source: https://hymnary.org/text/amazing_grace_how_sweet_the_sound",
+As [Em]long as [D]life en[G]dures.`;
+
+// A simple guitar reduction of Excell's public-domain NEW BRITAIN setting.
+// G/B and G/D are played as G, and D7/C as D7. Quarter-note durations follow
+// the score, including its one-beat pickup and the held phrase endings.
+const GRACE_BEATS = ["6,1,2,1,8", "1,5", "7,3,2", "1,2,3,1,5"];
+export const AMAZING_GRACE_BODY = "{time: 3/4}\n{pickup: 1}\n" + [
+  `[G]Amazing grace, [D7]how [Em]sweet [C]the [G]sound,
+That saved a wretch [D7]like [G]me!
+[G]I once was lost, but [C]now am [G]found,
+[G]Was [Em]blind, [G]but now [D7]I [G]see.`,
+  `[G]'Twas grace that taught [D7]my [Em]heart [C]to [G]fear,
+And grace my fears [D7]re[G]lieved;
+[G]How precious did that [C]grace ap[G]pear
+[G]The [Em]hour [G]I first [D7]be[G]lieved!`,
+  `[G]Through many dan[D7]gers, [Em]toils [C]and [G]snares,
+I have alrea[D7]dy [G]come;
+[G]'Tis grace hath brought me [C]safe thus [G]far,
+[G]And [Em]grace [G]will lead [D7]me [G]home.`,
+  `[G]The Lord has pro[D7]mised [Em]good [C]to [G]me,
+His word my hope [D7]se[G]cures;
+[G]He will my shield and [C]portion [G]be,
+[G]As [Em]long [G]as life [D7]en[G]dures.`
+].map((verse, i) => `{section: Verse ${i + 1}}\n${verse.split("\n").map((line, n) => `{beats: ${GRACE_BEATS[n]}}\n${line}`).join("\n")}`).join("\n\n");
+export const correctedAmazingGrace = (song: Song): Song => ({
+  ...song, key: "G", body: AMAZING_GRACE_BODY,
+});
+
+export const LIBRARY: Song[] = [
+  traditional(
+    "amazing-grace",
+    "Amazing Grace",
+    "G",
+    80,
+    AMAZING_GRACE_BODY,
+    "Words: John Newton, 1779. NEW BRITAIN, Excell setting (public domain), simplified guitar harmony in G; bass inversions omitted. Sources: https://openhymnal.org/Pdf/Amazing_Grace-New_Britain.pdf and https://openhymnal.org/Abc/Amazing_Grace-New_Britain.abc",
   ),
   traditional(
     "scarborough-fair",
@@ -269,10 +298,14 @@ export function popularStarter(item: PopularSong): Song {
   };
 }
 
-// Older saved copies of the built-in song may have personal lyrics/chords but
-// no meter. Add its missing default without replacing text or an explicit meter.
-export function withDefaultMeter(song: Song): Song {
-  return song.id === "amazing-grace" && !song.body.split("\n").some(meterOf)
+// Recognize the old bundled arrangement, with or without the later meter fix.
+// Never replace a personalized arrangement merely because its title matches.
+export function withBuiltinUpdates(song: Song): Song {
+  if (song.id !== "amazing-grace") return song;
+  const oldBody = song.body.replace(/\r/g, "").replace(/^\{time:\s*3\/4\}\n?/i, "").trim();
+  if (song.key === "G" && oldBody === LEGACY_AMAZING_GRACE_BODY)
+    return correctedAmazingGrace(song);
+  return !song.body.split("\n").some(meterOf)
     ? { ...song, body: "{time: 3/4}\n" + song.body }
     : song;
 }

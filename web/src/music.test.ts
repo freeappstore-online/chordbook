@@ -142,3 +142,12 @@ describe("guitar chord sheets", () => {
     expect(bassPitch("N.C.")).toBeUndefined();
   });
 });
+
+it("validates lyric-line durations and does not carry mismatched timing into another line", () => {
+  const body = "{time: 3/4}\n{pickup: 1}\n{beats: 6,1,2}\n[G]Amazing [D7]how [Em]sweet\n{beats: 2}\n[C]two [G]chords\n[D]ordinary";
+  expect(chordTimeline(body).map(({ beats }) => beats)).toEqual([6, 1, 2, 3, 3, 3]);
+  expect(chordTimeline(body).slice(0, 3).map(({ barBeat, first }) => [barBeat, first])).toEqual([[2, false], [2, false], [0, true]]);
+  for (const bad of ["0,3", "13,3", "1.5,3", "oops"]) {
+    expect(chordTimeline(`{beats: ${bad}}\n[C]one [G]two`).map(({ beats }) => beats)).toEqual([4, 4]);
+  }
+});
