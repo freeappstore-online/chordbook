@@ -1,6 +1,6 @@
 // Beginner harmonic reduction of the Let It Be album arrangement, not a
-// recording-synchronised transcription. Quarter note = 72; every token is one
-// quarter-note beat. Colour tones and eighth-note bass fills are omitted.
+// recording-synchronised transcription. Quarter note = 72; boxes begin each
+// bar or chord change. Colour tones and eighth-note bass fills are omitted.
 // Sources checked 2026-12-07:
 // - Official Sony/ATV Musicnotes MN0062453 recorded-version preview: C, 4/4,
 //   quarter = 73; verse anchors F on "comes", C on "speaking", G on "wisdom",
@@ -11,7 +11,7 @@
 //   his Get Back form. The pre-solo coda repeats; the outro uses it once.
 // Existing repository phrase-start cues are retained/repositioned, not full
 // lyrics. For example, Mary starts offbeat, so it is not moved onto beat 2.
-const pair = (chord: string, cue = "—") => `[${chord}] ${cue} [${chord}] —`;
+const pair = (chord: string, cue = "—") => `[${chord}] ${cue}`;
 const bar = (a: string, b: string, ca?: string, cb?: string) =>
   `| ${pair(a, ca)} ${pair(b, cb)} |`;
 const versePhrase = (cues: string[] = []) => [
@@ -26,14 +26,14 @@ const chorus = (answer = false) => [
   bar("C", "G", answer ? "there" : "whisper", answer ? "answer" : "wisdom"),
   bar("F", "C", "be"),
 ].join("\n");
-const coda = `${bar("F", "C")}\n| [G] — [F] — [C] — [C] — |`;
+const coda = `${bar("F", "C")}\n{beats: 1,1,2}\n| [G] — [F] — [C] — |`;
 const section = (name: string, body: string) => `{section: ${name}}\n${body}`;
 
 export const LET_IT_BE_BODY = [
   "{time: 4/4}",
-  "{comment: Album-form beginner chart. Each box is one beat; — means continue chord. Word cues mark phrase starts; other pickups omitted.}",
+  "{comment: Album-form beginner chart. Boxes start each bar or chord change; dots count beats. — means continue chord. Word cues mark phrase starts; other pickups omitted.}",
   // The published preview places these two pickup syllables on intro beat 16.
-  section("Intro", versePhrase().replace(/\[C\] — \|$/, "[C] When I |")),
+  section("Intro", versePhrase().replace(/\[C\] — \|$/, "[C] (beat 4) When I |")),
   section("Verse 1", [
     versePhrase(["find", "times", "Mother", "comes", "speaking", "wisdom", "be"]),
     versePhrase(["hour", "darkness", "standing", "front", "speaking", "wisdom", "be"]),
@@ -55,5 +55,5 @@ export const LET_IT_BE_BODY = [
   section("Chorus", chorus(true)),
   section("Chorus", chorus()),
   section("Chorus", chorus()),
-  section("Outro", `${coda}\n${bar("C", "C")}`),
+  section("Outro", `${coda}\n| [C] — |`),
 ].join("\n\n");
