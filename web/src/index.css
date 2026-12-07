@@ -1800,6 +1800,16 @@
       outline-offset: 1px;
     }
   }
+  @media (max-width: 400px) {
+    .header-song:not(.list-view) {
+      max-width: 100%;
+      gap: 0;
+    }
+    .header-song:not(.list-view) .header-icon {
+      width: 36px;
+      min-width: 36px;
+    }
+  }
   @media (max-width: 360px) {
     .mobile-sheet .reader-pane {
       padding: 13px;

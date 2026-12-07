@@ -1,0 +1,81 @@
+import { useEffect, useRef } from "react";
+import { Minus, Plus, X } from "lucide-react";
+import { transpose, type Song } from "./music";
+import { playbackDefaults, type PlaybackPrefs } from "./playback";
+
+// Native modal provides focus trapping, Escape and focus return to its trigger.
+export default function PlaybackControls({ song, playback, meter, restore, flats, change, close }: {
+  song: Song;
+  playback: PlaybackPrefs;
+  meter: string;
+  restore?: () => void;
+  flats: boolean;
+  change: (value: PlaybackPrefs) => void;
+  close: () => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = dialog.current!;
+    d.showModal();
+    return () => d.close();
+  }, []);
+  const { shift, rate } = playback;
+  const dismiss = () => {
+    dialog.current?.close();
+    close();
+  };
+  return (
+    <dialog
+      ref={dialog}
+      className="chord-shapes playback-controls"
+      aria-label="Transpose and tempo"
+      onCancel={(e) => { e.preventDefault(); dismiss(); }}
+      onClick={(e) => e.target === e.currentTarget && dismiss()}
+    >
+      <header>
+        <strong>Transpose and tempo</strong>
+        <button type="button" aria-label="Close transpose and tempo" onClick={dismiss}>
+          <X size={20} />
+        </button>
+      </header>
+      <div className="playback-options">
+        <p className="playback-meter">Time signature <strong>{meter}</strong></p>
+        <div className="playback-option" role="group" aria-label="Transpose">
+          <span>Transpose</span>
+          <button type="button" aria-label="Transpose down" onClick={() => change({ ...playback, shift: (shift - 1) % 12 })}>
+            <Minus size={18} />
+          </button>
+          <output aria-live="polite">
+            <strong>{transpose(song.key, shift, flats)}</strong>
+            <small>{shift > 0 ? "+" : ""}{shift} semitones</small>
+          </output>
+          <button type="button" aria-label="Transpose up" onClick={() => change({ ...playback, shift: (shift + 1) % 12 })}>
+            <Plus size={18} />
+          </button>
+        </div>
+        <div className="playback-option" role="group" aria-label="Tempo">
+          <span>Tempo</span>
+          <button type="button" aria-label="Slower tempo" disabled={rate <= 50} onClick={() => change({ ...playback, rate: Math.max(50, rate - 5) })}>
+            <Minus size={18} />
+          </button>
+          <output aria-live="polite">
+            <strong>{Math.round(song.bpm * rate / 100)} BPM</strong>
+            <small>{rate}% of {song.bpm} BPM</small>
+          </output>
+          <button type="button" aria-label="Faster tempo" disabled={rate >= 150} onClick={() => change({ ...playback, rate: Math.min(150, rate + 5) })}>
+            <Plus size={18} />
+          </button>
+        </div>
+        <button type="button" className="playback-reset" onClick={() => change(playbackDefaults(song))}>
+          Reset to song defaults
+        </button>
+        {restore && <>
+          <p>Replace this song’s lyrics and chords with the corrected standard arrangement in G.</p>
+          <button type="button" className="playback-reset" onClick={() => { dismiss(); restore(); }}>
+            Use corrected standard arrangement in G
+          </button>
+        </>}
+      </div>
+    </dialog>
+  );
+}

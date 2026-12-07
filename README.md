@@ -6,6 +6,8 @@ Built with React, TypeScript and the FreeAppStore SDK. Library persistence uses 
 
 Live: https://chordbook.freeappstore.online
 
+The song toolbar's **Copy song** action copies the displayed chords, lyrics and tempo as ChordPro text, with timing directives and concise song/view context for sharing or diagnosing differences. Copying does not change the saved song.
+
 On a song page, tap the key beside Play to open transpose and tempo controls. Changes apply immediately and are remembered for each song on this device, including Discover previews, without editing or saving the song. Reset restores the song's saved defaults.
 
 ## Song library

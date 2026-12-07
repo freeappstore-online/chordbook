@@ -10,6 +10,13 @@ import { playbackDefaults } from "./playback";
 
 afterEach(() => { document.body.innerHTML = ""; vi.unstubAllGlobals(); });
 
+async function openControls(host: HTMLElement) {
+  await act(async () => {
+    host.querySelector<HTMLButtonElement>(".playback-summary")!.click();
+    await import("./PlaybackControls");
+  });
+}
+
 it("applies popup transpose/tempo immediately, resets to saved defaults, and clamps tempo", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const song = Object.freeze({ ...newSong(), key: "C", shift: 2, bpm: 100, body: "[C]Hello [G/B]world" });
@@ -31,7 +38,7 @@ it("applies popup transpose/tempo immediately, resets to saved defaults, and cla
   };
   try {
     await act(render);
-    await act(() => host.querySelector<HTMLButtonElement>(".playback-summary")!.click());
+    await openControls(host);
     expect(host.querySelector("dialog")?.getAttribute("open")).not.toBeNull();
     await click("Transpose up");
     expect(playback.shift).toBe(3);
@@ -77,7 +84,7 @@ it("shows the time signature by the key and in the popup, including playback met
     await act(() => render());
     expect(host.querySelector(".meter-readout")?.textContent).toBe("3/4");
     expect(host.querySelector(".playback-summary")?.getAttribute("aria-label")).toContain("3/4 time signature");
-    await act(() => host.querySelector<HTMLButtonElement>(".playback-summary")!.click());
+    await openControls(host);
     expect(host.querySelector(".playback-meter")?.textContent).toBe("Time signature 3/4");
     await act(() => host.querySelector<HTMLButtonElement>('[aria-label="Close transpose and tempo"]')!.click());
     song = { ...song, body: "[C]Hello" };
@@ -142,7 +149,7 @@ it("offers an explicit restore for a personal arrangement and updates its key co
     edit={() => {}} lookedUp={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />);
   try {
     await act(render);
-    await act(() => host.querySelector<HTMLButtonElement>(".playback-summary")!.click());
+    await openControls(host);
     const restore = [...host.querySelectorAll("button")].find((b) => b.textContent === "Use corrected standard arrangement in G")!;
     await act(() => restore.click());
     expect(song.key).toBe("G");
@@ -151,6 +158,34 @@ it("offers an explicit restore for a personal arrangement and updates its key co
     expect(host.querySelectorAll(".chord-name")).toHaveLength(96);
     expect(host.querySelector("dialog")).toBeNull();
     expect(host.querySelectorAll("i.filled")).toHaveLength(0);
+  } finally {
+    await act(() => root.unmount());
+  }
+});
+
+it("copies the displayed song from its toolbar and reports clipboard success or failure", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal("navigator", { clipboard: { writeText } });
+  const host = document.createElement("div"), actions = document.createElement("div");
+  document.body.append(host, actions);
+  const root = createRoot(host);
+  const song = Object.freeze({ ...newSong(), title: "Shared view", key: "G", bpm: 80, body: "{time: 3/4}\n[G/B]Hello" });
+  const original = JSON.stringify(song), notify = vi.fn();
+  try {
+    await act(() => root.render(<Reader song={song} playback={{ shift: 2, rate: 90 }} setPlayback={() => {}}
+      prefs={DEFAULT_PREFS} memory={new Map()} active playing={false} setPlaying={() => {}}
+      edit={() => {}} lookedUp={() => {}} actionsSlot={actions} notify={notify} next={() => {}} />));
+    const button = actions.querySelector<HTMLButtonElement>('[aria-label="Copy song"]')!;
+    expect(button).not.toBeNull();
+    await act(() => button.click());
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("[A/C#]Hello"));
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("{tempo: 72}"));
+    expect(notify).toHaveBeenLastCalledWith(expect.stringContaining("Song copied"));
+    writeText.mockRejectedValue(new Error("Denied"));
+    await act(() => button.click());
+    expect(notify).toHaveBeenLastCalledWith(expect.stringContaining("Could not copy"));
+    expect(JSON.stringify(song)).toBe(original);
   } finally {
     await act(() => root.unmount());
   }

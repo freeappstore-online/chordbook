@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import {
+  Copy,
   Download,
   Edit3,
   ExternalLink,
@@ -24,9 +25,11 @@ import {
 } from "./music";
 import { ChordDiagram, Sheet } from "./Sheet";
 import type { ReaderPrefs } from "./Settings";
-import { playbackDefaults, type PlaybackPrefs } from "./playback";
+import type { PlaybackPrefs } from "./playback";
 import type { Lookup } from "./agent";
+import { copyText, displayedSong, songCopyText } from "./song-copy";
 const LookupPanel = lazy(() => import("./LookupPanel"));
+const PlaybackControls = lazy(() => import("./PlaybackControls"));
 // Song search on the popular chord and tab sites.
 const CHORD_SITES: [string, (q: string) => string][] = [
   [
@@ -250,17 +253,19 @@ export default function Reader({
     setPlaying(true);
   };
   const chordList = chordsIn(song.body).map((c) => transpose(c, shift, flats));
+  const copySong = async () => {
+    const text = songCopyText(song, playback, flats, {
+      url: location.href,
+      bundle: document.head.querySelector<HTMLScriptElement>('script[type="module"][src]')?.src,
+      meter,
+    });
+    notify(await copyText(text)
+      ? "Song copied with the chords and tempo shown here. Paste it into your message."
+      : "Could not copy. Try exporting the song instead.");
+  };
   const exportSong = () => {
-    const transposed = {
-      ...song,
-      key: transpose(song.key, shift, flats),
-      body: song.body.replace(
-        /\[([^\]]+)\]/g,
-        (_, c: string) => `[${transpose(c, shift, flats)}]`,
-      ),
-    };
     const url = URL.createObjectURL(
-      new Blob([toChordPro(transposed)], { type: "text/plain" }),
+      new Blob([toChordPro({ ...displayedSong(song, playback, flats), bpm: song.bpm })], { type: "text/plain" }),
     );
     const a = document.createElement("a");
     a.href = url;
@@ -281,6 +286,14 @@ export default function Reader({
               onClick={() => edit()}
             >
               <Edit3 size={19} />
+            </button>
+            <button
+              className="header-icon"
+              aria-label="Copy song"
+              title="Copy song"
+              onClick={() => void copySong()}
+            >
+              <Copy size={19} />
             </button>
             <button
               className="header-icon"
@@ -315,18 +328,20 @@ export default function Reader({
         )}
       <h2 className="visually-hidden">{song.title}</h2>
       {controls && (
-        <PlaybackControls
-          song={song}
-          playback={playback}
-          meter={meter}
-          restore={restore && (() => { restore(); setBeat(-1); })}
-          flats={flats}
-          change={setPlayback}
-          close={() => {
-            setControls(false);
-            controlsTrigger.current?.focus();
-          }}
-        />
+        <Suspense fallback={<p role="status">Loading song controls…</p>}>
+          <PlaybackControls
+            song={song}
+            playback={playback}
+            meter={meter}
+            restore={restore && (() => { restore(); setBeat(-1); })}
+            flats={flats}
+            change={setPlayback}
+            close={() => {
+              setControls(false);
+              controlsTrigger.current?.focus();
+            }}
+          />
+        </Suspense>
       )}
       {shape && (
         <ChordShapes
@@ -505,82 +520,6 @@ export default function Reader({
         </button>
       </div>
     </article>
-  );
-}
-// Native modal provides focus trapping, Escape and focus return to its trigger.
-function PlaybackControls({ song, playback, meter, restore, flats, change, close }: {
-  song: Song;
-  playback: PlaybackPrefs;
-  meter: string;
-  restore?: () => void;
-  flats: boolean;
-  change: (value: PlaybackPrefs) => void;
-  close: () => void;
-}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const d = dialog.current!;
-    d.showModal();
-    return () => d.close();
-  }, []);
-  const { shift, rate } = playback;
-  const dismiss = () => {
-    dialog.current?.close();
-    close();
-  };
-  return (
-    <dialog
-      ref={dialog}
-      className="chord-shapes playback-controls"
-      aria-label="Transpose and tempo"
-      onCancel={(e) => { e.preventDefault(); dismiss(); }}
-      onClick={(e) => e.target === e.currentTarget && dismiss()}
-    >
-      <header>
-        <strong>Transpose and tempo</strong>
-        <button type="button" aria-label="Close transpose and tempo" onClick={dismiss}>
-          <X size={20} />
-        </button>
-      </header>
-      <div className="playback-options">
-        <p className="playback-meter">Time signature <strong>{meter}</strong></p>
-        <div className="playback-option" role="group" aria-label="Transpose">
-          <span>Transpose</span>
-          <button type="button" aria-label="Transpose down" onClick={() => change({ ...playback, shift: (shift - 1) % 12 })}>
-            <Minus size={18} />
-          </button>
-          <output aria-live="polite">
-            <strong>{transpose(song.key, shift, flats)}</strong>
-            <small>{shift > 0 ? "+" : ""}{shift} semitones</small>
-          </output>
-          <button type="button" aria-label="Transpose up" onClick={() => change({ ...playback, shift: (shift + 1) % 12 })}>
-            <Plus size={18} />
-          </button>
-        </div>
-        <div className="playback-option" role="group" aria-label="Tempo">
-          <span>Tempo</span>
-          <button type="button" aria-label="Slower tempo" disabled={rate <= 50} onClick={() => change({ ...playback, rate: Math.max(50, rate - 5) })}>
-            <Minus size={18} />
-          </button>
-          <output aria-live="polite">
-            <strong>{Math.round(song.bpm * rate / 100)} BPM</strong>
-            <small>{rate}% of {song.bpm} BPM</small>
-          </output>
-          <button type="button" aria-label="Faster tempo" disabled={rate >= 150} onClick={() => change({ ...playback, rate: Math.min(150, rate + 5) })}>
-            <Plus size={18} />
-          </button>
-        </div>
-        <button type="button" className="playback-reset" onClick={() => change(playbackDefaults(song))}>
-          Reset to song defaults
-        </button>
-        {restore && <>
-          <p>Replace this song’s lyrics and chords with the corrected standard arrangement in G.</p>
-          <button type="button" className="playback-reset" onClick={() => { dismiss(); restore(); }}>
-            Use corrected standard arrangement in G
-          </button>
-        </>}
-      </div>
-    </dialog>
   );
 }
 // The song's chord shapes, the tapped one selected. A native modal <dialog>
