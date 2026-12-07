@@ -10,13 +10,13 @@ import {
 } from "./catalog";
 import Reader from "./Reader";
 import { songPlayback, validPlayback, type PlaybackPrefs, type SongPlayback } from "./playback";
-import Editor from "./Editor";
+import { applyLookup, takeConnectResult, type Lookup } from "./agent";
 import Settings, {
   DEFAULT_PREFS,
   validPrefs,
   type ReaderPrefs,
 } from "./Settings";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { initApp } from "@freeappstore/sdk";
 import { ProfilePage, Shell } from "@freeappstore/sdk/ui";
 import {
@@ -49,6 +49,8 @@ import {
 import { LIBRARY } from "./library";
 import { pwa } from "./pwa";
 import { PWA_ERROR } from "./fas-capabilities/pwa";
+// Opened on demand: keeps the first load small.
+const Editor = lazy(() => import("./Editor"));
 export const fas = initApp({ appId: "chordbook" });
 const INITIAL = getPreference("chordbook", "songs", validSongs);
 // An unreadable library is replaced by the next save: keep a copy of it first.
@@ -277,6 +279,25 @@ export default function App() {
     setPlaying(false);
     setMobileSheet(true);
   };
+  // A lookup by the user's agent: the song's own sheet, or a new library song
+  // when it was still a Discover preview.
+  const lookedUp = (target: Song, found: Lookup) => {
+    const next = applyLookup(target, found);
+    if (songsRef.current.some((s) => s.id === target.id)) {
+      if (update(next)) setNotice("Lyrics saved on this device.");
+    } else add(next);
+  };
+  useEffect(() => {
+    const result = takeConnectResult();
+    if (result === "connected")
+      setNotice("ProAgentStore connected. Tap Get lyrics from my agent.");
+    else if (result)
+      setNotice(
+        result === "denied"
+          ? "ProAgentStore was not connected. You can paste the song instead."
+          : "Could not connect ProAgentStore. Try again, or paste the song instead.",
+      );
+  }, []);
   const importFile = async (file?: File) => {
     if (!file) return;
     try {
@@ -576,6 +597,7 @@ export default function App() {
                   setPasteOpen(Boolean(paste));
                   setDraft({ ...song });
                 }}
+                lookedUp={lookedUp}
                 actionsSlot={readerSlot}
                 notify={setNotice}
                 next={() => {
@@ -602,6 +624,7 @@ export default function App() {
           </div>
         </div>
         {draft && (
+          <Suspense fallback={null}>
           <Editor
             song={draft}
             onChange={setDraft}
@@ -628,6 +651,7 @@ export default function App() {
             existing={songs.some((s) => s.id === draft.id)}
             paste={pasteOpen}
           />
+          </Suspense>
         )}
       </div>
     </Shell>

@@ -24,6 +24,8 @@ import {
 import { ChordDiagram, Sheet } from "./Sheet";
 import type { ReaderPrefs } from "./Settings";
 import { playbackDefaults, type PlaybackPrefs } from "./playback";
+import LookupPanel from "./LookupPanel";
+import type { Lookup } from "./agent";
 // Song search on the popular chord and tab sites.
 const CHORD_SITES: [string, (q: string) => string][] = [
   [
@@ -60,6 +62,7 @@ export default function Reader({
   playing,
   setPlaying,
   edit,
+  lookedUp,
   actionsSlot,
   notify,
   next,
@@ -75,6 +78,8 @@ export default function Reader({
   setPlaying: (v: boolean) => void;
   // paste: open the editor with the AI paste box open.
   edit: (paste?: boolean) => void;
+  // The song's agent lookup finished: save it.
+  lookedUp: (song: Song, found: Lookup) => void;
   // Top-bar element that holds this song's actions.
   actionsSlot: HTMLElement | null;
   notify: (s: string) => void;
@@ -348,6 +353,11 @@ export default function Reader({
             <button onClick={() => edit()}>
               Add lyrics <Plus size={15} />
             </button>
+            <LookupPanel
+              song={song}
+              onResult={(found) => lookedUp(song, found)}
+              onPaste={() => edit(true)}
+            />
           </div>
         )}
         {(song.kind === "starter" || isEmptyBody(song.body)) && (
@@ -373,6 +383,14 @@ export default function Reader({
               ))}
             </ul>
             <ol className="import-ways">
+              <li>
+                <strong>Ask your agent, one tap.</strong>
+                <LookupPanel
+                  song={song}
+                  onResult={(found) => lookedUp(song, found)}
+                  onPaste={() => edit(true)}
+                />
+              </li>
               <li>
                 <strong>Paste the whole page, AI imports it.</strong>
                 <p>

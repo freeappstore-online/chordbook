@@ -3,7 +3,7 @@ import { BookOpen, Check, Edit3, Plus, Trash2, X } from "lucide-react";
 import { CHORD_RE, MAX_BODY, SHARPS, inlineChords, type Song } from "./music";
 import { Sheet } from "./Sheet";
 import CleanupPanel from "./CleanupPanel";
-import { CHART_BY_ID, identity } from "./catalog";
+import { songChart } from "./catalog";
 const KEYS = [
   ...SHARPS,
   ...SHARPS.map((k) => k + "m"),
@@ -35,12 +35,7 @@ export default function Editor({
   paste?: boolean;
 }) {
   const [tempoText, setTempoText] = useState(String(song.bpm));
-  // The practice chart for this song: its own body, or the catalog chart with
-  // the same title and artist (also after an AI merge made it a plain sheet).
-  const chart =
-    song.kind === "chart"
-      ? song.body
-      : CHART_BY_ID.get(identity(song.title, song.artist))?.body;
+  const chart = songChart(song);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   const area = useRef<HTMLTextAreaElement>(null),

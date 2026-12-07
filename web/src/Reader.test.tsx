@@ -20,7 +20,7 @@ it("applies popup transpose/tempo immediately, resets to saved defaults, and cla
   const render = () => root.render(<Reader
     song={song} playback={playback} setPlayback={(next) => { playback = next; render(); }}
     prefs={DEFAULT_PREFS} memory={new Map()} active playing={false}
-    setPlaying={() => {}} edit={() => {}} actionsSlot={null}
+    setPlaying={() => {}} edit={() => {}} lookedUp={() => {}} actionsSlot={null}
     notify={() => {}} next={() => {}}
   />);
   const click = async (label: string) => {

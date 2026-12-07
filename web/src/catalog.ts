@@ -424,6 +424,13 @@ export function catalogSong(entry: CatalogEntry): Song {
     note: "Personal arrangement created from a song reference. The initial key is an editable starting point, not the recorded key.",
   };
 }
+// The practice chart for a song: its own body, or the catalog chart with the
+// same title and artist (also after an AI merge made it a plain sheet).
+export function songChart(song: Song) {
+  return song.kind === "chart"
+    ? song.body
+    : CHART_BY_ID.get(identity(song.title, song.artist))?.body;
+}
 // Songs saved before labels existed get their catalog genre as a label.
 export function withDefaultLabels(song: Song): Song {
   if (song.labels) return song;
