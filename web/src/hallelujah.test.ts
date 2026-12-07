@@ -1,0 +1,68 @@
+import { describe, expect, it } from "vitest";
+import { bars, chordTimeline, fromChordPro, initialMeter, toChordPro } from "./music";
+import { HALLELUJAH_BODY, HALLELUJAH_BPM, HALLELUJAH_KEY, HALLELUJAH_NOTE } from "./hallelujah";
+
+const section = (name: string) => "{time: 12/8}\n" + HALLELUJAH_BODY.split(`{section: ${name}}\n`)[1].split("{section:")[0];
+const rows = (body: string) => body.split("\n").filter((line) => line.includes("["));
+const expanded = (body: string) => chordTimeline(body).flatMap(({ chord, beats }) => Array(beats).fill(chord));
+
+describe("Hallelujah checked beginner chart", () => {
+  it("uses the published compound meter and explicitly counts eighth-note subdivisions", () => {
+    expect(HALLELUJAH_KEY).toBe("C");
+    expect(HALLELUJAH_BPM).toBe(168);
+    expect(initialMeter(HALLELUJAH_BODY).label).toBe("12/8");
+    const timeline = chordTimeline(HALLELUJAH_BODY);
+    expect(timeline).toHaveLength(95);
+    expect(timeline.reduce((sum, { beats }) => sum + beats, 0)).toBe(672);
+    expect(timeline.every(({ beats, meter }) => [3, 6, 12].includes(beats) && meter === "12/8")).toBe(true);
+    expect(HALLELUJAH_NOTE).toContain("168 ticks/min = 56 dotted-quarter");
+    expect(HALLELUJAH_NOTE).toContain("recording-synchronization claim");
+  });
+
+  it("preserves full bar starts and the publisher's unequal C/F/G timing", () => {
+    const intro = chordTimeline(section("Intro"));
+    expect(intro.map(({ chord, beats }) => [chord, beats])).toEqual([["C", 6], ["G", 6]]);
+    const verse = chordTimeline(section("Verse 1"));
+    expect(verse.map(({ chord, beats }) => [chord, beats])).toEqual([
+      ["C", 6], ["Am", 6], ["C", 6], ["Am", 6],
+      ["F", 6], ["G", 6], ["C", 6], ["G", 6],
+      ["C", 6], ["F", 3], ["G", 3], ["Am", 6], ["F", 6],
+      ["G", 6], ["E7", 6], ["Am", 12],
+    ]);
+    const all = chordTimeline(HALLELUJAH_BODY);
+    let tick = 0;
+    const starts = all.map(({ beats }) => { const at = tick; tick += beats; return at; });
+    for (let at = 0; at < 672; at += 12) expect(starts).toContain(at);
+    // Absolute first-verse downbeat at12, then F/G word painting at66/69.
+    expect(starts[2]).toBe(12);
+    expect(starts[11]).toBe(66);
+    expect(starts[12]).toBe(69);
+    expect(rows(section("Verse 1"))[0]).toContain("[C] heard");
+  });
+
+  it("keeps existing sparse phrase cues in flowing rows and gives refrain holds their full bars", () => {
+    expect(rows(HALLELUJAH_BODY)).toHaveLength(34);
+    for (let n = 1; n <= 4; n++) {
+      const body = section(`Verse ${n}`);
+      expect(rows(body)).toHaveLength(6);
+      expect(expanded(body)).toHaveLength(96);
+    }
+    expect(expanded(section("Chorus"))).toHaveLength(60);
+    expect(chordTimeline(section("Chorus")).map(({ beats }) => beats)).toEqual([12, 12, 12, 6, 6, 12]);
+    for (const row of rows(HALLELUJAH_BODY)) {
+      const parsed = bars(row);
+      for (const { chords } of parsed)
+        for (let n = 1; n < chords.length; n++) expect(chords[n]).not.toBe(chords[n - 1]);
+    }
+    expect(rows(section("Outro"))).toHaveLength(1);
+    expect(expanded(section("Outro")).at(-1)).toBe("C");
+  });
+
+  it("keeps timing portable and attributes the verified arrangement scope", () => {
+    const song = { id: "hallelujah", title: "Hallelujah", artist: "Leonard Cohen", key: HALLELUJAH_KEY, capo: 0, bpm: HALLELUJAH_BPM, body: HALLELUJAH_BODY, favorite: false, kind: "chart" as const };
+    expect(fromChordPro(toChordPro(song)).body).toBe(HALLELUJAH_BODY);
+    expect(HALLELUJAH_NOTE).toContain("MN0053359");
+    expect(HALLELUJAH_NOTE).toContain("MN0115783");
+    expect(HALLELUJAH_NOTE).toContain("Later phrase cues are reminders");
+  });
+});
