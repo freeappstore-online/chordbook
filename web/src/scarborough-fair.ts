@@ -24,7 +24,7 @@ export const SCARBOROUGH_FAIR_BODY = "{time: 3/4}\n" + [
     "[Am]Tell her to [Am]make me a [G]cambric [Am]shirt,[C]",
     "Parsley, [Am]sage, rose[D]mary and [Am]thyme.[Am]",
     "With[Am]out a[C]ny seam [C]nor needle[G]work,",
-    "[Am]Then he'll [G]be a [Em]true love of [Am]mine.",
+    "[Am]Then she'll [G]be a [Em]true love of [Am]mine.",
   ]),
   verse("Instrumental", [
     "[Am]    [G]    [Am]    [C]",

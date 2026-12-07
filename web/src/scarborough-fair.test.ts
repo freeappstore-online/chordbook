@@ -15,7 +15,7 @@ describe("Scarborough Fair traditional practice chart", () => {
       "Tell her to make me a cambric shirt,",
       "Parsley, sage, rosemary and thyme.",
       "Without any seam nor needlework,",
-      "Then he'll be a true love of mine.",
+      "Then she'll be a true love of mine.",
     ]);
     expect(lyricLines).toHaveLength(10);
     expect(SCARBOROUGH_FAIR_BODY).not.toMatch(/\(beat|\|/);
