@@ -12,6 +12,18 @@ const cells = (body: string) => body.split("\n")
   .flatMap(({ chords, words }) => chords.map((chord, i) => [chord, words[i]]));
 
 describe("Let It Be source chart", () => {
+  it("keeps musical phrases together instead of forcing a new row for every bar", () => {
+    const rowBars = (body: string) => body.split("\n")
+      .filter((line) => line.startsWith("|")).map((line) => bars(line).length);
+    expect(rowBars(section("Intro"))).toEqual([4]);
+    for (const verse of ["Verse 1", "Verse 2", "Verse 3", "Solo"])
+      expect(rowBars(section(verse))).toEqual([4, 4]);
+    expect(rowBars(section("Chorus"))).toEqual([2, 2]);
+    expect(rowBars(section("Interlude"))).toEqual([2, 2]);
+    expect(rowBars(section("Outro"))).toEqual([2, 1]);
+    expect(rowBars(LET_IT_BE_BODY)).toHaveLength(27);
+  });
+
   it("retains the catalog identity, key, meter and practice tempo", () => {
     const entry = catalogBySlug("the-beatles-let-it-be")!;
     const song = catalogSong(entry);

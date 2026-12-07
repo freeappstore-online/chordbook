@@ -14,19 +14,19 @@
 const pair = (chord: string, cue = "—") => `[${chord}] ${cue}`;
 const bar = (a: string, b: string, ca?: string, cb?: string) =>
   `| ${pair(a, ca)} ${pair(b, cb)} |`;
-const versePhrase = (cues: string[] = []) => [
+// Preserve musical phrases as rows; the sheet wraps these rows to fit the page.
+const row = (...measures: string[]) => measures.join(" ").replace(/\|\s+\|/g, "|");
+const versePhrase = (cues: string[] = []) => row(
   bar("C", "G", cues[0], cues[1]),
   bar("Am", "F", cues[2], cues[3]),
   bar("C", "G", cues[4], cues[5]),
   bar("F", "C", cues[6]),
-].join("\n");
+);
 const chorus = (answer = false) => [
-  bar("Am", "G", "be", "be"),
-  bar("F", "C", "be", "be"),
-  bar("C", "G", answer ? "there" : "whisper", answer ? "answer" : "wisdom"),
-  bar("F", "C", "be"),
+  row(bar("Am", "G", "be", "be"), bar("F", "C", "be", "be")),
+  row(bar("C", "G", answer ? "there" : "whisper", answer ? "answer" : "wisdom"), bar("F", "C", "be")),
 ].join("\n");
-const coda = `${bar("F", "C")}\n{beats: 1,1,2}\n| [G] — [F] — [C] — |`;
+const coda = `{beats: 2,2,1,1,2}\n${row(bar("F", "C"), "| [G] — [F] — [C] — |")}`;
 const section = (name: string, body: string) => `{section: ${name}}\n${body}`;
 
 export const LET_IT_BE_BODY = [
