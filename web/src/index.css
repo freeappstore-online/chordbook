@@ -2243,6 +2243,28 @@
     }
   }
 }
+/* The SDK right-aligns its actions-only wrapper with ml-auto. On desktop the
+   app owns the whole toolbar: search starts at the left, while the current
+   song/actions and Settings stay together on the right. These scoped layout
+   rules are unlayered to override the SDK's flex-wrap/ml-auto utilities. */
+@media (min-width: 761px) {
+  header:has([data-fas-header-actions] > .toolbar-search) > div:last-child {
+    width: 100%;
+    margin-inline-start: 0;
+    flex-wrap: nowrap;
+  }
+  header:has([data-fas-header-actions] > .toolbar-search) [data-fas-header-actions] {
+    flex: 1;
+    flex-wrap: nowrap;
+  }
+  header:has([data-fas-header-actions]) .toolbar-search {
+    flex: 0 1 clamp(240px, 30vw, 480px);
+    min-width: 160px;
+  }
+  header:has([data-fas-header-actions]) .toolbar-search-field { width: 100%; }
+  header:has([data-fas-header-actions]) .header-song { margin-inline-start: auto; }
+  header:has([data-fas-header-actions]) .search-results { left: 0; right: auto; }
+}
 /* Narrow phones: fit the top bar's six 44px icons on one row (#26). Unlayered,
    because the SDK header's padding and gaps are Tailwind utilities. */
 @media (max-width: 360px) {
