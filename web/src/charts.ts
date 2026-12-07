@@ -1,4 +1,5 @@
 import { LET_IT_BE_BODY } from "./let-it-be";
+import { HOUSE_OF_THE_RISING_SUN_BODY, HOUSE_OF_THE_RISING_SUN_NOTE, HOUSE_OF_THE_RISING_SUN_BPM } from "./house-of-the-rising-sun";
 
 // Practice charts for catalog songs: the song's sections and chords bar by bar,
 // with short line cues. No other lyrics, no melody or riff tab, and never copied
@@ -21,6 +22,7 @@ export interface Chart {
   capo: number;
   bpm: number;
   body: string;
+  note?: string;
 }
 export const CHARTS: Chart[] = [
   {
@@ -16892,81 +16894,9 @@ G-L-O-R-I-A…
     artist: "The Animals",
     key: "Am",
     capo: 0,
-    bpm: 76,
-    body: `{time: 6/8}
-{section: Intro}
-| [Am] | [C] | [D] | [F] |
-| [Am] | [C] | [E] | [E] |
-
-{section: Verse 1}
-There is a…
-| [Am] | [C] | [D] | [F] |
-They…
-| [Am] | [C] | [E] | [E] |
-And…
-| [Am] | [C] | [D] | [F] |
-And…
-| [Am] | [E] | [Am] | [E] |
-
-{section: Verse 2}
-My mother was…
-| [Am] | [C] | [D] | [F] |
-She…
-| [Am] | [C] | [E] | [E] |
-My…
-| [Am] | [C] | [D] | [F] |
-Down…
-| [Am] | [E] | [Am] | [E] |
-
-{section: Verse 3}
-Now the only…
-| [Am] | [C] | [D] | [F] |
-Is…
-| [Am] | [C] | [E] | [E] |
-And…
-| [Am] | [C] | [D] | [F] |
-Is…
-| [Am] | [E] | [Am] | [E] |
-
-{section: Verse 4}
-Oh, mother, tell…
-| [Am] | [C] | [D] | [F] |
-Not…
-| [Am] | [C] | [E] | [E] |
-Spend…
-| [Am] | [C] | [D] | [F] |
-In…
-| [Am] | [E] | [Am] | [E] |
-
-{section: Organ solo}
-| [Am] | [C] | [D] | [F] |
-| [Am] | [C] | [E] | [E] |
-| [Am] | [C] | [D] | [F] |
-| [Am] | [E] | [Am] | [E] |
-
-{section: Verse 5}
-Well, I got…
-| [Am] | [C] | [D] | [F] |
-The…
-| [Am] | [C] | [E] | [E] |
-I'm…
-| [Am] | [C] | [D] | [F] |
-To…
-| [Am] | [E] | [Am] | [E] |
-
-{section: Verse 6}
-Well, there is…
-| [Am] | [C] | [D] | [F] |
-They…
-| [Am] | [C] | [E] | [E] |
-And…
-| [Am] | [C] | [D] | [F] |
-And…
-| [Am] | [E] | [Am] | [E] |
-
-{section: Outro}
-| [Am] | [C] | [D] | [F] |
-| [Am] | [E] | [Am] | [Am] |`,
+    bpm: HOUSE_OF_THE_RISING_SUN_BPM,
+    body: HOUSE_OF_THE_RISING_SUN_BODY,
+    note: HOUSE_OF_THE_RISING_SUN_NOTE,
   },
   {
     title: "Sweet Home Alabama",

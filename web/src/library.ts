@@ -1,5 +1,9 @@
 import type { Song } from "./music";
 import { EXTRA_TRADITIONAL } from "./traditional-extra";
+import { SCARBOROUGH_FAIR_BODY, SCARBOROUGH_FAIR_NOTE } from "./scarborough-fair";
+import { GREENSLEEVES_BODY, GREENSLEEVES_NOTE, GREENSLEEVES_BPM } from "./greensleeves";
+import { WHEN_THE_SAINTS_BODY, WHEN_THE_SAINTS_NOTE } from "./when-the-saints";
+import { AULD_LANG_SYNE_BODY, AULD_LANG_SYNE_NOTE } from "./auld-lang-syne";
 const traditional = (
   id: string,
   title: string,
@@ -59,68 +63,24 @@ export const LIBRARY: Song[] = [
     "Scarborough Fair",
     "Am",
     90,
-    `{section: Verse 1}
-[Am]Are you going to [G]Scarborough [Am]Fair?
-[C]Parsley, [Am]sage, rose[C]mary and [G]thyme.
-Re[Am]member [C]me to [G]one who lives [Am]there,
-She [G]once was a [Em]true love of [Am]mine.
-
-{section: Verse 2}
-[Am]Tell her to make me a [G]cambric [Am]shirt,
-[C]Parsley, [Am]sage, rose[C]mary and [G]thyme.
-With[Am]out any [C]seam nor [G]needle[Am]work,
-Then [G]she'll be a [Em]true love of [Am]mine.
-
-{section: Instrumental}
-[Am]    [G]    [Am]    [C]
-[Am]    [G]    [Em]    [Am]`,
-    "Traditional English ballad. Traditional verses only; no modern counter-melody or arrangement.",
+    SCARBOROUGH_FAIR_BODY,
+    SCARBOROUGH_FAIR_NOTE,
   ),
   traditional(
     "greensleeves",
     "Greensleeves",
     "Am",
-    85,
-    `{section: Verse}
-A[Am]las, my [C]love, you [G]do me [Em]wrong,
-To [Am]cast me off dis[E]courteously.
-For [Am]I have [C]loved you [G]well and [Em]long,
-De[Am]lighting in your [E]compa[Am]ny.
-
-{section: Chorus}
-[C]Greensleeves was [G]all my [Em]joy,
-[Am]Greensleeves was my [E]delight,
-[C]Greensleeves was my [G]heart of [Em]gold,
-And [Am]who but my [E]lady [Am]Greensleeves.
-
-{section: Instrumental}
-[Am]    [C]    [G]    [Em]
-[Am]    [E]    [Am]`,
-    "Traditional English song, first published in 1580. Simple practice arrangement.",
+    GREENSLEEVES_BPM,
+    GREENSLEEVES_BODY,
+    GREENSLEEVES_NOTE,
   ),
   traditional(
     "auld-lang-syne",
     "Auld Lang Syne",
     "G",
     90,
-    `{section: Verse 1}
-Should [G]auld acquaintance [D]be forgot,
-And [G]never brought to [C]mind?
-Should [G]auld acquaintance [D]be forgot,
-And [C]auld lang [G]syne?
-
-{section: Chorus}
-For [G]auld lang [D]syne, my dear,
-For [G]auld lang [C]syne,
-We'll [G]take a cup of [D]kindness yet,
-For [C]auld lang [G]syne.
-
-{section: Verse 2}
-And [G]surely ye'll be [D]your pint-stowp,
-And [G]surely I'll be [C]mine!
-And [G]we'll tak a cup o' [D]kindness yet,
-For [C]auld lang [G]syne.`,
-    "Words: Robert Burns, 1788. Traditional melody. Simple practice arrangement.",
+    AULD_LANG_SYNE_BODY,
+    AULD_LANG_SYNE_NOTE,
   ),
   traditional(
     "oh-susanna",
@@ -145,22 +105,8 @@ With my [G]banjo on my [C]knee.`,
     "When the Saints Go Marching In",
     "G",
     105,
-    `{section: Verse}
-Oh, when the [G]saints go marching in,
-Oh, when the saints go marching [D]in,
-Oh [G]Lord, I want to [C]be in that number,
-When the [G]saints go [D]marching [G]in.
-
-{section: Verse 2}
-Oh, when the [G]sun refuses to shine,
-Oh, when the sun refuses to [D]shine,
-Oh [G]Lord, I want to [C]be in that number,
-When the [G]sun re[D]fuses to [G]shine.
-
-{section: Instrumental}
-[G]    [G]    [D]    [D]
-[G]    [C]    [G] [D] [G]`,
-    "Traditional spiritual. Simple practice arrangement; not a transcription of a recording.",
+    WHEN_THE_SAINTS_BODY,
+    WHEN_THE_SAINTS_NOTE,
   ),
   ...EXTRA_TRADITIONAL,
 ];

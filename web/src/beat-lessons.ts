@@ -1,5 +1,6 @@
 import { catalogBySlug, identity } from "./catalog";
-import { bars, bassPitch, chordTimeline, transpose, type Song } from "./music";
+import { bars, bassPitch, chordTimeline, initialMeter, transpose, type Song } from "./music";
+import { PREPARED_CHARTS } from "./prepared-charts";
 
 export interface BeatLesson {
   song: Song;
@@ -12,12 +13,13 @@ export interface BeatLesson {
 // Published lessons are separate from device-local personal arrangements.
 // Match their canonical address, not a saved copy's possibly imported id.
 export function beatLesson(saved: Song, slug: string): BeatLesson | undefined {
-  const prepared = ["amazing-grace", "the-beatles-let-it-be"];
+  const prepared = Object.keys(PREPARED_CHARTS);
   const knownSlug = prepared.includes(slug) ? slug : prepared.find((candidate) => {
     const entry = catalogBySlug(candidate);
     return entry && identity(entry.title, entry.artist) === identity(saved.title, saved.artist);
   });
   if (!knownSlug) return;
+  const preparedChart = PREPARED_CHARTS[knownSlug];
   const entry = catalogBySlug(knownSlug);
   const standard = entry?.song ?? entry?.chart;
   if (!entry || !standard) return;
@@ -25,18 +27,19 @@ export function beatLesson(saved: Song, slug: string): BeatLesson | undefined {
   if (!timeline.length || !timeline.every(({ beats, meter }) => beats >= 1 && beats <= Number(meter.split("/")[0]))) return;
   // Standard bar charts repeat the harmony in the next bar, not every tick.
   if (standard.body.split("\n").flatMap(bars).some(({ chords }) => chords.some((chord, i) => i > 0 && chord === chords[i - 1]))) return;
-  const key = saved.key.endsWith("m") ? standard.key : saved.key;
+  const key = saved.key.endsWith("m") === standard.key.endsWith("m") ? saved.key : standard.key;
   const steps = ((bassPitch(key) ?? 0) - (bassPitch(standard.key) ?? 0) + 12) % 12;
+  const dotHint = initialMeter(standard.body).label.endsWith("/8") ? "dots count eighth notes" : "dots count beats";
   return {
     song: { ...saved, key,
       body: standard.body.replace(/\[([^\]]+)\]/g, (_, chord: string) => `[${transpose(chord, steps, key.includes("b"))}]`),
-      note: entry.song?.note ?? "Beginner chord chart: one box per bar or chord change. Word cues identify the song without reproducing its lyrics; — means no new word cue.",
+      note: entry.song?.note ?? entry.chart?.note ?? "Beginner chord chart: one box per bar or chord change. Word cues identify the song without reproducing its lyrics; — means no new word cue.",
     },
     source: `Standard chord chart: ${entry.title}`,
-    version: `${knownSlug}-bar-changes-3`,
-    cueOnly: knownSlug !== "amazing-grace",
-    hint: knownSlug === "amazing-grace"
-      ? "One box per bar or chord change · dots count beats · blank lyrics continue the held word"
-      : "Word cues only · one box per bar or chord change · dots count beats",
+    version: `${knownSlug}-bar-changes-${preparedChart.version}`,
+    cueOnly: preparedChart.cueOnly,
+    hint: !preparedChart.cueOnly
+      ? `One box per bar or chord change · ${dotHint} · blank lyrics continue the held word`
+      : `Word cues only · one box per bar or chord change · ${dotHint}`,
   };
 }

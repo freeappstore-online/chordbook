@@ -47,3 +47,19 @@ Prepared songs open in **Chord chart**. Repeat the chord at the start of every b
 Amazing Grace follows the public-domain Excell setting of NEW BRITAIN from the [Open Hymnal score](https://openhymnal.org/Pdf/Amazing_Grace-New_Britain.pdf) and [ABC source](https://openhymnal.org/Abc/Amazing_Grace-New_Britain.abc), reduced to G, D7, Em and C. Its four natural lyric lines per verse retain their phrasing and wrap responsively instead of putting each bar on a separate row. Blank-text chord boxes continue a held word; pickups at a new lyric line remain under the previous chord without an extra box. Its 88 chord boxes cover 192 quarter-note beats: 48 per verse, including pickups and partial bars. Blank lyric text under a chord box continues the held word. Its chart is transposed to the saved song's major base key, then personal transpose is applied; saved tempo and capo are retained. Modern cue-only charts keep short checked word cues; their `—` means no new cue rather than claiming a held lyric.
 
 Ordinary lyric chords retain their earlier one-bar timing. Optional `{beats: 2,1}` directives immediately before lyric or bar lines provide durations for exactly that line's chord occurrences. Durations must be integers 1–12 and match the chord count; invalid annotations fall back to existing timing. `{pickup: 1}` places the first event on the one-beat anacrusis. These directives remain in ChordPro export, with ordinary `[G]` chord tokens.
+
+Individually checked standard charts are registered in `web/src/prepared-charts.ts`. Each has its own version and full-lyric/cue classification; adding a chart does not change Amazing Grace's approved arrangement. Saved minor base keys transpose minor standard arrangements, just as saved major keys transpose major arrangements. Saved BPM, capo and personal playback preferences remain intact.
+
+The next checked batch uses these practice settings:
+
+| Song | Meter | Boxes / ticks | Default tick tempo | Checked arrangement |
+| --- | --- | --- | --- | --- |
+| Scarborough Fair | 3/4 | 42 / 126 | 90 quarter notes/min | Oxford traditional melody, original beginner A-Dorian harmony; two verses and an eight-bar practice instrumental |
+| Greensleeves | 6/8 | 39 / 144 | 180 eighth notes/min | Historical Macfarren setting in Chappell, reduced to root-position guitar chords; verse, refrain and instrumental |
+| When the Saints Go Marching In | 4/4 | 52 / 192 | 105 quarter notes/min | Carnegie Hall and Musica Viva melody; two verses and a practice instrumental |
+| Auld Lang Syne | 4/4 | 28 / 96 | 90 quarter notes/min | Richards Liederseiten and North Atlantic Tune List; existing three-section lyric selection |
+| House of the Rising Sun | 6/8 | 128 / 768 | 219 eighth notes/min | Publisher-checked intro and opening cues; later six-verse/solo practice form retained, without a recording-sync claim |
+
+In 6/8, each dot is an eighth-note subdivision: count 1–2–3, 4–5–6. Thus Greensleeves' 180 ticks/min is a dotted-quarter pulse of 60, and House of the Rising Sun's 219 is a dotted-quarter pulse of 73. The source hint and song note explain this unit. Provenance and the exact scope of each arrangement are retained in its source module and displayed song note.
+
+Jingle Bells remains outside the prepared registry: its source research and lyrics-free timing plan are tracked in [#70](https://github.com/freeappstore-online/chordbook/issues/70), but a tool content filter blocked the lyric-chart write. No revised Jingle Bells chart is shipped in this batch.
