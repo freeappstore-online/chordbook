@@ -3,6 +3,7 @@ import {
   leadIn,
   VOICINGS,
   bars,
+  chordTimeline,
   meterOf,
   parseLine,
   transpose,
@@ -100,14 +101,27 @@ export function Sheet({
   onChord?: (chord: string) => void;
   onSeek?: (index: number) => void;
 }) {
+  const timeline = chordTimeline(body);
   let index = -1,
+    elapsed = 0,
     meterLabel = "";
   const chord = (name: string, key: number, inBar = false) => {
     const on = ++index === active;
+    const duration = timeline[index]?.beats ?? 1;
+    const filled = Math.max(0, Math.min(duration, beat - elapsed + 1));
+    elapsed += duration;
     const shown = transpose(name, shift, flats);
     const className = `chord-name ${inBar ? "in-bar" : ""} ${on ? "active" : ""} ${on && downbeat ? "downbeat" : ""}`;
     // Remounted on each beat so the pulse animation replays.
     const k = on ? `b${beat}` : key;
+    const content = <>
+      <span>{shown}</span>
+      <span className="chord-beats" aria-hidden="true">
+        {Array.from({ length: duration }, (_, n) => (
+          <i key={n} className={n < filled ? "filled" : ""} />
+        ))}
+      </span>
+    </>;
     return onChord ? (
       <button
         type="button"
@@ -119,11 +133,11 @@ export function Sheet({
           onChord(shown);
         }}
       >
-        {shown}
+        {content}
       </button>
     ) : (
       <span key={k} className={className}>
-        {shown}
+        {content}
       </span>
     );
   };

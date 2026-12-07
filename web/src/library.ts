@@ -25,7 +25,8 @@ export const LIBRARY: Song[] = [
     "Amazing Grace",
     "G",
     80,
-    `{section: Verse 1}
+    `{time: 3/4}
+{section: Verse 1}
 [G]Amazing grace, how [C]sweet the [G]sound,
 That saved a wretch like [D]me!
 I [G]once was lost, but [C]now am [G]found,
@@ -266,4 +267,14 @@ export function popularStarter(item: PopularSong): Song {
     note: "Simplified practice chord palette, not a complete transcription. Key and capo are practice settings, not a claim about the recording. Add your own lyrics and arrangement.",
     body: `{section: Chord practice}\n${item.chords.map((c) => "[" + c + "]").join("    ")}\n\n{section: Verse}\n\n{section: Chorus}\n`,
   };
+}
+
+// Add the missing meter only to the untouched bundled Amazing Grace sheet.
+// Existing personal arrangements and explicit meters must keep their own timing.
+const AMAZING_GRACE = LIBRARY.find((song) => song.id === "amazing-grace")!;
+const LEGACY_AMAZING_GRACE = AMAZING_GRACE.body.replace("{time: 3/4}\n", "");
+export function withDefaultMeter(song: Song): Song {
+  return song.id === AMAZING_GRACE.id && song.body === LEGACY_AMAZING_GRACE
+    ? { ...song, body: AMAZING_GRACE.body }
+    : song;
 }

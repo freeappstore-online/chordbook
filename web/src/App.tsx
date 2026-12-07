@@ -46,7 +46,7 @@ import {
   validSongs,
   type Song,
 } from "./music";
-import { LIBRARY } from "./library";
+import { LIBRARY, withDefaultMeter } from "./library";
 import { pwa } from "./pwa";
 import { PWA_ERROR } from "./fas-capabilities/pwa";
 // Opened on demand: keeps the first load small.
@@ -96,7 +96,7 @@ export default function App() {
   const [path, setPath] = useState(location.pathname);
   const [songs, setSongs] = useState<Song[]>(
     (INITIAL.ok && INITIAL.value ? INITIAL.value : LIBRARY).map(
-      withDefaultLabels,
+      (song) => withDefaultLabels(withDefaultMeter(song)),
     ),
   );
   // The song the address points at when the app opens.
@@ -144,7 +144,7 @@ export default function App() {
     () =>
       watchPreference("chordbook", "songs", () => {
         const next = getPreference("chordbook", "songs", validSongs);
-        if (next.ok && next.value) setSongs(next.value.map(withDefaultLabels));
+        if (next.ok && next.value) setSongs(next.value.map((song) => withDefaultLabels(withDefaultMeter(song))));
       }),
     [],
   );

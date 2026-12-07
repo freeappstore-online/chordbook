@@ -681,7 +681,7 @@
   .lyric-piece {
     display: inline-flex;
     position: relative;
-    padding-top: 1.2em;
+    padding-top: 2em;
     white-space: pre-wrap;
     min-width: 0.5em;
     max-width: 100%;
@@ -699,18 +699,38 @@
     padding-right: 0.65em;
     white-space: nowrap;
   }
+  .chord-name {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.12em;
+    border: 1px solid var(--cb-border);
+    border-radius: 4px;
+    padding: 0.1em 0.25em;
+  }
+  .chord-beats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.16em;
+    max-width: 3.2em;
+  }
+  .chord-beats i {
+    display: block;
+    width: 0.4em;
+    height: 0.4em;
+    flex: 0 0 0.4em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+  .chord-beats i.filled {
+    background: currentColor;
+  }
   /* In the reader a chord name is a button that opens its shapes. */
   button.chord-name {
     /* .chordbook button would otherwise give it the lyric font. */
     font-family: "Manrope", sans-serif;
-    border: 0;
     background: none;
-    padding-block: 0;
-    padding-left: 0;
     cursor: pointer;
-  }
-  button.chord-name.in-bar {
-    padding-right: 0;
   }
   /* Tapping a word or a bar plays from there. */
   .song-reader .lyric-text,
@@ -834,7 +854,7 @@
     padding-right: 0;
   }
   .lyric-piece:has(.chord-name) {
-    min-width: 2.2em;
+    min-width: 2.5em;
   }
   .lyric-text {
     white-space: pre-wrap;
@@ -990,7 +1010,6 @@
     color: var(--cb-bg);
     background: var(--cb-orange);
     border-radius: 4px;
-    padding: 0 0.35em;
     animation: beat-pulse 0.22s ease-out;
   }
   .chord-name.active.downbeat {
