@@ -10,7 +10,7 @@ interface PreparedChart {
   legacyTempo?: { bpm: number; bodyHash: number };
 }
 export const PREPARED_CHARTS: Readonly<Record<string, PreparedChart>> = {
-  "amazing-grace": { version: 3, cueOnly: false },
+  "amazing-grace": { version: 4, cueOnly: false },
   "the-beatles-let-it-be": { version: 3, cueOnly: true },
   "scarborough-fair": { version: 1, cueOnly: false },
   "greensleeves": { version: 1, cueOnly: false },

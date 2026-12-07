@@ -4,6 +4,7 @@ import {
   VOICINGS,
   bars,
   chordTimeline,
+  chordSymbol,
   meterOf,
   parseLine,
   transpose,
@@ -15,7 +16,7 @@ export function ChordDiagram({
   chord: string;
   active?: boolean;
 }) {
-  const frets = VOICINGS[chord];
+  const frets = VOICINGS[chordSymbol(chord).name];
   return (
     <div className={`diagram ${active ? "active" : ""}`}>
       <strong>{chord}</strong>
@@ -114,7 +115,8 @@ export function Sheet({
     const filled = Math.max(0, Math.min(duration, beat - elapsed + 1));
     elapsed += duration;
     const shown = transpose(name, shift, flats);
-    const className = `chord-name ${inBar ? "in-bar" : ""} ${on ? "active" : ""} ${on && downbeat ? "downbeat" : ""}`;
+    const symbol = chordSymbol(shown);
+    const className = `chord-name ${inBar ? "in-bar" : ""} ${on ? "active" : ""} ${on && downbeat ? "downbeat" : ""} ${symbol.optional ? "optional" : ""}`;
     // Remounted on each beat so the pulse animation replays.
     const k = on ? `b${beat}` : key;
     const content = <>
@@ -130,7 +132,8 @@ export function Sheet({
         type="button"
         key={k}
         className={className}
-        aria-label={`Play from ${shown} chord`}
+        aria-label={`Play from ${symbol.name} chord${symbol.optional ? ", optional" : ""}`}
+        title={symbol.optional ? "Optional: keep the preceding chord for these beats if you leave this change out." : undefined}
         onClick={(e) => {
           e.stopPropagation();
           onSeek(at);

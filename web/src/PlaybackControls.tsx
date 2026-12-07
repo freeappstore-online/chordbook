@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Minus, Plus, X } from "lucide-react";
-import { bassPitch, chordTimeline, transpose, type Song } from "./music";
+import { bassPitch, chordSymbol, chordTimeline, transpose, type Song } from "./music";
 import { playbackDefaults, type PlaybackPrefs } from "./playback";
 import { ChordDiagram } from "./Sheet";
 
@@ -24,7 +24,7 @@ export default function PlaybackControls({ song, playback, meter, restore, flats
   // Keep first-occurrence spelling while merging repeated/enharmonic shapes.
   // Use the displayed body, including custom chord names the importer accepts.
   const seen = new Set<string>();
-  const chords = chordTimeline(song.body).map(({ chord }) => transpose(chord, shift, flats)).filter((chord) => {
+  const chords = chordTimeline(song.body).map(({ chord }) => chordSymbol(transpose(chord, shift, flats)).name).filter((chord) => {
     const identity = chord.replace(/(^|\/)([A-G][#b]?)/g, (_, prefix: string, root: string) => `${prefix}${bassPitch(root) ?? root}`);
     if (seen.has(identity)) return false;
     seen.add(identity);

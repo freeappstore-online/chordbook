@@ -28,19 +28,19 @@ const traditional = (
 // Empty-text G boxes keep the held ending's next bar without inventing words.
 const GRACE_DURATIONS = ["1,3,2,1,2,1,3", "3,2,1,3,3", "3,3,3,3", "2,1,2,1,3,2"];
 export const AMAZING_GRACE_BODY = "{time: 3/4}\n{pickup: 1}\n" + [
-  `[G]A[G]mazing [G]grace, [D7]how [Em]sweet [C]the [G]sound,
+  `[G]A[G]mazing [G]grace, [(D7)]how [Em]sweet [C]the [G]sound,
 That [G]saved a [G]wretch [D7]like [G]me![G]
 I [G]once was [G]lost, but [C]now am [G]found,
 Was [Em]blind, [G]but [G]now [D7]I [G]see.[G]`,
-  `[G]'Twas [G]grace that [G]taught [D7]my [Em]heart [C]to [G]fear,
+  `[G]'Twas [G]grace that [G]taught [(D7)]my [Em]heart [C]to [G]fear,
 And [G]grace my [G]fears [D7]re[G]lieved;[G]
 How [G]precious [G]did that [C]grace ap[G]pear
 The [Em]hour [G]I [G]first [D7]be[G]lieved![G]`,
-  `[G]Through [G]many [G]dan[D7]gers, [Em]toils [C]and [G]snares,
+  `[G]Through [G]many [G]dan[(D7)]gers, [Em]toils [C]and [G]snares,
 I [G]have al[G]rea[D7]dy [G]come;[G]
 'Tis [G]grace hath [G]brought me [C]safe thus [G]far,
 And [Em]grace [G]will [G]lead [D7]me [G]home.[G]`,
-  `[G]The [G]Lord has [G]pro[D7]mised [Em]good [C]to [G]me,
+  `[G]The [G]Lord has [G]pro[(D7)]mised [Em]good [C]to [G]me,
 His [G]word my [G]hope [D7]se[G]cures;[G]
 He [G]will my [G]shield and [C]portion [G]be,
 As [Em]long [G]as [G]life [D7]en[G]dures.[G]`
@@ -56,7 +56,7 @@ export const LIBRARY: Song[] = [
     "G",
     80,
     AMAZING_GRACE_BODY,
-    "Words: John Newton, 1779. NEW BRITAIN, Excell setting (public domain), beginner bar-by-bar guitar harmony in G; extra boxes mark chord changes within a bar and dots count beats; lyric lines remain intact and blank-text boxes continue held words; bass inversions omitted. Sources: https://openhymnal.org/Pdf/Amazing_Grace-New_Britain.pdf and https://openhymnal.org/Abc/Amazing_Grace-New_Britain.abc",
+    "Words: John Newton, 1779. NEW BRITAIN, Excell setting (public domain), beginner bar-by-bar guitar harmony in G; extra boxes mark chord changes within a bar and dots count beats; lyric lines remain intact and blank-text boxes continue held words; bass inversions omitted. Optional-chord trial: parentheses mark only the one-beat passing change in the first lyric line of each verse (how/my/gers/mised). You may keep the preceding chord for that beat instead; keep counting and play the following chord on time. Later cadential changes are retained. Playback plays the full written arrangement, including optional chords. In the base G arrangement this omits D7: the melody's A over a held G is a mild ninth before Em. Whole-chord parentheses commonly indicate optional/alternate harmony; this legend defines them as skippable here. Sources: https://openhymnal.org/Pdf/Amazing_Grace-New_Britain.pdf ; https://openhymnal.org/Abc/Amazing_Grace-New_Britain.abc ; https://www.churchofjesuschrist.org/study/manual/using-the-songbook/using-the-songbook?lang=eng",
   ),
   traditional(
     "scarborough-fair",

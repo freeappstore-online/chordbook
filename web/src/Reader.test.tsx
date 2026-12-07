@@ -127,7 +127,7 @@ it("accents actual bar starts through the pickup and repeated chord boxes", asyn
     await act(() => vi.advanceTimersByTime(1000));
     expect(active().classList.contains("downbeat")).toBe(true); // The next G box starts on the new bar.
     await act(() => vi.advanceTimersByTime(2000));
-    expect(active().getAttribute("aria-label")).toBe("Play from D7 chord"); // how
+    expect(active().getAttribute("aria-label")).toBe("Play from D7 chord, optional"); // how
     expect(active().querySelectorAll("i")).toHaveLength(1);
     await act(() => vi.advanceTimersByTime(1000));
     expect(active().getAttribute("aria-label")).toBe("Play from Em chord"); // sweet
@@ -216,7 +216,7 @@ it("defaults old saved copies to the current beat lesson and preserves the selec
     expect(host.querySelectorAll(".lyric-text")[8].textContent?.trim()).toBe("saved a");
     expect(host.querySelectorAll(".chord-name")[7].textContent).toBe("D");
     await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Copy song"]')!.click());
-    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("View source: Standard chord chart: Amazing Grace; lesson version: amazing-grace-bar-changes-3"));
+    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("View source: Standard chord chart: Amazing Grace; lesson version: amazing-grace-bar-changes-4"));
     expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("[D]saved"));
     await act(() => source("My saved lyrics").click());
     expect(playback.source).toBe("saved");

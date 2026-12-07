@@ -22,13 +22,13 @@ it("shows the current standard lesson independently of old, imported and customi
     expect(lesson.song.body).toContain("[G7]like");
     expect(saved.body).toBe(body);
     expect(lesson.source).toContain("Standard chord chart");
-    expect(lesson.version).toBe("amazing-grace-bar-changes-3");
+    expect(lesson.version).toBe("amazing-grace-bar-changes-4");
     const copy = songCopyText(lesson.song, { shift: 2, rate: 90 }, false, {
       url: "https://chordbook.freeappstore.online/song/amazing-grace", source: lesson.source, lessonVersion: lesson.version,
     });
     expect(copy).toContain("{key: D}");
     expect(copy).toContain("[D]saved");
-    expect(copy).toContain("View source: Standard chord chart: Amazing Grace; lesson version: amazing-grace-bar-changes-3");
+    expect(copy).toContain("View source: Standard chord chart: Amazing Grace; lesson version: amazing-grace-bar-changes-4");
     expect(copy).not.toContain("Am[C]azing");
   }
 });
@@ -74,7 +74,7 @@ it("explains eighth-note dots and preserves the checked chart's source note", ()
     expect(standard.note).toMatch(/eighth/i);
   }
   const approved = beatLesson(LIBRARY[0], "amazing-grace")!;
-  expect(approved.version).toBe("amazing-grace-bar-changes-3");
+  expect(approved.version).toBe("amazing-grace-bar-changes-4");
   expect(approved.song.body).toBe(LIBRARY[0].body);
 });
 

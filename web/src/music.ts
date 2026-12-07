@@ -59,20 +59,31 @@ export const CHORD_RE =
   /^[A-G](?:#|b)?(?:m|maj|min|dim|aug|sus|add)?\d{0,2}(?:sus[24]|add\d{1,2})?(?:\/[A-G](?:#|b)?)?$/;
 const CHORD_TOKEN =
   /^[A-G][#b]?(?:maj|min|dim|aug|sus|add|m|M|\+|°)?\d*(?:(?:sus|add|maj|[#b+-])\d+|sus)*(?:\([^)]+\))?(?:\/[A-G][#b]?)?$/;
+// Parentheses around an entire valid symbol mark an optional harmony. Inner
+// parentheses such as C(add9) are chord extensions, not optional markers.
+export function chordSymbol(chord: string) {
+  const inner = chord.startsWith("(") && chord.endsWith(")") ? chord.slice(1, -1) : "";
+  return inner && CHORD_TOKEN.test(inner)
+    ? { name: inner, optional: true }
+    : { name: chord, optional: false };
+}
+const isChordToken = (chord: string) => CHORD_TOKEN.test(chordSymbol(chord).name);
 export function transpose(chord: string, steps: number, flats = false): string {
   // No shift keeps the song's own spelling (Bb stays Bb). Any chord the
   // importer accepts is transposed, extended ones like Dm7b5 included.
-  if (steps % 12 === 0 || !CHORD_TOKEN.test(chord)) return chord;
-  return chord.replace(
+  const symbol = chordSymbol(chord);
+  if (steps % 12 === 0 || !CHORD_TOKEN.test(symbol.name)) return chord;
+  const shown = symbol.name.replace(
     /(^|\/)([A-G](?:#|b)?)/g,
     (_, prefix: string, root: string) =>
       prefix +
       (flats ? FLATS : SHARPS)[(((PITCH[root] + steps) % 12) + 12) % 12],
   );
+  return symbol.optional ? `(${shown})` : shown;
 }
 // Pitch class (0 = C) of a chord's bass note: the slash bass, else the root.
 export function bassPitch(chord: string): number | undefined {
-  const m = chord.match(/^([A-G][#b]?)(?:[^/]*\/([A-G][#b]?))?/);
+  const m = chordSymbol(chord).name.match(/^([A-G][#b]?)(?:[^/]*\/([A-G][#b]?))?/);
   return m ? PITCH[m[2] ?? m[1]] : undefined;
 }
 export interface Piece {
@@ -196,7 +207,7 @@ export function chordsIn(body: string): string[] {
   return [
     ...new Set(
       [...body.matchAll(/\[([^\]]+)\]/g)]
-        .map((m) => m[1])
+        .map((m) => chordSymbol(m[1]).name)
         .filter((c) => CHORD_RE.test(c)),
     ),
   ];
@@ -261,8 +272,8 @@ const SECTION =
 const isChordLine = (line: string) => {
   const tokens = line.trim().split(/\s+/);
   return (
-    tokens.some((t) => CHORD_TOKEN.test(t)) &&
-    tokens.every((t) => CHORD_TOKEN.test(t) || FILLER.test(t))
+    tokens.some(isChordToken) &&
+    tokens.every((t) => isChordToken(t) || FILLER.test(t))
   );
 };
 // Chord sites put chords on their own line above the lyric. Fold each chord
@@ -274,7 +285,7 @@ export function inlineChords(text: string, sections = true): string {
     const line = lines[i];
     const section = line.trim().match(SECTION);
     const label = section?.[1] ?? section?.[2];
-    if (sections && label && !CHORD_TOKEN.test(label) && !FILLER.test(label)) {
+    if (sections && label && !isChordToken(label) && !FILLER.test(label)) {
       out.push(`{section: ${label}}`);
       continue;
     }
@@ -290,13 +301,13 @@ export function inlineChords(text: string, sections = true): string {
       SECTION.test(next.trim())
     ) {
       out.push(
-        line.replace(/\S+/g, (t) => (CHORD_TOKEN.test(t) ? `[${t}]` : t)),
+        line.replace(/\S+/g, (t) => (isChordToken(t) ? `[${t}]` : t)),
       );
       continue;
     }
     let lyric = next.padEnd(line.length);
     for (const m of [...line.matchAll(/\S+/g)].reverse())
-      if (CHORD_TOKEN.test(m[0]))
+      if (isChordToken(m[0]))
         lyric = `${lyric.slice(0, m.index)}[${m[0]}]${lyric.slice(m.index)}`;
     out.push(lyric.trimEnd());
     i++;
