@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { Sheet } from "./Sheet";
 import { LIBRARY, correctedAmazingGrace } from "./library";
-import { bars, beatsPerBar, chordTimeline, toChordPro, fromChordPro } from "./music";
+import { bars, parseLine, beatsPerBar, chordTimeline, toChordPro, fromChordPro } from "./music";
 
 const amazing = LIBRARY.find((song) => song.id === "amazing-grace")!;
 const counts = (body: string, beat: number, active = -1) => {
@@ -61,14 +61,12 @@ it("shows one box per bar or chord change while dots count all 192 beats", () =>
     const starts = events.map(({ beats }) => { const start = at; at += beats; return start; });
     for (let beat = 1; beat < 48; beat += 3) expect(starts).toContain(beat);
   }
-  const rows = amazing.body.split("\n").flatMap(bars);
-  expect(rows).toHaveLength(68); // pickup + 15 full bars + final partial bar per verse.
-  for (const { chords } of rows)
-    for (let n = 1; n < chords.length; n++) expect(chords[n]).not.toBe(chords[n - 1]);
-  expect(rows[1]).toEqual({ chords: ["G"], words: ["mazing"] });
-  expect(rows[2]).toEqual({ chords: ["G", "D7"], words: ["grace,", "how"] });
-  expect(rows[5]).toEqual({ chords: ["G"], words: ["saved a"] });
-  expect(rows[8].words).toEqual(["— (beat 3) I"]);
+  const lyricLines = amazing.body.split("\n").filter((line) => line.includes("["));
+  expect(lyricLines).toHaveLength(16);
+  expect(parseLine(lyricLines[1])[0]).toEqual({ chord: "", text: "That " });
+  expect(parseLine(lyricLines[2])[0]).toEqual({ chord: "", text: "I " });
+  expect(parseLine(lyricLines[3])[0]).toEqual({ chord: "", text: "Was " });
+  expect(amazing.body).not.toContain("(beat");
   expect(timeline.slice(0, 7).reduce((n, { beats }) => n + beats, 0)).toBe(13);
   for (let beat = 13; beat <= 15; beat++)
     expect(counts(amazing.body, beat, 7)[7]).toEqual({ dots: 3, filled: beat - 12 });
@@ -78,7 +76,14 @@ it("shows one box per bar or chord change while dots count all 192 beats", () =>
   const host = document.createElement("div");
   host.innerHTML = renderToStaticMarkup(<Sheet body={amazing.body} beat={13} active={7} shift={5} />);
   expect(host.querySelectorAll(".chord-name")[7].textContent).toBe("C");
-  expect(host.querySelectorAll(".bar-word")[7].textContent).toBe("saved a");
+  expect(host.querySelectorAll(".lyric-text")[8].textContent).toBe("saved a ");
+  expect(host.querySelectorAll(".bar-line")).toHaveLength(0);
+  const renderedLyrics = [...host.querySelectorAll(".lyric-line")].map((line) =>
+    [...line.querySelectorAll(".lyric-text")].map((text) => text.textContent).join("").trim().replace(/\s+/g, " "));
+  expect(renderedLyrics.slice(0, 4)).toEqual([
+    "Amazing grace, how sweet the sound,", "That saved a wretch like me!",
+    "I once was lost, but now am found,", "Was blind, but now I see.",
+  ]);
   expect(host.textContent).not.toContain("{beats:");
   expect(fromChordPro(toChordPro(amazing)).body).toBe(amazing.body);
 });

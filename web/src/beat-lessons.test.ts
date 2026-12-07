@@ -16,23 +16,23 @@ it("shows the current standard lesson independently of old, imported and customi
     expect(chordTimeline(lesson.song.body)).toHaveLength(88);
     expect(chordTimeline(lesson.song.body).reduce((n, { beats }) => n + beats, 0)).toBe(192);
     expect(chordTimeline(lesson.song.body).some(({ beats }) => beats === 3)).toBe(true);
-    expect(lesson.song.body).toContain("[C] saved");
-    expect(lesson.song.body).toContain("[G7] like");
+    expect(lesson.song.body).toContain("[C]saved");
+    expect(lesson.song.body).toContain("[G7]like");
     expect(saved.body).toBe(body);
     expect(lesson.source).toContain("Standard chord chart");
-    expect(lesson.version).toBe("amazing-grace-bar-changes-2");
+    expect(lesson.version).toBe("amazing-grace-bar-changes-3");
     const copy = songCopyText(lesson.song, { shift: 2, rate: 90 }, false, {
       url: "https://chordbook.freeappstore.online/song/amazing-grace", source: lesson.source, lessonVersion: lesson.version,
     });
     expect(copy).toContain("{key: D}");
-    expect(copy).toContain("[D] saved");
-    expect(copy).toContain("View source: Standard chord chart: Amazing Grace; lesson version: amazing-grace-bar-changes-2");
+    expect(copy).toContain("[D]saved");
+    expect(copy).toContain("View source: Standard chord chart: Amazing Grace; lesson version: amazing-grace-bar-changes-3");
     expect(copy).not.toContain("Am[C]azing");
   }
 });
 
 it("preserves major-key spelling and does not assign a prepared lesson to unrelated songs", () => {
-  expect(beatLesson({ ...LIBRARY[0], key: "Bb" }, "amazing-grace")?.song.body).toContain("[Bb] saved");
+  expect(beatLesson({ ...LIBRARY[0], key: "Bb" }, "amazing-grace")?.song.body).toContain("[Bb]saved");
   expect(beatLesson({ ...LIBRARY[0], key: "Am" }, "amazing-grace")?.song.key).toBe("G");
   expect(beatLesson(LIBRARY[1], "scarborough-fair")).toBeUndefined();
   expect(beatLesson({ ...LIBRARY[0], id: "private", artist: "Different musician" }, "private")).toBeUndefined();

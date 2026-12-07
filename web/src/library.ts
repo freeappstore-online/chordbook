@@ -19,20 +19,28 @@ const traditional = (
   kind: "traditional",
   note,
 });
-// Excell's public-domain NEW BRITAIN setting, reduced to G/D7/Em/C.
-// Each bar has one chord box unless the harmony changes inside that bar.
-// Quarter-note durations drive dots; the pickup/final partial bar stay exact.
-const GRACE_HARMONY = "G|G|G D7|Em C|G|G|G D7|G|G|G|G|C|G|Em G|G D7|G|G".split("|");
-const GRACE_DURATIONS = ["1", "3", "2,1", "2,1", "3", "3", "2,1", "3", "3", "3", "3", "3", "3", "2,1", "2,1", "3", "2"];
+// Preserve the hymn's four natural lyric lines. Chord durations cross a line
+// break where needed: That/I/Was are pickups under the previous bar's chord.
+// Empty-text G boxes keep the held ending's next bar without inventing words.
+const GRACE_DURATIONS = ["1,3,2,1,2,1,3", "3,2,1,3,3", "3,3,3,3", "2,1,2,1,3,2"];
 export const AMAZING_GRACE_BODY = "{time: 3/4}\n{pickup: 1}\n" + [
-  "A-|mazing|grace,~how|sweet~the|sound, That|saved a|wretch~like|me!|— (beat 3) I|once was|lost, but|now am|found, (beat 3) Was|blind,~but|now~I|see.|—",
-  "'Twas|grace that|taught~my|heart~to|fear, And|grace my|fears~re-|lieved;|— (beat 3) How|precious|did that|grace ap-|pear (beat 3) The|hour~I|first~be-|lieved!|—",
-  "Through|many|dan-~gers,|toils~and|snares, I|have al-|rea-~dy|come;|— (beat 3) 'Tis|grace hath|brought me|safe thus|far, (beat 3) And|grace~will|lead~me|home.|—",
-  "The|Lord has|pro-~mised|good~to|me, His|word my|hope~se-|cures;|— (beat 3) He|will my|shield and|portion|be, (beat 3) As|long~as|life~en-|dures.|—"
-].map((verse, v) => `{section: Verse ${v + 1}}\n${verse.split("|").map((words, bar) => {
-  const lyric = words.split("~"), chords = GRACE_HARMONY[bar].split(" ");
-  return `{beats: ${GRACE_DURATIONS[bar]}}\n| ${chords.map((chord, n) => `[${chord}] ${lyric[n]}`).join(" ")} |`;
-}).join("\n")}`).join("\n\n");
+  `[G]A[G]mazing [G]grace, [D7]how [Em]sweet [C]the [G]sound,
+That [G]saved a [G]wretch [D7]like [G]me![G]
+I [G]once was [G]lost, but [C]now am [G]found,
+Was [Em]blind, [G]but [G]now [D7]I [G]see.[G]`,
+  `[G]'Twas [G]grace that [G]taught [D7]my [Em]heart [C]to [G]fear,
+And [G]grace my [G]fears [D7]re[G]lieved;[G]
+How [G]precious [G]did that [C]grace ap[G]pear
+The [Em]hour [G]I [G]first [D7]be[G]lieved![G]`,
+  `[G]Through [G]many [G]dan[D7]gers, [Em]toils [C]and [G]snares,
+I [G]have al[G]rea[D7]dy [G]come;[G]
+'Tis [G]grace hath [G]brought me [C]safe thus [G]far,
+And [Em]grace [G]will [G]lead [D7]me [G]home.[G]`,
+  `[G]The [G]Lord has [G]pro[D7]mised [Em]good [C]to [G]me,
+His [G]word my [G]hope [D7]se[G]cures;[G]
+He [G]will my [G]shield and [C]portion [G]be,
+As [Em]long [G]as [G]life [D7]en[G]dures.[G]`
+].map((verse, v) => `{section: Verse ${v + 1}}\n${verse.split("\n").map((line, n) => `{beats: ${GRACE_DURATIONS[n]}}\n${line}`).join("\n")}`).join("\n\n");
 export const correctedAmazingGrace = (song: Song): Song => ({
   ...song, key: "G", body: AMAZING_GRACE_BODY,
 });
@@ -44,7 +52,7 @@ export const LIBRARY: Song[] = [
     "G",
     80,
     AMAZING_GRACE_BODY,
-    "Words: John Newton, 1779. NEW BRITAIN, Excell setting (public domain), beginner bar-by-bar guitar harmony in G; extra boxes mark chord changes within a bar and dots count beats; — holds the previous word and beat-3 cues identify pickups; bass inversions omitted. Sources: https://openhymnal.org/Pdf/Amazing_Grace-New_Britain.pdf and https://openhymnal.org/Abc/Amazing_Grace-New_Britain.abc",
+    "Words: John Newton, 1779. NEW BRITAIN, Excell setting (public domain), beginner bar-by-bar guitar harmony in G; extra boxes mark chord changes within a bar and dots count beats; lyric lines remain intact and blank-text boxes continue held words; bass inversions omitted. Sources: https://openhymnal.org/Pdf/Amazing_Grace-New_Britain.pdf and https://openhymnal.org/Abc/Amazing_Grace-New_Britain.abc",
   ),
   traditional(
     "scarborough-fair",

@@ -33,10 +33,10 @@ export function beatLesson(saved: Song, slug: string): BeatLesson | undefined {
       note: entry.song?.note ?? "Beginner chord chart: one box per bar or chord change. Word cues identify the song without reproducing its lyrics; — means no new word cue.",
     },
     source: `Standard chord chart: ${entry.title}`,
-    version: `${knownSlug}-bar-changes-2`,
+    version: `${knownSlug}-bar-changes-3`,
     cueOnly: knownSlug !== "amazing-grace",
     hint: knownSlug === "amazing-grace"
-      ? "One box per bar or chord change · dots count beats · — hold the previous word"
+      ? "One box per bar or chord change · dots count beats · blank lyrics continue the held word"
       : "Word cues only · one box per bar or chord change · dots count beats",
   };
 }

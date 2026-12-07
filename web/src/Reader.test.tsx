@@ -213,11 +213,11 @@ it("defaults old saved copies to the current beat lesson and preserves the selec
     await act(render);
     expect(source("Chord chart").getAttribute("aria-pressed")).toBe("true");
     expect(host.querySelectorAll(".chord-name")).toHaveLength(88);
-    expect(host.querySelectorAll(".bar-word")[7].textContent).toBe("saved a");
+    expect(host.querySelectorAll(".lyric-text")[8].textContent?.trim()).toBe("saved a");
     expect(host.querySelectorAll(".chord-name")[7].textContent).toBe("D");
     await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Copy song"]')!.click());
-    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("View source: Standard chord chart: Amazing Grace; lesson version: amazing-grace-bar-changes-2"));
-    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("[D] saved"));
+    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("View source: Standard chord chart: Amazing Grace; lesson version: amazing-grace-bar-changes-3"));
+    expect(writeText).toHaveBeenLastCalledWith(expect.stringContaining("[D]saved"));
     await act(() => source("My saved lyrics").click());
     expect(playback.source).toBe("saved");
     expect(host.querySelectorAll(".chord-name")).toHaveLength(5);
