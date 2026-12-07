@@ -400,7 +400,6 @@ export default function Reader({
           active={current}
           beat={beat}
           downbeat={downbeats.current.has(beat)}
-          onChord={setShape}
           onSeek={playFrom}
         />
         {!standardView && song.kind === "chart" && (

@@ -127,10 +127,10 @@ it("accents actual bar starts through the pickup and repeated chord boxes", asyn
     await act(() => vi.advanceTimersByTime(1000));
     expect(active().classList.contains("downbeat")).toBe(true); // The next G box starts on the new bar.
     await act(() => vi.advanceTimersByTime(2000));
-    expect(active().getAttribute("aria-label")).toBe("D7 chord shape"); // how
+    expect(active().getAttribute("aria-label")).toBe("Play from D7 chord"); // how
     expect(active().querySelectorAll("i")).toHaveLength(1);
     await act(() => vi.advanceTimersByTime(1000));
-    expect(active().getAttribute("aria-label")).toBe("Em chord shape"); // sweet
+    expect(active().getAttribute("aria-label")).toBe("Play from Em chord"); // sweet
     expect(active().classList.contains("downbeat")).toBe(true);
   } finally {
     await act(() => root.unmount());

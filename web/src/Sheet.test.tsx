@@ -88,19 +88,20 @@ it("shows one box per bar or chord change while dots count all 192 beats", () =>
   expect(fromChordPro(toChordPro(amazing)).body).toBe(amazing.body);
 });
 
-it("keeps chord-shape taps separate from lyric seeking with beat dots inside buttons", async () => {
+it("starts playback from a tapped chord or its beat dots", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const host = document.createElement("div");
   document.body.append(host);
   const root = createRoot(host);
-  const shape = vi.fn(), seek = vi.fn();
+  const seek = vi.fn();
   try {
-    await act(() => root.render(<Sheet body={"{time: 3/4}\n[C]Hello [G]there"} beat={1} active={0} onChord={shape} onSeek={seek} />));
+    await act(() => root.render(<Sheet body={"{time: 3/4}\n[C]Hello [G]there"} beat={1} active={0} onSeek={seek} />));
     const chord = host.querySelector<HTMLButtonElement>("button.chord-name")!;
-    expect(chord.getAttribute("aria-label")).toBe("C chord shape");
+    expect(chord.getAttribute("aria-label")).toBe("Play from C chord");
     await act(() => chord.querySelector<HTMLElement>(".chord-beats i")!.click());
-    expect(shape).toHaveBeenCalledWith("C");
-    expect(seek).not.toHaveBeenCalled();
+    expect(seek).toHaveBeenCalledExactlyOnceWith(0);
+    await act(() => host.querySelectorAll<HTMLButtonElement>("button.chord-name")[1].click());
+    expect(seek).toHaveBeenLastCalledWith(1);
     await act(() => host.querySelector<HTMLElement>(".lyric-text")!.click());
     expect(seek).toHaveBeenCalledWith(0);
   } finally {
@@ -108,19 +109,18 @@ it("keeps chord-shape taps separate from lyric seeking with beat dots inside but
   }
 });
 
-it("seeks the tapped individual beat cell without turning chord-shape taps into playback", async () => {
+it("seeks the exact repeated chord occurrence without bubbling into the bar", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const host = document.createElement("div"); document.body.append(host);
-  const root = createRoot(host), seek = vi.fn(), shape = vi.fn();
+  const root = createRoot(host), seek = vi.fn();
   try {
-    await act(() => root.render(<Sheet body={"{time: 4/4}\n| [C] one [C] — [G] two [G] — |"} onChord={shape} onSeek={seek} />));
+    await act(() => root.render(<Sheet body={"{time: 4/4}\n| [C] one [C] — [G] two [G] — |"} onSeek={seek} />));
     await act(() => host.querySelectorAll<HTMLElement>(".bar-word")[2].click());
     expect(seek).toHaveBeenLastCalledWith(2);
     await act(() => host.querySelectorAll<HTMLElement>(".bar-beat")[3].click());
     expect(seek).toHaveBeenLastCalledWith(3);
     seek.mockClear();
     await act(() => host.querySelectorAll<HTMLButtonElement>(".chord-name")[1].click());
-    expect(shape).toHaveBeenLastCalledWith("C");
-    expect(seek).not.toHaveBeenCalled();
+    expect(seek).toHaveBeenCalledExactlyOnceWith(1);
   } finally { await act(() => root.unmount()); }
 });

@@ -86,7 +86,6 @@ export function Sheet({
   beat = -1,
   downbeat = false,
   cueOnly = false,
-  onChord,
   onSeek,
 }: {
   body: string;
@@ -98,9 +97,7 @@ export function Sheet({
   // This beat starts a bar, so the active chord pulses harder.
   downbeat?: boolean;
   cueOnly?: boolean;
-  // Tapping a chord name: show its shape. Tapping a word or bar: play from
-  // that chord (its index in sheet order).
-  onChord?: (chord: string) => void;
+  // Chords, words and bars play from that chord occurrence in sheet order.
   onSeek?: (index: number) => void;
 }) {
   const timeline = chordTimeline(body);
@@ -108,7 +105,8 @@ export function Sheet({
     elapsed = 0,
     meterLabel = "";
   const chord = (name: string, key: number, inBar = false) => {
-    const on = ++index === active;
+    const at = ++index;
+    const on = at === active;
     const duration = timeline[index]?.beats ?? 1;
     const filled = Math.max(0, Math.min(duration, beat - elapsed + 1));
     elapsed += duration;
@@ -124,15 +122,15 @@ export function Sheet({
         ))}
       </span>
     </>;
-    return onChord ? (
+    return onSeek ? (
       <button
         type="button"
         key={k}
         className={className}
-        aria-label={`${shown} chord shape`}
+        aria-label={`Play from ${shown} chord`}
         onClick={(e) => {
           e.stopPropagation();
-          onChord(shown);
+          onSeek(at);
         }}
       >
         {content}
