@@ -11,7 +11,8 @@
 // https://ukulelemagazine.com/lessons/watch-sarah-maisel-perform-leonard-cohens-hallelujah
 // Only existing repository phrase cues are retained. The later verse/refrain
 // form is our beginner practice cycle, not a synchronized recording transcript.
-// Each clock tick/dot is one eighth note; 168 ticks/min = dotted-quarter 56.
+// Each clock tick is one eighth note; each displayed dot is three ticks.
+// 168 ticks/min = displayed dotted-quarter tempo 56; timing stays unchanged.
 export const HALLELUJAH_KEY = "C";
 export const HALLELUJAH_BPM = 168;
 
@@ -33,6 +34,8 @@ Hallelujah… | [F] — | [C] — [G] — | [C] — |`;
 
 export const HALLELUJAH_BODY = [
   "{time: 12/8}",
+  "{pulse: 3}",
+  "{comment: Main-beat counting: one dot and metronome click per dotted-quarter beat (three eighth notes); four main beats per 12/8 bar. ChordPro tempo and beat durations remain in eighth-note clock ticks; divide the tempo by three for the displayed main-beat BPM.}",
   "{section: Intro}",
   row("", "| [C] — [G] (eighths 11–12) Now I've |", "6,6"),
   verse("Verse 1", ["Now I've heard", "That", "But", "It", "The", "The"], "heard"),
@@ -47,4 +50,4 @@ export const HALLELUJAH_BODY = [
   row("", "| [C] — [Am] — | [C] — [Am] — | [C] — |", "6,6,6,6,12"),
 ].join("\n\n");
 
-export const HALLELUJAH_NOTE = "Leonard Cohen; beginner cue-only practice chart in C. 12/8: each dot and BPM tick counts an eighth note; count four groups of three (168 ticks/min = 56 dotted-quarter pulses/min). The publisher-checked C/G intro and opening verse include the 6+3+3 C/F/G bar. Four existing verse selections and five-bar refrain cycles are retained as a practice form; the outro finishes on C. Later phrase cues are reminders, not verified word-by-word placements or a recording-synchronization claim. Full lyrics are not included. Sources: Musicnotes Sony/ATV MN0053359 and MN0115783; Ukulele Magazine's Cohen lesson: https://www.musicnotes.com/sheetmusic/leonard-cohen/hallelujah/MN0053359 ; https://www.musicnotes.com/sheetmusic/leonard-cohen/hallelujah/MN0115783 ; https://ukulelemagazine.com/lessons/watch-sarah-maisel-perform-leonard-cohens-hallelujah .";
+export const HALLELUJAH_NOTE = "Leonard Cohen; beginner cue-only practice chart in C. 12/8: each dot, displayed BPM beat and metronome click counts one main dotted-quarter beat (three eighth notes); count 1-and-a, 2-and-a, 3-and-a, 4-and-a. A six-eighth-note chord has two dots, a full bar four, and each short F/G change one. The internal clock and ChordPro tempo retain eighth-note units (168 ticks/min = 56 dotted-quarter pulses/min), so the arrangement plays at the same speed. The publisher-checked C/G intro and opening verse include the 6+3+3 C/F/G bar. Four existing verse selections and five-bar refrain cycles are retained as a practice form; the outro finishes on C. Later phrase cues are reminders, not verified word-by-word placements or a recording-synchronization claim. Full lyrics are not included. Sources: Musicnotes Sony/ATV MN0053359 and MN0115783; Ukulele Magazine's Cohen lesson: https://www.musicnotes.com/sheetmusic/leonard-cohen/hallelujah/MN0053359 ; https://www.musicnotes.com/sheetmusic/leonard-cohen/hallelujah/MN0115783 ; https://ukulelemagazine.com/lessons/watch-sarah-maisel-perform-leonard-cohens-hallelujah .";

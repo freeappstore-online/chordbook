@@ -6,6 +6,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { Sheet } from "./Sheet";
 import { LIBRARY, correctedAmazingGrace } from "./library";
 import { bars, parseLine, beatsPerBar, chordTimeline, toChordPro, fromChordPro } from "./music";
+import { HALLELUJAH_BODY } from "./hallelujah";
 
 const amazing = LIBRARY.find((song) => song.id === "amazing-grace")!;
 const counts = (body: string, beat: number, active = -1) => {
@@ -17,6 +18,29 @@ const counts = (body: string, beat: number, active = -1) => {
   }));
 };
 afterEach(() => { document.body.innerHTML = ""; vi.unstubAllGlobals(); });
+
+it("groups Hallelujah's eighths into main-beat dots without moving chord changes", () => {
+  expect(counts(HALLELUJAH_BODY, -1).slice(0, 2)).toEqual([
+    { dots: 2, filled: 0 }, { dots: 2, filled: 0 },
+  ]);
+  for (let tick = 0; tick < 6; tick++)
+    expect(counts(HALLELUJAH_BODY, tick, 0).slice(0, 2)).toEqual([
+      { dots: 2, filled: Math.floor(tick / 3) + 1 }, { dots: 2, filled: 0 },
+    ]);
+  expect(counts(HALLELUJAH_BODY, 6, 1).slice(0, 2)).toEqual([
+    { dots: 2, filled: 2 }, { dots: 2, filled: 1 },
+  ]);
+  // The short F/G changes remain at ticks 66/69; the verse ends on a full bar.
+  expect(counts(HALLELUJAH_BODY, 66, 11)[11]).toEqual({ dots: 1, filled: 1 });
+  expect(counts(HALLELUJAH_BODY, 69, 12).slice(11, 13)).toEqual([
+    { dots: 1, filled: 1 }, { dots: 1, filled: 1 },
+  ]);
+  expect(counts(HALLELUJAH_BODY, 96, 17)[17]).toEqual({ dots: 4, filled: 1 });
+  const host = document.createElement("div");
+  host.innerHTML = renderToStaticMarkup(<Sheet body={HALLELUJAH_BODY} hideComments />);
+  expect(host.textContent).not.toContain("{pulse:");
+  expect(host.textContent).not.toContain("Main-beat counting:");
+});
 
 it("fills untimed three-beat chords independently, including repeated names", () => {
   const body = "{time: 3/4}\n[G]one [C]two [G]three [D]four";

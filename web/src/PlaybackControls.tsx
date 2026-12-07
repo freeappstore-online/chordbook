@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Minus, Plus, X } from "lucide-react";
-import { bassPitch, chordSymbol, chordTimeline, transpose, type Song } from "./music";
+import { bassPitch, chordSymbol, chordTimeline, ticksPerPulse, transpose, type Song } from "./music";
 import { playbackDefaults, type PlaybackPrefs } from "./playback";
 import { ChordDiagram } from "./Sheet";
 
@@ -21,6 +21,7 @@ export default function PlaybackControls({ song, playback, meter, restore, flats
     return () => d.close();
   }, []);
   const { shift, rate } = playback;
+  const pulse = ticksPerPulse(song.body);
   // Keep first-occurrence spelling while merging repeated/enharmonic shapes.
   // Use the displayed body, including custom chord names the importer accepts.
   const seen = new Set<string>();
@@ -69,8 +70,8 @@ export default function PlaybackControls({ song, playback, meter, restore, flats
             <Minus size={18} />
           </button>
           <output aria-live="polite">
-            <strong>{Math.round(song.bpm * rate / 100)} BPM</strong>
-            <small>{rate}% of {song.bpm} BPM</small>
+            <strong>{Math.round(Math.round(song.bpm * rate / 100) / pulse)} BPM</strong>
+            <small>{rate}% of {Math.round(song.bpm / pulse)} BPM{pulse === 3 ? " · dotted-quarter beats" : ""}</small>
           </output>
           <button type="button" aria-label="Faster tempo" disabled={rate >= 150} onClick={() => change({ ...playback, rate: Math.min(150, rate + 5) })}>
             <Plus size={18} />

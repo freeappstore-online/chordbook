@@ -1,5 +1,5 @@
 import { catalogBySlug, identity } from "./catalog";
-import { bars, bassPitch, chordTimeline, initialMeter, transpose, type Song } from "./music";
+import { bars, bassPitch, chordTimeline, initialMeter, ticksPerPulse, transpose, type Song } from "./music";
 import { PREPARED_CHARTS } from "./prepared-charts";
 
 export interface BeatLesson {
@@ -38,7 +38,9 @@ export function beatLesson(saved: Song, slug: string): BeatLesson | undefined {
   if (standard.body.split("\n").flatMap(bars).some(({ chords }) => chords.some((chord, i) => i > 0 && chord === chords[i - 1]))) return;
   const key = saved.key.endsWith("m") === standard.key.endsWith("m") ? saved.key : standard.key;
   const steps = ((bassPitch(key) ?? 0) - (bassPitch(standard.key) ?? 0) + 12) % 12;
-  const dotHint = initialMeter(standard.body).label.endsWith("/8") ? "dots count eighth notes" : "dots count beats";
+  const dotHint = ticksPerPulse(standard.body, timeline) === 3
+    ? "one dot per main beat (three eighth notes); BPM and metronome count main beats"
+    : initialMeter(standard.body).label.endsWith("/8") ? "dots count eighth notes" : "dots count beats";
   const legacy = preparedChart.legacyTempo;
   const bpm = legacy && saved.bpm === legacy.bpm && bodyHash(saved.body) === legacy.bodyHash
     ? standard.bpm : saved.bpm;

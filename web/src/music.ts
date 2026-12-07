@@ -188,6 +188,15 @@ export function chordTimeline(body: string) {
   }
   return out;
 }
+// Optional display/counting unit: three eighth-note clock ticks per main beat.
+// Keep the clock and stored tempo untouched, including across ChordPro imports.
+// If an edited chart has partial pulses or another meter, keep every tick visible.
+export function ticksPerPulse(body: string, timeline = chordTimeline(body)): number {
+  if (!/^\s*\{pulse:\s*3\s*\}\s*$/im.test(body)) return 1;
+  return timeline.length && timeline.every(({ beats, meter, barBeat }) =>
+    /^(6|9|12)\/8$/.test(meter) && beats % 3 === 0 && (barBeat ?? 0) % 3 === 0)
+    ? 3 : 1;
+}
 // Each non-empty bar on a bar line: its chords, each with the word (if any)
 // after it that the chord lands on: "| [C] find [G] times | [Am] |".
 export function bars(line: string): { chords: string[]; words: string[] }[] {

@@ -19,6 +19,7 @@ import {
   initialMeter,
   transpose,
   toChordPro,
+  ticksPerPulse,
   type Song,
 } from "./music";
 import { Sheet } from "./Sheet";
@@ -121,6 +122,9 @@ export default function Reader({
   };
   const bpm = Math.round((song.bpm * rate) / 100);
   const timeline = chordTimeline(song.body);
+  const pulse = ticksPerPulse(song.body, timeline);
+  const displayBpm = Math.round(bpm / pulse);
+  const defaultBpm = Math.round(song.bpm / pulse);
   const sequence = timeline.map((t) => transpose(t.chord, shift, flats));
   // The chord playing on this beat, and the beat it started on.
   let current = -1,
@@ -274,7 +278,7 @@ export default function Reader({
     const tick = () => {
       n += 1;
       if (n >= total.current) return setBeat(n);
-      if (metronome)
+      if (metronome && n % pulse === 0)
         sound(downbeats.current.has(n) ? 1300 : 900, "sine", 0.12, 0.06);
       playBass(n);
       setBeat(n);
@@ -291,7 +295,7 @@ export default function Reader({
       bassVoice?.stop();
       void audio?.close();
     };
-  }, [playing, bpm, active, notify, bass, metronome, seek]);
+  }, [playing, bpm, pulse, active, notify, bass, metronome, seek]);
   const previousBassSettings = useRef({ shift, capo: song.capo, body: song.body, readingId });
   useEffect(() => {
     const previous = previousBassSettings.current;
@@ -322,7 +326,7 @@ export default function Reader({
   };
   const exportSong = () => {
     const url = URL.createObjectURL(
-      new Blob([toChordPro({ ...displayedSong(song, playback, flats), bpm: song.bpm })], { type: "text/plain" }),
+      new Blob([toChordPro(displayedSong(song, playback, flats))], { type: "text/plain" }),
     );
     const a = document.createElement("a");
     a.href = url;
@@ -426,7 +430,7 @@ export default function Reader({
           flats={flats}
           active={current}
           beat={beat}
-          downbeat={downbeats.current.has(beat)}
+          downbeat={downbeats.current.has(Math.floor(beat / pulse) * pulse)}
           onSeek={playFrom}
         />
         {!standardView && song.kind === "chart" && (
@@ -524,7 +528,7 @@ export default function Reader({
         <button
           className="playback-summary"
           title="Transpose and tempo"
-          aria-label={`Transpose and tempo: key ${transpose(song.key, shift, flats)}, ${shift > 0 ? "+" : ""}${shift} semitones, ${bpm} BPM, ${meter} time signature`}
+          aria-label={`Transpose and tempo: key ${transpose(song.key, shift, flats)}, ${shift > 0 ? "+" : ""}${shift} semitones, ${displayBpm} BPM${pulse === 3 ? " in dotted-quarter beats" : ""}, ${meter} time signature`}
           aria-haspopup="dialog"
           aria-expanded={controls}
           onClick={(e) => openControls(e.currentTarget)}
@@ -545,13 +549,13 @@ export default function Reader({
           </button>
           <button
             className="tempo-readout"
-            aria-label={`Transpose and tempo: ${bpm} BPM, ${rate === 100 ? "original tempo" : `${Math.abs(rate - 100)}% ${rate < 100 ? "slower" : "faster"} than the original ${song.bpm}`}`}
+            aria-label={`Transpose and tempo: ${displayBpm} BPM${pulse === 3 ? " in dotted-quarter beats" : ""}, ${rate === 100 ? "original tempo" : `${Math.abs(rate - 100)}% ${rate < 100 ? "slower" : "faster"} than the original ${defaultBpm}`}`}
             aria-haspopup="dialog"
             aria-expanded={controls}
             title="Transpose, tempo and chord shapes"
             onClick={(e) => openControls(e.currentTarget)}
           >
-            <strong>{bpm}</strong>
+            <strong>{displayBpm}</strong>
             <small className={rate === 100 ? "" : "changed"}>
               {rate === 100
                 ? "BPM"

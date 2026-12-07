@@ -1,4 +1,4 @@
-import { initialMeter, toChordPro, transpose, type Song } from "./music";
+import { initialMeter, ticksPerPulse, toChordPro, transpose, type Song } from "./music";
 import type { PlaybackPrefs } from "./playback";
 
 // Copy and export both use the current view, not the catalog or saved shift.
@@ -20,10 +20,12 @@ export function songCopyText(
   const url = new URL(context.url);
   const bundle = context.bundle ? new URL(context.bundle, url).pathname : "unavailable";
   const view = displayedSong(song, playback, flats);
+  const pulse = ticksPerPulse(song.body);
   const details = [
     `Song ID: ${song.id}`,
     `View source: ${context.source ?? "My saved lyrics"}${context.lessonVersion ? `; lesson version: ${context.lessonVersion}` : ""}`,
-    `Base key: ${song.key}; transpose: ${playback.shift > 0 ? "+" : ""}${playback.shift} semitones; tempo: ${playback.rate}% of ${song.bpm} BPM; displayed time: ${context.meter ?? initialMeter(song.body).label}`,
+    `Base key: ${song.key}; transpose: ${playback.shift > 0 ? "+" : ""}${playback.shift} semitones; tempo: ${playback.rate}% of ${Math.round(song.bpm / pulse)}${pulse === 3 ? " dotted-quarter" : ""} BPM; displayed time: ${context.meter ?? initialMeter(song.body).label}`,
+    ...(pulse === 3 ? [`Displayed tempo: ${Math.round(view.bpm / pulse)} dotted-quarter BPM; ChordPro tempo: ${view.bpm} eighth-note ticks/min; one dot and metronome click = three eighth notes`] : []),
     `Page: ${url.origin}${url.pathname}`,
     `App bundle: ${bundle}`,
   ].map((line) => `{comment: ${line}}`).join("\n");

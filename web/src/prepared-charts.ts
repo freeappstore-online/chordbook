@@ -17,6 +17,6 @@ export const PREPARED_CHARTS: Readonly<Record<string, PreparedChart>> = {
   "when-the-saints": { version: 1, cueOnly: false },
   "auld-lang-syne": { version: 1, cueOnly: false },
   "the-animals-house-of-the-rising-sun": { version: 1, cueOnly: true },
-  "leonard-cohen-hallelujah": { version: 1, cueOnly: true,
+  "leonard-cohen-hallelujah": { version: 2, cueOnly: true,
     legacyTempo: { bpm: 60, bodyHash: 3141846127 } },
 };

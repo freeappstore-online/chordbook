@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { bars, chordTimeline, fromChordPro, initialMeter, toChordPro } from "./music";
+import { bars, chordTimeline, fromChordPro, initialMeter, ticksPerPulse, toChordPro } from "./music";
+import { songCopyText } from "./song-copy";
 import { HALLELUJAH_BODY, HALLELUJAH_BPM, HALLELUJAH_KEY, HALLELUJAH_NOTE } from "./hallelujah";
 
 const section = (name: string) => "{time: 12/8}\n" + HALLELUJAH_BODY.split(`{section: ${name}}\n`)[1].split("{section:")[0];
@@ -11,6 +12,7 @@ describe("Hallelujah checked beginner chart", () => {
     expect(HALLELUJAH_KEY).toBe("C");
     expect(HALLELUJAH_BPM).toBe(168);
     expect(initialMeter(HALLELUJAH_BODY).label).toBe("12/8");
+    expect(ticksPerPulse(HALLELUJAH_BODY)).toBe(3);
     const timeline = chordTimeline(HALLELUJAH_BODY);
     expect(timeline).toHaveLength(95);
     expect(timeline.reduce((sum, { beats }) => sum + beats, 0)).toBe(672);
@@ -61,8 +63,27 @@ describe("Hallelujah checked beginner chart", () => {
   it("keeps timing portable and attributes the verified arrangement scope", () => {
     const song = { id: "hallelujah", title: "Hallelujah", artist: "Leonard Cohen", key: HALLELUJAH_KEY, capo: 0, bpm: HALLELUJAH_BPM, body: HALLELUJAH_BODY, favorite: false, kind: "chart" as const };
     expect(fromChordPro(toChordPro(song)).body).toBe(HALLELUJAH_BODY);
+    const copied = songCopyText(song, { shift: 2, rate: 90 }, false, {
+      url: "https://chordbook.freeappstore.online/song/leonard-cohen-hallelujah",
+      source: "Standard chord chart: Hallelujah", lessonVersion: "leonard-cohen-hallelujah-bar-changes-2",
+    });
+    const imported = fromChordPro(copied);
+    expect(ticksPerPulse(imported.body)).toBe(3);
+    expect(imported.bpm).toBe(151);
+    expect(imported.body).toContain("[D]");
+    expect(copied).toContain("Displayed tempo: 50 dotted-quarter BPM; ChordPro tempo: 151 eighth-note ticks/min");
+    expect(copied).toContain("tempo: 90% of 56 dotted-quarter BPM");
+    expect(copied).toContain("lesson version: leonard-cohen-hallelujah-bar-changes-2");
     expect(HALLELUJAH_NOTE).toContain("MN0053359");
     expect(HALLELUJAH_NOTE).toContain("MN0115783");
     expect(HALLELUJAH_NOTE).toContain("Later phrase cues are reminders");
+  });
+
+  it("only groups an explicitly marked compound-meter chart with complete main beats", () => {
+    expect(ticksPerPulse(HALLELUJAH_BODY.replace("{pulse: 3}", ""))).toBe(1);
+    expect(ticksPerPulse("{time: 4/4}\n{pulse: 3}\n[C]held")).toBe(1);
+    expect(ticksPerPulse("{time: 6/8}\n{pulse: 3}\n{beats: 2,4}\n[C]one [G]two")).toBe(1);
+    expect(ticksPerPulse("{time: 6/8}\n{pulse: 3}\n{pickup: 1}\n{beats: 3}\n[C]one")).toBe(1);
+    expect(ticksPerPulse("{time: 6/8}\n{pulse: 0}\n[C]held")).toBe(1);
   });
 });

@@ -4,10 +4,12 @@ import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
 import Reader from "./Reader";
 import { DEFAULT_PREFS } from "./Settings";
-import { newSong } from "./music";
+import { fromChordPro, newSong, ticksPerPulse } from "./music";
 import { LIBRARY, correctedAmazingGrace } from "./library";
 import { playbackDefaults, type PlaybackPrefs } from "./playback";
 import { beatLesson } from "./beat-lessons";
+import { catalogBySlug, catalogSong } from "./catalog";
+import legacyHallelujah from "./fixtures/hallelujah-legacy.cho?raw";
 
 afterEach(() => { document.body.innerHTML = ""; vi.unstubAllGlobals(); });
 
@@ -17,6 +19,83 @@ async function openControls(host: HTMLElement) {
     await import("./PlaybackControls");
   });
 }
+
+it("keeps main-beat tempo, source selection and saved Hallelujah preferences consistent", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const standard = catalogSong(catalogBySlug("leonard-cohen-hallelujah")!);
+  for (const custom of [false, true]) {
+    const saved = Object.freeze({ ...standard, key: "D", capo: 2,
+      body: custom ? "{time: 4/4}\n[D]My saved words" : legacyHallelujah,
+      bpm: custom ? 72 : 60 });
+    const original = JSON.stringify(saved);
+    const lesson = beatLesson(saved, "leonard-cohen-hallelujah")!;
+    let playback: PlaybackPrefs = { shift: 2, rate: 100 };
+    const host = document.createElement("div"); document.body.append(host);
+    let root = createRoot(host);
+    const render = () => root.render(<Reader song={saved} beatChart={lesson} playback={playback}
+      setPlayback={(next) => { playback = next; render(); }} prefs={DEFAULT_PREFS}
+      memory={new Map()} active playing={false} setPlaying={() => {}}
+      edit={() => {}} lookedUp={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />);
+    const source = (name: string) => [...host.querySelectorAll<HTMLButtonElement>(".source-choice button")].find((b) => b.textContent === name)!;
+    try {
+      await act(render);
+      expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "24" : "56");
+      expect(host.querySelector(".chord-name > span")?.textContent).toBe("E");
+      expect(host.querySelector(".chord-name")?.querySelectorAll("i")).toHaveLength(2);
+      await openControls(host);
+      expect(host.querySelector('[aria-label="Tempo"] output')?.textContent).toContain(custom ? "24 BPM" : "56 BPM");
+      expect(host.querySelector('[aria-label="Tempo"] small')?.textContent).toContain("dotted-quarter beats");
+      await act(() => host.querySelector<HTMLButtonElement>('[aria-label="Slower tempo"]')!.click());
+      expect(playback).toEqual({ shift: 2, rate: 95 });
+      expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "23" : "53");
+      await act(() => host.querySelector<HTMLButtonElement>('[aria-label="Close transpose and tempo"]')!.click());
+      await act(() => source("My saved lyrics").click());
+      expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "68" : "57");
+      expect(host.querySelector(".chord-name")?.querySelectorAll("i")).toHaveLength(4);
+      await act(() => root.unmount());
+      root = createRoot(host);
+      await act(render);
+      expect(source("My saved lyrics").getAttribute("aria-pressed")).toBe("true");
+      expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "68" : "57");
+      await act(() => source("Chord chart").click());
+      expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "23" : "53");
+      expect(JSON.stringify(saved)).toBe(original);
+      expect(playback).toEqual({ shift: 2, rate: 95, source: "beats" });
+    } finally { await act(() => root.unmount()); host.remove(); }
+  }
+});
+
+it("exports the displayed Hallelujah tempo with portable main-beat counting and its unit explanation", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const song = catalogSong(catalogBySlug("leonard-cohen-hallelujah")!);
+  const host = document.createElement("div"), actions = document.createElement("div");
+  document.body.append(host, actions);
+  const root = createRoot(host);
+  let exported: Blob | undefined;
+  const create = URL.createObjectURL, revoke = URL.revokeObjectURL;
+  URL.createObjectURL = vi.fn((value: Blob | MediaSource) => { exported = value as Blob; return "blob:exported"; });
+  URL.revokeObjectURL = vi.fn();
+  const download = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+  try {
+    await act(() => root.render(<Reader song={song} beatChart={beatLesson(song, "leonard-cohen-hallelujah")}
+      playback={{ shift: 2, rate: 90 }} setPlayback={() => {}} prefs={DEFAULT_PREFS}
+      memory={new Map()} active playing={false} setPlaying={() => {}}
+      edit={() => {}} lookedUp={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />));
+    expect(host.querySelector(".tempo-readout strong")?.textContent).toBe("50");
+    await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Export song"]')!.click());
+    const text = await exported!.text();
+    expect(text).toContain("{tempo: 151}");
+    expect(text).toContain("ChordPro tempo and beat durations remain in eighth-note clock ticks");
+    const imported = fromChordPro(text);
+    expect(ticksPerPulse(imported.body)).toBe(3);
+    expect(imported.bpm).toBe(151);
+    expect(imported.body).toContain("[D]");
+    expect(download).toHaveBeenCalledOnce();
+  } finally {
+    await act(() => root.unmount());
+    URL.createObjectURL = create; URL.revokeObjectURL = revoke; download.mockRestore();
+  }
+});
 
 it("applies popup transpose/tempo immediately, resets to saved defaults, and clamps tempo", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);

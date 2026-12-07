@@ -8,6 +8,7 @@ import { LIBRARY } from "./library";
 import { beatLesson, type BeatLesson } from "./beat-lessons";
 import { newSong, type Song } from "./music";
 import type { PlaybackPrefs } from "./playback";
+import { catalogBySlug, catalogSong } from "./catalog";
 
 const voiceProbe = () => ({ frequency: { value: 0 }, type: "sine", connect: vi.fn(), start: vi.fn(), stop: vi.fn() });
 class AudioProbe {
@@ -30,6 +31,44 @@ class AudioProbe {
 }
 const bassVoices = () => AudioProbe.contexts.flatMap((audio) => audio.voices).filter((voice) => voice.type === "triangle");
 const metronomeVoices = () => AudioProbe.contexts.flatMap((audio) => audio.voices).filter((voice) => voice.type === "sine");
+
+it("counts Hallelujah's dots and metronome in main beats while chord changes keep their original timing", async () => {
+  const song = catalogSong(catalogBySlug("leonard-cohen-hallelujah")!);
+  const view = await reader(song, { shift: 2, rate: 100 }, beatLesson(song, "leonard-cohen-hallelujah"));
+  try {
+    expect(view.host.querySelector(".tempo-readout strong")?.textContent).toBe("56");
+    await view.play();
+    const opening = view.host.querySelector(".chord-name.active")!;
+    expect(opening.querySelectorAll("i")).toHaveLength(2);
+    expect(opening.querySelectorAll("i.filled")).toHaveLength(1);
+    expect(bassVoices()[0].frequency.value).toBeCloseTo(146.8324, 3); // C + 2 = D3.
+    await act(() => vi.advanceTimersByTime(358)); // First eighth subdivision, no new main beat.
+    expect(view.host.querySelector(".chord-name.active")).toBe(opening);
+    expect(opening.classList.contains("downbeat")).toBe(true);
+    expect(opening.querySelectorAll("i.filled")).toHaveLength(1);
+    expect(metronomeVoices()).toHaveLength(1);
+    await view.changePlayback({ shift: 3 });
+    expect(bassVoices().at(-1)!.frequency.value).toBeCloseTo(155.5635, 3);
+    expect(metronomeVoices()).toHaveLength(1);
+    await act(() => vi.advanceTimersByTime(714)); // Second main beat, tick 3.
+    expect(view.host.querySelectorAll(".chord-name.active i.filled")).toHaveLength(2);
+    expect(metronomeVoices()).toHaveLength(2);
+    await act(() => vi.advanceTimersByTime(1071)); // G still starts at tick 6.
+    expect(view.host.querySelectorAll(".chord-name")[1].classList.contains("active")).toBe(true);
+    expect(view.host.querySelectorAll(".chord-name.active i.filled")).toHaveLength(1);
+    await act(() => vi.advanceTimersByTime(2143)); // Next bar starts at tick 12.
+    expect(metronomeVoices().map((voice) => voice.frequency.value)).toEqual([1300, 900, 900, 900, 1300]);
+    expect(view.host.querySelectorAll(".chord-name")[2].classList.contains("active")).toBe(true);
+    expect(view.host.querySelector(".chord-name.active")?.classList.contains("downbeat")).toBe(true);
+    await act(() => view.host.querySelectorAll<HTMLElement>(".chord-name")[11].querySelector<HTMLElement>("i")!.click());
+    expect(view.host.querySelectorAll(".chord-name")[11].classList.contains("active")).toBe(true);
+    expect(view.host.querySelectorAll(".chord-name.active i")).toHaveLength(1);
+    await act(() => vi.advanceTimersByTime(1072)); // Short F lasts one main beat, then G.
+    expect(view.host.querySelectorAll(".chord-name")[12].classList.contains("active")).toBe(true);
+    await view.pause();
+    expect(view.host.querySelectorAll(".chord-name.active i.filled")).toHaveLength(1);
+  } finally { await view.close(); }
+});
 
 beforeEach(() => {
   vi.useFakeTimers();

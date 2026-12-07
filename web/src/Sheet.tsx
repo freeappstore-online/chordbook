@@ -8,6 +8,7 @@ import {
   meterOf,
   parseLine,
   transpose,
+  ticksPerPulse,
 } from "./music";
 export function ChordDiagram({
   chord,
@@ -105,6 +106,7 @@ export function Sheet({
   onSeek?: (index: number) => void;
 }) {
   const timeline = chordTimeline(body);
+  const pulse = ticksPerPulse(body, timeline);
   let index = -1,
     elapsed = 0,
     meterLabel = "";
@@ -112,17 +114,18 @@ export function Sheet({
     const at = ++index;
     const on = at === active;
     const duration = timeline[index]?.beats ?? 1;
-    const filled = Math.max(0, Math.min(duration, beat - elapsed + 1));
+    const dots = duration / pulse;
+    const filled = Math.max(0, Math.min(dots, Math.floor((beat - elapsed) / pulse) + 1));
     elapsed += duration;
     const shown = transpose(name, shift, flats);
     const symbol = chordSymbol(shown);
     const className = `chord-name ${inBar ? "in-bar" : ""} ${on ? "active" : ""} ${on && downbeat ? "downbeat" : ""} ${symbol.optional ? "optional" : ""}`;
     // Remounted on each beat so the pulse animation replays.
-    const k = on ? `b${beat}` : key;
+    const k = on ? `b${Math.floor(beat / pulse)}` : key;
     const content = <>
       <span>{shown}</span>
       <span className="chord-beats" aria-hidden="true">
-        {Array.from({ length: duration }, (_, n) => (
+        {Array.from({ length: dots }, (_, n) => (
           <i key={n} className={n < filled ? "filled" : ""} />
         ))}
       </span>
@@ -188,7 +191,7 @@ export function Sheet({
             </h3>
           ) : null;
         }
-        if (/^\{(?:time|beats|pickup|key|tempo|capo|title|artist)\s*:/i.test(line.trim()))
+        if (/^\{(?:time|beats|pickup|pulse|key|tempo|capo|title|artist)\s*:/i.test(line.trim()))
           return null;
         // A chart cue: the first words of a section, ending in "…".
         if (/…\s*$/.test(line) && !line.includes("["))

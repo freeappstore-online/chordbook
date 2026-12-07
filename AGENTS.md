@@ -1,5 +1,6 @@
 # Chordbook working instructions
 
+- Never use a browser or browser automation to check this app. Verify chart rendering and playback through source inspection, component/unit tests, build checks, and production artifact checks over HTTP.
 - Beginner standard charts show a chord box at the start of **every bar**, even when the same chord repeats from the previous bar. Add another box inside the bar **only when the chord changes**. Do not show a separate unchanged chord box for each individual beat.
 - Dots inside each box count that chord's playback beats. A full-bar G in 3/4 has three dots. If a 3/4 bar has G for two beats and D7 for the last beat, show two boxes with two dots and one dot. Preserve pickups and partial bars accurately.
 - Preserve natural lyric lines and musical phrases; do not place every bar or word in a separate narrow vertical row. Chord boxes belong above the flowing lyrics. Let lines wrap only when the viewport requires it.
