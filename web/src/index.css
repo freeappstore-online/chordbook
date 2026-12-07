@@ -1309,7 +1309,7 @@
   .notice {
     position: fixed;
     z-index: 100;
-    bottom: 25px;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
     width: max-content;
