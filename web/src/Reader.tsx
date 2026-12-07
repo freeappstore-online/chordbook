@@ -11,19 +11,17 @@ import {
   Play,
   Plus,
   Sparkles,
-  X,
 } from "lucide-react";
 import {
   bassPitch,
   chordTimeline,
-  chordsIn,
   isEmptyBody,
   initialMeter,
   transpose,
   toChordPro,
   type Song,
 } from "./music";
-import { ChordDiagram, Sheet } from "./Sheet";
+import { Sheet } from "./Sheet";
 import type { ReaderPrefs } from "./Settings";
 import type { PlaybackPrefs } from "./playback";
 import type { Lookup } from "./agent";
@@ -106,8 +104,10 @@ export default function Reader({
   const setRate = (rate: number) => setPlayback({ ...playback, rate: Math.max(50, Math.min(150, rate)) });
   const [controls, setControls] = useState(false);
   const controlsTrigger = useRef<HTMLButtonElement>(null);
-  // The chord whose shapes pop-up is open.
-  const [shape, setShape] = useState<string | null>(null);
+  const openControls = (trigger: HTMLButtonElement) => {
+    controlsTrigger.current = trigger;
+    setControls(true);
+  };
   // Bumped by a tap on a word or bar, so playback restarts from there.
   const [seek, setSeek] = useState(0);
   // Beats played since the start.
@@ -117,7 +117,6 @@ export default function Reader({
     setPlayback({ ...playback, source: saved ? "saved" : "beats" });
     setPlaying(false);
     setBeat(-1);
-    setShape(null);
   };
   const bpm = Math.round((song.bpm * rate) / 100);
   const timeline = chordTimeline(song.body);
@@ -140,7 +139,6 @@ export default function Reader({
     previousReading.current = readingId;
     setPlaying(false);
     setBeat(-1);
-    setShape(null);
   }, [readingId, setPlaying]);
   // Each song reopens where it was last scrolled to.
   useEffect(() => {
@@ -309,7 +307,6 @@ export default function Reader({
     setSeek((s) => s + 1);
     setPlaying(true);
   };
-  const chordList = chordsIn(song.body).map((c) => transpose(c, shift, flats));
   const copySong = async () => {
     const text = songCopyText(song, playback, flats, {
       url: location.href,
@@ -411,15 +408,6 @@ export default function Reader({
             }}
           />
         </Suspense>
-      )}
-      {shape && (
-        <ChordShapes
-          // A tapped chord without a known name (Dm7b5) still gets a slot.
-          chords={chordList.includes(shape) ? chordList : [...chordList, shape]}
-          selected={shape}
-          select={setShape}
-          close={() => setShape(null)}
-        />
       )}
       <div
         ref={scroll}
@@ -534,13 +522,12 @@ export default function Reader({
           <span>{playing ? "Pause" : "Play"}</span>
         </button>
         <button
-          ref={controlsTrigger}
           className="playback-summary"
           title="Transpose and tempo"
           aria-label={`Transpose and tempo: key ${transpose(song.key, shift, flats)}, ${shift > 0 ? "+" : ""}${shift} semitones, ${bpm} BPM, ${meter} time signature`}
           aria-haspopup="dialog"
           aria-expanded={controls}
-          onClick={() => setControls(true)}
+          onClick={(e) => openControls(e.currentTarget)}
         >
           <span className="playback-key">
             <strong>{transpose(song.key, shift, flats)}</strong>
@@ -558,8 +545,11 @@ export default function Reader({
           </button>
           <button
             className="tempo-readout"
-            aria-label={`${bpm} BPM, ${rate === 100 ? "original tempo" : `${Math.abs(rate - 100)}% ${rate < 100 ? "slower" : "faster"} than the original ${song.bpm}`}. Reset to original`}
-            onClick={() => setRate(100)}
+            aria-label={`Transpose and tempo: ${bpm} BPM, ${rate === 100 ? "original tempo" : `${Math.abs(rate - 100)}% ${rate < 100 ? "slower" : "faster"} than the original ${song.bpm}`}`}
+            aria-haspopup="dialog"
+            aria-expanded={controls}
+            title="Transpose, tempo and chord shapes"
+            onClick={(e) => openControls(e.currentTarget)}
           >
             <strong>{bpm}</strong>
             <small className={rate === 100 ? "" : "changed"}>
@@ -589,62 +579,5 @@ export default function Reader({
         </button>
       </div>
     </article>
-  );
-}
-// The song's chord shapes, the tapped one selected. A native modal <dialog>
-// traps focus and closes on Escape.
-function ChordShapes({
-  chords,
-  selected,
-  select,
-  close,
-}: {
-  chords: string[];
-  selected: string;
-  select: (chord: string) => void;
-  close: () => void;
-}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const d = dialog.current!;
-    d.showModal();
-    d.querySelector(".diagram-choice.active")?.scrollIntoView({
-      block: "nearest",
-      inline: "center",
-    });
-    return () => d.close();
-  }, []);
-  return (
-    <dialog
-      ref={dialog}
-      className="chord-shapes"
-      aria-label="Chord shapes"
-      onCancel={(e) => {
-        e.preventDefault();
-        close();
-      }}
-      // A click on the backdrop lands on the dialog itself.
-      onClick={(e) => e.target === e.currentTarget && close()}
-    >
-      <header>
-        <strong>Chord shapes</strong>
-        <button type="button" aria-label="Close chord shapes" onClick={close}>
-          <X size={20} />
-        </button>
-      </header>
-      <div className="chord-shapes-list">
-        {chords.map((c) => (
-          <button
-            type="button"
-            key={c}
-            className={`diagram-choice ${c === selected ? "active" : ""}`}
-            aria-pressed={c === selected}
-            onClick={() => select(c)}
-          >
-            <ChordDiagram chord={c} active={c === selected} />
-          </button>
-        ))}
-      </div>
-    </dialog>
   );
 }

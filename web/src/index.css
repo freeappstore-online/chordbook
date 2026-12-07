@@ -993,10 +993,49 @@
   }
   .playback-controls {
     max-width: 26rem;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
     margin: auto;
   }
   .playback-options {
     padding: 12px 16px 16px;
+  }
+  .playback-chord-section {
+    margin-top: 20px;
+    border-top: 1px solid var(--cb-border);
+    padding-top: 16px;
+  }
+  .playback-chord-section h3 {
+    margin: 0 0 6px;
+    font-size: 0.875rem;
+  }
+  .playback-chord-section p {
+    margin: 0 0 12px;
+    font-size: 0.75rem;
+    color: var(--cb-muted);
+  }
+  .playback-chords {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .playback-chords > li {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+  }
+  .playback-chords .diagram,
+  .playback-chords .diagram svg {
+    width: 66px;
+  }
+  .playback-chords .diagram svg {
+    height: 78px;
+  }
+  .playback-chords .diagram strong {
+    font-size: 0.875rem;
   }
   .playback-option {
     display: grid;

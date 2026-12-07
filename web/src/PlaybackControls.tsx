@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Minus, Plus, X } from "lucide-react";
-import { transpose, type Song } from "./music";
+import { bassPitch, chordTimeline, transpose, type Song } from "./music";
 import { playbackDefaults, type PlaybackPrefs } from "./playback";
+import { ChordDiagram } from "./Sheet";
 
 // Native modal provides focus trapping, Escape and focus return to its trigger.
 export default function PlaybackControls({ song, playback, meter, restore, flats, change, close }: {
@@ -20,6 +21,15 @@ export default function PlaybackControls({ song, playback, meter, restore, flats
     return () => d.close();
   }, []);
   const { shift, rate } = playback;
+  // Keep first-occurrence spelling while merging repeated/enharmonic shapes.
+  // Use the displayed body, including custom chord names the importer accepts.
+  const seen = new Set<string>();
+  const chords = chordTimeline(song.body).map(({ chord }) => transpose(chord, shift, flats)).filter((chord) => {
+    const identity = chord.replace(/(^|\/)([A-G][#b]?)/g, (_, prefix: string, root: string) => `${prefix}${bassPitch(root) ?? root}`);
+    if (seen.has(identity)) return false;
+    seen.add(identity);
+    return true;
+  });
   const dismiss = () => {
     dialog.current?.close();
     close();
@@ -75,6 +85,13 @@ export default function PlaybackControls({ song, playback, meter, restore, flats
             Use corrected standard arrangement in G
           </button>
         </>}
+        <section className="playback-chord-section" aria-labelledby="playback-chords-title">
+          <h3 id="playback-chords-title">Chord shapes</h3>
+          <p>Fingerings for the chords currently shown in this song.</p>
+          {chords.length ? <ul className="playback-chords" aria-label="Song chord shapes">
+            {chords.map((chord) => <li key={chord}><ChordDiagram chord={chord} /></li>)}
+          </ul> : <p>No chords in this song yet.</p>}
+        </section>
       </div>
     </dialog>
   );
