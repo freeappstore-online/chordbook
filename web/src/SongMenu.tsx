@@ -1,14 +1,15 @@
-import { useEffect, useRef, useState } from "react";
-import { Check, Copy, Download, Edit3, Maximize, MoreHorizontal, X } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Check, Copy, Download, Edit3, Info, MoreHorizontal, X } from "lucide-react";
 
-export default function SongMenu({ standardView, hasChart, chooseSource, edit, copy, exportSong, fullscreen }: {
+export default function SongMenu({ standardView, hasChart, chooseSource, edit, copy, exportSong, information, children }: {
   standardView: boolean;
   hasChart: boolean;
   chooseSource: (saved: boolean) => void;
   edit: () => void;
   copy: () => void;
   exportSong: () => void;
-  fullscreen: () => void;
+  information: () => void;
+  children?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -49,13 +50,14 @@ export default function SongMenu({ standardView, hasChart, chooseSource, edit, c
           <span>My saved lyrics</span>{!standardView && <Check size={16} aria-hidden="true" />}
         </button>
       </div>}
+      <div className="song-menu-collections">{children}</div>
       <div className="song-menu-actions">
         <button type="button" aria-label={standardView ? "Edit saved lyrics" : "Edit song"} onClick={() => run(edit)}>
           <Edit3 size={18} aria-hidden="true" /><span>{standardView ? "Edit saved lyrics" : "Edit song"}</span>
         </button>
         <button type="button" aria-label="Copy song" onClick={() => run(copy)}><Copy size={18} aria-hidden="true" /><span>Copy song</span></button>
         <button type="button" aria-label="Export song" onClick={() => run(exportSong)}><Download size={18} aria-hidden="true" /><span>Export ChordPro</span></button>
-        <button type="button" aria-label="Fullscreen song" onClick={() => run(fullscreen)}><Maximize size={18} aria-hidden="true" /><span>Fullscreen</span></button>
+        <button type="button" aria-label="Song information" onClick={() => run(information)}><Info size={18} aria-hidden="true" /><span>Song information</span></button>
       </div>
     </dialog>}
   </>;

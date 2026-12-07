@@ -11,7 +11,7 @@ it("keeps source and secondary actions behind one icon, closes on action, Escape
   const host = document.createElement("div"); document.body.append(host);
   const root = createRoot(host);
   const copy = vi.fn(), chooseSource = vi.fn();
-  const props = { standardView: true, hasChart: true, chooseSource, copy, edit: vi.fn(), exportSong: vi.fn(), fullscreen: vi.fn() };
+  const props = { standardView: true, hasChart: true, chooseSource, copy, edit: vi.fn(), exportSong: vi.fn(), information: vi.fn() };
   try {
     await act(() => root.render(<SongMenu {...props} />));
     const trigger = host.querySelector<HTMLButtonElement>('[aria-label="Song actions"]')!;

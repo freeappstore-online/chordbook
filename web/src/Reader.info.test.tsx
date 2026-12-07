@@ -31,10 +31,11 @@ it("moves the actual chart guidance into information without changing playable s
     expect([...host.querySelectorAll(".sheet-section")].map((heading) => heading.textContent)).toContain("Intro");
     expect([...host.querySelectorAll(".sheet-section")].map((heading) => heading.textContent)).toContain("Verse 1");
     expect(host.querySelectorAll(".sheet-scroll .chord-name")).toHaveLength(chordTimeline(song.body).length);
+    await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Song actions"]')!.click());
     await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Song information"]')!.click());
-    expect(actions.querySelector("dialog")?.textContent).toContain(lesson.hint);
-    expect(actions.querySelector("dialog")?.textContent).toContain("Album-form beginner chart");
-    expect(actions.querySelector("dialog")?.textContent).toContain(lesson.song.note);
+    expect(actions.querySelector(".song-info-dialog")?.textContent).toContain(lesson.hint);
+    expect(actions.querySelector(".song-info-dialog")?.textContent).toContain("Album-form beginner chart");
+    expect(actions.querySelector(".song-info-dialog")?.textContent).toContain(lesson.song.note);
     await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Close song information"]')!.click());
     await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Song actions"]')!.click());
     await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="Copy song"]')!.click());

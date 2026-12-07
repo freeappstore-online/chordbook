@@ -1,5 +1,5 @@
 import SearchBar from "./SearchBar";
-import SongCollections from "./SongCollections";
+import SongCollections, { CollectionAction } from "./SongCollections";
 import { collectionChange, collectionMember } from "./collections";
 import {
   CATALOG,
@@ -268,7 +268,7 @@ export default function App() {
     const latest = getPreference("chordbook", "songs", validSongs);
     const current = (latest.ok && latest.value ? latest.value : songsRef.current).map(withDefaultLabels);
     const result = collectionChange(current, target, action);
-    if (result.changed && !persist(result.songs)) return;
+    if (result.changed && !persist(result.songs)) return false;
     if (!result.changed) {
       songsRef.current = result.songs;
       setSongs(result.songs);
@@ -283,6 +283,7 @@ export default function App() {
       : action === "setlist"
         ? result.added ? "Added to My setlist and saved to My library." : "Added to My setlist. Already saved in My library."
         : result.added ? "Saved to My library on this device." : "Already in My library.");
+    return true;
   };
   const add = (next: Song) => changeCollection(next, "library", true);
   // A Discover song opened before it is added to the library.
@@ -306,8 +307,11 @@ export default function App() {
   const lookedUp = (target: Song, found: Lookup) => {
     const next = applyLookup(target, found);
     if (songsRef.current.some((s) => s.id === target.id)) {
-      if (update(next)) setNotice("Lyrics saved on this device.");
-    } else add(next);
+      if (!update(next)) return false;
+      setNotice("Lyrics saved on this device.");
+      return true;
+    }
+    return add(next);
   };
   useEffect(() => {
     const result = takeConnectResult();
@@ -540,15 +544,9 @@ export default function App() {
                         </span>
                         <span className="key-badge">{s.key}</span>
                       </button>
-                      <button
-                        className={`favorite ${s.favorite ? "favorited" : ""}`}
-                        title={s.favorite ? "Remove from My setlist" : "Add to My setlist"}
-                        aria-label={`${s.favorite ? "Remove" : "Add"} ${s.title} ${s.favorite ? "from" : "to"} setlist`}
-                        onClick={() => changeCollection(s, s.favorite ? "remove-setlist" : "setlist")}
-                      >
-                        <ListMusic size={17} aria-hidden="true" />
-                        <span>{s.favorite ? "Remove from setlist" : "Add to setlist"}</span>
-                      </button>
+                      <CollectionAction collection="setlist" selected={s.favorite}
+                        label={`${s.favorite ? "Remove" : "Add"} ${s.title} ${s.favorite ? "from" : "to"} setlist`}
+                        onClick={() => changeCollection(s, s.favorite ? "remove-setlist" : "setlist")} />
                       {tab === "setlist" && (
                         <div className="reorder">
                           <button
@@ -574,7 +572,7 @@ export default function App() {
                   <div className="empty-state">
                     <Music2 size={30} />
                     <h2>Build your set</h2>
-                    <p>Open a song and choose Add to My setlist. It will also be saved in My library.</p>
+                    <p>Use a song’s setlist icon to add it here.</p>
                   </div>
                 )}
                 <button

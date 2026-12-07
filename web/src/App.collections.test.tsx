@@ -88,3 +88,39 @@ it("keeps preview membership unchanged when storage fails and explains the failu
   expect(host.querySelector('[aria-label="Add to My setlist"]')).not.toBeNull();
   expect(host.querySelector<HTMLButtonElement>(".song-collections button")!.disabled).toBe(false);
 });
+
+it("keeps library and setlist rows icon-only while toggling and reordering saved songs without changing personal data", async () => {
+  history.replaceState(null, "", "/");
+  const first: Song = { id: "one", title: "One", artist: "Personal", key: "D", bpm: 72, capo: 3, body: "[D]My words", kind: "original", favorite: false, labels: ["Mine"] };
+  const second: Song = { ...first, id: "two", title: "Two", favorite: true };
+  storage.values.set("songs", [first, second]);
+  const playback = { "personal-one": { shift: 2, rate: 90, source: "saved" } };
+  storage.values.set("playback", playback);
+  await render();
+  const rowAction = (name: string) => host.querySelector<HTMLButtonElement>(`.song-row [aria-label="${name}"]`)!;
+  const expectCompact = () => {
+    const buttons = [...host.querySelectorAll<HTMLButtonElement>(".song-row .collection-action")];
+    expect(buttons.length).toBeGreaterThan(0);
+    for (const button of buttons) {
+      expect(button.textContent).toBe("");
+      expect(button.querySelector("svg")).not.toBeNull();
+      expect(button.querySelector("span")).toBeNull();
+      expect(button.title).toBe(button.getAttribute("aria-label"));
+    }
+  };
+  expectCompact();
+  expect(rowAction("Add One to setlist").getAttribute("aria-pressed")).toBe("false");
+  expect(rowAction("Remove Two from setlist").getAttribute("aria-pressed")).toBe("true");
+  await act(() => rowAction("Add One to setlist").click());
+  expect(saved()).toEqual([{ ...first, favorite: true }, second]);
+  expect(rowAction("Remove One from setlist").classList.contains("selected")).toBe(true);
+  await act(() => host.querySelector<HTMLButtonElement>('.header-tab[aria-label="My setlist"]')!.click());
+  expectCompact();
+  expect(host.querySelectorAll(".song-row")).toHaveLength(2);
+  await act(() => host.querySelector<HTMLButtonElement>('[aria-label="Move One down"]')!.click());
+  expect(saved().map((s) => s.id)).toEqual(["two", "one"]);
+  await act(() => rowAction("Remove One from setlist").click());
+  expect(saved()).toEqual([second, first]);
+  expect(host.querySelectorAll(".song-row")).toHaveLength(1);
+  expect(storage.values.get("playback")).toEqual(playback);
+});

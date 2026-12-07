@@ -19,18 +19,23 @@ function Note({ text }: { text: string }) {
 }
 
 // Keeping the notes out of the sheet does not change the ChordPro source.
-export default function SongInfo({ song, hint, source, holdHint = false }: {
+export default function SongInfo({ song, hint, source, holdHint = false, externalOpen, onClose }: {
   song: Song;
   hint?: string;
   source?: string;
   holdHint?: boolean;
+  externalOpen?: boolean;
+  onClose?: () => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [localOpen, setOpen] = useState(false);
+  const open = externalOpen ?? localOpen;
+  const returnFocus = useRef<HTMLElement | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useId();
   useEffect(() => {
     if (!open) return;
+    returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const d = dialog.current!;
     d.showModal();
     return () => d.close();
@@ -38,15 +43,16 @@ export default function SongInfo({ song, hint, source, holdHint = false }: {
   const close = () => {
     dialog.current?.close();
     setOpen(false);
-    trigger.current?.focus();
+    onClose?.();
+    (trigger.current ?? returnFocus.current)?.focus();
   };
   const comments = songComments(song.body);
   return <>
-    <button ref={trigger} type="button" className="header-icon song-info-trigger"
+    {externalOpen === undefined && <button ref={trigger} type="button" className="header-icon song-info-trigger"
       aria-label="Song information" title="Song information" aria-haspopup="dialog"
       aria-expanded={open} onClick={() => setOpen(true)}>
       <Info size={18} aria-hidden="true" />
-    </button>
+    </button>}
     {open && <dialog ref={dialog} className="chord-shapes song-info-dialog"
       aria-labelledby={title} onCancel={(e) => { e.preventDefault(); close(); }}
       onClick={(e) => e.target === e.currentTarget && close()}>

@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
-  Edit3,
   ExternalLink,
   Minus,
   Pause,
@@ -9,11 +8,12 @@ import {
   Plus,
   Sparkles,
   SkipForward,
+  Maximize,
+  X,
 } from "lucide-react";
 import {
   bassPitch,
   chordTimeline,
-  isEmptyBody,
   initialMeter,
   transpose,
   toChordPro,
@@ -87,7 +87,7 @@ export default function Reader({
   // paste: open the editor with the AI paste box open.
   edit: (paste?: boolean) => void;
   // The song's agent lookup finished: save it.
-  lookedUp: (song: Song, found: Lookup) => void;
+  lookedUp: (song: Song, found: Lookup) => boolean | void;
   // Explicitly replace a personal Amazing Grace arrangement with the standard.
   restore?: () => void;
   // Top-bar element that holds this song's actions.
@@ -104,6 +104,16 @@ export default function Reader({
     { size, flats, wake, bass, metronome } = prefs;
   const setRate = (rate: number) => setPlayback({ ...playback, rate: Math.max(50, Math.min(150, rate)) });
   const [controls, setControls] = useState(false);
+  const [information, setInformation] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const toolsDialog = useRef<HTMLDialogElement>(null);
+  const toolsTrigger = useRef<HTMLButtonElement>(null);
+  const closeTools = () => {
+    const wasOpen = toolsDialog.current?.open;
+    toolsDialog.current?.close(); setToolsOpen(false);
+    if (wasOpen) toolsTrigger.current?.focus();
+  };
+  const pasteWithAI = () => { closeTools(); if (standardView) chooseSource(true); edit(true); };
   const controlsTrigger = useRef<HTMLButtonElement>(null);
   const openControls = (trigger: HTMLButtonElement) => {
     controlsTrigger.current = trigger;
@@ -137,6 +147,17 @@ export default function Reader({
   beatRef.current = beat;
   const scroll = useRef<HTMLDivElement>(null);
   const reader = useRef<HTMLElement>(null);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [fullscreenSlot, setFullscreenSlot] = useState<HTMLDivElement | null>(null);
+  const toolbarSlot = fullscreen ? fullscreenSlot : actionsSlot;
+  useEffect(() => {
+    const changed = () => {
+      setToolsOpen(false); setInformation(false);
+      setFullscreen(document.fullscreenElement === reader.current);
+    };
+    document.addEventListener("fullscreenchange", changed);
+    return () => document.removeEventListener("fullscreenchange", changed);
+  }, []);
   const previousReading = useRef(readingId);
   useEffect(() => {
     if (previousReading.current === readingId) return;
@@ -336,27 +357,47 @@ export default function Reader({
   };
   return (
     <article ref={reader} className="song-reader">
-      {actionsSlot &&
+      {fullscreen && <div ref={setFullscreenSlot} className="fullscreen-toolbar" role="toolbar" aria-label="Song controls"><strong>{song.title}</strong></div>}
+      {toolbarSlot &&
         createPortal(
           <>
-            {collectionActions}
-            <SongInfo song={song}
-              source={beatChart ? standardView ? beatChart.source : "My saved lyrics" : undefined}
-              hint={beatChart ? standardView ? beatChart.hint : "Your device’s saved arrangement. Edit changes this copy." : undefined}
-              holdHint={song.id === "amazing-grace" && song.body.includes("]—")} />
-            <SongMenu standardView={standardView} hasChart={!!beatChart}
-              chooseSource={chooseSource}
-              edit={() => { if (standardView) chooseSource(true); edit(); }}
-              copy={() => void copySong()}
-              exportSong={exportSong}
-              fullscreen={() => {
+            <button ref={toolsTrigger} type="button" className="header-icon" aria-label="AI song tools" title="AI song tools"
+              aria-haspopup="dialog" aria-expanded={toolsOpen} onClick={() => { toolsDialog.current?.showModal(); setToolsOpen(true); }}>
+              <Sparkles size={19} aria-hidden="true" />
+            </button>
+            <button type="button" className="header-icon" aria-label={fullscreen ? "Exit fullscreen" : "Fullscreen song"} title={fullscreen ? "Exit fullscreen" : "Fullscreen"}
+              onClick={() => {
                 if (document.fullscreenElement) void document.exitFullscreen();
                 else if (reader.current?.requestFullscreen)
                   void reader.current.requestFullscreen().catch(() => notify("Fullscreen is unavailable in this browser."));
                 else notify("Fullscreen is unavailable. Use the play view as your music stand.");
-              }} />
+              }}><Maximize size={19} aria-hidden="true" /></button>
+            <SongMenu standardView={standardView} hasChart={!!beatChart}
+              chooseSource={chooseSource} information={() => setInformation(true)}
+              edit={() => { if (standardView) chooseSource(true); edit(); }}
+              copy={() => void copySong()} exportSong={exportSong}>{collectionActions}</SongMenu>
+            <SongInfo song={song} externalOpen={information} onClose={() => setInformation(false)}
+              source={beatChart ? standardView ? beatChart.source : "My saved lyrics" : undefined}
+              hint={beatChart ? standardView ? beatChart.hint : "Your device’s saved arrangement. Edit changes this copy." : undefined}
+              holdHint={song.id === "amazing-grace" && song.body.includes("]—")} />
+            <dialog ref={toolsDialog} className="chord-shapes song-tools" aria-label="AI song tools" onClose={() => setToolsOpen(false)}
+              onCancel={(e) => { e.preventDefault(); closeTools(); }} onClick={(e) => e.target === e.currentTarget && closeTools()}>
+              <header><strong>AI song tools</strong><button type="button" aria-label="Close AI song tools" onClick={closeTools}><X size={20} /></button></header>
+              <div className="song-tools-content">
+                <Suspense fallback={<p role="status">Loading song tools…</p>}><LookupPanel song={savedSong}
+                  onResult={(found) => {
+                    setPlaying(false); setBeat(-1);
+                    if (lookedUp(savedSong, found) === false) return;
+                    chooseSource(true); closeTools();
+                  }} onPaste={pasteWithAI} /></Suspense>
+                <button type="button" className="secondary" onClick={pasteWithAI}><Sparkles size={15} aria-hidden="true" /> Paste with AI</button>
+                <ul className="chord-sites">{CHORD_SITES.map(([name, url]) => <li key={name}>
+                  <a href={url(`${savedSong.title} ${savedSong.artist}`)} target="_blank" rel="noreferrer">{name} <ExternalLink size={12} /></a>
+                </li>)}</ul>
+              </div>
+            </dialog>
           </>,
-          actionsSlot,
+          toolbarSlot,
         )}
       <h2 className="visually-hidden">{song.title}</h2>
       {controls && (
@@ -393,82 +434,6 @@ export default function Reader({
           downbeat={downbeats.current.has(Math.floor(beat / pulse) * pulse)}
           onSeek={playFrom}
         />
-        {!standardView && song.kind === "chart" && (
-          <div className="starter-note">
-            <Edit3 size={20} />
-            <strong>Know the words?</strong>
-            <p>
-              Paste the lyrics and AI places this chart's chords on them. The
-              lyrics stay on your device.
-            </p>
-            <button onClick={() => edit()}>
-              Add lyrics <Plus size={15} />
-            </button>
-            <Suspense fallback={<p role="status">Loading song tools…</p>}><LookupPanel
-              song={song}
-              onResult={(found) => lookedUp(song, found)}
-              onPaste={() => edit(true)}
-            /></Suspense>
-          </div>
-        )}
-        {!standardView && (song.kind === "starter" || isEmptyBody(song.body)) && (
-          <section className="find-chords" aria-labelledby="find-chords">
-            <h3 id="find-chords">Find the chords</h3>
-            <p>
-              {song.kind === "starter"
-                ? "This song only has a chord palette so far."
-                : "This song has no chords yet."}{" "}
-              Look it up on a chord site, then bring it into Chordbook.
-            </p>
-            <ul className="chord-sites">
-              {CHORD_SITES.map(([name, url]) => (
-                <li key={name}>
-                  <a
-                    href={url(`${song.title} ${song.artist}`)}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {name} <ExternalLink size={12} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <ol className="import-ways">
-              <li>
-                <strong>Ask your agent, one tap.</strong>
-                <Suspense fallback={<p role="status">Loading song tools…</p>}><LookupPanel
-                  song={song}
-                  onResult={(found) => lookedUp(song, found)}
-                  onPaste={() => edit(true)}
-                /></Suspense>
-              </li>
-              <li>
-                <strong>Paste the whole page, AI imports it.</strong>
-                <p>
-                  On the chord page, select everything (Ctrl+A or ⌘A) and copy
-                  it. Paste it here and AI removes the ads and menus and brings
-                  in the lyrics, chords and sections. Needs your own Anthropic
-                  API key.
-                </p>
-                <button onClick={() => edit(true)}>
-                  <Sparkles size={15} /> Paste with AI
-                </button>
-              </li>
-              <li>
-                <strong>Copy it in yourself.</strong>
-                <p>
-                  Copy just the song and paste it: chords written above the
-                  lyrics are converted for you. Or type it line by line, placing
-                  the cursor and tapping a chord, as{" "}
-                  <code>[G]Amazing [C]grace</code>.
-                </p>
-                <button onClick={() => edit()}>
-                  <Edit3 size={15} /> Write it yourself
-                </button>
-              </li>
-            </ol>
-          </section>
-        )}
         <div className="end-mark">◇</div>
       </div>
       <div className="transport">

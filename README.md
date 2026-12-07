@@ -12,7 +12,9 @@ On a song page, tap the key or BPM beside Play to open transpose, tempo and the 
 
 Tap a chord or its dots on the song to play from that exact occurrence. Chord-shape browsing is in the playbar settings. The **ⓘ Song information** button holds chart guidance, explanatory comments and arrangement/source notes; the sheet keeps its playable section headings. Copy/export retains the underlying notes and timing directives.
 
-Song pages keep their controls in one compact header and one bottom playbar. The library and setlist icons show membership through their checked/accented states, with accessible names and tooltips. Adding to a setlist also saves the song to the library; removing it from the setlist keeps the library copy. The **⋯** menu holds source selection, edit, copy, export and fullscreen; the **ⓘ** icon opens Song information. Existing personal arrangements are reused by song identity, so adding a catalog preview does not overwrite lyrics or create a second copy.
+Song pages keep their controls in one compact header and one bottom playbar. **AI tools** and **Fullscreen** have separate icon buttons; both remain available in fullscreen alongside the menu and exit action. The **⋯** menu holds collection icons, source selection, edit, copy, export and **ⓘ Song information**. Library/setlist rows and Discover tiles use the same fixed-size membership icons with checked/accented states, accessible names and tooltips. Adding to a setlist also saves the song to the library; removing it from the setlist keeps the library copy. Existing personal arrangements are reused by song identity, so adding a catalog preview does not overwrite lyrics or create a second copy.
+
+The AI popup offers agent lookup and paste-with-AI from both standard charts and saved arrangements. Closing it keeps a pending lookup running, and reopening the song resumes a stored request. Successful results open the personal saved arrangement; storage failures leave the selected source unchanged. Song pages no longer add separate AI/import panels below the chart.
 
 ## Song library
 

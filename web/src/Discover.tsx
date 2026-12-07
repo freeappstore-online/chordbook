@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
-  Check,
   ExternalLink,
   Guitar,
   ListMusic,
@@ -19,6 +18,7 @@ import {
   type CatalogKind,
 } from "./catalog";
 import type { Song } from "./music";
+import { CollectionAction } from "./SongCollections";
 const PAGE_SIZE = 24;
 const LABELS = {
   sheet: "Lyrics + chords",
@@ -189,30 +189,15 @@ export default function Discover({
                     {entry.starter.chords.join(" · ")}
                   </span>
                 )}
-                <div className="catalog-card-actions">
-                  <button
-                    onClick={() => {
-                      if (existing) choose(existing);
-                      else if (entry.kind === "reference")
-                        draft(catalogSong(entry));
-                      else add(catalogSong(entry));
-                    }}
-                    aria-label={
-                      existing
-                        ? `Open ${entry.title}`
-                        : entry.kind === "reference"
-                          ? `Create sheet for ${entry.title}`
-                          : `Save ${entry.title} to My library`
-                    }
-                  >
-                    {existing ? <Check size={13} /> : <Plus size={13} />}{" "}
-                    {existing
-                      ? "Open from My library"
-                      : entry.kind === "reference"
-                        ? "Create sheet"
-                        : "Save to My library"}
-                  </button>
-                </div>
+              </div>
+              <div className="catalog-card-actions">
+                {entry.kind === "reference" && !existing ? <button type="button" className="header-icon"
+                  aria-label={`Create sheet for ${entry.title}`} title={`Create sheet for ${entry.title}`}
+                  onClick={() => draft(catalogSong(entry))}>
+                  <Plus size={19} aria-hidden="true" />
+                </button> : <CollectionAction collection="library" selected={!!existing}
+                  label={existing ? `Open ${entry.title} from My library` : `Save ${entry.title} to My library`}
+                  onClick={() => existing ? choose(existing) : add(catalogSong(entry))} />}
               </div>
             </div>
           );
