@@ -217,6 +217,9 @@ export default function Reader({
     return at + t.beats;
   }, 0);
   const lastSeek = useRef(seek);
+  const bassCapo = useRef(song.capo);
+  bassCapo.current = song.capo;
+  const retuneBass = useRef<(() => void) | undefined>(undefined);
   useEffect(() => {
     if (!active || !playing) return;
     const audio = bass || metronome ? new AudioContext() : undefined;
@@ -239,35 +242,65 @@ export default function Reader({
       g.connect(audio.destination);
       o.start();
       o.stop(t + seconds + 0.01);
+      return o;
     };
+    let bassVoice: OscillatorNode | undefined;
+    const playBass = (at: number, held = false) => {
+      if (!bass || at < 0 || at >= total.current) return;
+      let onset = at, next = chordAt.current.get(at);
+      if (held && !next) {
+        for (const [from, event] of chordAt.current) {
+          if (from > at) break;
+          onset = from;
+          next = event;
+        }
+      }
+      if (!next) return;
+      bassVoice?.stop();
+      bassVoice = undefined;
+      const pitch = bassPitch(next.chord);
+      // Use the same transposed chord as the sheet, then add sounding capo.
+      // Replace a held voice immediately; do not wait for another chord box.
+      if (pitch !== undefined)
+        bassVoice = sound(
+          440 * 2 ** ((40 + ((pitch + bassCapo.current + 8) % 12) - 69) / 12),
+          "triangle", 0.35,
+          Math.min(2.5, ((onset + next.beats - at) * 60) / bpm),
+        );
+    };
+    retuneBass.current = () => playBass(beatRef.current, true);
     let n = beatRef.current;
     const tick = () => {
       n += 1;
       if (n >= total.current) return setBeat(n);
       if (metronome)
         sound(downbeats.current.has(n) ? 1300 : 900, "sine", 0.12, 0.06);
-      const next = bass ? chordAt.current.get(n) : undefined;
-      const pitch = next && bassPitch(next.chord);
-      // Sounding pitch (capo raises it) between E2 and D#3.
-      if (pitch !== undefined)
-        sound(
-          440 * 2 ** ((40 + ((pitch + song.capo + 8) % 12) - 69) / 12),
-          "triangle",
-          0.35,
-          Math.min(2.5, (next!.beats * 60) / bpm),
-        );
+      playBass(n);
       setBeat(n);
     };
     // Starting, or jumping to a tapped word, plays that beat at once; a tempo
     // change keeps time.
     if (n < 0 || seek !== lastSeek.current) tick();
+    else playBass(n, true);
     lastSeek.current = seek;
     const timer = setInterval(tick, 60000 / bpm);
     return () => {
       clearInterval(timer);
+      retuneBass.current = undefined;
+      bassVoice?.stop();
       void audio?.close();
     };
-  }, [playing, bpm, active, notify, bass, metronome, seek, song.capo]);
+  }, [playing, bpm, active, notify, bass, metronome, seek]);
+  const previousBassSettings = useRef({ shift, capo: song.capo, body: song.body, readingId });
+  useEffect(() => {
+    const previous = previousBassSettings.current;
+    previousBassSettings.current = { shift, capo: song.capo, body: song.body, readingId };
+    // A different song/source pauses playback above. Pitch edits in the same
+    // reading replace just its bass voice, preserving timer phase and dots.
+    if (previous.readingId === readingId &&
+      (previous.shift !== shift || previous.capo !== song.capo || previous.body !== song.body))
+      retuneBass.current?.();
+  }, [shift, song.capo, song.body, readingId]);
   // Play from a chord (index in sheet order): its first beat comes next.
   const playFrom = (index: number) => {
     setBeat(timeline.slice(0, index).reduce((b, t) => b + t.beats, 0) - 1);
