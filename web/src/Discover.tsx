@@ -202,15 +202,15 @@ export default function Discover({
                         ? `Open ${entry.title}`
                         : entry.kind === "reference"
                           ? `Create sheet for ${entry.title}`
-                          : `Add ${entry.title}`
+                          : `Save ${entry.title} to My library`
                     }
                   >
                     {existing ? <Check size={13} /> : <Plus size={13} />}{" "}
                     {existing
-                      ? "In your library"
+                      ? "Open from My library"
                       : entry.kind === "reference"
                         ? "Create sheet"
-                        : "Play & add"}
+                        : "Save to My library"}
                   </button>
                 </div>
               </div>

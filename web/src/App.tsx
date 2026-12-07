@@ -1,9 +1,12 @@
 import SearchBar from "./SearchBar";
+import SongCollections from "./SongCollections";
+import { collectionChange, collectionMember } from "./collections";
 import {
   CATALOG,
   GENRES,
   catalogBySlug,
   catalogSong,
+  identity,
   songSlug,
   withDefaultLabels,
 } from "./catalog";
@@ -28,10 +31,8 @@ import {
   ArrowLeft,
   ArrowUp,
   Guitar,
-  Heart,
   Library,
   ListMusic,
-  ListPlus,
   Music2,
   Plus,
   Upload,
@@ -84,9 +85,10 @@ const songRoute = (path: string) => {
 function resolveSong(path: string, songs: Song[]) {
   const slug = songRoute(path);
   if (!slug) return null;
-  const saved = songs.find((s) => songSlug(s) === slug);
-  if (saved) return { saved, preview: null };
   const entry = catalogBySlug(slug);
+  const saved = songs.find((s) => songSlug(s) === slug)
+    ?? (entry && songs.find((s) => identity(s.title, s.artist) === identity(entry.title, entry.artist)));
+  if (saved) return { saved, preview: null };
   return entry ? { saved: null, preview: catalogSong(entry) } : null;
 }
 // The SDK's Settings page lives at /settings; /profile is the old address.
@@ -139,6 +141,7 @@ export default function App() {
   songsRef.current = songs;
   const saved = songs.find((s) => s.id === selected) ?? songs[0];
   const song = preview ?? saved;
+  const membership = song ? collectionMember(songs, song) : undefined;
   // Another tab or the installed app saved the library: use its copy, so this
   // tab's next save doesn't overwrite it.
   useEffect(
@@ -212,6 +215,7 @@ export default function App() {
       );
       return false;
     }
+    songsRef.current = next;
     setSongs(next);
     return true;
   };
@@ -260,14 +264,31 @@ export default function App() {
       setNotice("Song saved on this device.");
     }
   };
-  const add = (next: Song) => {
-    if (persist([...songs, next])) {
-      choose(next);
-      setNotice("Added to your library.");
+  const changeCollection = (target: Song, action: "library" | "setlist" | "remove-setlist", open = false) => {
+    const latest = getPreference("chordbook", "songs", validSongs);
+    const current = (latest.ok && latest.value ? latest.value : songsRef.current).map(withDefaultLabels);
+    const result = collectionChange(current, target, action);
+    if (result.changed && !persist(result.songs)) return;
+    if (!result.changed) {
+      songsRef.current = result.songs;
+      setSongs(result.songs);
     }
+    if (open) choose(result.song);
+    else if (preview && collectionMember(result.songs, preview)) {
+      setPreview(null);
+      setSelected(result.song.id);
+    }
+    setNotice(action === "remove-setlist"
+      ? "Removed from My setlist. The song is still in My library."
+      : action === "setlist"
+        ? result.added ? "Added to My setlist and saved to My library." : "Added to My setlist. Already saved in My library."
+        : result.added ? "Saved to My library on this device." : "Already in My library.");
   };
+  const add = (next: Song) => changeCollection(next, "library", true);
   // A Discover song opened before it is added to the library.
   const openPreview = (s: Song) => {
+    const existing = collectionMember(songsRef.current, s);
+    if (existing) return choose(existing);
     go(`/song/${songSlug(s)}`);
     setPreview(s);
     setPlaying(false);
@@ -361,16 +382,6 @@ export default function App() {
                   <ArrowLeft size={20} />
                 </button>
                 <strong>{song.title}</strong>
-                {preview && (
-                  <button
-                    className="header-icon primary"
-                    aria-label={`Add ${song.title} to library`}
-                    title="Add to library"
-                    onClick={() => add(preview)}
-                  >
-                    <ListPlus size={20} />
-                  </button>
-                )}
                 <span ref={setReaderSlot} className="header-slot" />
               </span>
             )}
@@ -500,7 +511,7 @@ export default function App() {
                 <div className="list-label">
                   <span>
                     {tab === "setlist"
-                      ? "FAVORITES · IN PLAY ORDER"
+                      ? "MY SETLIST · IN PLAY ORDER"
                       : "ALL SONGS"}
                   </span>
                   <span>
@@ -531,13 +542,12 @@ export default function App() {
                       </button>
                       <button
                         className={`favorite ${s.favorite ? "favorited" : ""}`}
+                        title={s.favorite ? "Remove from My setlist" : "Add to My setlist"}
                         aria-label={`${s.favorite ? "Remove" : "Add"} ${s.title} ${s.favorite ? "from" : "to"} setlist`}
-                        onClick={() => update({ ...s, favorite: !s.favorite })}
+                        onClick={() => changeCollection(s, s.favorite ? "remove-setlist" : "setlist")}
                       >
-                        <Heart
-                          size={17}
-                          fill={s.favorite ? "currentColor" : "none"}
-                        />
+                        <ListMusic size={17} aria-hidden="true" />
+                        <span>{s.favorite ? "Remove from setlist" : "Add to setlist"}</span>
                       </button>
                       {tab === "setlist" && (
                         <div className="reorder">
@@ -564,7 +574,7 @@ export default function App() {
                   <div className="empty-state">
                     <Music2 size={30} />
                     <h2>Build your set</h2>
-                    <p>Tap the heart on any song to add it here.</p>
+                    <p>Open a song and choose Add to My setlist. It will also be saved in My library.</p>
                   </div>
                 )}
                 <button
@@ -588,6 +598,12 @@ export default function App() {
                 memory={readerMemory.current}
                 key={song.id}
                 song={song}
+                collectionActions={<SongCollections
+                  inLibrary={Boolean(membership)}
+                  inSetlist={Boolean(membership?.favorite)}
+                  save={() => changeCollection(song, "library")}
+                  setlist={() => changeCollection(song, membership?.favorite ? "remove-setlist" : "setlist")}
+                />}
                 beatChart={beatLesson(song, songSlug(song))}
                 restore={song.id === "amazing-grace" && (song.body !== AMAZING_GRACE_BODY || song.key !== "G") ? () => {
                   const corrected = correctedAmazingGrace(song);

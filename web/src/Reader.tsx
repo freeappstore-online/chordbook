@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
   Copy,
@@ -71,6 +71,7 @@ export default function Reader({
   lookedUp,
   restore,
   actionsSlot,
+  collectionActions,
   notify,
   next,
 }: {
@@ -92,6 +93,7 @@ export default function Reader({
   restore?: () => void;
   // Top-bar element that holds this song's actions.
   actionsSlot: HTMLElement | null;
+  collectionActions?: ReactNode;
   notify: (s: string) => void;
   next: () => void;
 }) {
@@ -384,6 +386,7 @@ export default function Reader({
           actionsSlot,
         )}
       <h2 className="visually-hidden">{song.title}</h2>
+      {collectionActions}
       {beatChart && <div className="song-source">
         <div role="group" aria-label="Song source" className="source-choice">
           <button type="button" aria-pressed={standardView} onClick={() => chooseSource(false)}>Chord chart</button>
