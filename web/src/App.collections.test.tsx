@@ -47,6 +47,8 @@ async function click(text: string) {
 }
 const saved = () => storage.values.get("songs") as Song[];
 
+// This reload check includes two cold imports of the full bundled catalog.
+// Allow compiler startup headroom when the complete suite runs in parallel.
 it("saves a linked preview directly to both collections, removes only setlist membership, and reloads", async () => {
   await render();
   expect(host.textContent).toContain("Save to My library");
@@ -64,7 +66,7 @@ it("saves a linked preview directly to both collections, removes only setlist me
   expect(host.querySelector<HTMLButtonElement>(".song-collections button")!.disabled).toBe(true);
   expect(host.textContent).toContain("Add to My setlist");
   expect(saved()).toHaveLength(1);
-});
+}, 15000);
 
 it("recognizes an existing personal song at its catalog link without losing lyrics or playback settings", async () => {
   const own: Song = { id: "my-import", title: "Hallelujah", artist: "Leonard Cohen", key: "D", bpm: 72, capo: 3, body: "[D]My personal words", kind: "original", favorite: false };
