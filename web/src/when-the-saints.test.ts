@@ -24,16 +24,20 @@ describe("When the Saints traditional beginner chart", () => {
   it("counts a three-quarter pickup and the matching breath while repeating every bar's chord", () => {
     expect(initialMeter(WHEN_THE_SAINTS_BODY).label).toBe("4/4");
     const timeline = chordTimeline(WHEN_THE_SAINTS_BODY);
-    expect(timeline).toHaveLength(54);
+    expect(timeline).toHaveLength(52);
     expect(timeline.reduce((sum, { beats }) => sum + beats, 0)).toBe(192);
-    for (let section = 0; section < 3; section++) {
-      const events = timeline.slice(section * 18, (section + 1) * 18);
-      expect(events.map(({ beats }) => beats)).toEqual([3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 4, 1]);
-      expect(events[0]).toMatchObject({ chord: "G", beats: 3, barBeat: 1, first: false });
-      expect(events.at(-1)).toMatchObject({ chord: "G", beats: 1, barBeat: 0, first: true });
-      expect(events.slice(1, 15).every(({ first }) => first)).toBe(true);
-      expect(events[15]).toMatchObject({ chord: "D7", beats: 2, barBeat: 2, first: false });
+    expect(timeline[0]).toMatchObject({ chord: "G", beats: 3, barBeat: 1, first: false });
+    expect(timeline.at(-1)).toMatchObject({ chord: "G", beats: 1, barBeat: 0, first: true });
+    for (let n = 1; n < timeline.length; n++) {
+      // An unchanged chord gets a new box only at the next bar start,
+      // including when that bar crosses a verse or instrumental heading.
+      if (timeline[n].chord === timeline[n - 1].chord) expect(timeline[n].first).toBe(true);
     }
+    const cycleChords = "G G G G G G G D7 D7 G G7 C C G C D7 G G".split(" ");
+    const cycleBeats = [3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 4, 1];
+    const expandedCycle = cycleChords.flatMap((chord, n) => Array(cycleBeats[n]).fill(chord));
+    expect(timeline.flatMap(({ chord, beats }) => Array(beats).fill(chord)))
+      .toEqual([...expandedCycle, ...expandedCycle, ...expandedCycle]);
   });
 
   it("places the checked downbeat changes on in, want, be and number", () => {
@@ -49,6 +53,16 @@ describe("When the Saints traditional beginner chart", () => {
     expect(lines("Verse")[1]).toContain("[D7]in,");
     expect(lines("Verse")[2]).toContain("[G]want to [G7]be in that [C]number,");
     expect(lines("Verse")[3]).toContain("[C]march[D7]ing [G]in.");
+    const all = chordTimeline(WHEN_THE_SAINTS_BODY);
+    let absolute = 0;
+    const allStarts = all.map((event) => { const start = absolute; absolute += event.beats; return { ...event, start }; });
+    expect(allStarts[17]).toMatchObject({ chord: "G", beats: 4, start: 63 });
+    expect(allStarts[18]).toMatchObject({ chord: "G", beats: 4, start: 67, first: true });
+    expect(allStarts[26]).toMatchObject({ chord: "G", start: 99 });
+    expect(allStarts[27]).toMatchObject({ chord: "G7", start: 103 });
+    expect(allStarts[28]).toMatchObject({ chord: "C", start: 107 });
+    expect(allStarts[34]).toMatchObject({ chord: "G", beats: 4, start: 127 });
+    expect(allStarts[35]).toMatchObject({ chord: "G", beats: 4, start: 131, first: true });
   });
 
   it("keeps timings portable through ordinary ChordPro and retains provenance", () => {
