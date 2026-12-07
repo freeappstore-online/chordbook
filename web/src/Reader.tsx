@@ -27,6 +27,7 @@ import type { PlaybackPrefs } from "./playback";
 import type { Lookup } from "./agent";
 import type { BeatLesson } from "./beat-lessons";
 import { copyText, displayedSong, songCopyText } from "./song-copy";
+import SongInfo from "./SongInfo";
 const LookupPanel = lazy(() => import("./LookupPanel"));
 const PlaybackControls = lazy(() => import("./PlaybackControls"));
 // Song search on the popular chord and tab sites.
@@ -384,15 +385,16 @@ export default function Reader({
         )}
       <h2 className="visually-hidden">{song.title}</h2>
       {collectionActions}
-      {beatChart && <div className="song-source">
-        <div role="group" aria-label="Song source" className="source-choice">
+      <div className="song-source">
+        {beatChart && <div role="group" aria-label="Song source" className="source-choice">
           <button type="button" aria-pressed={standardView} onClick={() => chooseSource(false)}>Chord chart</button>
           <button type="button" aria-pressed={!standardView} onClick={() => chooseSource(true)}>My saved lyrics</button>
-        </div>
-        <p className="source-hint">{standardView
-          ? beatChart.hint
-          : "Your device’s saved arrangement. Edit changes this copy."}</p>
-      </div>}
+        </div>}
+        <SongInfo song={song}
+          source={beatChart ? standardView ? beatChart.source : "My saved lyrics" : undefined}
+          hint={beatChart ? standardView ? beatChart.hint : "Your device’s saved arrangement. Edit changes this copy." : undefined}
+          holdHint={song.id === "amazing-grace" && song.body.includes("]—")} />
+      </div>
       {controls && (
         <Suspense fallback={<p role="status">Loading song controls…</p>}>
           <PlaybackControls
@@ -418,6 +420,7 @@ export default function Reader({
       >
         <Sheet
           body={song.body}
+          hideComments
           cueOnly={standardView ? beatChart!.cueOnly : song.kind === "chart"}
           shift={shift}
           flats={flats}
@@ -503,9 +506,6 @@ export default function Reader({
           </section>
         )}
         <div className="end-mark">◇</div>
-        {song.id === "amazing-grace" && song.body.includes("]—") &&
-          <p className="arrangement-note">— Hold the previous word while counting the beats.</p>}
-        {song.note && <p className="arrangement-note">{song.note}</p>}
       </div>
       <div className="transport">
         <button

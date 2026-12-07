@@ -86,6 +86,7 @@ export function Sheet({
   beat = -1,
   downbeat = false,
   cueOnly = false,
+  hideComments = false,
   onSeek,
 }: {
   body: string;
@@ -97,6 +98,8 @@ export function Sheet({
   // This beat starts a bar, so the active chord pulses harder.
   downbeat?: boolean;
   cueOnly?: boolean;
+  // Reader shows explanatory ChordPro comments in Song information instead.
+  hideComments?: boolean;
   // Chords, words and bars play from that chord occurrence in sheet order.
   onSeek?: (index: number) => void;
 }) {
@@ -144,6 +147,7 @@ export function Sheet({
   return (
     <div className="sheet-lines">
       {body.split("\n").map((line, i) => {
+        if (hideComments && /^\{(?:comment|c)(?::|\s).*\}\s*$/i.test(line.trim())) return null;
         const section = line.match(
           /^\{(?:section|comment|c|start_of_chorus|soc|start_of_verse|sov):?\s*(.*?)\}$/i,
         );
