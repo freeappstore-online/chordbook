@@ -1,3 +1,5 @@
+import { LET_IT_BE_BODY } from "./let-it-be";
+
 // Practice charts for catalog songs: the song's sections and chords bar by bar,
 // with short line cues. No other lyrics, no melody or riff tab, and never copied
 // from chord sites. Keys and voicings are practice settings and may differ from
@@ -239,52 +241,7 @@ You're…
     key: "C",
     capo: 0,
     bpm: 72,
-    body: `{time: 4/4}
-{section: Intro}
-| [C] [G] | [Am] [F] | [C] [G] | [F] [C] |
-
-{section: Verse 1}
-When I | [C] find [G] times | [Am] Mother [F] Mary | [C] comes [G] speaking | [F] wisdom [C] be |
-And in my | [C] hour [G] darkness | [Am] standing [F] right | [C] front [G] speaking | [F] wisdom [C] be |
-
-{section: Chorus}
-Let it | [Am] be [G] be | [F] be [C] be |
-| [C] whisper [G] wisdom | [F] be [C] |
-
-{section: Verse 2}
-And when the | [C] broken [G] people | [Am] living [F] world | [C] agree [G] there | [F] answer [C] be |
-For | [C] though [G] parted | [Am] still [F] they | [C] see [G] there | [F] answer [C] be |
-
-{section: Chorus}
-Let it | [Am] be [G] be | [F] be [C] be |
-| [C] there [G] answer | [F] be [C] |
-
-{section: Chorus}
-Let it | [Am] be [G] be | [F] be [C] be |
-| [C] whisper [G] wisdom | [F] be [C] |
-
-{section: Interlude}
-| [F] [C/E] [Dm] [C] | [Bb] [F/A] | [G] | [F] [C] |
-
-{section: Solo}
-| [C] [G] | [Am] [F] | [C] [G] | [F] [C] |
-| [C] [G] | [Am] [F] | [C] [G] | [F] [C] |
-
-{section: Chorus}
-Let it | [Am] be [G] be | [F] be [C] be |
-| [C] whisper [G] wisdom | [F] be [C] |
-
-{section: Verse 3}
-And when the | [C] night [G] cloudy | [Am] still [F] light | [C] shines [G] shine | [F] tomorrow [C] be |
-I | [C] wake [G] sound | [Am] Mother [F] Mary | [C] comes [G] speaking | [F] wisdom [C] be |
-
-{section: Chorus}
-Let it | [Am] be [G] be | [F] be [C] be |
-| [C] there [G] answer | [F] be [C] |
-
-{section: Outro}
-| [F] [C/E] [Dm] [C] | [Bb] [F/A] | [G] | [F] [C] |
-| [C] |`,
+    body: LET_IT_BE_BODY,
   },
   {
     title: "Perfect",
