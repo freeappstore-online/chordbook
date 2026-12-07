@@ -97,7 +97,7 @@ it("shows the time signature by the key and in the popup, including playback met
 });
 
 
-it("accents actual bar starts through the pickup and sustained lyric chords", async () => {
+it("accents actual bar starts through the pickup and repeated chord boxes", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.useFakeTimers();
   const host = document.createElement("div");
@@ -109,15 +109,15 @@ it("accents actual bar starts through the pickup and sustained lyric chords", as
       prefs={DEFAULT_PREFS} memory={new Map()} active playing setPlaying={() => {}}
       edit={() => {}} lookedUp={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />));
     const active = () => host.querySelector(".chord-name.active")!;
-    expect(active().querySelectorAll("i")).toHaveLength(6);
+    expect(active().querySelectorAll("i")).toHaveLength(1);
     expect(active().classList.contains("downbeat")).toBe(false); // The opening A- is a pickup.
     await act(() => vi.advanceTimersByTime(1000));
     expect(active().classList.contains("downbeat")).toBe(true); // -maz- is bar one.
-    expect(active().querySelectorAll("i.filled")).toHaveLength(2);
+    expect(active().querySelectorAll("i.filled")).toHaveLength(1);
     await act(() => vi.advanceTimersByTime(2000));
     expect(active().classList.contains("downbeat")).toBe(false);
     await act(() => vi.advanceTimersByTime(1000));
-    expect(active().classList.contains("downbeat")).toBe(true); // The held G spans this bar too.
+    expect(active().classList.contains("downbeat")).toBe(true); // The next G box starts on the new bar.
     await act(() => vi.advanceTimersByTime(2000));
     expect(active().getAttribute("aria-label")).toBe("D7 chord shape"); // how
     expect(active().querySelectorAll("i")).toHaveLength(1);
@@ -148,7 +148,7 @@ it("offers an explicit restore for a personal arrangement and updates its key co
     expect(song.key).toBe("G");
     expect(song.favorite).toBe(true);
     expect(host.querySelector(".playback-summary")?.getAttribute("aria-label")).toContain("key A");
-    expect(host.querySelectorAll(".chord-name")).toHaveLength(60);
+    expect(host.querySelectorAll(".chord-name")).toHaveLength(96);
     expect(host.querySelector("dialog")).toBeNull();
     expect(host.querySelectorAll("i.filled")).toHaveLength(0);
   } finally {

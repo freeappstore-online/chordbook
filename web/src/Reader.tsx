@@ -431,6 +431,8 @@ export default function Reader({
           </section>
         )}
         <div className="end-mark">◇</div>
+        {song.id === "amazing-grace" && song.body.includes("]—") &&
+          <p className="arrangement-note">— Hold the previous word while counting the beats.</p>}
         {song.note && <p className="arrangement-note">{song.note}</p>}
       </div>
       <div className="transport">

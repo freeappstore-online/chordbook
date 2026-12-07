@@ -238,6 +238,7 @@ export function Sheet({
                   {name}
                   <span
                     className="lyric-text"
+                    title={p.text.trim() === "—" ? "Hold previous word" : undefined}
                     onClick={onSeek && (() => onSeek(from))}
                   >
                     {p.text

@@ -7,6 +7,7 @@ import { Sheet } from "./Sheet";
 import { LIBRARY, correctedAmazingGrace, withBuiltinUpdates } from "./library";
 import { beatsPerBar, chordTimeline, initialMeter, parseLine, toChordPro, fromChordPro } from "./music";
 
+import longHoldSheet from "./fixtures/amazing-grace-long-holds.cho?raw";
 import legacySheet from "./fixtures/amazing-grace-legacy.cho?raw";
 
 const amazing = LIBRARY.find((song) => song.id === "amazing-grace")!;
@@ -70,7 +71,7 @@ it("keeps explicit Amazing Grace meters and unrelated arrangements unchanged", (
 });
 
 it("upgrades unchanged old sheets and keeps personal fields intact", () => {
-  for (const body of [legacySheet.trim(), legacySheet.replace("{time: 3/4}\n", "").trim(), legacySheet.replace(/\n/g, "\r\n").trim()]) {
+  for (const body of [legacySheet.trim(), legacySheet.replace("{time: 3/4}\n", "").trim(), legacySheet.replace(/\n/g, "\r\n").trim(), longHoldSheet.trim(), longHoldSheet.replace("{time: 3/4}\n", "").trim()]) {
     const saved = Object.freeze({ ...amazing, body, favorite: true, bpm: 72, shift: -2, labels: ["My set"] });
     expect(withBuiltinUpdates(saved)).toEqual({ ...saved, body: amazing.body });
     expect(saved.body).toBe(body);
@@ -87,30 +88,54 @@ it("restores a custom arrangement in G without losing personal settings", () => 
 
 it("aligns the simplified Excell harmony with syllables and scores 48 beats per verse", () => {
   const timeline = chordTimeline(amazing.body);
-  const durations = [6, 1, 2, 1, 8, 1, 5, 7, 3, 2, 1, 2, 3, 1, 5];
-  expect(timeline).toHaveLength(60);
+  const durations = [1, 3, 2, 1, 2, 1, 3, 3, 2, 1, 3, 2, 1, 3, 3, 3, 2, 1, 2, 1, 2, 1, 3, 2];
+  expect(timeline).toHaveLength(96);
   for (let verse = 0; verse < 4; verse++) {
-    const events = timeline.slice(verse * 15, (verse + 1) * 15);
+    const events = timeline.slice(verse * 24, (verse + 1) * 24);
     expect(events.map(({ beats }) => beats)).toEqual(durations);
     expect(events.reduce((sum, { beats }) => sum + beats, 0)).toBe(48);
     expect(events[0].barBeat).toBe(2); // Each verse starts with its pickup.
   }
   const lyricLines = amazing.body.split("\n").filter((line) => line.includes("["));
   expect(parseLine(lyricLines[0]).filter(({ chord }) => chord).map(({ chord, text }) => [chord, text.trim().split(/\s/)[0]])).toEqual([
-    ["G", "Amazing"], ["D7", "how"], ["Em", "sweet"], ["C", "the"], ["G", "sound,"],
+    ["G", "A-"], ["G", "mazing"], ["G", "grace,"], ["D7", "how"], ["Em", "sweet"], ["C", "the"], ["G", "sound,"],
   ]);
-  expect(lyricLines[5]).toContain("[D7]re[G]lieved");
-  expect(lyricLines[8]).toContain("dan[D7]gers");
-  expect(lyricLines[12]).toContain("pro[D7]mised");
+  expect(lyricLines[5]).toContain("[D7]re-[G]lieved");
+  expect(lyricLines[8]).toContain("dan-[D7]gers");
+  expect(lyricLines[12]).toContain("pro-[D7]mised");
   const host = document.createElement("div");
-  host.innerHTML = renderToStaticMarkup(<Sheet body={amazing.body} beat={6} active={1} shift={2} />);
+  host.innerHTML = renderToStaticMarkup(<Sheet body={amazing.body} beat={6} active={3} shift={2} />);
   expect(host.textContent).not.toContain("{beats:");
   expect(host.textContent).not.toContain("{pickup:");
-  expect(host.querySelectorAll(".chord-name")[1].textContent).toBe("E7");
-  expect(counts(amazing.body, 6, 1).slice(0, 3)).toEqual([
-    { dots: 6, filled: 6 }, { dots: 1, filled: 1 }, { dots: 2, filled: 0 },
+  expect(host.querySelectorAll(".chord-name")[3].textContent).toBe("E7");
+  expect(counts(amazing.body, 6, 3).slice(0, 4)).toEqual([
+    { dots: 1, filled: 1 }, { dots: 3, filled: 3 }, { dots: 2, filled: 2 }, { dots: 1, filled: 1 },
   ]);
   expect(fromChordPro(toChordPro(amazing)).body).toBe(amazing.body);
+});
+
+it("shows a new chord box at every bar, including saved, and labels held words", () => {
+  const timeline = chordTimeline(amazing.body);
+  for (let verse = 0; verse < 4; verse++) {
+    let at = 0;
+    const starts = timeline.slice(verse * 24, (verse + 1) * 24).map((event) => {
+      const start = at;
+      at += event.beats;
+      expect(event.beats).toBeLessThanOrEqual(3);
+      return start;
+    });
+    for (let beat = 1; beat < 48; beat += 3) expect(starts).toContain(beat);
+  }
+  const pieces = amazing.body.split("\n").flatMap(parseLine).filter(({ chord }) => chord);
+  expect(pieces[7]).toEqual({ chord: "G", text: "saved a " });
+  expect(timeline.slice(0, 7).reduce((n, { beats }) => n + beats, 0)).toBe(13);
+  expect(pieces[11]).toEqual({ chord: "G", text: "—" });
+  expect(pieces[23]).toEqual({ chord: "G", text: "—" });
+  const host = document.createElement("div");
+  host.innerHTML = renderToStaticMarkup(<Sheet body={amazing.body} beat={13} active={7} />);
+  expect(host.querySelectorAll(".chord-name")[7].textContent).toBe("G");
+  expect(host.querySelectorAll(".lyric-text")[8].textContent).toBe("saved a ");
+  expect(counts(amazing.body, 13, 7)[7]).toEqual({ dots: 3, filled: 1 });
 });
 
 it("keeps chord-shape taps separate from lyric seeking with beat dots inside buttons", async () => {
