@@ -1,4 +1,4 @@
-import type { Song } from "./music";
+import { meterOf, type Song } from "./music";
 import { EXTRA_TRADITIONAL } from "./traditional-extra";
 const traditional = (
   id: string,
@@ -269,12 +269,10 @@ export function popularStarter(item: PopularSong): Song {
   };
 }
 
-// Add the missing meter only to the untouched bundled Amazing Grace sheet.
-// Existing personal arrangements and explicit meters must keep their own timing.
-const AMAZING_GRACE = LIBRARY.find((song) => song.id === "amazing-grace")!;
-const LEGACY_AMAZING_GRACE = AMAZING_GRACE.body.replace("{time: 3/4}\n", "");
+// Older saved copies of the built-in song may have personal lyrics/chords but
+// no meter. Add its missing default without replacing text or an explicit meter.
 export function withDefaultMeter(song: Song): Song {
-  return song.id === AMAZING_GRACE.id && song.body === LEGACY_AMAZING_GRACE
-    ? { ...song, body: AMAZING_GRACE.body }
+  return song.id === "amazing-grace" && !song.body.split("\n").some(meterOf)
+    ? { ...song, body: "{time: 3/4}\n" + song.body }
     : song;
 }

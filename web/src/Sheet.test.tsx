@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { Sheet } from "./Sheet";
 import { LIBRARY, withDefaultMeter } from "./library";
-import { beatsPerBar } from "./music";
+import { beatsPerBar, chordTimeline, initialMeter } from "./music";
 
 const amazing = LIBRARY.find((song) => song.id === "amazing-grace")!;
 const counts = (body: string, beat: number, active = -1) => {
@@ -42,14 +42,27 @@ it("uses split-bar durations and follows meter changes", () => {
   ]);
 });
 
-it("upgrades only the untouched legacy Amazing Grace, preserving personal song data", () => {
+it("adds the missing Amazing Grace meter without replacing personal lyrics or settings", () => {
   const body = amazing.body.replace("{time: 3/4}\n", "");
-  const legacy = Object.freeze({ ...amazing, body, favorite: true, shift: -2, bpm: 70 });
-  const upgraded = withDefaultMeter(legacy);
-  expect(upgraded).toEqual({ ...legacy, body: amazing.body });
-  expect(legacy.body).toBe(body);
-  for (const song of [amazing, { ...legacy, body: body + "\nMy verse" },
-    { ...legacy, body: "{time: 6/8}\n" + body }, { ...legacy, id: "my-song" }])
+  for (const personalBody of [body, body + "\nMy verse", "{section: My arrangement}\n[G]My words [D]here"]) {
+    const legacy = Object.freeze({ ...amazing, body: personalBody, favorite: true, shift: -2, bpm: 70 });
+    expect(initialMeter(legacy.body).label).toBe("4/4");
+    const upgraded = withDefaultMeter(legacy);
+    expect(upgraded).toEqual({ ...legacy, body: "{time: 3/4}\n" + personalBody });
+    expect(legacy.body).toBe(personalBody);
+    expect(initialMeter(upgraded.body).label).toBe("3/4");
+    expect(chordTimeline(upgraded.body).every(({ beats, meter }) => beats === 3 && meter === "3/4")).toBe(true);
+    expect(counts(upgraded.body, -1).every(({ dots }) => dots === 3)).toBe(true);
+    expect(withDefaultMeter(upgraded)).toBe(upgraded);
+  }
+});
+
+it("keeps explicit Amazing Grace meters and unrelated arrangements unchanged", () => {
+  const body = amazing.body.replace("{time: 3/4}\n", "");
+  for (const song of [amazing, { ...amazing, body: "{time: 4/4}\n" + body },
+    { ...amazing, body: "{time: 6/8}\n" + body },
+    { ...amazing, body: body + "\n{time: 2/4}\n[G]Last bar" },
+    { ...amazing, body, id: "my-song" }])
     expect(withDefaultMeter(song)).toBe(song);
 });
 
