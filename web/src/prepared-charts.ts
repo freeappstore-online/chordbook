@@ -7,6 +7,8 @@ interface PreparedChart {
   cueOnly: boolean;
   // Reviewed inline word cues are exact lyric onset anchors for AI merging.
   wordCues?: boolean;
+  // Only these source-checked occurrences have exact word/syllable anchors.
+  onsetAnchors?: readonly number[];
   // Match only an unchanged old built-in arrangement/default. Personal tempo
   // edits and customized bodies keep their own BPM when viewing the standard.
   legacyTempo?: { bpm: number; bodyHash: number };
@@ -21,6 +23,6 @@ export const PREPARED_CHARTS: Readonly<Record<string, PreparedChart>> = {
   "when-the-saints": { version: 1, cueOnly: false },
   "auld-lang-syne": { version: 1, cueOnly: false },
   "the-animals-house-of-the-rising-sun": { version: 1, cueOnly: true },
-  "leonard-cohen-hallelujah": { version: 2, cueOnly: true,
+  "leonard-cohen-hallelujah": { version: 3, cueOnly: true, onsetAnchors: [4, 6, 7, 10, 11, 12, 13],
     legacyTempo: { bpm: 60, bodyHash: 3141846127 } },
 };

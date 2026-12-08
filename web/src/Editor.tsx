@@ -148,6 +148,7 @@ export default function Editor({
             lyricFormat={arrangement?.lyricFormat}
             wordCues={arrangement?.wordCues}
             cueOnly={arrangement?.cueOnly}
+            onsetAnchors={arrangement?.onsetAnchors}
             chartFirst={Boolean(aiChart) || song.kind === "chart"}
             onResult={(r, usedChart) => {
               // The AI result is the user's own lyrics-and-chords sheet. A song

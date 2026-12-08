@@ -9,6 +9,7 @@ export interface BeatLesson {
   hint: string;
   cueOnly: boolean;
   wordCues?: boolean;
+  onsetAnchors?: readonly number[];
 }
 
 // A compatibility fingerprint, not a security or song-identity hash. This
@@ -54,6 +55,7 @@ export function beatLesson(saved: Song, slug: string): BeatLesson | undefined {
     version: `${knownSlug}-bar-changes-${preparedChart.version}`,
     cueOnly: preparedChart.cueOnly,
     ...(preparedChart.wordCues ? { wordCues: true } : {}),
+    ...(preparedChart.onsetAnchors ? { onsetAnchors: preparedChart.onsetAnchors } : {}),
     hint: !preparedChart.cueOnly
       ? `One box per bar or chord change · ${dotHint} · blank lyrics continue the held word`
       : `Word cues only · one box per bar or chord change · ${dotHint}`,

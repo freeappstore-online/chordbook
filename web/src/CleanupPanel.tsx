@@ -19,6 +19,7 @@ export default function CleanupPanel({
   lyricFormat,
   wordCues,
   cueOnly,
+  onsetAnchors,
   open,
 }: {
   onResult: (s: CleanSong, usedChart: boolean) => boolean | void;
@@ -28,6 +29,7 @@ export default function CleanupPanel({
   lyricFormat?: LyricFormat;
   wordCues?: boolean;
   cueOnly?: boolean;
+  onsetAnchors?: readonly number[];
   // Start in chart mode (the song is still a chart).
   chartFirst?: boolean;
   open?: boolean;
@@ -49,7 +51,7 @@ export default function CleanupPanel({
     setBusy(true);
     setFailure(null);
     try {
-      const result = await cleanUpSong(text, withChart ? chart : undefined, withChart ? lyricFormat : undefined, withChart && wordCues, withChart && cueOnly);
+      const result = await cleanUpSong(text, withChart ? chart : undefined, withChart ? lyricFormat : undefined, withChart && wordCues, withChart && cueOnly, withChart ? onsetAnchors : undefined);
       if (alive.current && onResult(result, withChart) === false) throw new CleanupError("changed");
     } catch (e) {
       if (alive.current)

@@ -238,7 +238,7 @@ export async function checkLookup(taskId: string, chart?: ChartContext): Promise
   if (task.status === "completed") {
     let song: CleanSong;
     try {
-      song = parseArrangementSong(task.result, chart?.body, chart?.lyricFormat, chart?.wordCues, chart?.cueOnly);
+      song = parseArrangementSong(task.result, chart?.body, chart?.lyricFormat, chart?.wordCues, chart?.cueOnly, chart?.onsetAnchors);
     } catch (e) {
       const timing = e && typeof e === "object" && "kind" in e && e.kind === "timing";
       const detail = timing && "detail" in e && typeof e.detail === "string" ? e.detail : "";

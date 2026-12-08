@@ -3,7 +3,7 @@ vi.mock("./App", () => ({ fas: {} }));
 import { buildRequest, parseArrangementSong, parseCleanup } from "./ai";
 import { buildTask } from "./agent";
 import { chartContext, validChartContext } from "./chart-context";
-import { anchorPhraseCues, anchorWordCues, annotateOccurrences, LYRIC_FORMAT, PLACEMENT_RULES, placementSchema } from "./lyric-placement";
+import { anchorPhraseCues, anchorReviewedOnsets, anchorWordCues, annotateOccurrences, LYRIC_FORMAT, PLACEMENT_RULES, placementSchema } from "./lyric-placement";
 import { chordTimeline, fromChordPro, newSong, parseLine, ticksPerPulse, toChordPro } from "./music";
 import { applyLookup } from "./lookup-state";
 
@@ -12,6 +12,56 @@ const words = (body: string) => body.split("\n").filter(line => !line.trim().sta
 const timing = (body: string) => chordTimeline(body).map(({ chord, beats, meter }) => ({ chord, beats, meter }));
 
 describe("occurrence lyric placement", () => {
+  it("recognizes correct phrase anchors after leading whitespace without choosing another repeated word", () => {
+    const chart = "{section: Verse}\nYou…\n[C] [G]\nShe…\n[F] [C]\nShe…\n[G] [C]";
+    const texts = ["\nYou know you ", "glow. ", "\nShe sees she ", "shines. ", "\nShe hears she ", "sings."];
+    const cleaned = parseArrangementSong(result(texts), chart, LYRIC_FORMAT, false, true);
+    const flowing = cleaned.body.split("\n").filter(line => !line.trim().startsWith("{")).join("\n");
+    const pieces = [...flowing.matchAll(/\[[^\]]+\]([^[]*)/g)].map(match => ({ text: match[1] }));
+    expect(pieces[0].text.trim()).toBe("You know you");
+    expect(pieces[2].text.trim()).toBe("She sees she");
+    expect(pieces[4].text.trim()).toBe("She hears she");
+    expect(words(cleaned.body).replace(/\s+/g, " ").trim()).toBe(texts.join("").replace(/\s+/g, " ").trim());
+  });
+  it("refuses genuinely ambiguous repeated phrase cues when a locator slot starts inside a syllable", () => {
+    const chart = "{section: Chorus}\nSunlight… | [F] | [Am] |\nSunlight… | [F] [C] [G] | [C] |";
+    // Three complete repeated words survive, but the second phrase's first
+    // slot begins inside word two. Either later whole word could be intended;
+    // whitespace handling must not choose one or invent another repetition.
+    const texts = ["Sun", "light, Sun", "light, Sun", "li", "ght\n", ""];
+    const before = texts.join("");
+    expect(() => anchorPhraseCues(texts, chart)).toThrow(/uniquely match/);
+    expect(texts.join("")).toBe(before);
+    expect(() => parseArrangementSong(result(texts), chart, LYRIC_FORMAT, false, true)).toThrow(/timing/);
+  });
+
+  it("carries a supplied line-prefix pickup under the immediate uncued chord before a reviewed onset", () => {
+    const chart = "{time: 4/4}\n{section: Verse}\n[C]Alpha [C] [G] [C]Gamma";
+    const texts = ["Alpha glow. ", "\nBefore ", "", "Gamma rises."];
+    const cleaned = parseArrangementSong(result(texts), chart, LYRIC_FORMAT, false, false, [0, 3]);
+    const flowing = cleaned.body.split("\n").filter(line => !line.trim().startsWith("{")).join("\n");
+    const pieces = [...flowing.matchAll(/\[([^\]]+)\]([^[]*)/g)].map(match => ({ chord: match[1], text: match[2] }));
+    expect(pieces[2]).toEqual({ chord: "G", text: "Before " });
+    expect(pieces[3].text).toBe("Gamma rises.");
+    expect(pieces[1].text.trim()).toBe("");
+    expect(words(cleaned.body).replace(/\s+/g, " ").trim()).toBe(texts.join("").replace(/\s+/g, " ").trim());
+    expect(timing(cleaned.body)).toEqual(timing(chart));
+  });
+
+  it("does not invent pickup boundaries without a newline or cross a consecutive reviewed onset", () => {
+    const chart = "{section: Verse}\n[C]Alpha [C] [G] [C]Gamma";
+    const unbroken = ["Alpha glow. ", "Before ", "", "Gamma rises."];
+    const unchanged = anchorReviewedOnsets(unbroken, chart, [0, 3]);
+    expect(unchanged[2]).toBe("");
+    expect(unchanged.join("")).toBe(unbroken.join(""));
+    const noPrefix = ["Alpha glow. ", "\n", "", "Gamma rises."];
+    expect(anchorReviewedOnsets(noPrefix, chart, [0, 3])[2]).toBe("");
+    const consecutive = "{section: Verse}\n[C]Alpha [G]Before [C]Gamma";
+    const exact = ["Alpha glow.\n", "Before ", "Gamma rises."];
+    expect(anchorReviewedOnsets(exact, consecutive, [0, 1, 2])).toEqual(exact);
+    expect(() => anchorReviewedOnsets(["Alpha ", "\nBefore Gamma then Gamma", "", ""], chart, [0, 3])).toThrow(/matched safely/);
+  });
+
   it("sends an independent bounded schema and stable ids for repeated and optional harmonies", () => {
     const chart = "{time: 3/4}\n{section: Verse}\n{beats: 2,1,3}\n[G]Green [(D7)]garden [G]";
     const task = buildTask({ title: "Synthetic", artist: "Example" }, chart, LYRIC_FORMAT);

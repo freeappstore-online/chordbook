@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { bars, chordTimeline, fromChordPro, initialMeter, ticksPerPulse, toChordPro } from "./music";
 import { songCopyText } from "./song-copy";
 import { HALLELUJAH_BODY, HALLELUJAH_BPM, HALLELUJAH_KEY, HALLELUJAH_NOTE } from "./hallelujah";
+import { inlineWordCues } from "./lyric-placement";
 
 const section = (name: string) => "{time: 12/8}\n" + HALLELUJAH_BODY.split(`{section: ${name}}\n`)[1].split("{section:")[0];
 const rows = (body: string) => body.split("\n").filter((line) => line.includes("["));
@@ -42,6 +43,21 @@ describe("Hallelujah checked beginner chart", () => {
     expect(rows(section("Verse 1"))[0]).toContain("[C] heard");
   });
 
+  it("puts the short fourth/fifth changes on their checked words and keeps the pickup before C", () => {
+    const verseRows = rows(section("Verse 1"));
+    expect(verseRows[1]).toBe("| [C] David… [Am] — |");
+    expect(verseRows[2]).toBe("| [F] you… [G] care… | [C] — [G] — |");
+    const shortChanges = verseRows[3];
+    expect(shortChanges).toBe("| [C] goes… [F] fourth… [G] fifth… |");
+    expect(inlineWordCues(HALLELUJAH_BODY).filter(({ id }) => [4, 6, 7, 10, 11, 12, 13].includes(id))).toEqual([
+      { id: 4, cue: "David" }, { id: 6, cue: "you" }, { id: 7, cue: "care" },
+      { id: 10, cue: "goes" }, { id: 11, cue: "fourth" }, { id: 12, cue: "fifth" },
+      { id: 13, cue: "minor" },
+    ]);
+    expect(chordTimeline(section("Verse 1")).slice(8, 11).map(({ chord, beats }) => [chord, beats / 3]))
+      .toEqual([["C", 2], ["F", 1], ["G", 1]]);
+  });
+
   it("keeps existing sparse phrase cues in flowing rows and gives refrain holds their full bars", () => {
     expect(rows(HALLELUJAH_BODY)).toHaveLength(34);
     for (let n = 1; n <= 4; n++) {
@@ -65,7 +81,7 @@ describe("Hallelujah checked beginner chart", () => {
     expect(fromChordPro(toChordPro(song)).body).toBe(HALLELUJAH_BODY);
     const copied = songCopyText(song, { shift: 2, rate: 90 }, false, {
       url: "https://chordbook.freeappstore.online/song/leonard-cohen-hallelujah",
-      source: "Standard chord chart: Hallelujah", lessonVersion: "leonard-cohen-hallelujah-bar-changes-2",
+      source: "Standard chord chart: Hallelujah", lessonVersion: "leonard-cohen-hallelujah-bar-changes-3",
     });
     const imported = fromChordPro(copied);
     expect(ticksPerPulse(imported.body)).toBe(3);
@@ -73,7 +89,7 @@ describe("Hallelujah checked beginner chart", () => {
     expect(imported.body).toContain("[D]");
     expect(copied).toContain("Displayed tempo: 50 dotted-quarter BPM; ChordPro tempo: 151 eighth-note ticks/min");
     expect(copied).toContain("tempo: 90% of 56 dotted-quarter BPM");
-    expect(copied).toContain("lesson version: leonard-cohen-hallelujah-bar-changes-2");
+    expect(copied).toContain("lesson version: leonard-cohen-hallelujah-bar-changes-3");
     expect(HALLELUJAH_NOTE).toContain("MN0053359");
     expect(HALLELUJAH_NOTE).toContain("MN0115783");
     expect(HALLELUJAH_NOTE).toContain("Later phrase cues are reminders");

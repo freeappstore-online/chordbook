@@ -105,7 +105,7 @@ const str = (v: unknown, max: number) =>
 
 // Validates the Messages API response and the JSON the model returned.
 // The result is plain text only: it is placed in inputs, never rendered as HTML.
-export function parseCleanup(response: unknown, chart?: string, format?: LyricFormat, wordCues = false, cueOnly = false): CleanSong {
+export function parseCleanup(response: unknown, chart?: string, format?: LyricFormat, wordCues = false, cueOnly = false, onsetAnchors?: readonly number[]): CleanSong {
   const r = response as {
     stop_reason?: unknown;
     content?: { type?: unknown; text?: unknown }[];
@@ -124,12 +124,12 @@ export function parseCleanup(response: unknown, chart?: string, format?: LyricFo
   } catch {
     throw new CleanupError("invalid");
   }
-  return parseArrangementSong(data, chart, format, wordCues, cueOnly);
+  return parseArrangementSong(data, chart, format, wordCues, cueOnly, onsetAnchors);
 }
 
-export function parseArrangementSong(data: unknown, chart?: string, format?: LyricFormat, wordCues = false, cueOnly = false): CleanSong {
+export function parseArrangementSong(data: unknown, chart?: string, format?: LyricFormat, wordCues = false, cueOnly = false, onsetAnchors?: readonly number[]): CleanSong {
   if (chart && format === LYRIC_FORMAT) {
-    try { data = composePlacements(data, chart, wordCues, cueOnly); }
+    try { data = composePlacements(data, chart, wordCues, cueOnly, onsetAnchors); }
     catch (error) { throw new CleanupError("timing", error instanceof Error ? error.message : ""); }
   }
   return validateChartSong(parseSong(data), chart);
@@ -175,6 +175,7 @@ export async function cleanUpSong(
   format?: LyricFormat,
   wordCues = false,
   cueOnly = false,
+  onsetAnchors?: readonly number[],
 ): Promise<CleanSong> {
   const token = fas.auth.token;
   if (!token) throw new CleanupError("signed_out");
@@ -191,7 +192,7 @@ export async function cleanUpSong(
   } catch (e) {
     throw new CleanupError("failed", e instanceof Error ? e.message : "");
   }
-  if (res.ok) return parseCleanup(await res.json().catch(() => null), chart, format, wordCues, cueOnly);
+  if (res.ok) return parseCleanup(await res.json().catch(() => null), chart, format, wordCues, cueOnly, onsetAnchors);
   const body = (await res.json().catch(() => null)) as {
     type?: unknown;
     error?: unknown;

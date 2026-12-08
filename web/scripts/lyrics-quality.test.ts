@@ -18,7 +18,7 @@ const requests = slugs.map(slug => {
   const saved = catalogSong(catalogBySlug(slug)!);
   const lesson = beatLesson(saved, slug);
   const selected = lesson?.song ?? saved;
-  const chart = chartContext(selected, Boolean(lesson), lesson?.wordCues, lesson ? lesson.cueOnly : selected.kind === "chart")!;
+  const chart = chartContext(selected, Boolean(lesson), lesson?.wordCues, lesson ? lesson.cueOnly : selected.kind === "chart", lesson?.onsetAnchors)!;
   return { slug, saved, selected, chart, version: lesson?.version, task: buildTask(saved, chart.body, chart.lyricFormat, chart.cueOnly) };
 });
 const clock = (body: string) => {
@@ -85,10 +85,10 @@ const cueAlignment = (chart: string, body: string) => {
   const checked = anchors.map(({ at, cue }) => ({ at, cue, matched: phrases[at]?.startsWith(normalize(cue)) ?? false }));
   return { checked: checked.length, matched: checked.filter(item => item.matched).length, mismatches: checked.filter(item => !item.matched) };
 };
-const inlineCueAlignment = (chart: string, body: string) => {
+const inlineCueAlignment = (chart: string, body: string, ids?: readonly number[]) => {
   const phrases = body.split('\n').filter(line => !line.trim().startsWith('{')).flatMap(line =>
     [...line.matchAll(/\[[^\]]+\]/g)].map(match => line.slice(match.index! + match[0].length).replace(/\[[^\]]+\]/g, '').replace(/\|/g, '')));
-  const checked = inlineWordCues(chart).map(({ id, cue }) => ({ at: id, cue, matched: startsWithWordCue(phrases[id] ?? '', cue) }));
+  const checked = inlineWordCues(chart).filter(({ id }) => !ids || ids.includes(id)).map(({ id, cue }) => ({ at: id, cue, matched: startsWithWordCue(phrases[id] ?? '', cue) }));
   return { checked: checked.length, matched: checked.filter(item => item.matched).length, mismatches: checked.filter(item => !item.matched) };
 };
 const requestPath = process.env.CHORDBOOK_QUALITY_REQUESTS;
@@ -111,7 +111,7 @@ it.skipIf(!requestPath && !resultPath)('exports exact production requests and ev
     };
     const result = input.result ?? input;
     try {
-      const clean = parseArrangementSong(result, request.chart.body, process.env.CHORDBOOK_QUALITY_LEGACY ? undefined : request.chart.lyricFormat, request.chart.wordCues, request.chart.cueOnly);
+      const clean = parseArrangementSong(result, request.chart.body, process.env.CHORDBOOK_QUALITY_LEGACY ? undefined : request.chart.lyricFormat, request.chart.wordCues, request.chart.cueOnly, request.chart.onsetAnchors);
       const applied = applyLookup(request.saved, { song: clean, chart: request.chart, sources: input.sources ?? [] });
       const imported = fromChordPro(toChordPro(applied));
       expect(JSON.stringify(clock(clean.body)) === JSON.stringify(clock(request.chart.body))).toBe(true);
@@ -123,7 +123,7 @@ it.skipIf(!requestPath && !resultPath)('exports exact production requests and ev
       expect(imported.capo).toBe(applied.capo);
       expect(JSON.stringify(clock(imported.body)) === JSON.stringify(clock(request.chart.body))).toBe(true);
       expect(ticksPerPulse(imported.body)).toBe(ticksPerPulse(request.chart.body));
-      return { slug: request.slug, musicAccepted: true, sourceReviewRequired: true, inlineCueAlignment: request.chart.wordCues ? inlineCueAlignment(request.chart.body, applied.body) : undefined, renderedBeatChecks: verifyDots(applied.body), cueAlignment: cueAlignment(request.chart.body, applied.body), source: metrics(request.chart.body, request.chart.bpm), output: metrics(applied.body, applied.bpm), imported: metrics(imported.body, imported.bpm) };
+      return { slug: request.slug, musicAccepted: true, sourceReviewRequired: true, inlineCueAlignment: request.chart.wordCues || request.chart.onsetAnchors ? inlineCueAlignment(request.chart.body, applied.body, request.chart.wordCues ? undefined : request.chart.onsetAnchors) : undefined, renderedBeatChecks: verifyDots(applied.body), cueAlignment: cueAlignment(request.chart.body, applied.body), source: metrics(request.chart.body, request.chart.bpm), output: metrics(applied.body, applied.bpm), imported: metrics(imported.body, imported.bpm) };
     } catch (error) {
       const actual = typeof result?.body === 'string' ? result.body : '';
       return { slug: request.slug, musicAccepted: false, error: error instanceof Error ? error.message : String(error), source: metrics(request.chart.body, request.chart.bpm), output: metrics(actual, request.chart.bpm) };

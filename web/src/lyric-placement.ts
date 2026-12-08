@@ -200,11 +200,12 @@ export function anchorPhraseCues(texts: string[], chart: string): string[] {
         candidates = candidates.filter((match, i, all) => i === 0 || /[\p{L}\p{N}]/u.test(lyrics.slice(all[i - 1].end, match.start)));
       // Already matching occurrence positions are constraints supplied by the
       // response, not an independent claim about an unverified musical onset.
-      const current = candidates.find(match => match.start === oldOffsets[id]);
+      const wordOffset = oldOffsets[id] + (part[id].match(/^\s*/)?.[0].length ?? 0);
+      const current = candidates.find(match => match.start === wordOffset);
       return current && part[id].trim() ? [current] : candidates;
     });
     const chosen = uniqueOrderedMatches(matches);
-    if (!chosen) throw new Error(`The sourced lyrics do not uniquely match this chart's musical phrases (section ${groupIndex + 1}). Your saved song was not changed.`);
+    if (!chosen) throw new Error("The sourced lyrics do not uniquely match this chart's musical phrases. Your saved song was not changed.");
     const offsets = [...oldOffsets];
     for (const [i, cue] of cues.entries()) {
       const limit = chosen[i + 1]?.start ?? lyrics.length;
@@ -225,7 +226,60 @@ export function anchorPhraseCues(texts: string[], chart: string): string[] {
   return output;
 }
 
-export function composePlacements(data: unknown, chart: string, wordCues = false, cueOnly = false): Record<string, unknown> {
+// A partially reviewed chart can constrain known onsets without relocating all
+// its uncued verses or held boxes. Work within each original musical section;
+// retain other boundaries wherever the verified words allow them to remain.
+export function anchorReviewedOnsets(texts: string[], chart: string, ids: readonly number[]): string[] {
+  const available = new Map(inlineWordCues(chart).map(cue => [cue.id, cue.cue]));
+  if (!ids.length || ids.some((id, i) => !Number.isInteger(id) || !available.has(id) || (i > 0 && id <= ids[i - 1])))
+    throw new Error("The reviewed lyric anchors do not match this arrangement.");
+  const groups = phraseCueGroups(chart);
+  const output = [...texts];
+  for (const [groupIndex, group] of groups.entries()) {
+    const end = groups[groupIndex + 1]?.start ?? texts.length;
+    const selected = ids.filter(id => id >= group.start && id < end);
+    if (!selected.length) continue;
+    const part = texts.slice(group.start, end), lyrics = part.join("");
+    if (!lyrics.trim()) continue;
+    const chosen = uniqueOrderedMatches(selected.map(id => cueMatches(lyrics, available.get(id)!)));
+    if (!chosen) throw new Error("The sourced lyrics could not be matched safely to the reviewed chord onsets. Your saved song was not changed.");
+    let elapsed = 0;
+    const offsets = part.map(text => { const at = elapsed; elapsed += text.length; return at; });
+    for (let at = 0; at < part.length; at++) {
+      const id = group.start + at, exact = selected.indexOf(id);
+      if (exact >= 0) { offsets[at] = chosen[exact].start; continue; }
+      const next = selected.findIndex(anchor => anchor > id);
+      const before = next < 0 ? selected.length - 1 : next - 1;
+      const lower = before >= 0 ? chosen[before].end : 0;
+      const upper = next >= 0 ? chosen[next].start : lyrics.length;
+      offsets[at] = Math.max(lower, Math.min(upper, offsets[at]));
+      if (at > 0) offsets[at] = Math.max(offsets[at - 1], offsets[at]);
+    }
+    // A supplied lyric-line prefix before a reviewed onset is carried by the
+    // immediate preceding chord. Only relocate an uncued boundary, using that
+    // existing newline; never infer a pickup from words in an unbroken line.
+    for (const [i, id] of selected.entries()) {
+      const at = id - group.start, previous = at - 1;
+      if (previous < 0 || selected.includes(id - 1)) continue;
+      const lineBreak = lyrics.lastIndexOf("\n", chosen[i].start - 1);
+      const pickup = lineBreak + 1;
+      const lower = i > 0 ? chosen[i - 1].end : 0;
+      if (lineBreak < 0 || pickup <= lower || !/[\p{L}\p{N}]/u.test(lyrics.slice(pickup, chosen[i].start))) continue;
+      const firstUncued = i > 0 ? selected[i - 1] - group.start + 1 : 0;
+      for (let earlier = firstUncued; earlier < previous; earlier++) offsets[earlier] = Math.min(offsets[earlier], pickup);
+      offsets[previous] = pickup;
+    }
+    if (lyrics.slice(0, offsets[0]).trim() || offsets.some((at, i) => i > 0 && at < offsets[i - 1]))
+      throw new Error("The reviewed chord onsets could not preserve the complete lyric order.");
+    offsets[0] = 0;
+    const anchored = offsets.map((at, i) => lyrics.slice(at, offsets[i + 1] ?? lyrics.length));
+    if (anchored.join("") !== lyrics) throw new Error("The reviewed chord onsets could not preserve the complete sourced lyrics.");
+    output.splice(group.start, part.length, ...anchored);
+  }
+  return output;
+}
+
+export function composePlacements(data: unknown, chart: string, wordCues = false, cueOnly = false, onsetAnchors?: readonly number[]): Record<string, unknown> {
   const events = chordTimeline(chart);
   const result = data && typeof data === "object" && !Array.isArray(data) ? data as Record<string, unknown> : null;
   const placements = result?.placements;
@@ -239,6 +293,7 @@ export function composePlacements(data: unknown, chart: string, wordCues = false
   if (texts.join("").length > 60000) throw new Error("The AI lyric result was too large.");
   if (wordCues) texts = anchorWordCues(texts, chart);
   if (cueOnly) texts = anchorPhraseCues(texts, chart);
+  if (onsetAnchors) texts = anchorReviewedOnsets(texts, chart, onsetAnchors);
   const headings = new Map<number, string[]>();
   const phraseStarts = new Set<number>();
   let at = 0;

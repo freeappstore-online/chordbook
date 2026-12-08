@@ -101,6 +101,8 @@ export default function Reader({
   const savedView = playback.source === "saved";
   const standardView = !!beatChart && !savedView;
   const song = standardView ? beatChart!.song : savedSong;
+  const selectedChart = chartContext(song, standardView, standardView && beatChart?.wordCues,
+    standardView ? beatChart?.cueOnly : song.kind === "chart", standardView ? beatChart?.onsetAnchors : undefined);
   const readingId = beatChart ? `${song.id}:${standardView ? "beats" : "saved"}` : song.id;
   const { shift, rate } = playback,
     { size, flats, wake, bass, metronome } = prefs;
@@ -116,7 +118,7 @@ export default function Reader({
     if (wasOpen) toolsTrigger.current?.focus();
   };
   const pasteWithAI = () => {
-    const selected = chartContext(song, standardView, standardView && beatChart?.wordCues, standardView ? beatChart?.cueOnly : song.kind === "chart");
+    const selected = selectedChart;
     closeTools(); if (standardView) chooseSource(true); edit(true, selected);
   };
   const controlsTrigger = useRef<HTMLButtonElement>(null);
@@ -392,7 +394,7 @@ export default function Reader({
               onCancel={(e) => { e.preventDefault(); closeTools(); }} onClick={(e) => e.target === e.currentTarget && closeTools()}>
               <header><strong>AI song tools</strong><button type="button" aria-label="Close AI song tools" onClick={closeTools}><X size={20} /></button></header>
               <div className="song-tools-content">
-                <Suspense fallback={<p role="status">Loading song tools…</p>}><LookupPanel song={savedSong} chart={chartContext(song, standardView, standardView && beatChart?.wordCues, standardView ? beatChart?.cueOnly : song.kind === "chart")} active={active}
+                <Suspense fallback={<p role="status">Loading song tools…</p>}><LookupPanel song={savedSong} chart={selectedChart} active={active}
                   onResult={(found) => {
                     setPlaying(false); setBeat(-1);
                     if (lookedUp(savedSong, found) === false) return false;
