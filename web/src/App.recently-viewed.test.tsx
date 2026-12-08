@@ -23,10 +23,11 @@ vi.mock("@freeappstore/sdk/persist", () => ({
 }));
 vi.mock("./pwa", () => ({ pwa: { addBusyGuard: () => () => {} } }));
 vi.mock("./fas-capabilities/pwa", () => ({ PWA_ERROR: "pwa-error" }));
-vi.mock("./Reader", () => ({ default: ({ song, playback, setPlayback, collectionActions, edit }: { song: Song; playback: PlaybackPrefs; setPlayback: (prefs: PlaybackPrefs) => void; collectionActions: ReactNode; edit: () => void }) => <article data-song-id={song.id}>
+vi.mock("./Reader", () => ({ default: ({ song, playback, setPlayback, collectionActions, edit, next }: { song: Song; playback: PlaybackPrefs; setPlayback: (prefs: PlaybackPrefs) => void; collectionActions: ReactNode; edit: () => void; next: () => void }) => <article data-song-id={song.id}>
   <p>{song.body}</p>{collectionActions}
   <button onClick={() => setPlayback({ ...playback, shift: 4, rate: 85, source: "saved" })}>Change playback</button>
   <button onClick={edit}>Edit song</button>
+  <button onClick={next}>Next song</button>
 </article> }));
 vi.mock("./Editor", () => ({ default: ({ onClose }: { onClose: () => void }) => <button onClick={onClose}>Close editor</button> }));
 vi.mock("./Settings", async (original) => ({ ...await original<typeof import("./Settings")>(), default: ({ back }: { back: () => void }) => <button onClick={back}>Back from settings</button> }));
@@ -164,4 +165,64 @@ it("opens the current personal catalog arrangement from recents without changing
   expect(storage.values.get("songs")).toEqual([personal]);
   expect(storage.values.get("playback")).toEqual(playback);
   expect(historyFor()).toHaveLength(1);
+});
+
+
+it("advances through a stable recent order while opening every next song updates recency", async () => {
+  const second = { ...own, id: "second", title: "Second" };
+  const third = { ...own, id: "third", title: "Third" };
+  storage.values.set("songs", [own, second, third]);
+  storage.values.set("recent.guest", [
+    { id: "saved:personal", viewedAt: 3 }, { id: "saved:second", viewedAt: 2 }, { id: "saved:third", viewedAt: 1 },
+  ]);
+  history.replaceState(null, "", "/song/personal");
+  await render(); await collection("recent");
+  const selected = () => host.querySelector("article")?.getAttribute("data-song-id");
+  expect(selected()).toBe("personal");
+  await click("Next song"); expect(selected()).toBe("second");
+  expect(historyFor()?.map((view) => view.id)).toEqual(["saved:second", "saved:personal", "saved:third"]);
+  await click("Next song"); expect(selected()).toBe("third");
+  expect(historyFor()?.map((view) => view.id)).toEqual(["saved:third", "saved:second", "saved:personal"]);
+  await click("Next song"); expect(selected()).toBe("personal");
+  expect(historyFor()?.map((view) => view.id)).toEqual(["saved:personal", "saved:third", "saved:second"]);
+  // A manual opening captures the current recency order on the following Next.
+  await act(() => [...host.querySelectorAll<HTMLButtonElement>(".song-row .song-select")].find((button) => button.textContent?.includes("Third"))!.click());
+  await click("Next song"); expect(selected()).toBe("personal");
+  // Re-entering Recently viewed also starts a fresh traversal.
+  await collection("library"); await collection("recent");
+  await click("Next song"); expect(selected()).toBe("third");
+  expect(storage.values.get("songs")).toEqual([own, second, third]);
+});
+
+it("resets recent navigation on account changes and skips deleted snapshot records", async () => {
+  const second = { ...own, id: "second", title: "Second" };
+  const third = { ...own, id: "third", title: "Third" };
+  storage.values.set("songs", [own, second, third]);
+  storage.values.set("recent.guest", [
+    { id: "saved:personal", viewedAt: 3 }, { id: "saved:second", viewedAt: 2 }, { id: "saved:third", viewedAt: 1 },
+  ]);
+  storage.values.set("recent.user.two", [
+    { id: "saved:second", viewedAt: 3 }, { id: "saved:personal", viewedAt: 2 }, { id: "saved:third", viewedAt: 1 },
+  ]);
+  history.replaceState(null, "", "/song/personal");
+  await render(); await collection("recent"); await click("Next song");
+  await act(() => { account.user = { id: "two" }; account.listeners.forEach((listener) => listener(account.user)); });
+  await click("Next song");
+  expect(host.querySelector("article")?.getAttribute("data-song-id")).toBe("personal");
+  await act(() => { storage.values.set("songs", [own, second]); storage.watchers.get("songs")?.forEach((listener) => listener()); });
+  await click("Next song");
+  expect(host.querySelector("article")?.getAttribute("data-song-id")).toBe("second");
+  expect(historyFor("user.two")?.[0].id).toBe("saved:second");
+});
+
+it("preserves library and setlist Next ordering independently of recent history", async () => {
+  const second = { ...own, id: "second", title: "Second", favorite: true };
+  const third = { ...own, id: "third", title: "Third", favorite: true };
+  storage.values.set("songs", [own, second, third]);
+  history.replaceState(null, "", "/song/personal"); await render();
+  await click("Next song"); expect(host.querySelector("article")?.getAttribute("data-song-id")).toBe("second");
+  await click("Next song"); expect(host.querySelector("article")?.getAttribute("data-song-id")).toBe("third");
+  await collection("setlist");
+  await click("Next song"); expect(host.querySelector("article")?.getAttribute("data-song-id")).toBe("second");
+  await click("Next song"); expect(host.querySelector("article")?.getAttribute("data-song-id")).toBe("third");
 });

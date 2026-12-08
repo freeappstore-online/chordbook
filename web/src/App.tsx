@@ -300,17 +300,17 @@ export default function App() {
   };
   const add = (next: Song) => changeCollection(next, "library", true);
   // A Discover song opened before it is added to the library.
-  const openPreview = (s: Song) => {
+  const openPreview = (s: Song, automatic = false) => {
     const existing = collectionMember(songsRef.current, s);
-    if (existing) return choose(existing);
-    recent.enter(s);
+    if (existing) return choose(existing, automatic);
+    recent.enter(s, automatic);
     go(`/song/${songSlug(s)}`);
     setPreview(s);
     setPlaying(false);
     setMobileSheet(true);
   };
-  const choose = (s: Song) => {
-    recent.enter(s);
+  const choose = (s: Song, automatic = false) => {
+    recent.enter(s, automatic);
     go(`/song/${songSlug(s)}`);
     setPreview(null);
     setSelected(s.id);
@@ -617,14 +617,18 @@ export default function App() {
                 actionsSlot={readerSlot}
                 notify={setNotice}
                 next={() => {
-                  const pool =
-                    tab === "setlist" ? songs.filter((s) => s.favorite) : tab === "recent" ? recentlyViewed : songs;
+                  if (tab === "recent") {
+                    const next = recent.next(song, songs);
+                    if (next) openPreview(next, true);
+                    return;
+                  }
+                  const pool = tab === "setlist" ? songs.filter((s) => s.favorite) : songs;
                   const n =
                     pool[
                       (pool.findIndex((s) => songSlug(s) === songSlug(song)) + 1) %
                         pool.length
                     ];
-                  if (n) tab === "recent" ? openPreview(n) : choose(n);
+                  if (n) choose(n);
                 }}
               /></Suspense>
             ) : (

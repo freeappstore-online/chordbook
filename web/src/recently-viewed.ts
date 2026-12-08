@@ -47,12 +47,14 @@ export function useRecentlyViewed(auth?: Auth) {
   const [views, setViews] = useState(() => read(scope));
   const current = useRef({ scope, views });
   const active = useRef<string | null>(null);
+  const navigation = useRef<string[] | null>(null);
   useEffect(() => auth?.onChange((user) => {
     const key = recentPreferenceKey(user?.id);
     if (key === current.current.scope) return;
     const next = read(key);
     current.current = { scope: key, views: next };
     active.current = null;
+    navigation.current = null;
     setScope(key); setViews(next);
   }), [auth]);
   useEffect(() => watchPreference("chordbook", scope, () => {
@@ -61,7 +63,8 @@ export function useRecentlyViewed(auth?: Auth) {
     current.current.views = next;
     setViews(next);
   }), [scope]);
-  const enter = (song: Song) => {
+  const enter = (song: Song, automatic = false) => {
+    if (!automatic) navigation.current = null;
     const id = recentIdentity(song);
     if (active.current === id) return;
     active.current = id;
@@ -72,5 +75,13 @@ export function useRecentlyViewed(auth?: Auth) {
     setViews(next);
     setPreference("chordbook", key, next, validRecentViews);
   };
-  return { views, enter, leave: () => { active.current = null; } };
+  const next = (song: Song, songs: Song[]) => {
+    // Keep the play order stable while each opening updates the visible recency.
+    // Resolve identities again so edits and deletions never leave stale songs.
+    navigation.current ??= recentSongs(current.current.views, songs).map(recentIdentity);
+    const order = navigation.current;
+    const pool = recentSongs(order.map((id, index) => ({ id, viewedAt: order.length - index })), songs);
+    return pool[(pool.findIndex((item) => recentIdentity(item) === recentIdentity(song)) + 1) % pool.length];
+  };
+  return { views, enter, next, leave: () => { active.current = null; navigation.current = null; } };
 }
