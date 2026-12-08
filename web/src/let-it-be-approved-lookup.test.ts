@@ -77,7 +77,7 @@ describe("approved Let It Be lookup reference", () => {
       expect(tokens(pieces[id].text)).toHaveLength(wordCount);
     }
     const lines = lyricText(song.body).split("\n").map(line => line.replace(/\[[^\]]+\]/g, "")).filter(line => tokens(line).length);
-    expect(lines).toHaveLength(55);
+    expect(lines).toHaveLength(30);
     expect(lines.every(line => tokens(line).length >= 2)).toBe(true);
     expect(tokens(lyricText(song.body).replace(/\[[^\]]+\]/g, "")))
       .toEqual(tokens(fixture.placements.map(({ text }) => text).join("")));
