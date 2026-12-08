@@ -505,68 +505,76 @@ I won't hesitate…
     key: "G",
     capo: 2,
     bpm: 67,
+    // Individually checked 2026-12-08 against Do Re Mi Studios' complete
+    // two-page beginner arrangement and Carl Orr's Rockschool analysis.
+    // The publisher preview independently confirms the four-bar intro and
+    // descending verse bass. D/F# is the lesson's simpler Bm/F# substitute.
+    // Keep the short 2/4 bars and unequal pre-choruses/refrain endings.
     body: `{time: 4/4}
 {section: Intro}
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
+| [G] | [D/F#] | [Em] | [C] |
 
 {section: Verse 1}
 I heard that…
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
+| [G] | [D/F#] | [Em] | [C] |
+| [G] | [D/F#] | [Em] | [C] |
+| [G] | [D/F#] | [Em] | [C] |
 
 {section: Pre-chorus}
 I hate to…
-| [D] | [Em] | [C] | [C] |
-| [D] | [Em] | [C] | [C] |
-| [D] | [Em] | [C] | [D] |
+| [D] [Em] | [C] |
+| [D] [Em] | [C] |
+{time: 2/4}
+| [C] |
 
+{time: 4/4}
 {section: Chorus}
 Never mind I'll…
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
+| [G] [D] | [Em] [C] |
+| [G] [D] | [Em] [C] |
+| [G] [D] | [Em] [C] |
+| [G] [D] | [Em] [C] |
+| [G] [D] | [Em] [C] |
+{time: 2/4}
+| [C] |
 
+{time: 4/4}
 {section: Verse 2}
 You know how…
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
+| [G] | [D/F#] | [Em] | [C] |
+| [G] | [D/F#] | [Em] | [C] |
 
 {section: Pre-chorus}
 I hate to…
-| [D] | [Em] | [C] | [C] |
-| [D] | [Em] | [C] | [C] |
-| [D] | [Em] | [C] | [D] |
+| [D] [Em] | [C] |
+| [D] [Em] | [C] | [C] |
 
 {section: Chorus}
 Never mind I'll…
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
+| [G] [D] | [Em] [C] |
+| [G] [D] | [Em] [C] |
+| [G] [D] | [Em] [C] |
+| [G] [D] | [Em] [C] |
 
 {section: Bridge}
 Nothing compares…
-| [D] | [Em] | [C] | [C] |
-| [D] | [Em] | [C] | [C] |
-| [D] | [Em] | [C] | [C] |
+| [D] | [Em] | [C] | [Am] [G/B] | [C] |
 
 {section: Chorus}
 Never mind I'll…
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
+| [G] [D] | [Em] [C] |
+| [G] [D] | [Em] [C] |
+| [G] [D] | [Em] [C] |
+| [G] [D] | [Em] [C] |
 
 {section: Chorus}
 Never mind I'll…
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |
-| [G] | [D] | [Em] | [C] |`,
+| [G] [D] | [Em] [C] |
+| [G] [D] | [Em] [C] |
+| [G] [D] | [Em] [C] |
+| [G] [D] | [Em] [C] |
+| [G] [D] | [Em] [C] | [C] |`,
+    note: "Source-checked beginner cue-only arrangement: G shapes with capo 2 sound in A. Verse chords last four quarter-note beats; pre-chorus D/Em and chorus changes last two. The intro has four bars, Verse 1 has three four-bar cycles, Verse 2 has two. The first pre-chorus and first chorus each end with a two-beat 2/4 C bar; the second pre-chorus ends with a full extra C bar. The first and final choruses include the repeated ending phrase; the middle choruses do not. The bridge uses D, Em, C, Am then G/B, and a final held C; the final chorus ends with a full C bar. This follows Do Re Mi Studios' complete beginner practice arrangement, including its D/F# substitute for the publisher's Bm/F# verse harmony. Fixed tempo 67 quarter-note BPM and final C hold are practice settings, not a transcription of recording rubato or its piano outro. Phrase-start hints are lyric reminders, not exact chord/word or beat onsets. No full lyrics are included. Sources checked 2026-12-08: https://doremistudios.com.au/adele-someone-like-you-guitar-lesson/ ; https://www.musicgurus.com/courses/rockschool-acoustic-guitar-grade-1-online-lessons/lessons/learn-chords-adele-someone-like-you-acoustic-guitar ; https://www.musicnotes.com/sheetmusic/adele/someone-like-you/MN0100903 .",
   },
   {
     title: "Yellow",
