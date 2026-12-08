@@ -11,6 +11,7 @@ import {
   ticksPerPulse,
   countingPulse,
 } from "./music";
+import type { ReactNode } from "react";
 export function ChordDiagram({
   chord,
   active = false,
@@ -92,6 +93,8 @@ export function Sheet({
   hideComments = false,
   onSeek,
   pulse: preferredPulse,
+  selectionMode = false,
+  lyricEditor,
 }: {
   body: string;
   shift?: number;
@@ -107,6 +110,9 @@ export function Sheet({
   // Chords, words and bars play from that chord occurrence in sheet order.
   onSeek?: (index: number) => void;
   pulse?: number;
+  // AI review selects an occurrence for correction; reader taps still play.
+  selectionMode?: boolean;
+  lyricEditor?: { occurrence: number; content: ReactNode };
 }) {
   const timeline = chordTimeline(body);
   const pulse = preferredPulse === undefined ? ticksPerPulse(body, timeline) : countingPulse(body, preferredPulse, timeline);
@@ -138,7 +144,7 @@ export function Sheet({
         type="button"
         key={k}
         className={className}
-        aria-label={`Play from ${symbol.name} chord${symbol.optional ? ", optional" : ""}`}
+        aria-label={selectionMode ? `Edit lyrics at ${symbol.name} chord ${at + 1}` : `Play from ${symbol.name} chord${symbol.optional ? ", optional" : ""}`}
         title={symbol.optional ? "Optional: keep the preceding chord for these beats if you leave this change out." : undefined}
         onClick={(e) => {
           e.stopPropagation();
@@ -170,7 +176,7 @@ export function Sheet({
                 <button
                   type="button"
                   className="section-seek"
-                  aria-label={`Play from ${name}`}
+                  aria-label={selectionMode ? `Edit lyrics in ${name}` : `Play from ${name}`}
                   onClick={() => onSeek(from)}
                 >
                   {name}
@@ -229,7 +235,7 @@ export function Sheet({
                       const at = index + 1;
                       return <span className="bar-beat" key={k} onClick={onSeek && ((e) => { e.stopPropagation(); onSeek(at); })}>
                         {chord(c, k, true)}
-                        {words[k] && (
+                        {lyricEditor?.occurrence === at ? lyricEditor.content : words[k] && (
                           <span className="bar-word" title={words[k] === "—" ? (cueOnly ? "Continue chord; no new word cue" : "Hold previous syllable") : undefined}>{words[k]}</span>
                         )}
                       </span>;
@@ -247,6 +253,7 @@ export function Sheet({
               const name = p.chord && chord(p.chord, -1);
               // A word plays from the chord sounding on it: the last one before.
               const from = Math.max(index, 0);
+              const editing = lyricEditor?.occurrence === index;
               return (
                 <span className="lyric-piece" key={j}>
                   {name}
@@ -255,7 +262,7 @@ export function Sheet({
                     title={p.text.trim() === "—" ? "Hold previous word" : undefined}
                     onClick={onSeek && (() => onSeek(from))}
                   >
-                    {p.text
+                    {editing ? p.chord ? lyricEditor.content : null : p.text
                       ? p.text.split(URL_RE).map((part, k) =>
                           k % 2 ? (
                             <a

@@ -12,6 +12,7 @@ import {
 import { SignInPrompt } from "@freeappstore/sdk/ui";
 import { fas } from "./App";
 import type { LyricFormat } from "./lyric-placement";
+import { useGrowingTextarea } from "./use-growing-textarea";
 
 export default function CleanupPanel({
   onResult,
@@ -22,6 +23,13 @@ export default function CleanupPanel({
   cueOnly,
   onsetAnchors,
   songIdentity,
+  standalone = false,
+  onDirtyChange,
+  onRequestChange,
+  onBusyChange,
+  onFailure,
+  disabled = false,
+  beforeRun,
   open,
 }: {
   onResult: (s: CleanSong, usedChart: boolean) => boolean | void;
@@ -33,11 +41,20 @@ export default function CleanupPanel({
   cueOnly?: boolean;
   onsetAnchors?: readonly number[];
   songIdentity?: CleanupIdentity;
+  standalone?: boolean;
+  onDirtyChange?: (dirty: boolean) => void;
+  onRequestChange?: () => void;
+  onBusyChange?: (busy: boolean) => void;
+  onFailure?: () => void;
+  disabled?: boolean;
+  beforeRun?: () => boolean;
   // Start in chart mode (the song is still a chart).
   chartFirst?: boolean;
   open?: boolean;
 }) {
   const [text, setText] = useState("");
+  const area = useRef<HTMLTextAreaElement>(null);
+  useGrowingTextarea(area, text, standalone);
   const [useChart, setUseChart] = useState(Boolean(chart && chartFirst));
   const withChart = Boolean(chart && useChart);
   const [busy, setBusy] = useState(false);
@@ -62,8 +79,9 @@ export default function CleanupPanel({
     };
   }, []);
   const run = async () => {
-    if (refusalBlocked) return;
+    if (refusalBlocked || disabled || beforeRun?.() === false) return;
     setBusy(true);
+    onBusyChange?.(true);
     setFailure(null);
     try {
       const result = await cleanUpSong(text, withChart ? chart : undefined, withChart ? lyricFormat : undefined, withChart && wordCues, withChart && cueOnly, withChart ? onsetAnchors : undefined, songIdentity);
@@ -73,22 +91,14 @@ export default function CleanupPanel({
         const error = e instanceof CleanupError ? e : new CleanupError("failed", String(e));
         if (error.kind === "provider_content_filter") setRefusedRequest(requestSignature);
         setFailure(error);
+        onFailure?.();
       }
     } finally {
-      if (alive.current) setBusy(false);
+      if (alive.current) { setBusy(false); onBusyChange?.(false); }
     }
   };
-  return (
-    <details
-      className="rounded-lg border border-[var(--cb-border)] p-3 text-xs"
-      open={Boolean(chartFirst || open)}
-    >
-      <summary className="cursor-pointer font-semibold">
-        {withChart
-          ? "Paste the lyrics and let AI place this chart's chords"
-          : "Paste a song from a website and clean it up with AI"}
-      </summary>
-      <div className="mt-3 flex flex-col gap-2">
+  const content = (
+      <div className="flex flex-col gap-2">
         {chart && (
           <label className="flex min-h-[44px] items-center gap-2">
             <input
@@ -96,34 +106,35 @@ export default function CleanupPanel({
               className="accent-accent"
               checked={useChart}
               disabled={busy}
-              onChange={(e) => setUseChart(e.target.checked)}
+              onChange={(e) => { setUseChart(e.target.checked); onRequestChange?.(); }}
             />
             Use the practice chart's chords: paste only the lyrics
           </label>
         )}
         <label htmlFor="cleanup-text">
-          {chart ? "Pasted lyrics" : "Pasted song text"}
+          <span className={standalone ? "visually-hidden" : undefined}>{chart ? "Pasted lyrics" : "Pasted song text"}</span>
           <textarea
+            ref={area}
             id="cleanup-text"
             className="mt-1 min-h-32 w-full"
             value={text}
             maxLength={MAX_PASTE}
             spellCheck={false}
             disabled={busy}
-            onChange={(e) => setText(e.target.value)}
+            onChange={(e) => { setText(e.target.value); onDirtyChange?.(Boolean(e.target.value)); onRequestChange?.(); }}
             placeholder="Paste everything you copied. Ads and menus are removed for you."
           />
         </label>
         <SignInPrompt app={fas} action="use your saved Anthropic key" />
         <p className="text-[0.625rem] text-[var(--cb-muted)]">
-          Uses your own Anthropic key. The result opens below for you to review.
+          Uses your own Anthropic key. The result opens as a draft for review.
           Nothing is saved until you tap Save song.
         </p>
-        <div>
+        <div className="cleanup-action">
           <button
             type="button"
             className="secondary inline-flex items-center gap-1.5"
-            disabled={busy || refusalBlocked || !text.trim()}
+            disabled={busy || disabled || refusalBlocked || !text.trim()}
             onClick={run}
           >
             {busy ? (
@@ -131,7 +142,7 @@ export default function CleanupPanel({
             ) : (
               <Sparkles size={15} />
             )}
-            {busy
+            {standalone ? busy ? "Populating…" : "Populate result" : busy
               ? withChart
                 ? "Placing chords..."
                 : "Cleaning up..."
@@ -143,6 +154,7 @@ export default function CleanupPanel({
         <div role="status" aria-live="polite">
           {shownFailure && (
             <p className="field-error">
+              No lyrics were imported.{" "}
               {CLEANUP_MESSAGES[shownFailure.kind]}
               {shownFailure.detail && <> ({shownFailure.detail})</>}
               {fas.auth.user &&
@@ -158,6 +170,13 @@ export default function CleanupPanel({
           )}
         </div>
       </div>
+  );
+  return standalone ? <section className="text-xs">{content}</section> : (
+    <details className="rounded-lg border border-[var(--cb-border)] p-3 text-xs" open={Boolean(chartFirst || open)}>
+      <summary className="cursor-pointer font-semibold">
+        {withChart ? "Paste the lyrics and let AI place this chart's chords" : "Paste a song from a website and clean it up with AI"}
+      </summary>
+      <div className="mt-3">{content}</div>
     </details>
   );
 }

@@ -1289,6 +1289,7 @@
     min-height: 60px;
     padding: 8px 12px 8px 20px;
     border-bottom: 1px solid var(--cb-border);
+    flex-shrink: 0;
   }
   .editor-header h2 {
     margin: 0;
@@ -1299,7 +1300,11 @@
     min-height: 44px;
   }
   .editor-body {
-    overflow: auto;
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
     padding: 22px 25px;
   }
   .editor-fields {
@@ -1418,6 +1423,7 @@
     font-size: 0.625rem;
   }
   .editor-body textarea {
+    box-sizing: border-box;
     width: 100%;
     min-height: 240px;
     padding: 15px;
@@ -1428,7 +1434,8 @@
     line-height: 1.9;
     font-family: ui-monospace, monospace;
     font-size: 0.8125rem;
-    resize: vertical;
+    overflow: hidden;
+    resize: none;
   }
   .section-palette {
     display: flex;
@@ -1451,6 +1458,7 @@
     color: var(--cb-muted);
   }
   .editor-footer {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -2103,4 +2111,73 @@ aside[aria-label="App installation and updates"] button {
 aside[aria-label="App installation and updates"] button:first-of-type {
   background: var(--cb-orange);
   color: var(--paper);
+}
+
+@layer components {
+  .ai-import-dialog {
+    width: min(1360px, calc(100vw - 40px));
+    height: min(900px, calc(100dvh - 40px));
+  }
+  .ai-import-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    flex: 1;
+  }
+  .ai-import-pane {
+    min-width: 0;
+    padding: 20px 24px 32px;
+  }
+  .ai-import-pane h3 { margin: 0; font-size: 0.9rem; }
+  .ai-import-original { border-right: 1px solid var(--cb-border); }
+  .ai-import-original section > div { margin-top: 12px; }
+  .ai-import-original .cleanup-action { order: -1; }
+  .ai-import-original textarea {
+    min-height: 52dvh;
+    line-height: 1.8;
+    overflow: hidden;
+    resize: none;
+    box-sizing: border-box;
+  }
+  .ai-import-song { margin: 10px 0 14px; font-size: 0.85rem; font-weight: 600; }
+  .ai-import-song span { font-weight: 400; color: var(--cb-muted); }
+  .ai-import-result-heading { display: flex; align-items: center; justify-content: space-between; min-height: 36px; }
+  .ai-import-result-heading > div { display: flex; }
+  .ai-import-result .header-icon { width: 36px; min-width: 36px; height: 36px; min-height: 36px; }
+  .ai-alignment-tools { display: flex; flex-wrap: wrap; gap: 2px; margin: 8px 0; }
+  .ai-alignment-hint, .ai-import-empty { color: var(--cb-muted); font-size: 0.75rem; line-height: 1.6; }
+  .ai-import-empty { margin-top: 36px; }
+  .ai-result-sheet { font-size: 1rem; line-height: 1.8; }
+  .ai-result-sheet .lyric-piece:has(textarea) { max-width: 100%; min-width: min(28ch, 100%); }
+  .ai-result-sheet textarea, .ai-plain-result textarea {
+    display: block;
+    width: 100%;
+    min-height: 2.8em;
+    overflow: hidden;
+    resize: none;
+    box-sizing: border-box;
+    line-height: 1.8;
+    font: inherit;
+  }
+  .ai-result-sheet .lyric-text:has(textarea) { width: 100%; }
+  .ai-import-details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .ai-import-details label { min-width: 0; font-size: 0.75rem; }
+  .ai-import-details input { width: 100%; margin-top: 4px; }
+  .ai-import-tabs { display: none; }
+  .ai-import-footer { flex-shrink: 0; }
+  @media (max-width: 800px) {
+    .ai-import-backdrop { padding: 0; }
+    .ai-import-dialog { width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+    .ai-import-tabs { display: flex; gap: 4px; padding: 8px 16px; border-bottom: 1px solid var(--cb-border); }
+    .ai-import-tabs button { min-height: 36px; padding: 4px 14px; border-radius: 8px; color: var(--cb-muted); }
+    .ai-import-tabs [aria-selected="true"] { background: var(--accent); color: var(--paper); }
+    .ai-import-scroll { display: block; }
+    .ai-import-pane { padding: 18px; }
+    .ai-import-pane:not(.is-current) { display: none; }
+    .ai-import-original { border-right: 0; }
+    .ai-import-original textarea { min-height: 42dvh; }
+    .ai-import-footer .draft-note { display: none; }
+  }
 }

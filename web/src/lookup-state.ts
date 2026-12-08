@@ -5,6 +5,10 @@ import type { CleanSong } from "./ai";
 import { KEY_RE, type Song } from "./music";
 export const PROVIDER = "proagentstore";
 
+// A personal copy can appear or change before a completed lookup is reviewed or saved.
+export type LookupApplyResult = boolean | void | "changed";
+export type LookupActivity = "working" | "failed";
+
 export interface Lookup {
   song: CleanSong;
   // Pages the agent read, http(s) only.

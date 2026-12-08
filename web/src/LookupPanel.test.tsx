@@ -191,7 +191,7 @@ it("resumes a legacy chart task with its body parser after new chart requests us
   } finally { vi.useRealTimers(); }
 });
 
-it("retains a completed task after save failure and retries saving without creating another task", async () => {
+it("retains a completed task after review handoff failure and retries opening it without another task", async () => {
   vi.useFakeTimers();
   try {
     vi.spyOn(fas.keys, "has").mockResolvedValue(true);
@@ -204,8 +204,8 @@ it("retains a completed task after save failure and retries saving without creat
     await show({ onResult });
     await act(() => vi.advanceTimersByTimeAsync(2100));
     expect(getPending(key)?.taskId).toBe("saved-later");
-    expect(button("Retry saving fetched song")).toBeTruthy();
-    await act(() => button("Retry saving fetched song")!.click());
+    expect(button("Retry opening fetched result")).toBeTruthy();
+    await act(() => button("Retry opening fetched result")!.click());
     await act(() => vi.advanceTimersByTimeAsync(2100));
     expect(onResult).toHaveBeenCalledTimes(2);
     expect(getPending(key)).toBeUndefined();

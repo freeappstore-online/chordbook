@@ -80,7 +80,7 @@ export type LookupFailure =
   | "invalid"
   | "timing"
   | "too_large"
-  | "save_failed"
+  | "review_failed"
   | "legacy_pending"
   | "changed"
   | "timeout"
@@ -119,7 +119,7 @@ export const LOOKUP_MESSAGES: Record<LookupFailure, string> = {
   invalid: "Your agent could not find a usable song." + PASTE,
   timing: "The fetched lyrics did not preserve the selected arrangement. Your saved song was not changed." + PASTE,
   too_large: "This arrangement is too large for one agent lookup. Use Paste with AI to keep the complete chart.",
-  save_failed: "The fetched song could not be saved. Keep this song open and retry saving after freeing device storage.",
+  review_failed: "The fetched result could not be opened for review. Nothing was saved. Keep this song open and retry opening the result.",
   legacy_pending: "An older request on this device has no account information. Start a new lookup with the account you want to use.",
   changed: "Your saved arrangement changed during this lookup and was kept. Start a new lookup to use your current copy.",
   timeout: "Your agent took too long." + PASTE,

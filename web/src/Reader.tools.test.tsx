@@ -28,17 +28,17 @@ async function view(source?: "saved", initiallyPlaying = false, hallelujah = fal
     bpm: hallelujah ? 60 : 72, body: hallelujah ? legacyHallelujah : "[D]My saved words",
     ...(starter ? { kind: "starter" as const } : {}) });
   let playback: PlaybackPrefs = { shift: 2, rate: 90, source };
-  const edit = vi.fn(), lookedUp = vi.fn();
+  const edit = vi.fn(), lookedUp = vi.fn(), notify = vi.fn();
   let playing = initiallyPlaying;
   const render = () => root.render(<Reader song={song} beatChart={beatLesson(song, slug)}
     playback={playback} setPlayback={(next) => { playback = next; render(); }} prefs={DEFAULT_PREFS}
     memory={new Map()} active playing={playing} setPlaying={(value) => { playing = value; render(); }} edit={edit} lookedUp={lookedUp}
-    actionsSlot={actions} notify={() => {}} next={() => {}} />);
+    actionsSlot={actions} notify={notify} next={() => {}} />);
   await act(async () => { render(); await import("./LookupPanel"); });
-  return { host, actions, song, edit, lookedUp, playback: () => playback, playing: () => playing, close: async () => { await act(() => root.unmount()); host.remove(); actions.remove(); } };
+  return { host, actions, song, edit, lookedUp, notify, playback: () => playback, playing: () => playing, close: async () => { await act(() => root.unmount()); host.remove(); actions.remove(); } };
 }
 
-it("keeps direct AI and fullscreen controls for both chart and personal sources, with paste targeting the personal editor", async () => {
+it("keeps direct AI and fullscreen controls for both chart and personal sources, with paste opening a separate AI workspace without changing the selected source", async () => {
   for (const source of [undefined, "saved"] as const) {
     const v = await view(source);
     try {
@@ -54,7 +54,7 @@ it("keeps direct AI and fullscreen controls for both chart and personal sources,
       const paste = [...tools.querySelectorAll<HTMLButtonElement>("button")].find((b) => b.textContent?.includes("Paste with AI"))!;
       await act(() => paste.click());
       expect(v.edit).toHaveBeenCalledWith(true, expect.objectContaining({ key: "D", bpm: 72, body: expect.any(String) }));
-      expect(v.playback()).toMatchObject({ shift: 2, rate: 90, source: "saved" });
+      expect(v.playback()).toMatchObject({ shift: 2, rate: 90, source });
       expect(tools.hasAttribute("open")).toBe(false);
       expect(document.activeElement).toBe(trigger);
     } finally { await v.close(); }
@@ -119,7 +119,7 @@ it("resumes a pending lookup with the AI popup closed and completes it after ope
   } finally { await v.close(); }
 });
 
-it("keeps the AI dialog and displayed source when the personal result cannot be saved", async () => {
+it("keeps the AI dialog and displayed source when the result cannot be opened for review", async () => {
   vi.useFakeTimers();
   const song = catalogSong(catalogBySlug("the-beatles-let-it-be")!);
   setPending(pendingKey(song, "account-one"), { taskId: "save-failure", startedAt: Date.now() });
@@ -133,6 +133,27 @@ it("keeps the AI dialog and displayed source when the personal result cannot be 
     expect(v.actions.querySelector(".song-tools")?.hasAttribute("open")).toBe(true);
     expect(v.playback().source).toBeUndefined();
     expect(v.song.body).toBe("[D]My saved words");
+  } finally { await v.close(); }
+});
+
+it.each([false, "changed"] as const)("keeps reader source/dialog/playback when applying a fetched result returns %s", async outcome => {
+  vi.useFakeTimers();
+  const song = catalogSong(catalogBySlug("the-beatles-let-it-be")!);
+  setPending(pendingKey(song, "account-one"), { taskId: "not-imported", startedAt: Date.now() });
+  vi.spyOn(fas.proxy, "fetch").mockResolvedValue(new Response(JSON.stringify({ id: "not-imported", status: "completed", result: { title: "Synthetic", body: "[C]Fetched cue" }, sources: [] }), { status: 200 }));
+  const v = await view(undefined, true);
+  v.lookedUp.mockReturnValue(outcome);
+  try {
+    await act(() => v.actions.querySelector<HTMLButtonElement>('[aria-label="AI song tools"]')!.click());
+    await act(() => vi.advanceTimersByTimeAsync(2100));
+    expect(v.actions.querySelector(".song-tools")?.hasAttribute("open")).toBe(true);
+    expect(v.actions.textContent).toContain("No lyrics were imported.");
+    expect(v.playback()).toEqual({ shift: 2, rate: 90, source: undefined });
+    expect(v.playing()).toBe(true);
+    expect(v.song.body).toBe("[D]My saved words");
+    expect(v.notify).toHaveBeenCalledWith("");
+    if (outcome === "changed") expect(v.actions.textContent).toContain("saved arrangement changed");
+    else expect(v.actions.textContent).toContain("Retry opening fetched result");
   } finally { await v.close(); }
 });
 

@@ -29,6 +29,7 @@ import type { BeatLesson } from "./beat-lessons";
 import { copyText, displayedSong, songCopyText } from "./song-copy";
 import SongInfo from "./SongInfo";
 import SongMenu from "./SongMenu";
+import type { LookupApplyResult, LookupActivity } from "./lookup-state";
 import { chartContext, type ChartContext } from "./chart-context";
 const LookupPanel = lazy(() => import("./LookupPanel"));
 const PlaybackControls = lazy(() => import("./PlaybackControls"));
@@ -70,6 +71,7 @@ export default function Reader({
   setPlaying,
   edit,
   lookedUp,
+  onLookupActivity,
   restore,
   actionsSlot,
   collectionActions,
@@ -86,10 +88,11 @@ export default function Reader({
   active: boolean;
   playing: boolean;
   setPlaying: (v: boolean) => void;
-  // paste: open the editor with the AI paste box open.
+  // Paste opens the separate AI import workspace; manual edit opens Editor.
   edit: (paste?: boolean, chart?: ChartContext) => void;
-  // The song's agent lookup finished: save it.
-  lookedUp: (song: Song, found: Lookup) => boolean | void;
+  // The agent lookup finished: open the unsaved result for review.
+  lookedUp: (song: Song, found: Lookup) => LookupApplyResult;
+  onLookupActivity?: (activity: LookupActivity) => void;
   // Explicitly replace a personal Amazing Grace arrangement with the standard.
   restore?: () => void;
   // Top-bar element that holds this song's actions.
@@ -119,7 +122,7 @@ export default function Reader({
   };
   const pasteWithAI = () => {
     const selected = selectedChart;
-    closeTools(); if (standardView) chooseSource(true); edit(true, selected);
+    closeTools(); edit(true, selected);
   };
   const controlsTrigger = useRef<HTMLButtonElement>(null);
   const openControls = (trigger: HTMLButtonElement) => {
@@ -395,10 +398,12 @@ export default function Reader({
               <header><strong>AI song tools</strong><button type="button" aria-label="Close AI song tools" onClick={closeTools}><X size={20} /></button></header>
               <div className="song-tools-content">
                 <Suspense fallback={<p role="status">Loading song tools…</p>}><LookupPanel song={savedSong} chart={selectedChart} active={active}
+                  onActivity={onLookupActivity ?? (() => notify(""))}
                   onResult={(found) => {
+                    const applied = lookedUp(savedSong, found);
+                    if (applied === false || applied === "changed") return applied;
                     setPlaying(false); setBeat(-1);
-                    if (lookedUp(savedSong, found) === false) return false;
-                    chooseSource(true); closeTools();
+                    closeTools();
                     return true;
                   }} onPaste={pasteWithAI} /></Suspense>
                 <button type="button" className="secondary" onClick={pasteWithAI}><Sparkles size={15} aria-hidden="true" /> Paste with AI</button>

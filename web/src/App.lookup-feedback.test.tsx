@@ -1,0 +1,221 @@
+// @vitest-environment happy-dom
+import { act, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import type { Song } from "./music";
+import type { Lookup, LookupActivity, LookupApplyResult } from "./lookup-state";
+
+const state = vi.hoisted(() => ({ values: new Map<string, unknown>(), failSongs: false, fetch: vi.fn(), applied: vi.fn() }));
+vi.mock("@freeappstore/sdk", () => ({
+  initApp: () => ({ auth: { user: { id: "account-one", login: "test" }, token: "test-token", onChange: () => () => {} },
+    keys: { has: async () => true }, proxy: { fetch: (...args: unknown[]) => state.fetch(...args) } }),
+  ProxyNoGrantError: class extends Error {},
+}));
+vi.mock("@freeappstore/sdk/ui", () => ({
+  Shell: ({ children, headerActions }: { children: ReactNode; headerActions: ReactNode }) => <div>{headerActions}{children}</div>,
+  ProfilePage: ({ children }: { children: ReactNode }) => <div>{children}</div>, SignInPrompt: () => null,
+}));
+vi.mock("@freeappstore/sdk/persist", () => ({
+  getPreference: (_app: string, key: string) => ({ ok: true, value: state.values.has(key) ? structuredClone(state.values.get(key)) : undefined }),
+  setPreference: (_app: string, key: string, value: unknown) => {
+    if (key === "songs" && state.failSongs) return { ok: false, reason: "quota exceeded" };
+    state.values.set(key, structuredClone(value)); return { ok: true };
+  },
+  removePreference: (_app: string, key: string) => { state.values.delete(key); return { ok: true }; },
+  watchPreference: () => () => {}, preferenceKey: (_app: string, key: string) => ({ ok: true, value: key }),
+}));
+vi.mock("./pwa", () => ({ pwa: { addBusyGuard: () => () => {} } }));
+vi.mock("./fas-capabilities/pwa", () => ({ PWA_ERROR: "pwa-error" }));
+vi.mock("./Reader", async () => {
+  const { default: LookupPanel } = await import("./LookupPanel");
+  return { default: ({ song, lookedUp, collectionActions, onLookupActivity }: {
+    song: Song; lookedUp: (target: Song, found: Lookup) => LookupApplyResult;
+    collectionActions: ReactNode; onLookupActivity: (activity: LookupActivity) => void;
+  }) => <article>{collectionActions}<LookupPanel song={song} onActivity={onLookupActivity} onPaste={() => {}}
+    onResult={found => { state.applied(found); return lookedUp(song, found); }} /></article> };
+});
+const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
+const fetched = { title: "Synthetic", key: "D", body: "[D]Alpha [A]beta" };
+let host: HTMLDivElement, root: ReturnType<typeof createRoot>;
+beforeEach(() => {
+  vi.resetModules(); vi.useFakeTimers(); vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  state.values.clear(); state.values.set("songs", []); state.failSongs = false; state.fetch.mockReset(); state.applied.mockReset();
+  history.replaceState(null, "", "/song/adele-someone-like-you");
+  host = document.createElement("div"); document.body.append(host); root = createRoot(host);
+});
+afterEach(async () => { await act(() => root.unmount()); host.remove(); vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+async function render() {
+  const { default: App } = await import("./App");
+  await act(async () => { root.render(<App />); await import("./Reader"); });
+}
+const lookup = () => [...host.querySelectorAll<HTMLButtonElement>("button")].find(button => button.textContent?.includes("Get lyrics from my agent"))!;
+const notice = () => host.querySelector(".notice")?.textContent ?? "";
+const songs = () => state.values.get("songs") as Song[];
+async function collection(label: string) {
+  await act(() => host.querySelector<HTMLButtonElement>(`.song-collections [aria-label="${label}"]`)!.click());
+}
+function task(result: unknown) {
+  state.fetch.mockImplementation(async (_path, init) => json(init?.method === "POST"
+    ? { id: "feedback-task", status: "running" } : result));
+}
+async function start() { await act(async () => lookup().click()); }
+async function finish() { await act(async () => { await vi.advanceTimersByTimeAsync(2100); await import("./AIPasteDialog"); }); }
+const review = () => host.querySelector<HTMLElement>(".ai-import-dialog");
+async function saveResult() {
+  const button = review()?.querySelector<HTMLButtonElement>(".ai-import-footer button.primary");
+  expect(button).toBeTruthy();
+  await act(() => button!.click());
+}
+
+it.each([
+  { status: "failed", error: "provider_content_filter" },
+  { status: "completed", result: { title: "Synthetic" } },
+])("does not import lyrics or retain a chart-added notice after $status lookup", async result => {
+  task(result); await render();
+  await collection("Save to My library");
+  expect(notice()).toContain("Chord chart saved to My library");
+  const chart = structuredClone(songs()[0]);
+  await start(); expect(notice()).toBe("");
+  // A separate membership action during the request must not look like its result.
+  await collection("Add to My setlist"); expect(notice()).toContain("Chord chart added to My setlist");
+  await finish();
+  expect(notice()).toBe("");
+  expect(host.textContent).toContain("No lyrics were imported.");
+  expect(host.textContent).not.toContain("Fetched lyrics saved");
+  expect(state.applied).not.toHaveBeenCalled();
+  expect(songs()).toEqual([{ ...chart, favorite: true }]);
+});
+
+it("opens an unsaved before/result workspace and announces success only after explicit Save", async () => {
+  task({ status: "completed", result: fetched, sources: ["https://example.com/source"] });
+  await render(); await start(); await finish();
+  expect(songs()).toEqual([]);
+  expect(notice()).toBe("");
+  expect(review()).toBeTruthy();
+  expect(review()!.querySelector('[aria-label="Before import"] .sheet-lines')).toBeTruthy();
+  expect(review()!.querySelector('[aria-label="AI result"]')?.textContent).toContain("Alpha");
+  expect(review()!.querySelector(".ai-import-original textarea")).toBeNull(); // No raw fetched page was returned.
+  expect(review()!.querySelectorAll(".ai-import-scroll")).toHaveLength(1);
+  expect(review()!.querySelectorAll(".ai-import-pane")).toHaveLength(2);
+  expect(review()!.textContent).toContain("Nothing is saved until you save this result.");
+  await saveResult();
+  expect(songs()).toHaveLength(1);
+  expect(songs()[0]).toMatchObject({ title: "Someone Like You", artist: "Adele", body: fetched.body, key: "D", kind: "original" });
+  expect(songs()[0].note).toContain("https://example.com/source");
+  expect(notice()).toContain("AI result saved to My library on this device.");
+  expect(review()).toBeNull();
+});
+
+it("does not add a previewed agent result when the review is cancelled", async () => {
+  task({ status: "completed", result: fetched, sources: [] });
+  await render(); await start(); await finish();
+  vi.stubGlobal("confirm", vi.fn(() => true));
+  await act(() => review()!.querySelector<HTMLButtonElement>('[aria-label="Close AI import"]')!.click());
+  expect(songs()).toEqual([]);
+  expect(review()).toBeNull();
+  expect(notice()).toBe("");
+});
+
+it("keeps the original saved target and preferences until the reviewed result is explicitly saved", async () => {
+  const own: Song = { id: "personal-copy", title: "Someone Like You", artist: "Adele", body: "[D]Prior words", key: "D", bpm: 84, capo: 4, favorite: true, kind: "original", labels: ["Mine"] };
+  state.values.set("songs", [own]);
+  const playback = { "adele-someone-like-you": { shift: 2, rate: 90, source: "saved", pulse: 2 } };
+  state.values.set("playback", playback);
+  task({ status: "completed", result: fetched, sources: ["https://example.com/source"] });
+  await render(); await start(); await finish();
+  expect(songs()).toEqual([own]);
+  expect(state.values.get("playback")).toEqual(playback);
+  expect(notice()).toBe("");
+  await saveResult();
+  expect(songs()).toEqual([{ ...own, body: fetched.body, note: expect.stringContaining("https://example.com/source") }]);
+  expect(state.values.get("playback")).toEqual(playback);
+  expect(notice()).toContain("AI result saved to My library on this device.");
+});
+
+it("keeps an unsaved preview for Save retry on persistence failure without another provider call", async () => {
+  task({ status: "completed", result: fetched, sources: [] });
+  await render(); await start(); await finish();
+  expect(songs()).toEqual([]);
+  state.failSongs = true;
+  await saveResult();
+  expect(songs()).toEqual([]);
+  expect(notice()).toContain("Could not save (quota exceeded)");
+  expect(notice()).not.toContain("AI result saved");
+  expect(review()).toBeTruthy();
+  expect(review()!.textContent).toContain("The result could not be saved");
+  expect(review()!.textContent).toContain("Alpha");
+  const calls = state.fetch.mock.calls.length;
+  state.failSongs = false;
+  await saveResult();
+  expect(songs()).toHaveLength(1);
+  expect(review()).toBeNull();
+  expect(state.fetch).toHaveBeenCalledTimes(calls);
+  expect(notice()).toContain("AI result saved");
+});
+
+it("does not mistake a newly saved matching personal copy for a successful import", async () => {
+  task({ status: "completed", result: fetched, sources: [] });
+  await render(); await start();
+  const personal: Song = { id: "personal-copy", title: "Someone Like You", artist: "Adele", body: "[E]Personal words", key: "E", bpm: 84, capo: 4, kind: "original", favorite: true, labels: ["Mine"] };
+  state.values.set("songs", [personal]); // Another tab saves before the React watcher runs.
+  await finish();
+  expect(songs()).toEqual([personal]);
+  expect(host.textContent).toContain("No lyrics were imported.");
+  expect(host.textContent).toContain("saved arrangement changed");
+  expect(host.textContent).not.toContain("Retry opening fetched result");
+  expect(notice()).not.toMatch(/saved|added/i);
+});
+
+it("keeps a same-id personal edit discovered in storage before the successful response is applied", async () => {
+  const original: Song = { id: "personal-copy", title: "Someone Like You", artist: "Adele", body: "[D]Original words", key: "D", bpm: 72, capo: 3, kind: "original", favorite: false };
+  state.values.set("songs", [original]);
+  task({ status: "completed", result: fetched, sources: [] });
+  await render(); await start();
+  const edited = { ...original, body: "[D]Newer personal words" };
+  state.values.set("songs", [edited]);
+  await finish();
+  expect(songs()).toEqual([edited]);
+  expect(host.textContent).toContain("No lyrics were imported.");
+  expect(host.textContent).toContain("saved arrangement changed");
+  expect(notice()).toBe("");
+});
+
+it("does not resurrect a library song removed in another tab while its lookup was running", async () => {
+  const original: Song = { id: "personal-copy", title: "Someone Like You", artist: "Adele", body: "[D]Original words", key: "D", bpm: 72, capo: 3, kind: "original", favorite: false };
+  state.values.set("songs", [original]);
+  task({ status: "completed", result: fetched, sources: [] });
+  await render(); await start();
+  state.values.set("songs", []);
+  await finish();
+  expect(songs()).toEqual([]);
+  expect(notice()).toContain("No lyrics were imported.");
+  expect(notice()).toContain("removed from My library");
+  expect(notice()).not.toContain("Fetched lyrics saved");
+});
+
+it("rechecks a new matching personal copy created after the preview opened", async () => {
+  task({ status: "completed", result: fetched, sources: [] });
+  await render(); await start(); await finish();
+  expect(review()).toBeTruthy();
+  const personal: Song = { id: "other-personal", title: "Someone Like You", artist: "Adele", body: "[E]Personal words", key: "E", bpm: 84, capo: 4, kind: "original", favorite: true, labels: ["Mine"] };
+  state.values.set("songs", [personal]);
+  await saveResult();
+  expect(songs()).toEqual([personal]);
+  expect(review()).toBeTruthy();
+  expect(notice()).toContain("library changed during this import");
+  expect(notice()).not.toContain("AI result saved");
+});
+
+it.each(["edit", "delete"])("rechecks a personal %s after the preview opened", async change => {
+  const own: Song = { id: "personal-copy", title: "Someone Like You", artist: "Adele", body: "[D]Prior words", key: "D", bpm: 84, capo: 4, kind: "original", favorite: false };
+  state.values.set("songs", [own]);
+  task({ status: "completed", result: fetched, sources: [] });
+  await render(); await start(); await finish();
+  const current = change === "delete" ? [] : [{ ...own, body: "[D]Newer words" }];
+  state.values.set("songs", current);
+  await saveResult();
+  expect(songs()).toEqual(current);
+  expect(review()).toBeTruthy();
+  expect(notice()).toContain("library changed during this import");
+  expect(notice()).not.toContain("AI result saved");
+});

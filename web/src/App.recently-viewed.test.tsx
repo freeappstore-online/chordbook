@@ -26,7 +26,7 @@ vi.mock("./fas-capabilities/pwa", () => ({ PWA_ERROR: "pwa-error" }));
 vi.mock("./Reader", () => ({ default: ({ song, playback, setPlayback, collectionActions, edit, next }: { song: Song; playback: PlaybackPrefs; setPlayback: (prefs: PlaybackPrefs) => void; collectionActions: ReactNode; edit: () => void; next: () => void }) => <article data-song-id={song.id}>
   <p>{song.body}</p>{collectionActions}
   <button onClick={() => setPlayback({ ...playback, shift: 4, rate: 85, source: "saved" })}>Change playback</button>
-  <button onClick={edit}>Edit song</button>
+  <button onClick={() => edit()}>Edit song</button>
   <button onClick={next}>Next song</button>
 </article> }));
 vi.mock("./Editor", () => ({ default: ({ onClose }: { onClose: () => void }) => <button onClick={onClose}>Close editor</button> }));

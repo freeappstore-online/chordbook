@@ -75,6 +75,7 @@ export default function Settings({
   prefs,
   setPrefs,
   back,
+  desktopAccessRef,
 }: {
   song?: Song;
   shift: number;
@@ -84,6 +85,7 @@ export default function Settings({
   prefs: ReaderPrefs;
   setPrefs: (p: ReaderPrefs) => void;
   back: () => void;
+  desktopAccessRef?: (element: HTMLDivElement | null) => void;
 }) {
   // Older saved sizes may sit between presets: select the closest one.
   const nearestSize = TEXT_SIZES.reduce(
@@ -220,6 +222,7 @@ export default function Settings({
           </form>
         </Section>
       )}
+      <div ref={desktopAccessRef} />
       <Section title="Song view">
         <fieldset className="mb-4">
           <legend className="mb-[0.35rem] text-[0.75rem] font-semibold text-muted">

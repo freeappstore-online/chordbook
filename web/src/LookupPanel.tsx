@@ -17,18 +17,21 @@ import {
 } from "./agent";
 import type { ChartContext } from "./ai-chart";
 import type { Song } from "./music";
+import type { LookupApplyResult, LookupActivity } from "./lookup-state";
 
 // One tap: the user's ProAgentStore agent looks the song up on the web and the
-// result is saved to the library. Paste-and-clean stays as the fallback.
+// result opens for review. Saving is a separate, explicit action.
 export default function LookupPanel({
   song,
   onResult,
   onPaste,
+  onActivity,
   chart,
   active = true,
 }: {
   song: Song;
-  onResult: (found: Lookup) => boolean | void;
+  onResult: (found: Lookup) => LookupApplyResult;
+  onActivity?: (activity: LookupActivity) => void;
   chart?: ChartContext;
   active?: boolean;
   // Opens the paste-and-clean editor, offered after a failure.
@@ -43,8 +46,8 @@ export default function LookupPanel({
   const principal = useRef(user?.id);
   const cancelled = useRef(new Map<string, number>());
   const memory = useRef(new Map<string, Pending>());
-  const latest = useRef({ song, onResult, chart, active });
-  latest.current = { song, onResult, chart, active };
+  const latest = useRef({ song, onResult, chart, active, onActivity });
+  latest.current = { song, onResult, chart, active, onActivity };
   const key = pendingKey(song, user?.id);
   const currentKey = useRef(key);
   currentKey.current = key;
@@ -71,6 +74,7 @@ export default function LookupPanel({
     abort.current?.abort();
     abort.current = control;
     setBusy(true); setFailure(null);
+    latest.current.onActivity?.("working");
     memory.current.set(requestKey, request);
     try {
       const found = await awaitLookup(request.taskId, request.startedAt, control.signal,
@@ -81,16 +85,19 @@ export default function LookupPanel({
           request.targetKey !== undefined && latest.current.song.key !== request.targetKey ||
           request.targetBpm !== undefined && latest.current.song.bpm !== request.targetBpm)
         throw new LookupError("changed");
-      if (latest.current.onResult(found) === false) throw new LookupError("save_failed");
+      const applied = latest.current.onResult(found);
+      if (applied === "changed") throw new LookupError("changed");
+      if (applied === false) throw new LookupError("review_failed");
       memory.current.delete(requestKey);
       setPending(requestKey, null);
     } catch (e) {
       if (control.signal.aborted || revision.current !== generation || currentKey.current !== requestKey) return;
       const error = e instanceof LookupError ? e : new LookupError("failed", String(e));
-      if (!["save_failed", "signed_out", "not_connected", "no_grant"].includes(error.kind)) {
+      if (!["review_failed", "signed_out", "not_connected", "no_grant"].includes(error.kind)) {
         memory.current.delete(requestKey); setPending(requestKey, null);
       }
       setFailure(error);
+      latest.current.onActivity?.("failed");
     } finally {
       if (!control.signal.aborted && revision.current === generation && currentKey.current === requestKey) setBusy(false);
     }
@@ -115,6 +122,7 @@ export default function LookupPanel({
     const requestKey = key, generation = revision.current;
     const snapshot = latest.current;
     starting.current = true; setBusy(true);
+    latest.current.onActivity?.("working");
     try {
       if (!(await ensureConnected())) return;
       if (revision.current !== generation || currentKey.current !== requestKey || !latest.current.active) return;
@@ -131,8 +139,10 @@ export default function LookupPanel({
       if (revision.current !== generation || currentKey.current !== requestKey || !latest.current.active) return;
       await follow(request, requestKey, generation);
     } catch (e) {
-      if (revision.current === generation && currentKey.current === requestKey)
+      if (revision.current === generation && currentKey.current === requestKey) {
         setFailure(e instanceof LookupError ? e : new LookupError("failed", String(e)));
+        latest.current.onActivity?.("failed");
+      }
     } finally {
       if (revision.current === generation && currentKey.current === requestKey) {
         starting.current = false; setBusy(false);
@@ -178,18 +188,18 @@ export default function LookupPanel({
             onClick={start}
           >
             <Bot size={15} />
-            {failure?.kind === "save_failed" ? "Retry saving fetched song" : connect ? "Connect ProAgentStore" : "Get lyrics from my agent"}
+            {failure?.kind === "review_failed" ? "Retry opening fetched result" : connect ? "Connect ProAgentStore" : "Get lyrics from my agent"}
           </button>
         </div>
       )}
       <p className="text-[0.625rem] text-[var(--cb-muted)]">
-        Your own ProAgentStore agent looks the song up on the web. The result
-        is saved on this device and you can edit it.
+        Your own ProAgentStore agent looks the song up on the web. Review the
+        result before saving it to this device.
       </p>
       <div role="status" aria-live="polite">
         {failure && (
           <p className="field-error">
-            {LOOKUP_MESSAGES[failure.kind]}
+            No lyrics were imported. {LOOKUP_MESSAGES[failure.kind]}
             {failure.detail && <> ({failure.detail})</>}{" "}
             {(failure.kind === "not_connected" || failure.kind === "no_grant") && (
               <button

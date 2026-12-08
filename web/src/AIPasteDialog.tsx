@@ -1,0 +1,207 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowLeft, ArrowRight, Check, CornerDownLeft, Link2, Pencil, Redo2, Undo2, X } from "lucide-react";
+import CleanupPanel from "./CleanupPanel";
+import { chartContext, type ChartContext } from "./chart-context";
+import { Sheet } from "./Sheet";
+import { joinReviewLine, moveReviewBoundary, readLyricReview, splitReviewLine, writeLyricReview } from "./lyric-review";
+import { useGrowingTextarea } from "./use-growing-textarea";
+import type { Song } from "./music";
+import { fas } from "./App";
+
+type History = { past: Song[]; current: Song | null; future: Song[] };
+const unchanged = (a: Song, b: Song) => a.body === b.body && a.key === b.key && a.bpm === b.bpm;
+
+// One shared scroll surface compares the source with the editable result.
+// Manual song creation remains in Editor; AI never saves until review is done.
+export default function AIPasteDialog({ song, chart, initialResult, initialOwner, source, onOwner, onSave, onClose }: {
+  song: Song;
+  chart?: ChartContext;
+  initialResult?: Song;
+  initialOwner?: string | null;
+  source?: "agent";
+  onOwner?: (owner: string | null) => void;
+  onSave: (song: Song, owner: string | null) => boolean;
+  onClose: () => void;
+}) {
+  const arrangement = chart ?? chartContext(song);
+  const [history, setHistory] = useState<History>({ past: [], current: initialResult ?? null, future: [] });
+  const [selected, setSelected] = useState<number | null>(null);
+  const [editText, setEditText] = useState("");
+  const [failure, setFailure] = useState("");
+  const [invalid, setInvalid] = useState(false);
+  const [pane, setPane] = useState<"original" | "result">(initialResult ? "result" : "original");
+  const [details, setDetails] = useState(false);
+  const [sourceRevision, setSourceRevision] = useState(0);
+  const [resultRevision, setResultRevision] = useState(initialResult ? 0 : -1);
+  const [requestFailed, setRequestFailed] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [account, setAccount] = useState(fas.auth.user?.id ?? null);
+  const [owner, setOwner] = useState<string | null | undefined>(initialResult ? initialOwner === undefined ? fas.auth.user?.id ?? null : initialOwner : undefined);
+  const requestOwner = useRef<string | null | undefined>(undefined);
+  const accountChanged = owner !== undefined && owner !== account;
+  useEffect(() => fas.auth.onChange(user => setAccount(user?.id ?? null)), []);
+  const dirty = useRef(false);
+  const dialog = useRef<HTMLDivElement>(null);
+  const selectedArea = useRef<HTMLTextAreaElement>(null);
+  const plainArea = useRef<HTMLTextAreaElement>(null);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+  const latest = useRef({ song, current: history.current });
+  latest.current = { song, current: history.current };
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  let model: ReturnType<typeof readLyricReview> | null = null;
+  try { if (history.current) model = readLyricReview(history.current.body); }
+  catch { /* An uncharted result remains editable as plain song text. */ }
+  const texts = model?.occurrences.map(item => item.text) ?? [];
+  useGrowingTextarea(selectedArea, editText);
+  useGrowingTextarea(plainArea, history.current?.body ?? "", Boolean(history.current && !model?.occurrences.length));
+  const close = () => {
+    if ((!dirty.current && !history.current) || window.confirm("Discard this unsaved AI import?")) closeRef.current();
+  };
+  const closeCurrent = useRef(close);
+  closeCurrent.current = close;
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    dialog.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus();
+    const keydown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { event.preventDefault(); closeCurrent.current(); }
+      if (event.key !== "Tab") return;
+      const items = [...dialog.current?.querySelectorAll<HTMLElement>("button:not(:disabled),input:not(:disabled),textarea:not(:disabled),a[href]") ?? []]
+        .filter(element => !element.closest("[hidden]") && (!element.checkVisibility || element.checkVisibility()));
+      const first = items[0], last = items[items.length - 1];
+      if (!dialog.current?.contains(document.activeElement)) { event.preventDefault(); first?.focus(); }
+      else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    document.addEventListener("keydown", keydown);
+    const old = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", keydown); document.body.style.overflow = old; previous?.focus(); };
+  }, []);
+  useEffect(() => {
+    if (selected !== null && model?.occurrences[selected]) setEditText(model.occurrences[selected].text);
+  }, [history.current, selected]); // Keep undo/redo and a new result in sync.
+  useEffect(() => { if (selected !== null) selectedArea.current?.focus(); }, [selected]);
+  useEffect(() => { if (pane === "result") resultHeading.current?.focus(); }, [pane]);
+  const commit = (next: Song) => {
+    setFailure("");
+    setInvalid(false);
+    setHistory(old => ({ past: old.current ? [...old.past, old.current].slice(-50) : old.past, current: next, future: [] }));
+  };
+  const editLyrics = (nextTexts: readonly string[]) => {
+    if (!model || !history.current) return;
+    try { commit({ ...history.current, body: writeLyricReview(model, nextTexts) }); }
+    catch (error) { setInvalid(true); setFailure(error instanceof Error ? error.message : "The lyrics could not be adjusted safely."); }
+  };
+  const select = (id: number) => {
+    if (!model?.occurrences[id]) return;
+    setFailure(""); setInvalid(false); setSelected(id); setEditText(model.occurrences[id].text);
+  };
+  const historyStep = (direction: "undo" | "redo") => {
+    setFailure("");
+    setInvalid(false);
+    setHistory(old => direction === "undo" && old.past.length ? {
+      past: old.past.slice(0, -1), current: old.past[old.past.length - 1], future: old.current ? [old.current, ...old.future] : old.future,
+    } : direction === "redo" && old.future.length ? {
+      past: old.current ? [...old.past, old.current] : old.past, current: old.future[0], future: old.future.slice(1),
+    } : old);
+  };
+  const icon = (label: string, content: ReactNode, action: () => void, disabled = false) =>
+    <button type="button" className="header-icon" aria-label={label} title={label} disabled={disabled} onPointerDown={event => event.preventDefault()} onClick={action}>{content}</button>;
+  return <div className="modal-backdrop ai-import-backdrop">
+    <div ref={dialog} className="editor-dialog ai-import-dialog" role="dialog" aria-modal="true" aria-labelledby="ai-import-title">
+      <header className="editor-header">
+        <h2 id="ai-import-title">Import with AI</h2>
+        <button type="button" className="icon-button" aria-label="Close AI import" onClick={close}><X size={22} /></button>
+      </header>
+      <div className="ai-import-tabs" role="tablist" aria-label="AI import view">
+        <button type="button" role="tab" aria-selected={pane === "original"} onClick={() => setPane("original")}>{source === "agent" ? "Before import" : "Original"}</button>
+        <button type="button" role="tab" aria-selected={pane === "result"} onClick={() => setPane("result")}>Result</button>
+      </div>
+      <div className="ai-import-scroll">
+        <section className={`ai-import-pane ai-import-original ${pane === "original" ? "is-current" : ""}`} aria-label={source === "agent" ? "Before import" : "Original text"}>
+          <h3>{source === "agent" ? "Before import" : "Original"}</h3>
+          {song.title.trim() && <p className="ai-import-song">{song.title}{song.artist.trim() && <span> · {song.artist}</span>}</p>}
+          {source === "agent" ? <>
+            <p className="ai-alignment-hint">The arrangement before import. Your agent returned the result on the right, not a copy of the source page.</p>
+            <div className="ai-result-sheet"><Sheet body={arrangement?.body ?? song.body} hideComments /></div>
+          </> : <CleanupPanel standalone open songIdentity={{ title: song.title, artist: song.artist }}
+            disabled={accountChanged} beforeRun={() => {
+              if (owner === undefined || owner === (fas.auth.user?.id ?? null)) return true;
+              setFailure("Your sign-in changed. This import belongs to the previous account; start another import separately.");
+              return false;
+            }}
+            chart={arrangement?.body} lyricFormat={arrangement?.lyricFormat} wordCues={arrangement?.wordCues}
+            cueOnly={arrangement?.cueOnly} onsetAnchors={arrangement?.onsetAnchors}
+            chartFirst={Boolean(chart) || song.kind === "chart"} onDirtyChange={(value) => { dirty.current = value; }}
+            onRequestChange={() => { setSourceRevision(value => value + 1); setRequestFailed(false); }}
+            onBusyChange={(working) => { if (working) requestOwner.current = fas.auth.user?.id ?? null; setBusy(working); }} onFailure={() => setRequestFailed(true)}
+            onResult={(result, usedChart) => {
+              const currentAccount = fas.auth.user?.id ?? null;
+              if (owner !== undefined && owner !== currentAccount) return false;
+              if (requestOwner.current !== undefined && requestOwner.current !== currentAccount) {
+                setFailure("Your sign-in changed while AI was working. The reply was discarded; your text was kept.");
+                return false;
+              }
+              if (!unchanged(latest.current.song, song) || latest.current.current !== history.current) return false;
+              commit({ ...latest.current.song, kind: "original", body: result.body,
+                ...(usedChart ? { key: arrangement!.key, bpm: arrangement!.bpm } : {
+                  title: song.title.trim() || result.title, artist: song.artist.trim() || result.artist || "", key: result.key ?? song.key,
+                }),
+              });
+              setSelected(null); setPane("result"); setDetails(!song.title.trim() && !result.title.trim());
+              setResultRevision(sourceRevision); setRequestFailed(false);
+              setOwner(currentAccount); onOwner?.(currentAccount);
+              return true;
+            }} />}
+        </section>
+        <section className={`ai-import-pane ai-import-result ${pane === "result" ? "is-current" : ""}`} aria-label="AI result">
+          <div className="ai-import-result-heading"><h3 ref={resultHeading} tabIndex={-1}>Result</h3><div>
+            {icon("Undo correction", <Undo2 size={17} />, () => historyStep("undo"), !history.past.length)}
+            {icon("Redo correction", <Redo2 size={17} />, () => historyStep("redo"), !history.future.length)}
+            {icon("Edit song details", <Pencil size={17} />, () => setDetails(value => !value), !history.current)}
+          </div></div>
+          {history.current ? <>
+            {accountChanged && <p className="field-error" role="alert">Your sign-in changed. This result belongs to the previous account and cannot be saved here. Your text and result were kept.</p>}
+            {(requestFailed || resultRevision !== sourceRevision) && <p className="ai-alignment-hint" role="status">
+              {requestFailed ? "The latest request failed. Showing the previous result; nothing was saved." : "Original text changed. This preview is from the earlier text."}
+            </p>}
+            <p className="ai-import-song">{history.current.title || "Untitled song"}{history.current.artist && <span> · {history.current.artist}</span>}</p>
+            {details && <div className="ai-import-details">
+              <label>Song title<input maxLength={160} value={history.current.title} onChange={event => commit({ ...history.current!, title: event.target.value })} /></label>
+              <label>Artist<input maxLength={160} value={history.current.artist} onChange={event => commit({ ...history.current!, artist: event.target.value })} /></label>
+            </div>}
+            {model?.occurrences.length ? <>
+              <div className="ai-alignment-tools" aria-label="Lyric alignment controls">
+                {icon("Move first word to previous chord", <ArrowLeft size={17} />, () => editLyrics(moveReviewBoundary(texts, selected!, -1)), selected === null || selected === 0)}
+                {icon("Move last word to next chord", <ArrowRight size={17} />, () => editLyrics(moveReviewBoundary(texts, selected!, 1)), selected === null || selected >= texts.length - 1)}
+                {icon("Move first line to previous chord", <><ArrowLeft size={14} /><span aria-hidden="true">¶</span></>, () => editLyrics(moveReviewBoundary(texts, selected!, -1, "line")), selected === null || selected === 0)}
+                {icon("Move last line to next chord", <><span aria-hidden="true">¶</span><ArrowRight size={14} /></>, () => editLyrics(moveReviewBoundary(texts, selected!, 1, "line")), selected === null || selected >= texts.length - 1)}
+                {icon("Split lyric line at cursor", <CornerDownLeft size={17} />, () => editLyrics(splitReviewLine(texts, selected!, selectedArea.current?.selectionStart ?? 0)), selected === null)}
+                {icon("Join lyric line at cursor", <Link2 size={17} />, () => editLyrics(joinReviewLine(texts, selected!, selectedArea.current?.selectionStart ?? 0)), selected === null)}
+              </div>
+              <p className="ai-alignment-hint">{selected === null ? "Select a chord to adjust its words." : `Editing chord ${selected + 1}: ${model.occurrences[selected]?.chord}. Chords and timing stay fixed.`}</p>
+              <div className="ai-result-sheet">
+                <Sheet body={history.current.body} active={selected ?? -1} hideComments selectionMode onSeek={select}
+                  lyricEditor={selected === null ? undefined : { occurrence: selected, content: <textarea ref={selectedArea} aria-label={`Lyrics at chord ${selected + 1}`}
+                    rows={1} value={editText} onChange={event => { setEditText(event.target.value); const next = [...texts]; next[selected] = event.target.value; editLyrics(next); }} /> }} />
+              </div>
+            </> : <label className="ai-plain-result">Song text<textarea ref={plainArea} value={history.current.body} onChange={event => commit({ ...history.current!, body: event.target.value })} /></label>}
+          </> : <p className="ai-import-empty">Populate the result to review and adjust it here.</p>}
+          {failure && <p className="field-error" role="alert">{failure}</p>}
+        </section>
+      </div>
+      <footer className="editor-footer ai-import-footer">
+        <span className="draft-note">Nothing is saved until you save this result.</span>
+        <div><button type="button" className="secondary" onClick={close}>Cancel</button>
+          <button type="button" className="primary" disabled={!history.current || invalid || busy || accountChanged} onClick={() => {
+            if (owner === undefined || owner !== (fas.auth.user?.id ?? null)) {
+              setFailure("Your sign-in changed. The result was not saved; your original text and result were kept.");
+              return;
+            }
+            if (history.current && !onSave(history.current, owner)) setFailure("The result could not be saved. Your original text and result are still here.");
+          }}><Check size={17} />{history.current && (requestFailed || resultRevision !== sourceRevision) ? "Save previous result" : "Save result"}</button></div>
+      </footer>
+    </div>
+  </div>;
+}

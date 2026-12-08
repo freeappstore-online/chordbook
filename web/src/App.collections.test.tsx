@@ -63,7 +63,7 @@ it("saves a linked preview directly to both collections, removes only setlist me
   await click("Add to My setlist");
   expect(saved()).toHaveLength(1);
   expect(saved()[0].favorite).toBe(true);
-  expect(host.textContent).toContain("Added to My setlist and saved to My library.");
+  expect(host.textContent).toContain("Chord chart added to My setlist and saved to My library.");
   expect(host.querySelector<HTMLButtonElement>(".song-collections button")!.disabled).toBe(true);
   await click("Remove from My setlist");
   expect(saved()).toHaveLength(1);
@@ -163,7 +163,7 @@ it("keeps collection and label filters in the song-list column without a navigat
   expect(host.querySelector<HTMLSelectElement>('[aria-label="Filter songs by label"]')!.value).toBe("Mine");
   expect(host.querySelectorAll(".song-row")).toHaveLength(2);
   expect(host.querySelector('[aria-label="Import ChordPro or text"]')).not.toBeNull();
-  expect(host.querySelector('[aria-label="New song"]')).not.toBeNull();
+  expect(host.querySelector('[aria-label="Add song manually"]')).not.toBeNull();
   expect(location.pathname).toBe("/");
   expect(storage.values.get("songs")).toEqual(songs);
   expect(storage.values.get("playback")).toEqual(playback);

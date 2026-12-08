@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { BookOpen, Check, Edit3, Plus, Trash2, X } from "lucide-react";
 import { CHORD_RE, MAX_BODY, SHARPS, inlineChords, type Song } from "./music";
 import { Sheet } from "./Sheet";
-import CleanupPanel from "./CleanupPanel";
-import { chartContext, type ChartContext } from "./chart-context";
+import { useGrowingTextarea } from "./use-growing-textarea";
 const KEYS = [
   ...SHARPS,
   ...SHARPS.map((k) => k + "m"),
@@ -23,8 +22,6 @@ export default function Editor({
   onClose,
   onDelete,
   existing,
-  paste,
-  aiChart,
 }: {
   song: Song;
   onChange: (s: Song) => void;
@@ -32,13 +29,8 @@ export default function Editor({
   onClose: () => void;
   onDelete: () => void;
   existing: boolean;
-  // Start with the AI paste box open.
-  paste?: boolean;
-  aiChart?: ChartContext;
 }) {
   const [tempoText, setTempoText] = useState(String(song.bpm));
-  const arrangement = aiChart ?? chartContext(song);
-  const chart = arrangement?.body;
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   const area = useRef<HTMLTextAreaElement>(null),
@@ -47,9 +39,7 @@ export default function Editor({
   const [custom, setCustom] = useState(""),
     [error, setError] = useState(""),
     [preview, setPreview] = useState(false);
-  // The AI reply arrives later: apply it to the song as it is then.
-  const latest = useRef(song);
-  latest.current = song;
+  useGrowingTextarea(area, song.body, !preview);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
     // Visible controls only: a closed <details> holds inputs that can't take
@@ -62,11 +52,7 @@ export default function Editor({
       ).filter((el) =>
         el.checkVisibility ? el.checkVisibility() : el.getClientRects().length,
       );
-    // Opened to paste with AI: start in the paste box.
-    (paste
-      ? dialog.current?.querySelector<HTMLElement>("#cleanup-text")
-      : focusable().find((el) => el instanceof HTMLInputElement)
-    )?.focus();
+    focusable().find((el) => el instanceof HTMLInputElement)?.focus();
     const handle = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -142,37 +128,6 @@ export default function Editor({
           </button>
         </header>
         <div className="editor-body">
-          <CleanupPanel
-            open={paste}
-            songIdentity={{ title: song.title, artist: song.artist }}
-            chart={chart}
-            lyricFormat={arrangement?.lyricFormat}
-            wordCues={arrangement?.wordCues}
-            cueOnly={arrangement?.cueOnly}
-            onsetAnchors={arrangement?.onsetAnchors}
-            chartFirst={Boolean(aiChart) || song.kind === "chart"}
-            onResult={(r, usedChart) => {
-              // The AI result is the user's own lyrics-and-chords sheet. A song
-              // that already has a title keeps it, so it still matches its chart.
-              const now = latest.current;
-              if (now.body !== song.body || now.key !== song.key || now.bpm !== song.bpm) return false;
-              if (usedChart) setTempoText(String(arrangement!.bpm));
-              onChange({
-                ...now,
-                ...(usedChart
-                  ? { key: arrangement!.key, bpm: arrangement!.bpm }
-                  : {
-                      title: now.title.trim() || r.title,
-                      artist: now.artist.trim() || (r.artist ?? ""),
-                      key: r.key ?? now.key,
-                    }),
-                body: r.body,
-                kind: "original",
-              });
-              setPreview(false);
-              return true;
-            }}
-          />
           <div className="editor-fields">
             <label>
               Song title
