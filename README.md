@@ -20,6 +20,8 @@ Desktop uses two columns: the song list and the reader. Choose **My library**, *
 
 The AI popup offers agent lookup and paste-with-AI from both standard charts and saved arrangements. Closing it keeps a pending lookup running, and reopening the song resumes a stored request. Successful results open the personal saved arrangement; storage failures leave the selected source unchanged. Song pages no longer add separate AI/import panels below the chart.
 
+Chart-mode AI requests return lyric text for numbered chord occurrences; the app composes the selected arrangement's original chords, sections and clock. Reviewed inline word cues use a unique ordered source-word match; ambiguous/missing cues are refused, and uncued held boxes do not claim a new word onset. Pending requests keep their original response format across upgrades.
+
 Agent lookup uses each signed-in user's own ProAgentStore connection, approved for Chordbook; app ownership is not required. Pending requests are tied to that account and keep the arrangement selected when the request began. AI lyric merges retain its chord occurrences, meter, pickups, durations, main-beat grouping and internal tempo. Incompatible results are rejected, and edits made during a fetch are protected. Oversized charts are rejected clearly rather than cut midway. Older requests without account information are retained but not resumed automatically.
 
 **Paste with AI** uses a separate Anthropic-key path. Non-owner use of pasted API keys still depends on the FreeAppStore platform's [per-app key consent work](https://github.com/freeappstore-online/platform/issues/504); this does not prevent other users from connecting their own ProAgentStore account for agent lookup.
@@ -49,6 +51,22 @@ fas check
 ```
 
 Pushes to `main` deploy through the FAS keyless workflow.
+
+### Live lyric lookup QA
+
+The opt-in harness exports the exact production tasks for Let It Be, Hallelujah and Hey Jude, using each song's default selected chart. It never contacts an account or fetches lyrics itself. Ordinary tests skip it and write no QA artifacts.
+
+```sh
+CHORDBOOK_QUALITY_REQUESTS=/tmp/chordbook-lyrics-quality-requests.json pnpm --dir web quality:lyrics
+```
+
+Run each exported `task` through the authorized ProAgentStore MCP connection on the user's verified lookup instance. Keep raw replies only in a temporary JSON file keyed by `slug`: `{ "slug": { "result": { "title": "...", "placements": [{ "id": 0, "text": "..." }] }, "sources": ["https://..."] } }`. Do not use direct account HTTP calls or token extraction.
+
+```sh
+CHORDBOOK_QUALITY_RESULTS=/tmp/chordbook-lyrics-quality-raw-results.json CHORDBOOK_QUALITY_REPORT=/tmp/chordbook-lyrics-quality-report.json pnpm --dir web quality:lyrics
+```
+
+Evaluation runs the production parser, arrangement validation, save and ChordPro export/import. The temporary report records chord clocks, bar positions, dot counts, pulse, BPM, section positions and lyric-line metrics without lyric text. Missing songs are marked for incremental checks; any present result that fails music/save validation fails the command after writing its report. `musicAccepted` describes the music/save checks only. Set `CHORDBOOK_QUALITY_LEGACY=1` only when evaluating replies from requests exported before the occurrence-text protocol. Review source fidelity, completeness and syllable placement separately against the returned sources. Never commit raw modern lyrics or include them in logs; durable regression fixtures use synthetic words.
 
 MIT license covers app source code and the original simple practice arrangements. Traditional lyric texts are public domain; song titles and artist names are descriptive references.
 

@@ -1,6 +1,7 @@
 import { fas } from "./App";
 import { KEY_RE, MAX_BODY, inlineChords } from "./music";
 import { preserveChartTiming } from "./ai-chart";
+import { LYRIC_FORMAT, PLACEMENT_RULES, annotateOccurrences, composePlacements, type LyricFormat } from "./lyric-placement";
 
 const AI_MODEL = "claude-sonnet-5-5";
 export const MAX_PASTE = 60000;
@@ -23,13 +24,18 @@ Reply with ONLY one JSON object and nothing else, in this shape:
 // Extra rules when the user pastes lyrics into a song that has a chart.
 export const CHART_RULES = `
 When a <chart> is given, the pasted text holds the lyrics of that song (maybe with page clutter). Combine them:
+- The selected chart is authoritative for music; use the page only for lyrics. Ignore the page's chords, key, capo, repeats and tempo whenever they differ from the chart.
 - Follow the chart's sections in order and use its section names.
 - Put each bar's chords inline before the syllable where that bar starts when the song is sung. Use only chords from the chart, in the chart's order.
 - Keep EVERY bracketed chord occurrence, including repeated names and whole-chord optional parentheses. Never collapse, add, transpose or omit chord boxes.
 - Preserve each chord's duration and its bar/pickup position. Keep {time}, {pickup}, {pulse} and {beats} counting units. When regrouping lyric lines, put a matching {beats: ...} directive immediately before each chord-bearing line; its values follow that line's chord occurrences, not the old line breaks.
 - Keep meter changes and partial-bar boundaries on separate lines. Do not change the clock, tempo unit or main-beat grouping.
-- Sections without lyrics (intro, solo, instrumental, outro) keep the chart's bar lines unchanged.
-- Keep the chart's {time: ...} line first. Drop the chart's cue lines (they end in "…").
+- Use the chart's word cues to locate each musical phrase in the source lyrics BEFORE removing the cues. A page's text line may contain several chart phrases; split it at those phrase anchors. Never paste that entire page line into each chart row or duplicate a lyric phrase just to fill chord boxes.
+- Keep natural lyric phrases flowing on a line, with chords before the corresponding word or syllable; do not put each bar or word on a separate line. Repeat lyrics only where the chart's musical form repeats them.
+- Chart cues, ellipses, standalone — placeholders and beat annotations are not extra lyrics. In lyric-bearing sections discard them. A held chord box may have blank lyric text; never insert a dash between sung syllables. Use a hyphen only for a necessary word split across a chord/bar boundary.
+- Synthetic phrase-mapping example: chart cues Alpha… before [C][G], then Gamma… before [F][C]; page line "Alpha beta gamma delta". Map as "[C]Alpha [G]beta\\n[F]gamma [C]delta", not the whole page line repeated on both rows.
+- Keep the chart's bar lines unchanged for explicitly instrumental sections or sections with no sourced lyrics. An Intro/Outro name or missing cue does not by itself mean no singing: include sourced vocal pickups and outro/refrain words on the correct chord.
+- Keep the chart's {time: ...} line first. Remove the cue-only lines after their phrase has been matched.
 - Use the lyrics exactly as pasted; never add lyrics that are not in the pasted text. If a section's lyrics are missing, keep its bar lines.`;
 
 export interface CleanSong {
@@ -78,16 +84,16 @@ export const CLEANUP_MESSAGES: Record<CleanupFailure, string> = {
   failed: "AI clean-up failed. Your text is still here, so try again.",
 };
 
-export function buildRequest(text: string, chart?: string) {
+export function buildRequest(text: string, chart?: string, format?: LyricFormat, cueOnly = false) {
   return {
     model: AI_MODEL,
     max_tokens: 8000,
-    system: chart ? SYSTEM_PROMPT + "\n" + CHART_RULES : SYSTEM_PROMPT,
+    system: chart && format === LYRIC_FORMAT ? PLACEMENT_RULES : chart ? SYSTEM_PROMPT + "\n" + CHART_RULES : SYSTEM_PROMPT,
     messages: [
       {
         role: "user",
         content:
-          (chart ? `<chart>\n${chart}\n</chart>\n` : "") +
+          (chart ? `<chart>\n${format === LYRIC_FORMAT ? annotateOccurrences(chart, cueOnly) : chart}\n</chart>\n` : "") +
           `<pasted_text>\n${text.slice(0, MAX_PASTE)}\n</pasted_text>`,
       },
     ],
@@ -99,7 +105,7 @@ const str = (v: unknown, max: number) =>
 
 // Validates the Messages API response and the JSON the model returned.
 // The result is plain text only: it is placed in inputs, never rendered as HTML.
-export function parseCleanup(response: unknown, chart?: string): CleanSong {
+export function parseCleanup(response: unknown, chart?: string, format?: LyricFormat, wordCues = false, cueOnly = false): CleanSong {
   const r = response as {
     stop_reason?: unknown;
     content?: { type?: unknown; text?: unknown }[];
@@ -117,6 +123,14 @@ export function parseCleanup(response: unknown, chart?: string): CleanSong {
     data = JSON.parse(raw);
   } catch {
     throw new CleanupError("invalid");
+  }
+  return parseArrangementSong(data, chart, format, wordCues, cueOnly);
+}
+
+export function parseArrangementSong(data: unknown, chart?: string, format?: LyricFormat, wordCues = false, cueOnly = false): CleanSong {
+  if (chart && format === LYRIC_FORMAT) {
+    try { data = composePlacements(data, chart, wordCues, cueOnly); }
+    catch (error) { throw new CleanupError("timing", error instanceof Error ? error.message : ""); }
   }
   return validateChartSong(parseSong(data), chart);
 }
@@ -158,6 +172,9 @@ const PROXY =
 export async function cleanUpSong(
   text: string,
   chart?: string,
+  format?: LyricFormat,
+  wordCues = false,
+  cueOnly = false,
 ): Promise<CleanSong> {
   const token = fas.auth.token;
   if (!token) throw new CleanupError("signed_out");
@@ -169,12 +186,12 @@ export async function cleanUpSong(
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(buildRequest(text, chart)),
+      body: JSON.stringify(buildRequest(text, chart, format, cueOnly)),
     });
   } catch (e) {
     throw new CleanupError("failed", e instanceof Error ? e.message : "");
   }
-  if (res.ok) return parseCleanup(await res.json().catch(() => null), chart);
+  if (res.ok) return parseCleanup(await res.json().catch(() => null), chart, format, wordCues, cueOnly);
   const body = (await res.json().catch(() => null)) as {
     type?: unknown;
     error?: unknown;

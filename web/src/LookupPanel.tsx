@@ -121,7 +121,7 @@ export default function LookupPanel({
       const pending = memory.current.get(requestKey) ?? getPending(requestKey);
       if (pending) { await follow(pending, requestKey, generation); return; }
       const { title, artist } = snapshot.song;
-      const taskId = await startLookup({ title, artist }, snapshot.chart?.body);
+      const taskId = await startLookup({ title, artist }, snapshot.chart?.body, snapshot.chart?.lyricFormat, snapshot.chart?.cueOnly);
       if ((cancelled.current.get(requestKey) ?? -1) >= generation) return;
       const request = { taskId, startedAt: Date.now(), targetBody: snapshot.song.body,
         targetKey: snapshot.song.key, targetBpm: snapshot.song.bpm, ...(snapshot.chart ? { chart: snapshot.chart } : {}) };
@@ -174,7 +174,7 @@ export default function LookupPanel({
           <button
             type="button"
             className="secondary inline-flex items-center gap-1.5"
-            disabled={!user || !active}
+            disabled={!user || !active || failure?.kind === "provider_content_filter"}
             onClick={start}
           >
             <Bot size={15} />
@@ -200,9 +200,9 @@ export default function LookupPanel({
                 Connect ProAgentStore
               </button>
             )}
-            <button type="button" className="underline" onClick={onPaste}>
+            {failure.kind !== "provider_content_filter" && <button type="button" className="underline" onClick={onPaste}>
               Paste with AI
-            </button>
+            </button>}
           </p>
         )}
       </div>

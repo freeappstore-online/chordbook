@@ -1,11 +1,13 @@
 import { ProxyNoGrantError } from "@freeappstore/sdk";
 import { fas } from "./App";
-import { CHART_RULES, SYSTEM_PROMPT, parseSong, validateChartSong, type CleanSong } from "./ai";
+import { CHART_RULES, SYSTEM_PROMPT, parseArrangementSong, type CleanSong } from "./ai";
 import { compactChart, type ChartContext } from "./ai-chart";
 import { PROVIDER, type Lookup } from "./lookup-state";
 export { PROVIDER, applyLookup, getPending, pendingKey, setPending, takeConnectResult } from "./lookup-state";
 export type { Lookup, Pending } from "./lookup-state";
 import type { Song } from "./music";
+import { LYRIC_FORMAT, PLACEMENT_RULES, annotateOccurrences, placementSchema, type LyricFormat } from "./lyric-placement";
+import { lyricSourceHints } from "./lyric-sources";
 
 // "Get lyrics from my agent": a web.extract task on the user's own ProAgentStore
 // agent, run through the FAS proxy with the OAuth grant from fas.keys.connect.
@@ -41,17 +43,24 @@ export const SONG_SCHEMA = {
 
 const bytes = (s: string) => new TextEncoder().encode(s).length;
 
-export function buildTask(song: Pick<Song, "title" | "artist">, chart?: string) {
-  const head = `Find the lyrics and chords of the song "${song.title}"${song.artist ? ` by ${song.artist}` : ""} on the web and return them as a Chordbook song.`;
-  const kept = chart ? compactChart(chart) : "";
-  const instruction = kept ? `${head}\n<chart>\n${kept}\n</chart>` : head;
+export function buildTask(song: Pick<Song, "title" | "artist">, chart?: string, format?: LyricFormat, cueOnly = false) {
+  const name = `"${song.title}"${song.artist ? ` by ${song.artist}` : ""}`;
+  const head = chart
+    ? `Find the lyrics of the song ${name} on the web and return them as a Chordbook song using the supplied chart. The chart already supplies every chord: fetch lyrics only, not another chord arrangement. Prefer an official artist or publisher lyric page; use a publicly readable source and move on immediately if a page is blocked.`
+    : `Find the lyrics and chords of the song ${name} on the web and return them as a Chordbook song.`;
+  const kept = chart ? compactChart(format === LYRIC_FORMAT ? annotateOccurrences(chart, cueOnly) : chart) : "";
+  const hints = chart ? lyricSourceHints(song) : [];
+  const source = hints.length
+    ? `\nStart by opening this previously checked lyric page: ${hints.join(" ")}. Open and read it now, verify the song title and artist, and use only lyrics actually present; if unavailable, find another readable source. This is a lyric-source hint, not arrangement provenance.`
+    : "";
+  const instruction = kept ? `${head}${source}\n<chart>\n${kept}\n</chart>` : head;
   if (bytes(instruction) > MAX_INSTRUCTION_BYTES) throw new LookupError("too_large");
   return {
     type: "web.extract",
     input: {
       instruction,
-      formatRules: LOOKUP_NOTE + SYSTEM_PROMPT + (chart ? "\n" + CHART_RULES : ""),
-      schema: SONG_SCHEMA,
+      formatRules: LOOKUP_NOTE + (chart && format === LYRIC_FORMAT ? PLACEMENT_RULES : SYSTEM_PROMPT + (chart ? "\n" + CHART_RULES : "")),
+      schema: chart && format === LYRIC_FORMAT ? placementSchema(chart) : SONG_SCHEMA,
     },
   };
 }
@@ -60,6 +69,7 @@ export type LookupFailure =
   | "not_connected"
   | "no_grant"
   | "signed_out"
+  | "provider_content_filter"
   | "runner_offline"
   | "runner_outdated"
   | "instance_paused"
@@ -92,6 +102,7 @@ export const LOOKUP_MESSAGES: Record<LookupFailure, string> = {
     "This connection is not approved for this app. Connect your ProAgentStore account, then try again.",
   signed_out:
     "Your Chordbook sign-in is no longer valid. Sign in again under Settings → Account, then try again.",
+  provider_content_filter: "The AI provider declined this lyric request. Your saved song was not changed.",
   runner_offline:
     "Your agent's computer is off or offline. Turn it on and try again." + PASTE,
   runner_outdated:
@@ -117,6 +128,7 @@ export const LOOKUP_MESSAGES: Record<LookupFailure, string> = {
 
 // Task error codes (web.extract) that mean something more specific than "failed".
 const TASK_ERRORS: Record<string, LookupFailure> = {
+  provider_content_filter: "provider_content_filter",
   runner_offline: "runner_offline",
   runner_outdated: "runner_outdated",
   budget_time: "timeout",
@@ -191,11 +203,13 @@ export async function ensureConnected(): Promise<boolean> {
 export async function startLookup(
   song: Pick<Song, "title" | "artist">,
   chart?: string,
+  format?: LyricFormat,
+  cueOnly = false,
 ): Promise<string> {
   const res = await call(TASKS, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(buildTask(song, chart)),
+    body: JSON.stringify(buildTask(song, chart, format, cueOnly)),
   });
   if (!res.ok) throw fromResponse(res.status, await reasonOf(res));
   const body = (await res.json().catch(() => null)) as { id?: unknown } | null;
@@ -224,9 +238,13 @@ export async function checkLookup(taskId: string, chart?: ChartContext): Promise
   if (task.status === "completed") {
     let song: CleanSong;
     try {
-      song = validateChartSong(parseSong(task.result), chart?.body);
+      song = parseArrangementSong(task.result, chart?.body, chart?.lyricFormat, chart?.wordCues, chart?.cueOnly);
     } catch (e) {
-      throw new LookupError(e && typeof e === "object" && "kind" in e && e.kind === "timing" ? "timing" : "invalid");
+      const timing = e && typeof e === "object" && "kind" in e && e.kind === "timing";
+      const detail = timing && "detail" in e && typeof e.detail === "string" ? e.detail : "";
+      // The validator's static reason explains a refused arrangement without
+      // exposing fetched lyrics, and the user's saved song remains untouched.
+      throw new LookupError(timing ? "timing" : "invalid", detail);
     }
     const sources = (Array.isArray(task.sources) ? task.sources : [])
       .filter((s): s is string => typeof s === "string" && /^https?:\/\//i.test(s))

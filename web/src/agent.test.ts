@@ -52,6 +52,26 @@ describe("request building", () => {
       "body",
     ]);
   });
+  it("requests lyric text for an existing arrangement instead of searching for competing chords", () => {
+    const chart = "{time: 4/4}\n{section: Verse}\nAlpha…\n| [C] | [G] |";
+    const task = buildTask(song, chart);
+    expect(task.input.instruction).toContain("fetch lyrics only, not another chord arrangement");
+    expect(task.input.instruction).toContain("official artist or publisher lyric page");
+    expect(task.input.instruction).toContain("move on immediately if a page is blocked");
+    expect(task.input.formatRules).toContain("split it at those phrase anchors");
+    expect(task.input.formatRules).toContain("never insert a dash between sung syllables");
+    expect(task.input.instruction).toContain(chart);
+  });
+  it("uses individually checked lyric starting pages only for the matching song and artist", () => {
+    const chart = "{time: 4/4}\n| [C] |";
+    const known = buildTask({ title: "Let it be!", artist: "The Beatles" }, chart);
+    expect(known.input.instruction).toContain("https://www.thebeatles.com/let-it-be-1");
+    expect(known.input.instruction).toContain("Open and read it now, verify the song title and artist");
+    expect(known.input.instruction).toContain("not arrangement provenance");
+    expect(buildTask({ title: "Let It Be", artist: "Different Artist" }, chart).input.instruction).not.toContain("thebeatles.com");
+    expect(buildTask({ title: "Hey Jude", artist: "The Beatles" }, chart).input.instruction).toContain("https://www.thebeatles.com/hey-jude");
+    expect(buildTask({ title: "Hallelujah", artist: "Leonard Cohen" }, chart).input.instruction).toContain("hallelujah-chords-64977");
+  });
   it("keeps complete charts and rejects oversized requests instead of cutting music", () => {
     const chart = "{time: 4/4}\n{comment: explanation}\n| [C] |";
     const task = buildTask(song, chart);
@@ -107,11 +127,19 @@ describe("starting and checking", () => {
     });
     expect(call.mock.calls[0][0]).toBe("mcp.proagentstore.online/v1/instances/self/tasks/t1");
   });
+  it("keeps the music validator's reason when fetched lyrics change the selected arrangement", async () => {
+    const chart = { key: "C", bpm: 72, body: "{time: 4/4}\n{section: Verse}\n| [C] | [G] |" };
+    proxy().mockResolvedValue(json(200, done({ result: { title: "Synthetic", body: "{section: Verse}\n[C]one" } })));
+    await expect(checkLookup("t1", chart)).rejects.toMatchObject({
+      kind: "timing", detail: "The AI changed the arrangement's chords or sections. Your saved song was not changed.",
+    });
+  });
   it("rejects a result that is not a song", async () => {
     proxy().mockResolvedValue(json(200, done({ result: { title: "x" } })));
     await expect(checkLookup("t1")).rejects.toMatchObject({ kind: "invalid" });
   });
   it.each([
+    ["provider_content_filter", "provider_content_filter"],
     ["runner_offline", "runner_offline"],
     ["runner_outdated", "runner_outdated"],
     ["budget_time", "timeout"],

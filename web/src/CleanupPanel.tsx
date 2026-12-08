@@ -10,17 +10,24 @@ import {
 } from "./ai";
 import { SignInPrompt } from "@freeappstore/sdk/ui";
 import { fas } from "./App";
+import type { LyricFormat } from "./lyric-placement";
 
 export default function CleanupPanel({
   onResult,
   chart,
   chartFirst,
+  lyricFormat,
+  wordCues,
+  cueOnly,
   open,
 }: {
   onResult: (s: CleanSong, usedChart: boolean) => boolean | void;
   // The song's practice chart: with it, the pasted text is the song's lyrics and
   // AI places the chart's chords on them.
   chart?: string;
+  lyricFormat?: LyricFormat;
+  wordCues?: boolean;
+  cueOnly?: boolean;
   // Start in chart mode (the song is still a chart).
   chartFirst?: boolean;
   open?: boolean;
@@ -42,7 +49,7 @@ export default function CleanupPanel({
     setBusy(true);
     setFailure(null);
     try {
-      const result = await cleanUpSong(text, withChart ? chart : undefined);
+      const result = await cleanUpSong(text, withChart ? chart : undefined, withChart ? lyricFormat : undefined, withChart && wordCues, withChart && cueOnly);
       if (alive.current && onResult(result, withChart) === false) throw new CleanupError("changed");
     } catch (e) {
       if (alive.current)

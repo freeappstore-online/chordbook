@@ -5,7 +5,9 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import LookupPanel from "./LookupPanel";
 import { fas } from "./App";
 import { getPending, pendingKey, setPending } from "./agent";
-import { newSong } from "./music";
+import { chordTimeline, newSong, ticksPerPulse } from "./music";
+import { LYRIC_FORMAT } from "./lyric-format";
+import { chartContext } from "./chart-context";
 import { ProxyNoGrantError } from "@freeappstore/sdk";
 
 const song = { ...newSong(), title: "Wonderwall", artist: "Oasis", kind: "starter" as const };
@@ -75,6 +77,30 @@ it("shows the offline message with the paste fallback", async () => {
   expect(onPaste).toHaveBeenCalled();
 });
 
+it("reports a provider content refusal without retry or paste suggestions", async () => {
+  vi.useFakeTimers();
+  try {
+    vi.spyOn(fas.keys, "has").mockResolvedValue(true);
+    const fetch = vi.spyOn(fas.proxy, "fetch").mockResolvedValue(json(200, {
+      id: "provider-refusal", status: "failed", error: "provider_content_filter", reason: "Private provider diagnostics",
+    }));
+    const key = pendingKey(song, "account-one"), onResult = vi.fn(), onPaste = vi.fn();
+    setPending(key, { taskId: "provider-refusal", startedAt: Date.now() });
+    await show({ onResult, onPaste });
+    await act(() => vi.advanceTimersByTimeAsync(2100));
+    expect(text()).toContain("The AI provider declined this lyric request");
+    expect(text()).not.toContain("Private provider diagnostics");
+    expect(text()).not.toMatch(/try again|retry|paste/i);
+    expect(button("Paste with AI")).toBeUndefined();
+    expect(button("Get lyrics from my agent")!.disabled).toBe(true);
+    await act(() => vi.advanceTimersByTimeAsync(10000));
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(onResult).not.toHaveBeenCalled();
+    expect(onPaste).not.toHaveBeenCalled();
+    expect(getPending(key)).toBeUndefined();
+  } finally { vi.useRealTimers(); }
+});
+
 it("shows the fetching state with Cancel, and Cancel forgets the task", async () => {
   vi.spyOn(fas.keys, "has").mockResolvedValue(true);
   vi.spyOn(fas.proxy, "fetch").mockResolvedValue(json(200, { id: "t1", status: "running" }));
@@ -115,6 +141,54 @@ it("resumes a pending task after a reload and hands over the song", async () => 
   } finally {
     vi.useRealTimers();
   }
+});
+
+it("snapshots the occurrence protocol in the actual task and resumes that original arrangement after reload", async () => {
+  vi.useFakeTimers();
+  try {
+    vi.spyOn(fas.keys, "has").mockResolvedValue(true);
+    const personal = { ...song, key: "D", bpm: 72, body: "[D]Personal words" };
+    const chart = chartContext({ ...personal, key: "C", bpm: 168, body: "{time: 12/8}\n{pulse: 3}\n{beats: 6,6}\n[C]Alpha [G]beta" }, true, true)!;
+    const fetch = vi.spyOn(fas.proxy, "fetch").mockImplementation(async (_path, init) => json(200,
+      init?.method === "POST" ? { id: "placements", status: "running" } : {
+        id: "placements", status: "completed", result: { title: "Synthetic", placements: [{ id: 0, text: "Alpha " }, { id: 1, text: "beta" }] }, sources: [],
+      }));
+    const onResult = vi.fn();
+    await show({ song: personal, chart, onResult });
+    await act(() => button("Get lyrics from my agent")!.click());
+    const sent = JSON.parse(String(fetch.mock.calls.find(([, init]) => init?.method === "POST")![1]!.body));
+    expect(sent.input.schema.properties.placements).toMatchObject({ minItems: 2, maxItems: 2 });
+    expect(sent.input.instruction).toContain("[0:C]Alpha [1:G]beta");
+    expect(getPending(pendingKey(personal, "account-one"))?.chart).toEqual(chart);
+    await act(() => root.unmount()); root = createRoot(host);
+    await show({ song: personal, chart: { ...chart, body: "[D]Different selected source" }, onResult });
+    await act(() => vi.advanceTimersByTimeAsync(2100));
+    expect(fetch.mock.calls.filter(([, init]) => init?.method === "POST")).toHaveLength(1);
+    const found = onResult.mock.calls[0][0];
+    expect(found.chart).toEqual(chart);
+    expect(found.chart.lyricFormat).toBe(LYRIC_FORMAT);
+    expect(ticksPerPulse(found.song.body)).toBe(3);
+    expect(chordTimeline(found.song.body).map(event => event.beats)).toEqual([6, 6]);
+    expect(personal.body).toBe("[D]Personal words");
+  } finally { vi.useRealTimers(); }
+});
+
+it("resumes a legacy chart task with its body parser after new chart requests use occurrence text", async () => {
+  vi.useFakeTimers();
+  try {
+    vi.spyOn(fas.keys, "has").mockResolvedValue(true);
+    const legacy = { key: "C", bpm: 72, body: "{time: 4/4}\n[C] [G]" };
+    setPending(pendingKey(song, "account-one"), { taskId: "legacy-body", startedAt: Date.now(), chart: legacy });
+    const fetch = vi.spyOn(fas.proxy, "fetch").mockResolvedValue(json(200, {
+      id: "legacy-body", status: "completed", result: { title: "Synthetic", body: "[C]Alpha [G]beta" }, sources: [],
+    }));
+    const onResult = vi.fn();
+    await show({ chart: { ...legacy, lyricFormat: LYRIC_FORMAT }, onResult });
+    await act(() => vi.advanceTimersByTimeAsync(2100));
+    expect(onResult.mock.calls[0][0].chart).toEqual(legacy);
+    expect(onResult.mock.calls[0][0].song.body).toContain("[C]Alpha [G]beta");
+    expect(fetch.mock.calls.every(([, init]) => init?.method !== "POST")).toBe(true);
+  } finally { vi.useRealTimers(); }
 });
 
 it("retains a completed task after save failure and retries saving without creating another task", async () => {

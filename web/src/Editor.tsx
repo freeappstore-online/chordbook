@@ -145,6 +145,9 @@ export default function Editor({
           <CleanupPanel
             open={paste}
             chart={chart}
+            lyricFormat={arrangement?.lyricFormat}
+            wordCues={arrangement?.wordCues}
+            cueOnly={arrangement?.cueOnly}
             chartFirst={Boolean(aiChart) || song.kind === "chart"}
             onResult={(r, usedChart) => {
               // The AI result is the user's own lyrics-and-chords sheet. A song

@@ -17,13 +17,19 @@ function sections(body: string) {
   });
 }
 
+// Cosmetic heading changes do not change a section's musical identity.
+const sectionIdentity = (name: string) => name.trim().replace(/\s+/g, " ").toLowerCase();
+
 // AI supplies lyric placement. Chord identity, ordering and clock remain ours.
 // Missing timing is restored deterministically; changed/omitted music is refused.
 export function preserveChartTiming(body: string, chart: string): string {
   const expected = chordTimeline(chart), actual = chordTimeline(body);
+  const sourceSections = sections(chart), resultSections = sections(body);
+  const sameSections = sourceSections.length === resultSections.length && sourceSections.every((section, i) =>
+    section.at === resultSections[i].at && sectionIdentity(section.name) === sectionIdentity(resultSections[i].name));
   if (!expected.length || expected.length !== actual.length ||
       expected.some((event, i) => event.chord !== actual[i].chord) ||
-      JSON.stringify(sections(chart)) !== JSON.stringify(sections(body)))
+      !sameSections)
     throw new Error("The AI changed the arrangement's chords or sections. Your saved song was not changed.");
   let position = 0;
   const events = expected.map((event) => {
@@ -35,12 +41,15 @@ export function preserveChartTiming(body: string, chart: string): string {
   let cursor = 0, meter = "", at = 0;
   const out = chart.split("\n").filter((line) => /^\s*\{(?:comment|c)(?::|\s)/i.test(line));
   const pulses = chart.split("\n").filter((line) => /^\s*\{pulse\s*:/i.test(line));
-  let pulseWritten = false;
+  let pulseWritten = false, sectionIndex = 0;
   for (const line of body.split("\n")) {
     if (TIMING.test(line)) continue;
     if (line.trim().startsWith("{")) {
+      // Restore canonical source headings after comparing identity and position.
+      const name = line.match(SECTION)?.[1] || (/^\s*\{(?:soc|start_of_chorus)\}/i.test(line) ? "Chorus" : "");
+      if (name) out.push(`{section: ${sourceSections[sectionIndex++].name}}`);
       // Preserve the source's explanatory comments exactly once.
-      if (!/^\s*\{(?:comment|c)(?::|\s)/i.test(line)) out.push(line);
+      else if (!/^\s*\{(?:comment|c)(?::|\s)/i.test(line)) out.push(line);
       continue;
     }
     const count = [...line.matchAll(/\[([^\]]+)\]/g)].length;
