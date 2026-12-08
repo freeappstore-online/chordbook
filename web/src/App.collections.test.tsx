@@ -146,7 +146,7 @@ it("keeps collection and label filters in the song-list column without a navigat
   expect(host.querySelector(".sidebar, .collection-nav, .header-tab")).toBeNull();
   const collection = host.querySelector<HTMLSelectElement>('[aria-label="Song collection"]')!;
   expect(collection.closest(".library-pane")).not.toBeNull();
-  expect([...collection.options].map((option) => option.textContent)).toEqual(["My library (3)", "My setlist (1)", expect.stringMatching(/^Discover songs \(\d+\)$/)]);
+  expect([...collection.options].map((option) => option.textContent)).toEqual(["My library (3)", "My setlist (1)", "Recently viewed (0)", expect.stringMatching(/^Discover songs \(\d+\)$/)]);
   expect(host.querySelectorAll('[aria-label="Song collection"]')).toHaveLength(1);
   expect(host.querySelectorAll(".library-filters select")).toHaveLength(2);
   await select("Filter songs by label", "Mine");

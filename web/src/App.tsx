@@ -1,4 +1,5 @@
 import SearchBar from "./SearchBar";
+import { recentSongs, useRecentlyViewed } from "./recently-viewed";
 import SongCollections, { CollectionAction } from "./SongCollections";
 import type { ChartContext } from "./ai-chart";
 import { collectionChange, collectionMember } from "./collections";
@@ -18,7 +19,7 @@ import Settings, {
   validPrefs,
   type ReaderPrefs,
 } from "./Settings";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { initApp } from "@freeappstore/sdk";
 import { ProfilePage, Shell } from "@freeappstore/sdk/ui";
 import {
@@ -107,7 +108,14 @@ export default function App() {
   const [selected, setSelected] = useState(
     opened?.saved?.id ?? "amazing-grace",
   );
-  const [tab, setTab] = useState<"library" | "discover" | "setlist">("library");
+  const [tab, setTab] = useState<"library" | "discover" | "setlist" | "recent">("library");
+  const recent = useRecentlyViewed(fas.auth);
+  const recentRef = useRef(recent);
+  recentRef.current = recent;
+  useEffect(() => {
+    const initial = opened?.saved ?? opened?.preview;
+    if (initial) recentRef.current.enter(initial);
+  }, [opened]);
   const [label, setLabel] = useState("all");
   const [prefs, setPrefs] = useState<ReaderPrefs>(
     PREFS.ok && PREFS.value
@@ -163,10 +171,14 @@ export default function App() {
       setPlaying(false);
       const found = resolveSong(location.pathname, songsRef.current);
       if (found) {
+        recentRef.current.enter(found.saved ?? found.preview!);
         setPreview(found.preview);
         if (found.saved) setSelected(found.saved.id);
         setMobileSheet(true);
-      } else if (location.pathname === "/") setMobileSheet(false);
+      } else if (location.pathname === "/") {
+        recentRef.current.leave();
+        setMobileSheet(false);
+      }
     };
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
@@ -291,12 +303,14 @@ export default function App() {
   const openPreview = (s: Song) => {
     const existing = collectionMember(songsRef.current, s);
     if (existing) return choose(existing);
+    recent.enter(s);
     go(`/song/${songSlug(s)}`);
     setPreview(s);
     setPlaying(false);
     setMobileSheet(true);
   };
   const choose = (s: Song) => {
+    recent.enter(s);
     go(`/song/${songSlug(s)}`);
     setPreview(null);
     setSelected(s.id);
@@ -336,6 +350,7 @@ export default function App() {
     }
     if (input.current) input.current.value = "";
   };
+  const recentlyViewed = useMemo(() => recentSongs(recent.views, songs), [recent.views, songs]);
   const tabs = [
     { id: "library", label: "My library", count: songs.length },
     {
@@ -343,6 +358,7 @@ export default function App() {
       label: "My setlist",
       count: songs.filter((s) => s.favorite).length,
     },
+    { id: "recent", label: "Recently viewed", count: recentlyViewed.length },
     {
       id: "discover",
       label: "Discover songs",
@@ -351,11 +367,12 @@ export default function App() {
   ] as const;
   const openTab = (next: (typeof tabs)[number]["id"]) => {
     setTab(next);
+    recent.leave();
     setMobileSheet(false);
   };
   const allLabels = [...new Set(songs.flatMap((s) => s.labels ?? []))].sort();
   const activeLabel = allLabels.includes(label) ? label : "all";
-  const visible = songs.filter(
+  const visible = (tab === "recent" ? recentlyViewed : songs).filter(
     (s) =>
       (tab !== "setlist" || s.favorite) &&
       (activeLabel === "all" || s.labels?.includes(activeLabel)),
@@ -378,6 +395,7 @@ export default function App() {
                   aria-label="Back to songs"
                   onClick={() => {
                     go("/");
+                    recent.leave();
                     setMobileSheet(false);
                     setPlaying(false);
                   }}
@@ -487,19 +505,19 @@ export default function App() {
                   <span>
                     {tab === "setlist"
                       ? "MY SETLIST · IN PLAY ORDER"
-                      : "ALL SONGS"}
+                      : tab === "recent" ? "RECENTLY VIEWED" : "ALL SONGS"}
                   </span>
                   <span>
-                    {tab === "setlist" ? "YOUR NEXT SESSION" : "TITLE / KEY"}
+                    {tab === "setlist" ? "YOUR NEXT SESSION" : tab === "recent" ? "NEWEST FIRST" : "TITLE / KEY"}
                   </span>
                 </div>
                 <div className="song-list">
                   {visible.map((s, i) => (
                     <div
-                      key={s.id}
-                      className={`song-row ${song?.id === s.id ? "selected" : ""}`}
+                      key={tab === "recent" ? songSlug(s) : s.id}
+                      className={`song-row ${song && songSlug(song) === songSlug(s) ? "selected" : ""}`}
                     >
-                      <button className="song-select" onClick={() => choose(s)}>
+                      <button className="song-select" onClick={() => tab === "recent" ? openPreview(s) : choose(s)}>
                         <span className="song-info">
                           <strong>{s.title}</strong>
                           <small>{s.artist || "Your original"}</small>
@@ -515,6 +533,10 @@ export default function App() {
                         </span>
                         <span className="key-badge">{s.key}</span>
                       </button>
+                      {tab === "recent" && <CollectionAction collection="library"
+                        selected={Boolean(collectionMember(songs, s))} disabled={Boolean(collectionMember(songs, s))}
+                        label={`${collectionMember(songs, s) ? "In My library:" : "Save to My library:"} ${s.title}`}
+                        onClick={() => changeCollection(s, "library")} />}
                       <CollectionAction collection="setlist" selected={s.favorite}
                         label={`${s.favorite ? "Remove" : "Add"} ${s.title} ${s.favorite ? "from" : "to"} setlist`}
                         onClick={() => changeCollection(s, s.favorite ? "remove-setlist" : "setlist")} />
@@ -542,8 +564,8 @@ export default function App() {
                 {!visible.length && (
                   <div className="empty-state">
                     <Music2 size={30} />
-                    <h2>Build your set</h2>
-                    <p>Use a song’s setlist icon to add it here.</p>
+                    <h2>{tab === "recent" ? "Your recently viewed songs" : "Build your set"}</h2>
+                    <p>{tab === "recent" ? "Open a song to find it here again." : "Use a song’s setlist icon to add it here."}</p>
                   </div>
                 )}
                 <button
@@ -554,7 +576,7 @@ export default function App() {
                 </button>
                 <div className="library-bottom">
                   <span>Something familiar?</span>
-                  <button onClick={() => setTab("discover")}>
+                  <button onClick={() => openTab("discover")}>
                     Explore {CATALOG.length} songs <span>↗</span>
                   </button>
                 </div>
@@ -596,13 +618,13 @@ export default function App() {
                 notify={setNotice}
                 next={() => {
                   const pool =
-                    tab === "setlist" ? songs.filter((s) => s.favorite) : songs;
+                    tab === "setlist" ? songs.filter((s) => s.favorite) : tab === "recent" ? recentlyViewed : songs;
                   const n =
                     pool[
-                      (pool.findIndex((s) => s.id === song.id) + 1) %
+                      (pool.findIndex((s) => songSlug(s) === songSlug(song)) + 1) %
                         pool.length
                     ];
-                  if (n) choose(n);
+                  if (n) tab === "recent" ? openPreview(n) : choose(n);
                 }}
               /></Suspense>
             ) : (
@@ -638,6 +660,7 @@ export default function App() {
                 persist(songs.filter((s) => s.id !== draft.id))
               ) {
                 setDraft(null);
+                recent.leave();
                 go("/");
                 setMobileSheet(false);
               }
