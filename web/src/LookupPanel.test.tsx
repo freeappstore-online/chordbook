@@ -88,7 +88,7 @@ it("reports a provider content refusal without retry or paste suggestions", asyn
     setPending(key, { taskId: "provider-refusal", startedAt: Date.now() });
     await show({ onResult, onPaste });
     await act(() => vi.advanceTimersByTimeAsync(2100));
-    expect(text()).toContain("The AI provider declined this lyric request");
+    expect(text()).toContain("The AI provider blocked this lyric request under its content policy");
     expect(text()).not.toContain("Private provider diagnostics");
     expect(text()).not.toMatch(/try again|retry|paste/i);
     expect(button("Paste with AI")).toBeUndefined();

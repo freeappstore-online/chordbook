@@ -84,6 +84,10 @@ Amazing Grace follows the public-domain Excell setting of NEW BRITAIN from the [
 
 Ordinary lyric chords retain their earlier one-bar timing. Optional `{beats: 2,1}` directives immediately before lyric or bar lines provide durations for exactly that line's chord occurrences. Durations must be integers 1–12 and match the chord count; invalid annotations fall back to existing timing. `{pickup: 1}` places the first event on the one-beat anacrusis. These directives remain in ChordPro export, with ordinary `[G]` chord tokens.
 
+The file format uses ChordPro as its base. Chordbook adds `{beats}`, `{pulse}`, `{pickup}` and `{section}` for its timing and section handling; these extensions are not standard ChordPro playback instructions. Other ChordPro readers may display the chords and lyrics without reproducing the exact timing. Numbered AI lyric placements are an internal response protocol, not another saved-song format.
+
+**Recently viewed** lives in the song-list collection filter. It remembers the last 30 distinct opened songs on this device, newest first, with separate guest and signed-in account histories. Viewing a catalog song does not save it to the library or duplicate its lyrics in history.
+
 Individually checked standard charts are registered in `web/src/prepared-charts.ts`. Each has its own version and full-lyric/cue classification; adding a chart does not change Amazing Grace's approved arrangement. Saved minor base keys transpose minor standard arrangements, just as saved major keys transpose major arrangements. Saved BPM, capo and personal playback preferences remain intact.
 
 The next checked batch uses these practice settings:

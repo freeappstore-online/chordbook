@@ -102,7 +102,7 @@ export const LOOKUP_MESSAGES: Record<LookupFailure, string> = {
     "This connection is not approved for this app. Connect your ProAgentStore account, then try again.",
   signed_out:
     "Your Chordbook sign-in is no longer valid. Sign in again under Settings → Account, then try again.",
-  provider_content_filter: "The AI provider declined this lyric request. Your saved song was not changed.",
+  provider_content_filter: "The AI provider blocked this lyric request under its content policy. Your saved song was not changed.",
   runner_offline:
     "Your agent's computer is off or offline. Turn it on and try again." + PASTE,
   runner_outdated:
