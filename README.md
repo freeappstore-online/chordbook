@@ -56,6 +56,8 @@ Pushes to `main` deploy through the FAS keyless workflow.
 
 The opt-in harness exports the exact production tasks for Let It Be, Hallelujah and Hey Jude, using each song's default selected chart. It never contacts an account or fetches lyrics itself. Ordinary tests skip it and write no QA artifacts.
 
+The ordinary test suite also includes `web/src/let-it-be-approved-lookup.test.ts`: the approved 144-occurrence chart is checked against an anonymized replay of the successful lookup structure. It covers all 284 playback beats, 92 cue onsets, pickup ownership, flowing phrases, source selection, personal preferences and save/copy/export/import. Every lyric word in the replay is a synthetic token; no fetched modern lyrics, network access or account spending are required. This protects the approved behavior; independent source fidelity remains part of the optional live audit.
+
 ```sh
 CHORDBOOK_QUALITY_REQUESTS=/tmp/chordbook-lyrics-quality-requests.json pnpm --dir web quality:lyrics
 ```
