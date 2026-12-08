@@ -7,6 +7,7 @@ import {
   cleanUpSong,
   manageKey,
   type CleanSong,
+  type CleanupIdentity,
 } from "./ai";
 import { SignInPrompt } from "@freeappstore/sdk/ui";
 import { fas } from "./App";
@@ -20,6 +21,7 @@ export default function CleanupPanel({
   wordCues,
   cueOnly,
   onsetAnchors,
+  songIdentity,
   open,
 }: {
   onResult: (s: CleanSong, usedChart: boolean) => boolean | void;
@@ -30,6 +32,7 @@ export default function CleanupPanel({
   wordCues?: boolean;
   cueOnly?: boolean;
   onsetAnchors?: readonly number[];
+  songIdentity?: CleanupIdentity;
   // Start in chart mode (the song is still a chart).
   chartFirst?: boolean;
   open?: boolean;
@@ -39,6 +42,17 @@ export default function CleanupPanel({
   const withChart = Boolean(chart && useChart);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<CleanupError | null>(null);
+  const [refusedRequest, setRefusedRequest] = useState<string | null>(null);
+  const [sessionRevision, setSessionRevision] = useState(0);
+  useEffect(() => fas.auth.onChange(() => {
+    setSessionRevision(revision => revision + 1);
+    setRefusedRequest(null);
+    setFailure(null);
+  }), []);
+  const requestSignature = JSON.stringify([text, withChart ? chart : null, withChart ? lyricFormat : null,
+    withChart && wordCues, withChart && cueOnly, withChart ? onsetAnchors : null, songIdentity, sessionRevision]);
+  const refusalBlocked = refusedRequest === requestSignature;
+  const shownFailure = failure?.kind === "provider_content_filter" && !refusalBlocked ? null : failure;
   // A reply that arrives after the editor closed must not reopen it.
   const alive = useRef(true);
   useEffect(() => {
@@ -48,16 +62,18 @@ export default function CleanupPanel({
     };
   }, []);
   const run = async () => {
+    if (refusalBlocked) return;
     setBusy(true);
     setFailure(null);
     try {
-      const result = await cleanUpSong(text, withChart ? chart : undefined, withChart ? lyricFormat : undefined, withChart && wordCues, withChart && cueOnly, withChart ? onsetAnchors : undefined);
+      const result = await cleanUpSong(text, withChart ? chart : undefined, withChart ? lyricFormat : undefined, withChart && wordCues, withChart && cueOnly, withChart ? onsetAnchors : undefined, songIdentity);
       if (alive.current && onResult(result, withChart) === false) throw new CleanupError("changed");
     } catch (e) {
-      if (alive.current)
-        setFailure(
-          e instanceof CleanupError ? e : new CleanupError("failed", String(e)),
-        );
+      if (alive.current) {
+        const error = e instanceof CleanupError ? e : new CleanupError("failed", String(e));
+        if (error.kind === "provider_content_filter") setRefusedRequest(requestSignature);
+        setFailure(error);
+      }
     } finally {
       if (alive.current) setBusy(false);
     }
@@ -107,7 +123,7 @@ export default function CleanupPanel({
           <button
             type="button"
             className="secondary inline-flex items-center gap-1.5"
-            disabled={busy || !text.trim()}
+            disabled={busy || refusalBlocked || !text.trim()}
             onClick={run}
           >
             {busy ? (
@@ -125,17 +141,17 @@ export default function CleanupPanel({
           </button>
         </div>
         <div role="status" aria-live="polite">
-          {failure && (
+          {shownFailure && (
             <p className="field-error">
-              {CLEANUP_MESSAGES[failure.kind]}
-              {failure.detail && <> ({failure.detail})</>}
+              {CLEANUP_MESSAGES[shownFailure.kind]}
+              {shownFailure.detail && <> ({shownFailure.detail})</>}
               {fas.auth.user &&
-                (failure.kind === "no_key" || failure.kind === "bad_key") && (
+                (shownFailure.kind === "no_key" || shownFailure.kind === "bad_key") && (
                   <> Signed in as {fas.auth.user.login}.</>
                 )}{" "}
-              {(failure.kind === "no_key" || failure.kind === "bad_key") && (
+              {(shownFailure.kind === "no_key" || shownFailure.kind === "bad_key") && (
                 <button type="button" className="underline" onClick={manageKey}>
-                  {failure.kind === "no_key" ? "Add a key" : "Manage keys"}
+                  {shownFailure.kind === "no_key" ? "Add a key" : "Manage keys"}
                 </button>
               )}
             </p>

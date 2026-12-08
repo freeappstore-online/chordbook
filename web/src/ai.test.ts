@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { buildRequest, cleanUpSong, parseCleanup } from "./ai";
+import { buildRequest, CLEANUP_MESSAGES, cleanUpSong, parseCleanup } from "./ai";
 import { fas } from "./App";
+import { LYRIC_FORMAT } from "./lyric-format";
+import { chordTimeline } from "./music";
 
 const reply = (text: string, stop_reason = "end_turn") => ({
   stop_reason,
@@ -44,6 +46,43 @@ describe("AI clean-up parsing", () => {
   ])("rejects %s", (_n, input) => {
     expect(() => parseCleanup(input)).toThrow();
   });
+  it("distinguishes a provider refusal and truncation even when a JSON prefix looks usable", () => {
+    expect(() => parseCleanup(reply(JSON.stringify(ok), "refusal"))).toThrow(expect.objectContaining({ kind: "provider_content_filter", detail: "" }));
+    for (const stop of ["max_tokens", "model_context_window_exceeded"])
+      expect(() => parseCleanup(reply(JSON.stringify(ok), stop))).toThrow(expect.objectContaining({ kind: "truncated" }));
+    expect(() => parseCleanup({ stop_reason: "refusal", content: [] })).toThrow(expect.objectContaining({ kind: "provider_content_filter" }));
+    expect(CLEANUP_MESSAGES.provider_content_filter).not.toMatch(/try again|retry|another model|paste instead/i);
+    expect(CLEANUP_MESSAGES.truncated).toContain("cut off");
+  });
+
+  it("handles split text blocks and refuses an unfinished tool response", () => {
+    const json = JSON.stringify(ok), middle = Math.floor(json.length / 2);
+    expect(parseCleanup({ stop_reason: "end_turn", content: [
+      { type: "text", text: json.slice(0, middle) }, { type: "text", text: json.slice(middle) },
+    ] })).toEqual(ok);
+    expect(() => parseCleanup(reply(json, "tool_use"))).toThrow(expect.objectContaining({ kind: "invalid" }));
+  });
+
+  it("removes only paired website labels and adds selected identity without changing lyric words", () => {
+    const text = "\nLyrics\n\nAlpha, beta!\nGamma delta.\n\nSource: Test Archive\n";
+    const chart = "{time: 3/4}\n{beats: 2,1}\n[C]Alpha [G]beta";
+    const request = buildRequest(text, chart, LYRIC_FORMAT, false, { title: "Synthetic title", artist: "Test Artist" });
+    expect(request.messages[0].content).toContain('<selected_song>\n{"title":"Synthetic title","artist":"Test Artist"}\n</selected_song>');
+    expect(request.messages[0].content).toContain("[0:C]Alpha [1:G]beta");
+    expect(request.messages[0].content).toContain("<pasted_text>\n\nAlpha, beta!\nGamma delta.\n\n</pasted_text>");
+    expect(request.messages[0].content).not.toContain("Lyrics\n");
+    expect(request.messages[0].content).not.toContain("Source: Test Archive");
+    expect(buildRequest("Lyrics\nAlpha beta").messages[0].content).toContain("Lyrics\nAlpha beta");
+    expect(buildRequest("Alpha beta\nSource: Test Archive").messages[0].content).toContain("Alpha beta\nSource: Test Archive");
+    expect(buildRequest("Alpha beta").messages[0].content).not.toContain("<selected_song>");
+    expect(text).toContain("Lyrics"); // UI input is data and remains untouched.
+    const clean = parseCleanup(reply(JSON.stringify({ title: "Synthetic title", placements: [{ id: 0, text: "Alpha " }, { id: 1, text: "beta" }] })), chart, LYRIC_FORMAT);
+    expect(chordTimeline(clean.body).map(({ chord, beats, meter }) => ({ chord, beats, meter })))
+      .toEqual(chordTimeline(chart).map(({ chord, beats, meter }) => ({ chord, beats, meter })));
+    expect(() => parseCleanup(reply(JSON.stringify({ title: "Synthetic title", placements: [{ id: 0, text: "Alpha beta" }] })), chart, LYRIC_FORMAT))
+      .toThrow(expect.objectContaining({ kind: "timing" }));
+  });
+
   it("sends pasted text as data, capped, with no anthropic-version in the body", () => {
     const req = buildRequest("x".repeat(70000));
     expect(req.messages[0].content.length).toBeLessThan(60100);
@@ -103,6 +142,23 @@ describe("AI clean-up errors", () => {
     reply(403, { error: "no_key" });
     await expect(cleanUpSong("x")).rejects.toMatchObject({ kind: "no_key" });
   });
+  it("maps a structured policy refusal without retrying or signing out", async () => {
+    const signOut = signedIn();
+    const call = reply(403, { error: "provider_content_filter", message: "Private provider explanation" });
+    await expect(cleanUpSong("Synthetic text")).rejects.toMatchObject({ kind: "provider_content_filter", detail: "" });
+    expect(call).toHaveBeenCalledTimes(1);
+    expect(signOut).not.toHaveBeenCalled();
+  });
+
+  it("passes selected identity with one direct paste request", async () => {
+    signedIn();
+    const call = reply(200, { content: [{ type: "text", text: JSON.stringify(ok) }], stop_reason: "end_turn" });
+    await cleanUpSong("Synthetic text", undefined, undefined, false, false, undefined, { title: "Known title", artist: "Known artist" });
+    const sent = JSON.parse(String(call.mock.calls[0][1]?.body));
+    expect(sent.messages[0].content).toContain('<selected_song>\n{"title":"Known title","artist":"Known artist"}');
+    expect(call).toHaveBeenCalledTimes(1);
+  });
+
   it("shows the status and reason of any other failure", async () => {
     signedIn();
     reply(502, { error: "upstream response too large" });

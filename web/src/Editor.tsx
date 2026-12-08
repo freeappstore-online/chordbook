@@ -144,6 +144,7 @@ export default function Editor({
         <div className="editor-body">
           <CleanupPanel
             open={paste}
+            songIdentity={{ title: song.title, artist: song.artist }}
             chart={chart}
             lyricFormat={arrangement?.lyricFormat}
             wordCues={arrangement?.wordCues}

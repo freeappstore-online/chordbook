@@ -38,6 +38,8 @@ When a <chart> is given, the pasted text holds the lyrics of that song (maybe wi
 - Keep the chart's {time: ...} line first. Remove the cue-only lines after their phrase has been matched.
 - Use the lyrics exactly as pasted; never add lyrics that are not in the pasted text. If a section's lyrics are missing, keep its bar lines.`;
 
+export interface CleanupIdentity { title: string; artist?: string }
+
 export interface CleanSong {
   title: string;
   artist?: string;
@@ -51,8 +53,11 @@ export type CleanupFailure =
   | "rate_limit"
   | "not_enabled"
   | "signed_out"
+  | "account_changed"
   | "bad_key"
   | "invalid"
+  | "provider_content_filter"
+  | "truncated"
   | "timing"
   | "changed"
   | "failed";
@@ -75,8 +80,11 @@ export const CLEANUP_MESSAGES: Record<CleanupFailure, string> = {
   not_enabled: "AI clean-up is not enabled for this app yet.",
   signed_out:
     "Your Chordbook sign-in is no longer valid. Sign in again under Settings → Account, then come back. Your key is not lost.",
+  account_changed: "Your sign-in changed while AI was working. The reply was discarded; your pasted text and saved song were kept.",
   bad_key:
     "Anthropic rejected the API key saved on this account. Replace it under Settings → Account → Manage API Keys.",
+  provider_content_filter: "The AI provider declined this request. Your pasted text and saved song were kept.",
+  truncated: "The AI reply was cut off before it finished. Your pasted text and saved song were kept.",
   invalid:
     "The AI reply could not be turned into a song. Your text is still here, so try again.",
   timing: "The AI changed the arrangement or could not preserve its timing. Your saved song was not changed; your pasted text is still here.",
@@ -84,17 +92,32 @@ export const CLEANUP_MESSAGES: Record<CleanupFailure, string> = {
   failed: "AI clean-up failed. Your text is still here, so try again.",
 };
 
-export function buildRequest(text: string, chart?: string, format?: LyricFormat, cueOnly = false) {
+// Recognize only the paired website wrappers; never edit words inside lyrics.
+function pastedSongText(text: string) {
+  const lines = text.replace(/\r\n?/g, "\n").split("\n");
+  const first = lines.findIndex(line => line.trim());
+  let last = lines.length - 1;
+  while (last >= 0 && !lines[last].trim()) last--;
+  return first >= 0 && first < last && /^lyrics$/i.test(lines[first].trim()) && /^source:\s*\S.*$/i.test(lines[last].trim())
+    ? lines.slice(first + 1, last).join("\n") : text;
+}
+
+export function buildRequest(text: string, chart?: string, format?: LyricFormat, cueOnly = false, songIdentity?: CleanupIdentity) {
+  const title = songIdentity?.title.trim().slice(0, 160);
+  const artist = songIdentity?.artist?.trim().slice(0, 160);
+  const identity = title ? { title, ...(artist ? { artist } : {}) } : undefined;
+  const system = chart && format === LYRIC_FORMAT ? PLACEMENT_RULES : chart ? SYSTEM_PROMPT + "\n" + CHART_RULES : SYSTEM_PROMPT;
   return {
     model: AI_MODEL,
     max_tokens: 8000,
-    system: chart && format === LYRIC_FORMAT ? PLACEMENT_RULES : chart ? SYSTEM_PROMPT + "\n" + CHART_RULES : SYSTEM_PROMPT,
+    system: system + (identity ? "\nThe <selected_song> data identifies the song selected in the app. Use that title and artist when absent from the paste; it supplies no lyrics and does not authorize extra words." : ""),
     messages: [
       {
         role: "user",
         content:
+          (identity ? `<selected_song>\n${JSON.stringify(identity)}\n</selected_song>\n` : "") +
           (chart ? `<chart>\n${format === LYRIC_FORMAT ? annotateOccurrences(chart, cueOnly) : chart}\n</chart>\n` : "") +
-          `<pasted_text>\n${text.slice(0, MAX_PASTE)}\n</pasted_text>`,
+          `<pasted_text>\n${pastedSongText(text.slice(0, MAX_PASTE))}\n</pasted_text>`,
       },
     ],
   };
@@ -110,12 +133,17 @@ export function parseCleanup(response: unknown, chart?: string, format?: LyricFo
     stop_reason?: unknown;
     content?: { type?: unknown; text?: unknown }[];
   } | null;
-  const block = Array.isArray(r?.content)
-    ? r.content.find((c) => c?.type === "text" && typeof c.text === "string")
-    : undefined;
-  if (!block || r?.stop_reason === "max_tokens")
+  const blocks = Array.isArray(r?.content)
+    ? r.content.filter((c) => c?.type === "text" && typeof c.text === "string")
+    : [];
+  // A successful HTTP response may still be a provider refusal or truncated.
+  // Never accept a valid-looking partial JSON prefix from either response.
+  if (r?.stop_reason === "refusal") throw new CleanupError("provider_content_filter");
+  if (r?.stop_reason === "max_tokens" || r?.stop_reason === "model_context_window_exceeded") throw new CleanupError("truncated");
+  if (r?.stop_reason !== undefined && r.stop_reason !== "end_turn" && r.stop_reason !== "stop_sequence")
     throw new CleanupError("invalid");
-  let raw = (block.text as string).trim();
+  if (!blocks.length) throw new CleanupError("invalid");
+  let raw = blocks.map(block => block.text as string).join("").trim();
   const fenced = raw.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
   if (fenced) raw = fenced[1];
   let data: unknown;
@@ -176,9 +204,15 @@ export async function cleanUpSong(
   wordCues = false,
   cueOnly = false,
   onsetAnchors?: readonly number[],
+  songIdentity?: CleanupIdentity,
 ): Promise<CleanSong> {
   const token = fas.auth.token;
   if (!token) throw new CleanupError("signed_out");
+  const accountId = fas.auth.user?.id;
+  const checkSession = () => {
+    if (fas.auth.token !== token || fas.auth.user?.id !== accountId)
+      throw new CleanupError("account_changed");
+  };
   let res: Response;
   try {
     res = await fetch(PROXY, {
@@ -187,13 +221,19 @@ export async function cleanUpSong(
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(buildRequest(text, chart, format, cueOnly)),
+      body: JSON.stringify(buildRequest(text, chart, format, cueOnly, songIdentity)),
     });
   } catch (e) {
+    checkSession();
     throw new CleanupError("failed", e instanceof Error ? e.message : "");
   }
-  if (res.ok) return parseCleanup(await res.json().catch(() => null), chart, format, wordCues, cueOnly, onsetAnchors);
-  const body = (await res.json().catch(() => null)) as {
+  // Both fetch and reading its body yield: discard replies belonging to the
+  // previous sign-in before exposing lyrics, errors or changing auth state.
+  checkSession();
+  const response = await res.json().catch(() => null);
+  checkSession();
+  if (res.ok) return parseCleanup(response, chart, format, wordCues, cueOnly, onsetAnchors);
+  const body = response as {
     type?: unknown;
     error?: unknown;
     message?: unknown;
@@ -213,6 +253,7 @@ export async function cleanUpSong(
     if (fas.auth.token === token) fas.auth.signOut();
     throw new CleanupError("signed_out", reason);
   }
+  if (body?.error === "provider_content_filter") throw new CleanupError("provider_content_filter");
   if (res.status === 403 && body?.error === "no_key")
     throw new CleanupError("no_key");
   if (res.status === 403 && body?.error === "no_grant")
