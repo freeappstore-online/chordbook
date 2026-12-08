@@ -32,8 +32,6 @@ import {
   ArrowLeft,
   ArrowUp,
   Guitar,
-  Library,
-  ListMusic,
   Music2,
   Plus,
   Upload,
@@ -338,17 +336,15 @@ export default function App() {
     if (input.current) input.current.value = "";
   };
   const tabs = [
-    { id: "library", label: "My library", Icon: Library, count: songs.length },
+    { id: "library", label: "My library", count: songs.length },
     {
       id: "setlist",
       label: "My setlist",
-      Icon: ListMusic,
       count: songs.filter((s) => s.favorite).length,
     },
     {
       id: "discover",
       label: "Discover songs",
-      Icon: Music2,
       count: CATALOG.length,
     },
   ] as const;
@@ -392,18 +388,6 @@ export default function App() {
               </span>
             )}
             <span className={`header-list ${mobileSheet ? "song-view" : ""}`}>
-              {tabs.map(({ id, label, Icon }) => (
-                <button
-                  key={id}
-                  className={`header-icon header-tab ${tab === id ? "active" : ""}`}
-                  aria-label={label}
-                  aria-pressed={tab === id}
-                  title={label}
-                  onClick={() => openTab(id)}
-                >
-                  <Icon size={20} />
-                </button>
-              ))}
               <button
                 className="header-icon"
                 aria-label="Import ChordPro or text"
@@ -463,29 +447,31 @@ export default function App() {
           onChange={(e) => void importFile(e.target.files?.[0])}
         />
         <div className={`workspace ${mobileSheet ? "mobile-sheet" : ""}`}>
-          <aside className="sidebar">
-            <nav aria-label="Song collection" className="collection-nav">
-              {tabs.map(({ id, label, Icon, count }) => (
-                <button
-                  key={id}
-                  className={tab === id ? "active" : ""}
-                  onClick={() => openTab(id)}
-                >
-                  <Icon size={19} />
-                  {label}
-                  <span>{count}</span>
-                </button>
-              ))}
-            </nav>
-            <p className="device-note">
-              <span className="status-dot" /> Saved on this device · No account
-              needed
-            </p>
-          </aside>
           <section className="library-pane">
             <h1 className="visually-hidden">
               {tabs.find((t) => t.id === tab)?.label}
             </h1>
+            <div className="library-filters">
+              <select
+                aria-label="Song collection"
+                value={tab}
+                onChange={(e) => openTab(e.target.value as (typeof tabs)[number]["id"])}
+              >
+                {tabs.map(({ id, label, count }) => (
+                  <option key={id} value={id}>{label} ({count})</option>
+                ))}
+              </select>
+              {tab !== "discover" && allLabels.length > 0 && (
+                <select
+                  aria-label="Filter songs by label"
+                  value={activeLabel}
+                  onChange={(e) => setLabel(e.target.value)}
+                >
+                  <option value="all">All labels</option>
+                  {allLabels.map((value) => <option key={value}>{value}</option>)}
+                </select>
+              )}
+            </div>
             {tab === "discover" ? (
               <Suspense fallback={<p role="status">Loading songs…</p>}><Discover
                 songs={songs}
@@ -496,24 +482,6 @@ export default function App() {
               /></Suspense>
             ) : (
               <>
-                {allLabels.length > 0 && (
-                  <div
-                    className="label-filter"
-                    role="group"
-                    aria-label="Filter songs by label"
-                  >
-                    {["all", ...allLabels].map((l) => (
-                      <button
-                        key={l}
-                        aria-pressed={activeLabel === l}
-                        className={activeLabel === l ? "active" : ""}
-                        onClick={() => setLabel(l)}
-                      >
-                        {l === "all" ? "All labels" : l}
-                      </button>
-                    ))}
-                  </div>
-                )}
                 <div className="list-label">
                   <span>
                     {tab === "setlist"

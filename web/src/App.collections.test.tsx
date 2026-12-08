@@ -45,6 +45,14 @@ async function click(text: string) {
   if (!button) throw new Error(`Missing collection action ${text}`);
   await act(() => button.click());
 }
+async function select(label: string, value: string) {
+  const control = host.querySelector<HTMLSelectElement>(`select[aria-label="${label}"]`);
+  if (!control) throw new Error(`Missing filter ${label}`);
+  await act(() => {
+    control.value = value;
+    control.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
 const saved = () => storage.values.get("songs") as Song[];
 
 // This reload check includes two cold imports of the full bundled catalog.
@@ -114,7 +122,7 @@ it("keeps library and setlist rows icon-only while toggling and reordering saved
   await act(() => rowAction("Add One to setlist").click());
   expect(saved()).toEqual([{ ...first, favorite: true }, second]);
   expect(rowAction("Remove One from setlist").classList.contains("selected")).toBe(true);
-  await act(() => host.querySelector<HTMLButtonElement>('.header-tab[aria-label="My setlist"]')!.click());
+  await select("Song collection", "setlist");
   expectCompact();
   expect(host.querySelectorAll(".song-row")).toHaveLength(2);
   await act(() => host.querySelector<HTMLButtonElement>('[aria-label="Move One down"]')!.click());
@@ -124,3 +132,39 @@ it("keeps library and setlist rows icon-only while toggling and reordering saved
   expect(host.querySelectorAll(".song-row")).toHaveLength(1);
   expect(storage.values.get("playback")).toEqual(playback);
 });
+
+it("keeps collection and label filters in the song-list column without a navigation rail or duplicate header controls", async () => {
+  history.replaceState(null, "", "/");
+  const own: Song = { id: "one", title: "One", artist: "Personal", key: "D", bpm: 72, capo: 3, body: "[D]My words", kind: "original", favorite: false, labels: ["Mine"] };
+  const songs = [own, { ...own, id: "two", title: "Two", favorite: true }, { ...own, id: "three", title: "Three", labels: ["Other"] }];
+  storage.values.set("songs", songs);
+  const playback = { "personal-one": { shift: 2, rate: 90, source: "saved" } };
+  storage.values.set("playback", playback);
+  await render();
+  const workspace = host.querySelector(".workspace")!;
+  expect([...workspace.children].map((element) => element.className)).toEqual(["library-pane", "reader-pane"]);
+  expect(host.querySelector(".sidebar, .collection-nav, .header-tab")).toBeNull();
+  const collection = host.querySelector<HTMLSelectElement>('[aria-label="Song collection"]')!;
+  expect(collection.closest(".library-pane")).not.toBeNull();
+  expect([...collection.options].map((option) => option.textContent)).toEqual(["My library (3)", "My setlist (1)", expect.stringMatching(/^Discover songs \(\d+\)$/)]);
+  expect(host.querySelectorAll('[aria-label="Song collection"]')).toHaveLength(1);
+  expect(host.querySelectorAll(".library-filters select")).toHaveLength(2);
+  await select("Filter songs by label", "Mine");
+  expect(host.querySelectorAll(".song-row")).toHaveLength(2);
+  await select("Song collection", "setlist");
+  expect(host.querySelectorAll(".song-row")).toHaveLength(1);
+  expect(host.querySelector(".song-info strong")?.textContent).toBe("Two");
+  await select("Song collection", "discover");
+  await act(async () => { await import("./Discover"); });
+  expect(host.querySelector('[aria-label="Song availability"]')).not.toBeNull();
+  expect(host.querySelector('[aria-label="Filter songs by label"]')).toBeNull();
+  expect(host.querySelectorAll('[aria-label="Song collection"]')).toHaveLength(1);
+  await select("Song collection", "library");
+  expect(host.querySelector<HTMLSelectElement>('[aria-label="Filter songs by label"]')!.value).toBe("Mine");
+  expect(host.querySelectorAll(".song-row")).toHaveLength(2);
+  expect(host.querySelector('[aria-label="Import ChordPro or text"]')).not.toBeNull();
+  expect(host.querySelector('[aria-label="New song"]')).not.toBeNull();
+  expect(location.pathname).toBe("/");
+  expect(storage.values.get("songs")).toEqual(songs);
+  expect(storage.values.get("playback")).toEqual(playback);
+}, 15000);

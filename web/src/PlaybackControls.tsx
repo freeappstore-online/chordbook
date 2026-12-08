@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Minus, Plus, X } from "lucide-react";
-import { bassPitch, chordSymbol, chordTimeline, ticksPerPulse, transpose, type Song } from "./music";
+import { bassPitch, chordSymbol, chordTimeline, countingPulse, countUnit, safePulseGroups, transpose, type Song } from "./music";
 import { playbackDefaults, type PlaybackPrefs } from "./playback";
 import { ChordDiagram } from "./Sheet";
 
@@ -21,7 +21,11 @@ export default function PlaybackControls({ song, playback, meter, restore, flats
     return () => d.close();
   }, []);
   const { shift, rate } = playback;
-  const pulse = ticksPerPulse(song.body);
+  const pulse = countingPulse(song.body, playback.pulse);
+  const groups = safePulseGroups(song.body);
+  const groupIndex = groups.indexOf(pulse);
+  const unit = countUnit(song.body, pulse);
+  const originalUnit = countUnit(song.body, 1).replace(/-/g, " ");
   // Keep first-occurrence spelling while merging repeated/enharmonic shapes.
   // Use the displayed body, including custom chord names the importer accepts.
   const seen = new Set<string>();
@@ -71,13 +75,32 @@ export default function PlaybackControls({ song, playback, meter, restore, flats
           </button>
           <output aria-live="polite">
             <strong>{Math.round(Math.round(song.bpm * rate / 100) / pulse)} BPM</strong>
-            <small>{rate}% of {Math.round(song.bpm / pulse)} BPM{pulse === 3 ? " · dotted-quarter beats" : ""}</small>
+            <small>{rate}% of {Math.round(song.bpm / pulse)} BPM{pulse > 1 ? ` · ${unit} beats` : ""}</small>
           </output>
           <button type="button" aria-label="Faster tempo" disabled={rate >= 150} onClick={() => change({ ...playback, rate: Math.min(150, rate + 5) })}>
             <Plus size={18} />
           </button>
         </div>
-        <button type="button" className="playback-reset" onClick={() => change({ ...playback, ...playbackDefaults(song) })}>
+        <div className="playback-option" role="group" aria-label="Count grouping">
+          <span>Count by</span>
+          <button type="button" aria-label="More count dots" disabled={groupIndex <= 0}
+            onClick={() => change({ ...playback, pulse: groups[groupIndex - 1] })}>
+            <Minus size={18} />
+          </button>
+          <output aria-live="polite">
+            <strong>{unit.replace(/-/g, " ")}</strong>
+            <small>{pulse} {originalUnit}{pulse === 1 ? "" : "s"} per dot</small>
+          </output>
+          <button type="button" aria-label="Fewer count dots" disabled={groupIndex >= groups.length - 1}
+            title={groupIndex >= groups.length - 1 ? "A larger group would split a chord or pickup." : undefined}
+            onClick={() => change({ ...playback, pulse: groups[groupIndex + 1] })}>
+            <Plus size={18} />
+          </button>
+        </div>
+        <button type="button" className="playback-reset" onClick={() => {
+          const { pulse: _pulse, ...rest } = playback;
+          change({ ...rest, ...playbackDefaults(song) });
+        }}>
           Reset to song defaults
         </button>
         {restore && <>

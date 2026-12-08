@@ -70,6 +70,30 @@ it("counts Hallelujah's dots and metronome in main beats while chord changes kee
   } finally { await view.close(); }
 });
 
+it("regroups dots and clicks during a held chord without restarting its beat clock", async () => {
+  const song = { ...newSong(), bpm: 60, body: "{time: 6/8}\n[C]held [G]next" };
+  const view = await reader(song);
+  try {
+    await view.play();
+    expect(view.host.querySelectorAll(".chord-name.active i")).toHaveLength(6);
+    await act(() => vi.advanceTimersByTime(1500)); // Tick1, halfway to tick2.
+    const audio = AudioProbe.contexts[0];
+    await view.changePlayback({ pulse: 3 });
+    expect(view.host.querySelector(".tempo-readout strong")?.textContent).toBe("20");
+    expect(view.host.querySelectorAll(".chord-name.active i")).toHaveLength(2);
+    expect(AudioProbe.contexts).toHaveLength(1);
+    expect(audio.close).not.toHaveBeenCalled();
+    await act(() => vi.advanceTimersByTime(500)); // Original phase reaches tick2.
+    expect(metronomeVoices()).toHaveLength(2); // Ticks0,1 sounded before grouping.
+    await act(() => vi.advanceTimersByTime(1000)); // Tick3 is the next grouped click.
+    expect(metronomeVoices()).toHaveLength(3);
+    expect(view.host.querySelectorAll(".chord-name.active i.filled")).toHaveLength(2);
+    await act(() => vi.advanceTimersByTime(3000)); // G still starts at tick6.
+    expect(view.host.querySelectorAll(".chord-name")[1].classList.contains("active")).toBe(true);
+    expect(bassVoices()).toHaveLength(2);
+  } finally { await view.close(); }
+});
+
 beforeEach(() => {
   vi.useFakeTimers();
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);

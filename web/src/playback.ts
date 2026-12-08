@@ -4,6 +4,8 @@ export interface PlaybackPrefs {
   shift: number;
   rate: number;
   source?: "beats" | "saved";
+  // Display/metronome grouping only; the music's tick clock is unchanged.
+  pulse?: number;
 }
 export type SongPlayback = Record<string, PlaybackPrefs>;
 
@@ -13,7 +15,8 @@ export function validPlayback(value: unknown): value is SongPlayback {
     p && typeof p === "object" && Number.isInteger(p.shift) &&
     Math.abs(p.shift) < 12 && Number.isInteger(p.rate) &&
     p.rate >= 50 && p.rate <= 150 &&
-    (p.source === undefined || p.source === "beats" || p.source === "saved"),
+    (p.source === undefined || p.source === "beats" || p.source === "saved") &&
+    (p.pulse === undefined || Number.isInteger(p.pulse) && p.pulse >= 1 && p.pulse <= 12),
   );
 }
 

@@ -188,14 +188,47 @@ export function chordTimeline(body: string) {
   }
   return out;
 }
-// Optional display/counting unit: three eighth-note clock ticks per main beat.
-// Keep the clock and stored tempo untouched, including across ChordPro imports.
-// If an edited chart has partial pulses or another meter, keep every tick visible.
+// A counting group must fit every chord and musical boundary exactly. There is
+// no rounding: a passing chord or pickup can prevent a coarser grouping.
+export function safePulseGroups(body: string, timeline = chordTimeline(body)): number[] {
+  if (!timeline.length) return [1];
+  const boundaries = timeline.flatMap(({ beats, meter, barBeat }) =>
+    [beats, Number(meter.split("/")[0]), barBeat ?? 0]);
+  let meter = initialMeter(body);
+  for (const line of body.split("\n")) {
+    meter = meterOf(line) ?? meter;
+    const pickup = line.trim().match(/^\{pickup:\s*(\d+)\}$/i);
+    if (pickup && +pickup[1] > 0 && +pickup[1] < meter.beats)
+      boundaries.push(+pickup[1], meter.beats - +pickup[1]);
+  }
+  return Array.from({ length: 12 }, (_, n) => n + 1).filter((group) =>
+    boundaries.every((value) => Number.isInteger(value) && value % group === 0));
+}
+// Portable display unit; tempo and durations stay in the original tick clock.
 export function ticksPerPulse(body: string, timeline = chordTimeline(body)): number {
-  if (!/^\s*\{pulse:\s*3\s*\}\s*$/im.test(body)) return 1;
-  return timeline.length && timeline.every(({ beats, meter, barBeat }) =>
-    /^(6|9|12)\/8$/.test(meter) && beats % 3 === 0 && (barBeat ?? 0) % 3 === 0)
-    ? 3 : 1;
+  const group = Number(body.match(/^\s*\{pulse:\s*(\d+)\s*\}\s*$/im)?.[1]);
+  return safePulseGroups(body, timeline).includes(group) ? group : 1;
+}
+export function countingPulse(body: string, preferred?: number, timeline = chordTimeline(body)): number {
+  return preferred !== undefined && safePulseGroups(body, timeline).includes(preferred)
+    ? preferred : ticksPerPulse(body, timeline);
+}
+export function countUnit(body: string, group = ticksPerPulse(body)): string {
+  const denominators = new Set(chordTimeline(body).map(({ meter }) => Number(meter.split("/")[1])));
+  const denominator = denominators.size === 1 ? [...denominators][0] : Number(initialMeter(body).label.split("/")[1]);
+  if (denominators.size > 1) return `${group} clock tick${group === 1 ? "" : "s"}`;
+  const units: Record<string, string> = {
+    "8:1": "eighth-note", "8:2": "quarter-note", "8:3": "dotted-quarter", "8:4": "half-note", "8:6": "dotted-half", "8:8": "whole-note", "8:12": "dotted-whole",
+    "4:1": "quarter-note", "4:2": "half-note", "4:3": "dotted-half", "4:4": "whole-note",
+    "2:1": "half-note", "2:2": "whole-note", "2:3": "dotted-whole",
+  };
+  return units[`${denominator}:${group}`] ?? `${group} clock ticks`;
+}
+// Only the displayed/exported copy gets this override; personal text is intact.
+export function withCountingPulse(body: string, preferred?: number): string {
+  const pulse = countingPulse(body, preferred);
+  if (pulse === ticksPerPulse(body)) return body;
+  return `{pulse: ${pulse}}\n{comment: Counting unit: one dot and metronome click = ${pulse} original ${countUnit(body, 1)} tick${pulse === 1 ? "" : "s"}. Displayed BPM is ChordPro tempo divided by ${pulse}; meter and chord durations are unchanged.}\n${body.replace(/^\s*\{pulse:\s*[^}]*\}\s*\n?/gim, "")}`;
 }
 // Each non-empty bar on a bar line: its chords, each with the word (if any)
 // after it that the chord lands on: "| [C] find [G] times | [Am] |".

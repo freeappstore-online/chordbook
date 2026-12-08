@@ -9,6 +9,7 @@ import {
   parseLine,
   transpose,
   ticksPerPulse,
+  countingPulse,
 } from "./music";
 export function ChordDiagram({
   chord,
@@ -90,6 +91,7 @@ export function Sheet({
   cueOnly = false,
   hideComments = false,
   onSeek,
+  pulse: preferredPulse,
 }: {
   body: string;
   shift?: number;
@@ -104,9 +106,10 @@ export function Sheet({
   hideComments?: boolean;
   // Chords, words and bars play from that chord occurrence in sheet order.
   onSeek?: (index: number) => void;
+  pulse?: number;
 }) {
   const timeline = chordTimeline(body);
-  const pulse = ticksPerPulse(body, timeline);
+  const pulse = preferredPulse === undefined ? ticksPerPulse(body, timeline) : countingPulse(body, preferredPulse, timeline);
   let index = -1,
     elapsed = 0,
     meterLabel = "";

@@ -17,7 +17,8 @@ import {
   initialMeter,
   transpose,
   toChordPro,
-  ticksPerPulse,
+  countingPulse,
+  countUnit,
   type Song,
 } from "./music";
 import { Sheet } from "./Sheet";
@@ -135,7 +136,10 @@ export default function Reader({
   };
   const bpm = Math.round((song.bpm * rate) / 100);
   const timeline = chordTimeline(song.body);
-  const pulse = ticksPerPulse(song.body, timeline);
+  const pulse = countingPulse(song.body, playback.pulse, timeline);
+  const pulseRef = useRef(pulse);
+  pulseRef.current = pulse;
+  const unit = countUnit(song.body, pulse);
   const displayBpm = Math.round(bpm / pulse);
   const defaultBpm = Math.round(song.bpm / pulse);
   const sequence = timeline.map((t) => transpose(t.chord, shift, flats));
@@ -302,7 +306,7 @@ export default function Reader({
     const tick = () => {
       n += 1;
       if (n >= total.current) return setBeat(n);
-      if (metronome && n % pulse === 0)
+      if (metronome && n % pulseRef.current === 0)
         sound(downbeats.current.has(n) ? 1300 : 900, "sine", 0.12, 0.06);
       playBass(n);
       setBeat(n);
@@ -319,7 +323,7 @@ export default function Reader({
       bassVoice?.stop();
       void audio?.close();
     };
-  }, [playing, bpm, pulse, active, notify, bass, metronome, seek]);
+  }, [playing, bpm, active, notify, bass, metronome, seek]);
   const previousBassSettings = useRef({ shift, capo: song.capo, body: song.body, readingId });
   useEffect(() => {
     const previous = previousBassSettings.current;
@@ -430,6 +434,7 @@ export default function Reader({
       >
         <Sheet
           body={song.body}
+          pulse={pulse}
           hideComments
           cueOnly={standardView ? beatChart!.cueOnly : song.kind === "chart"}
           shift={shift}
@@ -457,7 +462,7 @@ export default function Reader({
         <button
           className="playback-summary"
           title="Transpose and tempo"
-          aria-label={`Transpose and tempo: key ${transpose(song.key, shift, flats)}, ${shift > 0 ? "+" : ""}${shift} semitones, ${displayBpm} BPM${pulse === 3 ? " in dotted-quarter beats" : ""}, ${meter} time signature`}
+          aria-label={`Transpose and tempo: key ${transpose(song.key, shift, flats)}, ${shift > 0 ? "+" : ""}${shift} semitones, ${displayBpm} BPM${pulse > 1 ? ` in ${unit} beats` : ""}, ${meter} time signature`}
           aria-haspopup="dialog"
           aria-expanded={controls}
           onClick={(e) => openControls(e.currentTarget)}
@@ -478,7 +483,7 @@ export default function Reader({
           </button>
           <button
             className="tempo-readout"
-            aria-label={`Transpose and tempo: ${displayBpm} BPM${pulse === 3 ? " in dotted-quarter beats" : ""}, ${rate === 100 ? "original tempo" : `${Math.abs(rate - 100)}% ${rate < 100 ? "slower" : "faster"} than the original ${defaultBpm}`}`}
+            aria-label={`Transpose and tempo: ${displayBpm} BPM${pulse > 1 ? ` in ${unit} beats` : ""}, ${rate === 100 ? "original tempo" : `${Math.abs(rate - 100)}% ${rate < 100 ? "slower" : "faster"} than the original ${defaultBpm}`}`}
             aria-haspopup="dialog"
             aria-expanded={controls}
             title="Transpose, tempo and chord shapes"

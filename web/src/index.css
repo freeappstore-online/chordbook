@@ -182,8 +182,7 @@
     min-height: calc(100dvh - 49px - env(safe-area-inset-bottom));
   }
   /* Installed, the 16px status bar takes the bottom too. */
-  :root:has([data-fas-status-bar]) .chordbook,
-  :root:has([data-fas-status-bar]) .sidebar {
+  :root:has([data-fas-status-bar]) .chordbook {
     min-height: calc(100dvh - 65px - env(safe-area-inset-bottom));
   }
   :root[data-theme="dark"] {
@@ -255,13 +254,8 @@
     outline: 2px solid var(--cb-orange);
     outline-offset: 2px;
   }
-  .header-back,
-  .header-tab {
+  .header-back {
     display: none;
-  }
-  .header-tab.active {
-    color: var(--cb-orange);
-    background: var(--cb-soft);
   }
   .header-song strong {
     font-size: 0.875rem;
@@ -269,26 +263,11 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .status-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--cb-detail-0);
-    border-radius: 50%;
-    display: inline-block;
-    flex-shrink: 0;
-  }
   .workspace {
     display: grid;
-    grid-template-columns: 220px minmax(290px, 360px) minmax(0, 1fr);
+    grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
     max-width: 1600px;
     margin: auto;
-  }
-  .sidebar {
-    border-right: 1px solid var(--cb-border);
-    padding: 29px 20px;
-    display: flex;
-    flex-direction: column;
-    min-height: calc(100dvh - 49px - env(safe-area-inset-bottom));
   }
   .chordbook .primary {
     background: var(--cb-orange);
@@ -307,45 +286,8 @@
   .chordbook .primary:hover {
     filter: brightness(0.93);
   }
-  .collection-nav {
-    display: grid;
-    gap: 7px;
-  }
-  .collection-nav button {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-height: 45px;
-    padding: 10px 12px;
-    text-align: left;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--cb-muted);
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-  .collection-nav button span {
-    margin-left: auto;
-    font-size: 0.625rem;
-  }
-  .collection-nav button.active {
-    background: var(--cb-soft);
-    color: var(--cb-orange);
-  }
-  .collection-nav button:hover {
-    background: var(--cb-soft);
-  }
-  .device-note {
-    color: var(--cb-muted);
-    font-size: 0.625rem;
-    line-height: 1.7;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
   .library-pane {
-    padding: 31px 22px;
+    padding: 20px 22px;
     border-right: 1px solid var(--cb-border);
     min-width: 0;
   }
@@ -458,7 +400,7 @@
     font-size: 0.625rem;
     letter-spacing: 1px;
     color: var(--cb-muted);
-    margin: 30px 0 12px;
+    margin: 14px 0 8px;
     font-weight: 700;
   }
   .song-list {
@@ -519,27 +461,21 @@
     background: var(--cb-soft);
     color: var(--cb-orange);
   }
-  .label-filter {
+  .library-filters {
     display: flex;
-    gap: 6px;
-    overflow-x: auto;
+    gap: 8px;
     margin: 0 0 12px;
-    padding-bottom: 2px;
   }
-  .label-filter button {
-    flex-shrink: 0;
-    min-height: 32px;
-    padding: 0 10px;
+  .library-filters select {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 8px;
     border: 1px solid var(--cb-border);
-    border-radius: 16px;
+    border-radius: 8px;
     background: var(--paper);
-    color: var(--cb-muted);
-    font-size: 0.6875rem;
-  }
-  .label-filter button.active {
-    border-color: var(--cb-orange);
-    color: var(--cb-orange);
-    background: var(--cb-soft);
+    color: var(--ink);
+    font-size: 0.75rem;
   }
   .key-badge {
     color: var(--cb-orange);
@@ -1568,27 +1504,21 @@
   }
   @media (min-width: 1450px) {
     .workspace {
-      grid-template-columns: 235px 380px minmax(0, 1fr);
+      grid-template-columns: 380px minmax(0, 1fr);
     }
     .reader-pane {
       padding: 30px 50px;
     }
-    .sidebar {
-      padding: 32px 24px;
-    }
     .library-pane {
-      padding: 35px 26px;
+      padding: 24px 26px;
     }
   }
   @media (max-width: 1180px) {
     .workspace {
-      grid-template-columns: 180px 290px minmax(0, 1fr);
-    }
-    .sidebar {
-      padding: 26px 13px;
+      grid-template-columns: 290px minmax(0, 1fr);
     }
     .library-pane {
-      padding: 28px 16px;
+      padding: 20px 16px;
     }
     .reader-pane {
       padding: 25px 22px;
@@ -1607,34 +1537,11 @@
     .workspace {
       grid-template-columns: 240px minmax(0, 1fr);
     }
-    .sidebar {
-      grid-column: 1 / -1;
-      min-height: 0;
-      flex-direction: row;
-      align-items: center;
-      gap: 20px;
-      padding: 12px 22px;
-      border-bottom: 1px solid var(--cb-border);
-    }
-    .device-note {
-      display: none;
-    }
-    .collection-nav {
-      display: flex;
-      gap: 4px;
-    }
-    .collection-nav button {
-      font-size: 0.625rem;
-      gap: 7px;
-    }
-    .collection-nav button span {
-      display: none;
-    }
     .reader-pane {
       padding: 25px;
     }
     .library-pane {
-      padding: 27px 13px;
+      padding: 20px 13px;
     }
     .song-info small {
       font-size: 0.625rem;
@@ -1647,50 +1554,13 @@
     .workspace {
       display: block;
     }
-    .sidebar {
-      min-height: 0;
-      padding: 17px 20px 0;
-      border-right: 0;
-      border-bottom: 1px solid var(--cb-border);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 15px;
-    }
-    .device-note {
-      display: none;
-    }
-    .collection-nav {
-      grid-column: 1/-1;
-      display: flex;
-      gap: 0;
-    }
-    .collection-nav button {
-      flex: 1;
-      justify-content: center;
-      border-radius: 0;
-      gap: 7px;
-      font-size: 0.6875rem;
-      border-bottom: 2px solid transparent;
-      min-height: 46px;
-    }
-    .collection-nav button.active {
-      border-color: var(--cb-orange);
-      background: none;
-    }
-    .collection-nav button span {
-      margin-left: 0;
-      font-size: 0.625rem;
-    }
-    .collection-nav svg {
-      width: 17px;
-    }
     .library-pane {
-      padding: 26px 20px 30px;
+      padding: 18px 20px 30px;
       border-right: 0;
     }
     .list-label {
       font-size: 0.625rem;
-      margin-top: 26px;
+      margin-top: 14px;
     }
     .song-select {
       padding: 15px 0 15px 10px;
@@ -1721,7 +1591,6 @@
       display: block;
       padding: 15px 19px;
     }
-    .mobile-sheet .sidebar,
     .mobile-sheet .library-pane {
       display: none;
     }
@@ -1731,8 +1600,7 @@
     .header-list.song-view {
       display: none;
     }
-    .header-back,
-    .header-tab {
+    .header-back {
       display: grid;
     }
     .toolbar-search-toggle {
@@ -1764,11 +1632,7 @@
       right: 8px;
       width: auto;
     }
-    /* Phones: one top bar. Tabs and actions live in it, so no app name or sidebar row. */
-    .chordbook .sidebar {
-      display: none;
-    }
-    /* The tabs, or a song's title and actions, fill the whole bar. */
+    /* Phones: one top bar. List actions, or the song title/actions, fill it. */
     header > div:last-child,
     header [data-fas-header-actions] {
       flex: 1;
@@ -1900,13 +1764,6 @@
     .transport {
       gap: 4px;
     }
-    .collection-nav button {
-      font-size: 0.625rem;
-      gap: 5px;
-    }
-    .sidebar {
-      padding: 15px 13px 0;
-    }
   }
   @media (prefers-reduced-motion: reduce) {
     .chordbook * {
@@ -1914,7 +1771,6 @@
     }
   }
   @media print {
-    .sidebar,
     .library-pane,
     .transport,
     .notice {
@@ -2188,17 +2044,6 @@
     }
   }
 }
-@layer components {
-  .collection-nav button span {
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  @media (max-width: 760px) {
-    .collection-nav button:last-child span {
-      display: none;
-    }
-  }
-}
 /* The SDK right-aligns its actions-only wrapper with ml-auto. On desktop the
    app owns the whole toolbar: search starts at the left, while the current
    song/actions and Settings stay together on the right. These scoped layout
@@ -2221,7 +2066,7 @@
   header:has([data-fas-header-actions]) .header-song { margin-inline-start: auto; }
   header:has([data-fas-header-actions]) .search-results { left: 0; right: auto; }
 }
-/* Narrow phones: fit the top bar's six 44px icons on one row (#26). Unlayered,
+/* Narrow phones: fit the top bar's actions on one row (#26). Unlayered,
    because the SDK header's padding and gaps are Tailwind utilities. */
 @media (max-width: 360px) {
   header:has(.header-list) {

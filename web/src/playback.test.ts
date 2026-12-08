@@ -56,3 +56,13 @@ it("remembers source choices per song while accepting older shift/rate preferenc
   expect(result.ok && result.value?.["the-beatles-let-it-be"]).toEqual(preferences["the-beatles-let-it-be"]);
   expect(validPlayback({ song: { shift: 0, rate: 100, source: "unknown" } })).toBe(false);
 });
+
+it("persists each song's counting choice independently without changing its source or tempo", () => {
+  const preferences: SongPlayback = {
+    hallelujah: { shift: 2, rate: 90, source: "saved", pulse: 3 },
+    another: { shift: -1, rate: 110, pulse: 1 },
+  };
+  expect(setPreference("chordbook", "playback", preferences, validPlayback).ok).toBe(true);
+  const result = getPreference("chordbook", "playback", validPlayback);
+  expect(result.ok && result.value).toEqual(preferences);
+});
