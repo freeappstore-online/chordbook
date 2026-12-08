@@ -515,7 +515,7 @@ export default function App() {
                   {visible.map((s, i) => (
                     <div
                       key={tab === "recent" ? songSlug(s) : s.id}
-                      className={`song-row ${song && songSlug(song) === songSlug(s) ? "selected" : ""}`}
+                      className={`song-row ${song && (tab === "recent" ? songSlug(song) === songSlug(s) : song.id === s.id) ? "selected" : ""}`}
                     >
                       <button className="song-select" onClick={() => tab === "recent" ? openPreview(s) : choose(s)}>
                         <span className="song-info">
@@ -625,7 +625,7 @@ export default function App() {
                   const pool = tab === "setlist" ? songs.filter((s) => s.favorite) : songs;
                   const n =
                     pool[
-                      (pool.findIndex((s) => songSlug(s) === songSlug(song)) + 1) %
+                      (pool.findIndex((s) => s.id === song.id) + 1) %
                         pool.length
                     ];
                   if (n) choose(n);
