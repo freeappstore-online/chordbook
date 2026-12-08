@@ -46,6 +46,7 @@ import {
 } from "./music";
 import { AMAZING_GRACE_BODY, correctedAmazingGrace, LIBRARY } from "./library";
 import { beatLesson } from "./beat-lessons";
+import { legacyStarterChart } from "./catalog-source";
 import { pwa } from "./pwa";
 import { PWA_ERROR } from "./fas-capabilities/pwa";
 // Opened on demand: keeps the first load small.
@@ -572,7 +573,7 @@ export default function App() {
                   save={() => changeCollection(song, "library")}
                   setlist={() => changeCollection(song, membership?.favorite ? "remove-setlist" : "setlist")}
                 />}
-                beatChart={beatLesson(song, songSlug(song))}
+                beatChart={beatLesson(song, songSlug(song)) ?? legacyStarterChart(song, songSlug(song))}
                 restore={song.id === "amazing-grace" && (song.body !== AMAZING_GRACE_BODY || song.key !== "G") ? () => {
                   const corrected = correctedAmazingGrace(song);
                   if (preview) setPreview(corrected);

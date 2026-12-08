@@ -203,6 +203,9 @@ export const POPULAR: PopularSong[] = [
     capo: 3,
   },
 ];
+export function popularStarterBody(item: PopularSong): string {
+  return `{section: Chord practice}\n${item.chords.map((c) => "[" + c + "]").join("    ")}\n\n{section: Verse}\n\n{section: Chorus}\n`;
+}
 export function popularStarter(item: PopularSong): Song {
   return {
     id: crypto.randomUUID(),
@@ -214,6 +217,6 @@ export function popularStarter(item: PopularSong): Song {
     favorite: false,
     kind: "starter",
     note: "Simplified practice chord palette, not a complete transcription. Key and capo are practice settings, not a claim about the recording. Add your own lyrics and arrangement.",
-    body: `{section: Chord practice}\n${item.chords.map((c) => "[" + c + "]").join("    ")}\n\n{section: Verse}\n\n{section: Chorus}\n`,
+    body: popularStarterBody(item),
   };
 }
