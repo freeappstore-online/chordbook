@@ -1,5 +1,6 @@
 import { fas } from "./App";
 import { KEY_RE, MAX_BODY, inlineChords } from "./music";
+import { preserveChartTiming } from "./ai-chart";
 
 const AI_MODEL = "claude-sonnet-5-5";
 export const MAX_PASTE = 60000;
@@ -24,6 +25,9 @@ export const CHART_RULES = `
 When a <chart> is given, the pasted text holds the lyrics of that song (maybe with page clutter). Combine them:
 - Follow the chart's sections in order and use its section names.
 - Put each bar's chords inline before the syllable where that bar starts when the song is sung. Use only chords from the chart, in the chart's order.
+- Keep EVERY bracketed chord occurrence, including repeated names and whole-chord optional parentheses. Never collapse, add, transpose or omit chord boxes.
+- Preserve each chord's duration and its bar/pickup position. Keep {time}, {pickup}, {pulse} and {beats} counting units. When regrouping lyric lines, put a matching {beats: ...} directive immediately before each chord-bearing line; its values follow that line's chord occurrences, not the old line breaks.
+- Keep meter changes and partial-bar boundaries on separate lines. Do not change the clock, tempo unit or main-beat grouping.
 - Sections without lyrics (intro, solo, instrumental, outro) keep the chart's bar lines unchanged.
 - Keep the chart's {time: ...} line first. Drop the chart's cue lines (they end in "…").
 - Use the lyrics exactly as pasted; never add lyrics that are not in the pasted text. If a section's lyrics are missing, keep its bar lines.`;
@@ -43,6 +47,8 @@ export type CleanupFailure =
   | "signed_out"
   | "bad_key"
   | "invalid"
+  | "timing"
+  | "changed"
   | "failed";
 
 export class CleanupError extends Error {
@@ -67,6 +73,8 @@ export const CLEANUP_MESSAGES: Record<CleanupFailure, string> = {
     "Anthropic rejected the API key saved on this account. Replace it under Settings → Account → Manage API Keys.",
   invalid:
     "The AI reply could not be turned into a song. Your text is still here, so try again.",
+  timing: "The AI changed the arrangement or could not preserve its timing. Your saved song was not changed; your pasted text is still here.",
+  changed: "Your draft changed while AI was working and was kept. Review your current draft before trying again; your pasted text is still here.",
   failed: "AI clean-up failed. Your text is still here, so try again.",
 };
 
@@ -91,7 +99,7 @@ const str = (v: unknown, max: number) =>
 
 // Validates the Messages API response and the JSON the model returned.
 // The result is plain text only: it is placed in inputs, never rendered as HTML.
-export function parseCleanup(response: unknown): CleanSong {
+export function parseCleanup(response: unknown, chart?: string): CleanSong {
   const r = response as {
     stop_reason?: unknown;
     content?: { type?: unknown; text?: unknown }[];
@@ -110,7 +118,13 @@ export function parseCleanup(response: unknown): CleanSong {
   } catch {
     throw new CleanupError("invalid");
   }
-  return parseSong(data);
+  return validateChartSong(parseSong(data), chart);
+}
+
+export function validateChartSong(song: CleanSong, chart?: string): CleanSong {
+  if (!chart) return song;
+  try { return { ...song, body: preserveChartTiming(song.body, chart) }; }
+  catch (e) { throw new CleanupError("timing", e instanceof Error ? e.message : ""); }
 }
 
 // Validates a song object (the model's JSON, or an agent's schema-checked result).
@@ -160,7 +174,7 @@ export async function cleanUpSong(
   } catch (e) {
     throw new CleanupError("failed", e instanceof Error ? e.message : "");
   }
-  if (res.ok) return parseCleanup(await res.json().catch(() => null));
+  if (res.ok) return parseCleanup(await res.json().catch(() => null), chart);
   const body = (await res.json().catch(() => null)) as {
     type?: unknown;
     error?: unknown;

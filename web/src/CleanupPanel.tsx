@@ -17,7 +17,7 @@ export default function CleanupPanel({
   chartFirst,
   open,
 }: {
-  onResult: (s: CleanSong, usedChart: boolean) => void;
+  onResult: (s: CleanSong, usedChart: boolean) => boolean | void;
   // The song's practice chart: with it, the pasted text is the song's lyrics and
   // AI places the chart's chords on them.
   chart?: string;
@@ -43,7 +43,7 @@ export default function CleanupPanel({
     setFailure(null);
     try {
       const result = await cleanUpSong(text, withChart ? chart : undefined);
-      if (alive.current) onResult(result, withChart);
+      if (alive.current && onResult(result, withChart) === false) throw new CleanupError("changed");
     } catch (e) {
       if (alive.current)
         setFailure(

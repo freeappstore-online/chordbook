@@ -1,17 +1,14 @@
 import { ProxyNoGrantError } from "@freeappstore/sdk";
-import {
-  getPreference,
-  removePreference,
-  setPreference,
-} from "@freeappstore/sdk/persist";
 import { fas } from "./App";
-import { CHART_RULES, SYSTEM_PROMPT, parseSong, type CleanSong } from "./ai";
-import { songSlug } from "./catalog";
+import { CHART_RULES, SYSTEM_PROMPT, parseSong, validateChartSong, type CleanSong } from "./ai";
+import { compactChart, type ChartContext } from "./ai-chart";
+import { PROVIDER, type Lookup } from "./lookup-state";
+export { PROVIDER, applyLookup, getPending, pendingKey, setPending, takeConnectResult } from "./lookup-state";
+export type { Lookup, Pending } from "./lookup-state";
 import type { Song } from "./music";
 
 // "Get lyrics from my agent": a web.extract task on the user's own ProAgentStore
 // agent, run through the FAS proxy with the OAuth grant from fas.keys.connect.
-export const PROVIDER = "proagentstore";
 const TASKS = "mcp.proagentstore.online/v1/instances/self/tasks";
 // The agent's own limit is 3 minutes; this is how long we wait before giving up.
 export const GIVE_UP_MS = 5 * 60_000;
@@ -46,13 +43,9 @@ const bytes = (s: string) => new TextEncoder().encode(s).length;
 
 export function buildTask(song: Pick<Song, "title" | "artist">, chart?: string) {
   const head = `Find the lyrics and chords of the song "${song.title}"${song.artist ? ` by ${song.artist}` : ""} on the web and return them as a Chordbook song.`;
-  let kept = chart ?? "";
-  let instruction = head;
-  for (;;) {
-    instruction = kept ? `${head}\n<chart>\n${kept}\n</chart>` : head;
-    if (bytes(instruction) <= MAX_INSTRUCTION_BYTES || !kept) break;
-    kept = kept.slice(0, Math.floor(kept.length * 0.9));
-  }
+  const kept = chart ? compactChart(chart) : "";
+  const instruction = kept ? `${head}\n<chart>\n${kept}\n</chart>` : head;
+  if (bytes(instruction) > MAX_INSTRUCTION_BYTES) throw new LookupError("too_large");
   return {
     type: "web.extract",
     input: {
@@ -75,6 +68,11 @@ export type LookupFailure =
   | "busy"
   | "forbidden"
   | "invalid"
+  | "timing"
+  | "too_large"
+  | "save_failed"
+  | "legacy_pending"
+  | "changed"
   | "timeout"
   | "failed";
 
@@ -91,7 +89,7 @@ const PASTE = " You can paste the song from a website instead.";
 export const LOOKUP_MESSAGES: Record<LookupFailure, string> = {
   not_connected: "Connect ProAgentStore to let your agent look up songs.",
   no_grant:
-    "This app can't use your agent yet. Only the app owner can for now." + PASTE,
+    "This connection is not approved for this app. Connect your ProAgentStore account, then try again.",
   signed_out:
     "Your Chordbook sign-in is no longer valid. Sign in again under Settings → Account, then try again.",
   runner_offline:
@@ -108,6 +106,11 @@ export const LOOKUP_MESSAGES: Record<LookupFailure, string> = {
   forbidden:
     "ProAgentStore refused this request. Connect ProAgentStore again, or paste the song instead.",
   invalid: "Your agent could not find a usable song." + PASTE,
+  timing: "The fetched lyrics did not preserve the selected arrangement. Your saved song was not changed." + PASTE,
+  too_large: "This arrangement is too large for one agent lookup. Use Paste with AI to keep the complete chart.",
+  save_failed: "The fetched song could not be saved. Keep this song open and retry saving after freeing device storage.",
+  legacy_pending: "An older request on this device has no account information. Start a new lookup with the account you want to use.",
+  changed: "Your saved arrangement changed during this lookup and was kept. Start a new lookup to use your current copy.",
   timeout: "Your agent took too long." + PASTE,
   failed: "Your agent could not fetch the song." + PASTE,
 };
@@ -201,16 +204,11 @@ export async function startLookup(
   return body.id;
 }
 
-export interface Lookup {
-  song: CleanSong;
-  // Pages the agent read, http(s) only.
-  sources: string[];
-}
 
 type Check = Lookup | null;
 
 // One look at the task: null while it is still running.
-export async function checkLookup(taskId: string): Promise<Check> {
+export async function checkLookup(taskId: string, chart?: ChartContext): Promise<Check> {
   const res = await call(`${TASKS}/${encodeURIComponent(taskId)}`);
   if (!res.ok) throw fromResponse(res.status, await reasonOf(res));
   const task = (await res.json().catch(() => null)) as {
@@ -226,14 +224,14 @@ export async function checkLookup(taskId: string): Promise<Check> {
   if (task.status === "completed") {
     let song: CleanSong;
     try {
-      song = parseSong(task.result);
-    } catch {
-      throw new LookupError("invalid");
+      song = validateChartSong(parseSong(task.result), chart?.body);
+    } catch (e) {
+      throw new LookupError(e && typeof e === "object" && "kind" in e && e.kind === "timing" ? "timing" : "invalid");
     }
     const sources = (Array.isArray(task.sources) ? task.sources : [])
       .filter((s): s is string => typeof s === "string" && /^https?:\/\//i.test(s))
       .slice(0, MAX_SOURCES);
-    return { song, sources };
+    return { song, sources, ...(chart ? { chart } : {}) };
   }
   const code = typeof task.error === "string" ? task.error : "failed";
   const reason = typeof task.reason === "string" ? task.reason : code;
@@ -261,17 +259,18 @@ export async function awaitLookup(
   signal: AbortSignal,
   sleep: (ms: number, signal: AbortSignal) => Promise<void> = wait,
   now: () => number = Date.now,
+  chart?: ChartContext,
 ): Promise<Lookup | null> {
   let delay = FIRST_DELAY_MS;
   let errors = 0;
   for (;;) {
     await sleep(delay, signal);
     if (signal.aborted) return null;
-    if (now() - startedAt > GIVE_UP_MS) throw new LookupError("timeout");
     try {
-      const done = await checkLookup(taskId);
+      const done = await checkLookup(taskId, chart);
       errors = 0;
       if (done) return done;
+      if (now() - startedAt > GIVE_UP_MS) throw new LookupError("timeout");
     } catch (e) {
       // A dropped connection is retried; an answer from the server is final.
       const transient =
@@ -283,68 +282,4 @@ export async function awaitLookup(
     if (signal.aborted) return null;
     delay = nextDelay(delay);
   }
-}
-
-// The pending task of each song (by address), kept so a reload resumes it.
-interface Pending {
-  taskId: string;
-  startedAt: number;
-}
-type PendingMap = Record<string, Pending>;
-const validPending = (v: unknown): v is PendingMap =>
-  !!v &&
-  typeof v === "object" &&
-  !Array.isArray(v) &&
-  Object.values(v).every((p) => {
-    const q = p as Partial<Pending> | null;
-    return typeof q?.taskId === "string" && typeof q.startedAt === "number";
-  });
-const readPending = (): PendingMap => {
-  const r = getPreference("chordbook", "lookups", validPending);
-  return r.ok && r.value ? r.value : {};
-};
-
-export const pendingKey = (song: Song) => songSlug(song);
-export const getPending = (key: string): Pending | undefined => readPending()[key];
-export function setPending(key: string, pending: Pending | null) {
-  const { [key]: _gone, ...rest } = readPending();
-  const next = pending ? { ...rest, [key]: pending } : rest;
-  if (Object.keys(next).length)
-    setPreference("chordbook", "lookups", next, validPending);
-  else removePreference("chordbook", "lookups");
-}
-
-// The song a successful lookup produces, from the song it was asked for. The
-// song keeps its identity (title, artist, id, labels); the fetched sheet is the
-// user's own editable copy, with the source pages in the note.
-export function applyLookup(song: Song, found: Lookup): Song {
-  const { key, body } = found.song;
-  return {
-    ...song,
-    key: key ?? song.key,
-    body,
-    kind: "original",
-    note: found.sources.length
-      ? `Fetched by your agent from: ${found.sources.join(" ")}`
-      : "Fetched by your agent from the web.",
-  };
-}
-
-export type ConnectResult = "connected" | "denied" | "error";
-
-// ProAgentStore sends the user back with ?fas_connect=...; read it and take it
-// out of the address so a reload does not repeat it.
-export function takeConnectResult(): ConnectResult | null {
-  const params = new URLSearchParams(location.search);
-  if (params.get("fas_connect") !== PROVIDER) return null;
-  const result = params.get("fas_connect_result");
-  params.delete("fas_connect");
-  params.delete("fas_connect_result");
-  const search = params.toString();
-  history.replaceState(
-    history.state,
-    "",
-    location.pathname + (search ? `?${search}` : "") + location.hash,
-  );
-  return result === "connected" || result === "denied" ? result : "error";
 }

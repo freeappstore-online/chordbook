@@ -17,7 +17,7 @@ import {
   startLookup,
   takeConnectResult,
 } from "./agent";
-import { newSong } from "./music";
+import { fromChordPro, newSong, ticksPerPulse, toChordPro } from "./music";
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status });
@@ -52,11 +52,13 @@ describe("request building", () => {
       "body",
     ]);
   });
-  it("adds the chart and its rules, and keeps the instruction under 4 KB", () => {
-    const task = buildTask(song, "{time: 4/4}\n| [C] |\n".repeat(2000));
+  it("keeps complete charts and rejects oversized requests instead of cutting music", () => {
+    const chart = "{time: 4/4}\n{comment: explanation}\n| [C] |";
+    const task = buildTask(song, chart);
     expect(task.input.formatRules).toContain(SYSTEM_PROMPT + "\n" + CHART_RULES);
-    expect(task.input.instruction).toContain("<chart>\n{time: 4/4}");
-    expect(new TextEncoder().encode(task.input.instruction).length).toBeLessThanOrEqual(4096);
+    expect(task.input.instruction).toContain("<chart>\n{time: 4/4}\n| [C] |\n</chart>");
+    expect(task.input.instruction).not.toContain("explanation");
+    expect(() => buildTask(song, "{time: 4/4}\n| [C] |\n".repeat(2000))).toThrow(expect.objectContaining({ kind: "too_large" }));
     expect(new TextEncoder().encode(task.input.formatRules).length).toBeLessThanOrEqual(8192);
   });
 });
@@ -173,6 +175,27 @@ describe("polling", () => {
 });
 
 describe("resume and saving", () => {
+  it("validates the selected arrangement and retains its clock/key through save and export", async () => {
+    const chart = { key: "D", bpm: 168, body: "{time: 12/8}\n{pulse: 3}\n{beats: 6,6}\n[D]source [A]source" };
+    proxy().mockResolvedValue(json(200, done({ result: { title: "Synthetic", key: "C", body: "{key: C}\n{tempo: 60}\n{capo: 9}\n[D]one [A]two" } })));
+    const fetched = (await checkLookup("t1", chart))!;
+    const personal = Object.freeze({ ...newSong(), key: "G", bpm: 60, capo: 2, body: "[G]My custom words" });
+    const saved = applyLookup(personal, fetched);
+    expect(saved).toMatchObject({ key: "D", bpm: 168, capo: 2 });
+    expect(saved.body).not.toMatch(/\{(?:key|tempo|capo):/);
+    expect(ticksPerPulse(saved.body)).toBe(3);
+    const imported = fromChordPro(toChordPro(saved));
+    expect(imported).toMatchObject({ key: "D", bpm: 168, capo: 2 });
+    expect(imported.body).toBe(saved.body);
+    expect(personal.body).toBe("[G]My custom words");
+  });
+
+  it("can recover an already-completed request after its polling deadline", async () => {
+    proxy().mockResolvedValue(json(200, done()));
+    expect(await awaitLookup("t1", 0, new AbortController().signal, async () => {}, () => GIVE_UP_MS + 1))
+      .toMatchObject({ song: found });
+  });
+
   it("keeps a pending task per song until it is cleared", () => {
     expect(getPending("a")).toBeUndefined();
     setPending("a", { taskId: "t1", startedAt: 5 });
@@ -194,7 +217,7 @@ describe("resume and saving", () => {
       body: "[Em]Today",
       kind: "original",
       labels: ["Rock"],
-      note: "Fetched by your agent from: https://a.example/x https://b.example/y",
+      note: "Fetched by your agent from: https://a.example/x https://b.example/y Timing has not been checked against a selected arrangement.",
     });
   });
 });

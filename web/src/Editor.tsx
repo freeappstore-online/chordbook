@@ -3,7 +3,7 @@ import { BookOpen, Check, Edit3, Plus, Trash2, X } from "lucide-react";
 import { CHORD_RE, MAX_BODY, SHARPS, inlineChords, type Song } from "./music";
 import { Sheet } from "./Sheet";
 import CleanupPanel from "./CleanupPanel";
-import { songChart } from "./catalog";
+import { chartContext, type ChartContext } from "./chart-context";
 const KEYS = [
   ...SHARPS,
   ...SHARPS.map((k) => k + "m"),
@@ -24,6 +24,7 @@ export default function Editor({
   onDelete,
   existing,
   paste,
+  aiChart,
 }: {
   song: Song;
   onChange: (s: Song) => void;
@@ -33,9 +34,11 @@ export default function Editor({
   existing: boolean;
   // Start with the AI paste box open.
   paste?: boolean;
+  aiChart?: ChartContext;
 }) {
   const [tempoText, setTempoText] = useState(String(song.bpm));
-  const chart = songChart(song);
+  const arrangement = aiChart ?? chartContext(song);
+  const chart = arrangement?.body;
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   const area = useRef<HTMLTextAreaElement>(null),
@@ -142,15 +145,17 @@ export default function Editor({
           <CleanupPanel
             open={paste}
             chart={chart}
-            chartFirst={song.kind === "chart"}
+            chartFirst={Boolean(aiChart) || song.kind === "chart"}
             onResult={(r, usedChart) => {
               // The AI result is the user's own lyrics-and-chords sheet. A song
               // that already has a title keeps it, so it still matches its chart.
               const now = latest.current;
+              if (now.body !== song.body || now.key !== song.key || now.bpm !== song.bpm) return false;
+              if (usedChart) setTempoText(String(arrangement!.bpm));
               onChange({
                 ...now,
                 ...(usedChart
-                  ? {}
+                  ? { key: arrangement!.key, bpm: arrangement!.bpm }
                   : {
                       title: now.title.trim() || r.title,
                       artist: now.artist.trim() || (r.artist ?? ""),
@@ -160,6 +165,7 @@ export default function Editor({
                 kind: "original",
               });
               setPreview(false);
+              return true;
             }}
           />
           <div className="editor-fields">

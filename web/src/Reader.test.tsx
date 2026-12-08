@@ -77,7 +77,7 @@ it("keeps main-beat tempo, source selection and saved Hallelujah preferences con
       expect(playback).toEqual({ shift: 2, rate: 95, source: "beats" });
     } finally { await act(() => root.unmount()); host.remove(); actions.remove(); }
   }
-});
+}, 15000); // Two cold chart/dialog mounts need headroom when the full suite compiles concurrently.
 
 it("exports the displayed Hallelujah tempo with portable main-beat counting and its unit explanation", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);

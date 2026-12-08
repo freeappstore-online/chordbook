@@ -28,6 +28,7 @@ import type { BeatLesson } from "./beat-lessons";
 import { copyText, displayedSong, songCopyText } from "./song-copy";
 import SongInfo from "./SongInfo";
 import SongMenu from "./SongMenu";
+import { chartContext, type ChartContext } from "./chart-context";
 const LookupPanel = lazy(() => import("./LookupPanel"));
 const PlaybackControls = lazy(() => import("./PlaybackControls"));
 // Song search on the popular chord and tab sites.
@@ -85,7 +86,7 @@ export default function Reader({
   playing: boolean;
   setPlaying: (v: boolean) => void;
   // paste: open the editor with the AI paste box open.
-  edit: (paste?: boolean) => void;
+  edit: (paste?: boolean, chart?: ChartContext) => void;
   // The song's agent lookup finished: save it.
   lookedUp: (song: Song, found: Lookup) => boolean | void;
   // Explicitly replace a personal Amazing Grace arrangement with the standard.
@@ -113,7 +114,10 @@ export default function Reader({
     toolsDialog.current?.close(); setToolsOpen(false);
     if (wasOpen) toolsTrigger.current?.focus();
   };
-  const pasteWithAI = () => { closeTools(); if (standardView) chooseSource(true); edit(true); };
+  const pasteWithAI = () => {
+    const selected = chartContext(song, standardView);
+    closeTools(); if (standardView) chooseSource(true); edit(true, selected);
+  };
   const controlsTrigger = useRef<HTMLButtonElement>(null);
   const openControls = (trigger: HTMLButtonElement) => {
     controlsTrigger.current = trigger;
@@ -384,11 +388,12 @@ export default function Reader({
               onCancel={(e) => { e.preventDefault(); closeTools(); }} onClick={(e) => e.target === e.currentTarget && closeTools()}>
               <header><strong>AI song tools</strong><button type="button" aria-label="Close AI song tools" onClick={closeTools}><X size={20} /></button></header>
               <div className="song-tools-content">
-                <Suspense fallback={<p role="status">Loading song tools…</p>}><LookupPanel song={savedSong}
+                <Suspense fallback={<p role="status">Loading song tools…</p>}><LookupPanel song={savedSong} chart={chartContext(song, standardView)} active={active}
                   onResult={(found) => {
                     setPlaying(false); setBeat(-1);
-                    if (lookedUp(savedSong, found) === false) return;
+                    if (lookedUp(savedSong, found) === false) return false;
                     chooseSource(true); closeTools();
+                    return true;
                   }} onPaste={pasteWithAI} /></Suspense>
                 <button type="button" className="secondary" onClick={pasteWithAI}><Sparkles size={15} aria-hidden="true" /> Paste with AI</button>
                 <ul className="chord-sites">{CHORD_SITES.map(([name, url]) => <li key={name}>

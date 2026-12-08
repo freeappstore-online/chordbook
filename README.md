@@ -16,6 +16,10 @@ Song pages keep their controls in one compact header and one bottom playbar. **A
 
 The AI popup offers agent lookup and paste-with-AI from both standard charts and saved arrangements. Closing it keeps a pending lookup running, and reopening the song resumes a stored request. Successful results open the personal saved arrangement; storage failures leave the selected source unchanged. Song pages no longer add separate AI/import panels below the chart.
 
+Agent lookup uses each signed-in user's own ProAgentStore connection, approved for Chordbook; app ownership is not required. Pending requests are tied to that account and keep the arrangement selected when the request began. AI lyric merges retain its chord occurrences, meter, pickups, durations, main-beat grouping and internal tempo. Incompatible results are rejected, and edits made during a fetch are protected. Oversized charts are rejected clearly rather than cut midway. Older requests without account information are retained but not resumed automatically.
+
+**Paste with AI** uses a separate Anthropic-key path. Non-owner use of pasted API keys still depends on the FreeAppStore platform's [per-app key consent work](https://github.com/freeappstore-online/platform/issues/504); this does not prevent other users from connecting their own ProAgentStore account for agent lookup.
+
 ## Song library
 
 The searchable catalog contains **1,188 entries** across classic rock, rock and roll, pop, indie, country, folk, soul, blues, reggae, sea shanties, carols, opera and more:

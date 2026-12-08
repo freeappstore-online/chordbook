@@ -1,5 +1,6 @@
 import SearchBar from "./SearchBar";
 import SongCollections, { CollectionAction } from "./SongCollections";
+import type { ChartContext } from "./ai-chart";
 import { collectionChange, collectionMember } from "./collections";
 import {
   CATALOG,
@@ -11,7 +12,7 @@ import {
   withDefaultLabels,
 } from "./catalog";
 import { songPlayback, validPlayback, type PlaybackPrefs, type SongPlayback } from "./playback";
-import { applyLookup, takeConnectResult, type Lookup } from "./agent";
+import { applyLookup, takeConnectResult, type Lookup } from "./lookup-state";
 import Settings, {
   DEFAULT_PREFS,
   validPrefs,
@@ -121,8 +122,9 @@ export default function App() {
   const [draft, setDraft] = useState<Song | null>(null);
   // Open the editor with the AI paste box open.
   const [pasteOpen, setPasteOpen] = useState(false);
+  const [pasteChart, setPasteChart] = useState<ChartContext | undefined>();
   useEffect(() => {
-    if (!draft) setPasteOpen(false);
+    if (!draft) { setPasteOpen(false); setPasteChart(undefined); }
   }, [draft]);
   // A Discover song opened before it is added to the library.
   const [preview, setPreview] = useState<Song | null>(opened?.preview ?? null);
@@ -615,8 +617,9 @@ export default function App() {
                 active={!onSettings && !draft}
                 playing={playing}
                 setPlaying={setPlaying}
-                edit={(paste) => {
+                edit={(paste, chart) => {
                   setPasteOpen(Boolean(paste));
+                  setPasteChart(chart);
                   setDraft({ ...song });
                 }}
                 lookedUp={lookedUp}
@@ -672,6 +675,7 @@ export default function App() {
             }}
             existing={songs.some((s) => s.id === draft.id)}
             paste={pasteOpen}
+            aiChart={pasteChart}
           />
           </Suspense>
         )}
