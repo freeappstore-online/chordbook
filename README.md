@@ -54,7 +54,7 @@ Pushes to `main` deploy through the FAS keyless workflow.
 
 ### Live lyric lookup QA
 
-The opt-in harness exports the exact production tasks for Let It Be, Hallelujah and Hey Jude, using each song's default selected chart. It never contacts an account or fetches lyrics itself. Ordinary tests skip it and write no QA artifacts.
+The opt-in harness exports the exact production tasks for Let It Be, Hallelujah and Hey Jude and a frozen manifest containing the selected chart, lesson/protocol identity and request. It never contacts an account or fetches lyrics itself. Ordinary tests skip the external-file command and write no QA artifacts; a small synthetic evaluator suite runs offline.
 
 The ordinary test suite also includes `web/src/let-it-be-approved-lookup.test.ts`: the approved 144-occurrence chart is checked against an anonymized replay of the user-approved current 30-row lookup structure. It covers all 284 playback beats, 92 cue onsets, pickup ownership, flowing phrases, source selection, personal preferences and save/copy/export/import. Every lyric word in the replay is a synthetic token; no fetched modern lyrics, network access or account spending are required. This protects the approved behavior; independent source fidelity remains part of the optional live audit.
 
@@ -62,13 +62,38 @@ The ordinary test suite also includes `web/src/let-it-be-approved-lookup.test.ts
 CHORDBOOK_QUALITY_REQUESTS=/tmp/chordbook-lyrics-quality-requests.json pnpm --dir web quality:lyrics
 ```
 
-Run each exported `task` through the authorized ProAgentStore MCP connection on the user's verified lookup instance. Keep raw replies only in a temporary JSON file keyed by `slug`: `{ "slug": { "result": { "title": "...", "placements": [{ "id": 0, "text": "..." }] }, "sources": ["https://..."] } }`. Do not use direct account HTTP calls or token extraction.
+This writes `/tmp/chordbook-lyrics-quality-requests.json` and `/tmp/chordbook-lyrics-quality-requests.json.manifest.json`. Keep that manifest with the results: evaluation uses its original arrangement, even after the catalog changes. The exported request list retains each `slug` and `task` and adds the case identity. Export prompt variants to separate request/manifest files; the case revision, chart, protocol and reviewed annotations must remain the same for comparison, while request/prompt digests may differ.
 
-```sh
-CHORDBOOK_QUALITY_RESULTS=/tmp/chordbook-lyrics-quality-raw-results.json CHORDBOOK_QUALITY_REPORT=/tmp/chordbook-lyrics-quality-report.json pnpm --dir web quality:lyrics
+When separately authorized, run each exported `task` through the official ProAgentStore MCP connection on the user's verified lookup instance. Do not use direct account HTTP calls or token extraction. Save externally produced results in this version-1 envelope, copying `manifestId`, `caseId`, `revision`, `chartId` and `protocol` from the matching export:
+
+```json
+{
+  "version": 1,
+  "manifestId": "<manifest hash>",
+  "run": { "id": "trial-1", "kind": "generation" },
+  "observations": [{
+    "caseId": "the-beatles-let-it-be",
+    "revision": "<case revision>",
+    "chartId": "<chart hash>",
+    "protocol": "occurrence-text-v1",
+    "task": { "status": "completed", "result": { "title": "...", "placements": [] } }
+  }]
+}
 ```
 
-Evaluation runs the production parser, arrangement validation, save and ChordPro export/import. The temporary report records chord clocks, bar positions, dot counts, pulse, BPM, section positions and lyric-line metrics without lyric text. Missing songs are marked for incremental checks; any present result that fails music/save validation fails the command after writing its report. `musicAccepted` describes the music/save checks only. Set `CHORDBOOK_QUALITY_LEGACY=1` only when evaluating replies from requests exported before the occurrence-text protocol. Review source fidelity, completeness and syllable placement separately against the returned sources. Never commit raw modern lyrics or include them in logs; durable regression fixtures use synthetic words.
+`task` can instead contain the exact failed task status/error; provider reason text is read only as input and excluded from the report. Optional `run.appRevision`, `run.model` and `run.runtimeRevision` are declared identities, not inferred from current source. Optional observation `durationMs` and `costMicros` remain unknown when absent. Use `kind: "rescore"` for offline rescoring of an existing response; it is not a fresh model trial. Optional `app.review: "opened" | "rejected"` and `app.save: "saved" | "rejected"` describe client-reported evidence, never verified storage. The existing `App.lookup-feedback.test.tsx` tests verify the real save path with synthetic inputs, including quota failure and retry.
+
+```sh
+CHORDBOOK_QUALITY_MODE=incremental CHORDBOOK_QUALITY_MANIFEST=/tmp/chordbook-lyrics-quality-requests.json.manifest.json CHORDBOOK_QUALITY_RESULTS=/tmp/chordbook-lyrics-quality-raw-results.json CHORDBOOK_QUALITY_REPORT=/tmp/chordbook-lyrics-quality-report.json pnpm --dir web quality:lyrics
+```
+
+Incremental mode evaluates present samples and marks missing/pending samples `incomplete`; zero observed samples fail. The old slug-keyed result format still works without `CHORDBOOK_QUALITY_MANIFEST` in explicit incremental mode, but is always marked `unbound_legacy`/`incomplete` and cannot support a comparison claim. `CHORDBOOK_QUALITY_LEGACY=1` selects the earlier body-response protocol only for that legacy inspection; it does not change a loaded frozen manifest.
+
+To compare two bound result sets, set `CHORDBOOK_QUALITY_MODE=comparison`, `CHORDBOOK_QUALITY_BASELINE` and `CHORDBOOK_QUALITY_BASELINE_MANIFEST`, plus the candidate's `RESULTS`, `MANIFEST` and `REPORT` paths above. Distinct run IDs and compatible frozen case identities are required. Missing required samples, duplicated cases, incompatible contexts, an unmet expected outcome or a regression in any case fail the command after writing a safe report. An improvement elsewhere cannot hide that regression. `comparison_passed` means a complete comparison matched all expected candidate outcomes without observed stage regressions; expected refusals still count as unsuccessful imports, and passing does not establish statistical model improvement. Reports include every case and stage denominator. Duration sums and cost totals appear only for generation trials with comparable provided metrics; unknown values stay unknown.
+
+Evaluation runs the production parser, arrangement validation, beat-dot rendering, in-memory song transformation and ChordPro export/import. `musicAccepted` covers those mechanical checks; it proves neither source fidelity nor storage success. Reviewed onset checks use an explicit `gold` revision and ordered occurrence IDs/text in the manifest; bundled cues are not automatically an independent review. Unreviewed alignment and source fidelity remain `not_reviewed`. Synthetic fixtures prove the checker works, not that a modern song's real words are correct. Expected negative fixtures pass classification tests but still count as unsuccessful imports.
+
+Inputs are limited to 2 MiB, 16 cases and 512 occurrences / 2,048 ticks per case. Shareable reports contain numeric metrics, bounded mismatch IDs, declared version identifiers and allowlisted error codes, without lyric text, freeform section headings, source URLs or raw provider/error messages. Keep raw results and manifests only in temporary files outside the repository and CI artifacts; remove them after the audit. Never commit modern lyrics or user arrangements. No evaluation command performs network calls, retries an AI request or spends account credit.
 
 MIT license covers app source code and the original simple practice arrangements. Traditional lyric texts are public domain; song titles and artist names are descriptive references.
 
