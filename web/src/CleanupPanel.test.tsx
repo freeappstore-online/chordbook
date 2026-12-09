@@ -3,18 +3,20 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import CleanupPanel from "./CleanupPanel";
-import { CleanupError, cleanUpSong } from "./ai";
+import { CleanupError, cleanUpSong, manageKeyUrl } from "./ai";
 import { LYRIC_FORMAT } from "./lyric-format";
 import { fas } from "./App";
 
 vi.mock("./App", () => ({ fas: { auth: { user: { id: "test-account", login: "test" }, onChange: vi.fn() } } }));
 vi.mock("@freeappstore/sdk/ui", () => ({ SignInPrompt: () => null }));
-vi.mock("./ai", async (original) => ({ ...await original<typeof import("./ai")>(), cleanUpSong: vi.fn() }));
+vi.mock("./ai", async (original) => ({ ...await original<typeof import("./ai")>(), cleanUpSong: vi.fn(), manageKeyUrl: vi.fn() }));
+const settingsUrl = "https://keys.example.test/anthropic-consent";
 let host: HTMLDivElement, root: Root;
 let authChanged: (() => void) | undefined;
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.mocked(cleanUpSong).mockReset();
+  vi.mocked(manageKeyUrl).mockReturnValue(settingsUrl);
   vi.mocked(fas.auth.onChange).mockImplementation(callback => {
     authChanged = () => callback(fas.auth.user);
     return () => { authChanged = undefined; };
@@ -45,6 +47,71 @@ const input = async (text: string) => {
     area().dispatchEvent(new Event("input", { bubbles: true }));
   });
 };
+
+it.each([
+  ["no_grant", "Review key access"],
+  ["no_key", "Add a key"],
+  ["bad_key", "Manage keys"],
+] as const)("recovers from %s through separate key settings while keeping the pasted arrangement", async (kind, label) => {
+  const original = "Lyrics\nAlpha beta\nSource: Test Archive";
+  const chart = "{time: 12/8}\n{pulse: 3}\n{beats: 6,6}\n[D]Alpha [A]beta";
+  const identity = { title: "Synthetic title", artist: "Test Artist" };
+  const result = { title: "Synthetic title", body: chart };
+  const onResult = vi.fn();
+  vi.mocked(cleanUpSong).mockRejectedValueOnce(new CleanupError(kind));
+  await act(() => root.render(<CleanupPanel onResult={onResult} chart={chart} chartFirst lyricFormat={LYRIC_FORMAT} songIdentity={identity} open />));
+  await input(original);
+  await act(async () => action().click());
+  const link = host.querySelector<HTMLAnchorElement>("a")!;
+  expect(link.textContent).toContain(`${label} (new tab)`);
+  expect(link.href).toBe(settingsUrl);
+  expect(link.target).toBe("_blank");
+  expect(link.rel.split(" ")).toEqual(expect.arrayContaining(["noopener", "noreferrer"]));
+  expect(host.textContent).toContain("Signed in as test.");
+  expect(host.textContent).not.toContain("Only the app owner");
+  expect(host.textContent).toContain("No lyrics were imported.");
+  const keepHere = (event: Event) => event.preventDefault();
+  link.addEventListener("click", keepHere); // The fixture does not navigate to a real key page.
+  await act(() => link.click());
+  await act(() => { window.dispatchEvent(new Event("focus")); });
+  expect(area().value).toBe(original);
+  expect(host.querySelector<HTMLInputElement>('input[type="checkbox"]')!.checked).toBe(true);
+  expect(cleanUpSong).toHaveBeenCalledTimes(1);
+  expect(onResult).not.toHaveBeenCalled();
+  vi.mocked(cleanUpSong).mockResolvedValueOnce(result);
+  await act(async () => action().click());
+  expect(cleanUpSong).toHaveBeenLastCalledWith(original, chart, LYRIC_FORMAT, undefined, undefined, undefined, identity);
+  expect(onResult).toHaveBeenCalledWith(result, true);
+});
+
+it("keeps denied or revoked consent actionable and spends only on explicit retry", async () => {
+  const onResult = vi.fn();
+  vi.mocked(cleanUpSong).mockRejectedValue(new CleanupError("no_grant"));
+  await act(() => root.render(<CleanupPanel onResult={onResult} open />));
+  await input("Alpha beta");
+  await act(async () => action().click());
+  await act(() => { window.dispatchEvent(new Event("focus")); });
+  expect(cleanUpSong).toHaveBeenCalledTimes(1);
+  expect(host.textContent).toContain("Give Chordbook permission");
+  await act(async () => action().click());
+  expect(cleanUpSong).toHaveBeenCalledTimes(2);
+  expect(area().value).toBe("Alpha beta");
+  expect(host.querySelector<HTMLAnchorElement>("a")!.href).toBe(settingsUrl);
+  expect(onResult).not.toHaveBeenCalled();
+});
+
+it("clears the old consent error after an account change without submitting the retained text", async () => {
+  vi.mocked(cleanUpSong).mockRejectedValueOnce(new CleanupError("no_grant"));
+  await act(() => root.render(<CleanupPanel onResult={() => {}} open />));
+  await input("Alpha beta");
+  await act(async () => action().click());
+  expect(host.querySelector("a")).not.toBeNull();
+  await act(() => authChanged!());
+  expect(host.querySelector("a")).toBeNull();
+  expect(host.textContent).not.toContain("Give Chordbook permission");
+  expect(area().value).toBe("Alpha beta");
+  expect(cleanUpSong).toHaveBeenCalledTimes(1);
+});
 
 it("keeps refused pasted text and blocks duplicate submission while a modified legitimate request can run", async () => {
   const original = "Lyrics\nAlpha beta\nSource: Test Archive";

@@ -77,7 +77,7 @@ export class CleanupError extends Error {
 export const CLEANUP_MESSAGES: Record<CleanupFailure, string> = {
   no_key: "Add your Anthropic API key to use AI clean-up.",
   no_grant:
-    "This app can't use your AI key yet. Only the app owner can for now.",
+    "Give Chordbook permission to use your Anthropic key in key settings, then return here and try again.",
   rate_limit: "You have reached today's AI limit. Try again tomorrow.",
   not_enabled: "AI clean-up is not enabled for this app yet.",
   signed_out:
@@ -265,4 +265,6 @@ export async function cleanUpSong(
   throw new CleanupError("failed", `HTTP ${res.status}: ${reason}`);
 }
 
-export const manageKey = () => fas.keys.manage("anthropic");
+// A separate key-settings tab keeps the selected arrangement, pasted text and
+// unsaved review mounted here. Returning never submits another AI request.
+export const manageKeyUrl = () => fas.keys.manageUrl("anthropic");

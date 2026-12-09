@@ -5,7 +5,7 @@ import {
   CleanupError,
   MAX_PASTE,
   cleanUpSong,
-  manageKey,
+  manageKeyUrl,
   type CleanSong,
   type CleanupIdentity,
 } from "./ai";
@@ -158,13 +158,13 @@ export default function CleanupPanel({
               {CLEANUP_MESSAGES[shownFailure.kind]}
               {shownFailure.detail && <> ({shownFailure.detail})</>}
               {fas.auth.user &&
-                (shownFailure.kind === "no_key" || shownFailure.kind === "bad_key") && (
+                (shownFailure.kind === "no_key" || shownFailure.kind === "bad_key" || shownFailure.kind === "no_grant") && (
                   <> Signed in as {fas.auth.user.login}.</>
                 )}{" "}
-              {(shownFailure.kind === "no_key" || shownFailure.kind === "bad_key") && (
-                <button type="button" className="underline" onClick={manageKey}>
-                  {shownFailure.kind === "no_key" ? "Add a key" : "Manage keys"}
-                </button>
+              {(shownFailure.kind === "no_key" || shownFailure.kind === "bad_key" || shownFailure.kind === "no_grant") && (
+                <a className="underline" href={manageKeyUrl()} target="_blank" rel="noopener noreferrer">
+                  {shownFailure.kind === "no_key" ? "Add a key" : shownFailure.kind === "no_grant" ? "Review key access" : "Manage keys"} (new tab)
+                </a>
               )}
             </p>
           )}

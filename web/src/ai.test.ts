@@ -128,6 +128,14 @@ describe("AI clean-up errors", () => {
     });
     expect(signOut).not.toHaveBeenCalled();
   });
+  it("keeps a missing app consent distinct from a missing key or sign-in", async () => {
+    const signOut = signedIn();
+    reply(403, { error: "no_grant", provider: "anthropic", message: "This app is not allowed to use your anthropic key." });
+    await expect(cleanUpSong("Alpha beta")).rejects.toMatchObject({ kind: "no_grant", detail: "" });
+    expect(signOut).not.toHaveBeenCalled();
+    expect(CLEANUP_MESSAGES.no_grant).toContain("Give Chordbook permission");
+    expect(CLEANUP_MESSAGES.no_grant).not.toMatch(/only.*owner/i);
+  });
   it("signs out and shows the reason when the platform rejects the session", async () => {
     const signOut = signedIn();
     reply(401, { error: "session revoked" });

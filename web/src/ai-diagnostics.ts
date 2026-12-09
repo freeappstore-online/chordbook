@@ -10,7 +10,7 @@ export type { DiagnosticAttempt, DiagnosticContext, DiagnosticFields, LookupDiag
 
 export const LOOKUP_PROMPT_REVISION = "lookup-2";
 export const LOOKUP_VALIDATION_REVISION = "arrangement-1";
-// Account-bound @freeappstore/sdk 0.22.2 is pinned and verified (FAS #960).
+// Account-bound @freeappstore/sdk 0.22.3 is pinned and verified (FAS #960, #504).
 export const DIAGNOSTICS_CLOUD_ENABLED = true;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const observerId = crypto.randomUUID();

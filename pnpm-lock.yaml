@@ -11,8 +11,8 @@ importers:
   web:
     dependencies:
       '@freeappstore/sdk':
-        specifier: 0.22.2
-        version: 0.22.2(react@19.3.1)(vite-plugin-pwa@1.3.0(@vite-pwa/assets-generator@1.0.4(@types/node@22.20.5))(vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.2))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1))
+        specifier: 0.22.3
+        version: 0.22.3(react@19.3.1)(vite-plugin-pwa@1.3.0(@vite-pwa/assets-generator@1.0.4(@types/node@22.20.5))(vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.2))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1))
       lucide-react:
         specifier: ^1.72.0
         version: 1.72.0(@types/react@19.3.0)(react@19.3.1)
@@ -743,8 +743,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@freeappstore/sdk@0.22.2':
-    resolution: {integrity: sha512-wSNSHcgnU5jPsbgbFChIEirZEw4Y8IhTvcWA4i9fP/qK3TbeEkr3vG7z0AC8ZphltO9IUvffvK8zmnUFl3oY2g==}
+  '@freeappstore/sdk@0.22.3':
+    resolution: {integrity: sha512-NTnj2gOb4ar92A4na8BiR2lCIeK/0ZU7jZU1k0UFD3lJJ7W714F79vU0ZBPcXL0h1hDvOSis126ALKgJ0XgpHA==}
     peerDependencies:
       kokoro-js: ^1.2.1
       mp4-muxer: ^5.2.2
@@ -3320,7 +3320,7 @@ snapshots:
   '@esbuild/win32-x64@0.25.12':
     optional: true
 
-  '@freeappstore/sdk@0.22.2(react@19.3.1)(vite-plugin-pwa@1.3.0(@vite-pwa/assets-generator@1.0.4(@types/node@22.20.5))(vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.2))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1))':
+  '@freeappstore/sdk@0.22.3(react@19.3.1)(vite-plugin-pwa@1.3.0(@vite-pwa/assets-generator@1.0.4(@types/node@22.20.5))(vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.2))(workbox-build@7.4.1(@types/babel__core@7.20.5))(workbox-window@7.4.1))':
     dependencies:
       idb: 8.0.4
     optionalDependencies:

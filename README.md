@@ -24,7 +24,7 @@ Chart-mode AI requests return lyric text for numbered chord occurrences; the app
 
 Agent lookup uses each signed-in user's own ProAgentStore connection, approved for Chordbook; app ownership is not required. Pending requests are tied to that account and keep the arrangement selected when the request began. AI lyric merges retain its chord occurrences, meter, pickups, durations, main-beat grouping and internal tempo. Incompatible results are rejected, and edits made during a fetch are protected. Oversized charts are rejected clearly rather than cut midway. Older requests without account information are retained but not resumed automatically.
 
-**Paste with AI** uses a separate Anthropic-key path. Non-owner use of pasted API keys still depends on the FreeAppStore platform's [per-app key consent work](https://github.com/freeappstore-online/platform/issues/504); this does not prevent other users from connecting their own ProAgentStore account for agent lookup.
+**Paste with AI** uses your own Anthropic key with [per-app permission](https://github.com/freeappstore-online/platform/issues/504). When access is missing, open key settings to add or review your key and explicitly allow Chordbook to use it. Settings open in a separate tab, keeping your pasted text, selected arrangement and unsaved review here. Return and request clean-up again after allowing access; returning does not send an AI request or save a result. The signed-in identity shown beside the recovery link helps you choose the matching account in key settings.
 
 ## Song library
 
