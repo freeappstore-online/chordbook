@@ -24,9 +24,10 @@ const MAX_CHECK_ERRORS = 3;
 const MAX_INSTRUCTION_BYTES = 4096;
 const MAX_SOURCES = 3;
 
-// The rules text is the paste-and-clean prompt, unchanged. This line only says
-// where the text comes from, since those rules speak of pasted text.
+// Keep the arrangement formatting rules shared with paste-and-clean. Lookup
+// guidance adds source verification and an explicit finish instead of browsing on.
 const LOOKUP_NOTE = `You are not given pasted text. You find the song's page on the web yourself; wherever the rules below say "pasted text" or "page copy", they mean the page you read. Put the result in the required schema.
+Verify the song title and artist on the actual source page. A search snippet or a page for another song is not a lyric source. Once a readable matching source has the requested lyrics, use it and finish instead of continuing to search. If a source is blocked, do not revisit it or try to defeat its restrictions. If readable sources do not provide the requested content, finish with status blocked and a concise reason rather than filling gaps from memory.
 
 `;
 
@@ -85,6 +86,12 @@ export type LookupFailure =
   | "review_failed"
   | "legacy_pending"
   | "changed"
+  | "blocked"
+  | "cancelled"
+  | "lookup_timeout"
+  | "search_limit"
+  | "lookup_budget"
+  | "check_failed"
   | "timeout"
   | "failed";
 
@@ -125,7 +132,13 @@ export const LOOKUP_MESSAGES: Record<LookupFailure, string> = {
   review_failed: "The fetched result could not be opened for review. Nothing was saved. Keep this song open and retry opening the result.",
   legacy_pending: "An older request on this device has no account information. Start a new lookup with the account you want to use.",
   changed: "Your saved arrangement changed during this lookup and was kept. Start a new lookup to use your current copy.",
-  timeout: "Your agent took too long." + PASTE,
+  blocked: "Your agent could not find a usable source for this lookup. Your saved song was not changed." + PASTE,
+  cancelled: "The lookup was stopped in ProAgentStore. Your saved song was not changed.",
+  lookup_timeout: "Your agent reached this lookup's time limit before returning a usable result." + PASTE,
+  search_limit: "Your agent reached this lookup's search-step limit before returning a usable result." + PASTE,
+  lookup_budget: "Your agent reached this lookup's processing limit before returning a usable result." + PASTE,
+  check_failed: "Chordbook could not check the existing lookup. It may still be running; check it again without starting another request.",
+  timeout: "Chordbook stopped waiting. The existing lookup may still be running; check it again without starting another request.",
   failed: "Your agent could not fetch the song." + PASTE,
 };
 
@@ -134,10 +147,13 @@ const TASK_ERRORS: Record<string, LookupFailure> = {
   provider_content_filter: "provider_content_filter",
   runner_offline: "runner_offline",
   runner_outdated: "runner_outdated",
-  budget_time: "timeout",
-  budget_steps: "timeout",
-  budget_spend: "spend_limit",
+  budget_time: "lookup_timeout",
+  budget_steps: "search_limit",
+  budget_tokens: "lookup_budget",
+  budget_spend: "lookup_budget",
   budget_pool: "spend_limit",
+  blocked: "blocked",
+  cancelled: "cancelled",
   schema_mismatch: "invalid",
   no_result: "invalid",
   no_source: "invalid",
@@ -265,9 +281,8 @@ export async function checkLookup(taskId: string, chart?: ChartContext, diagnost
     recordDiagnostic(diagnostics, "validation_accepted", {}, true);
     return { song, sources, ...(chart ? { chart } : {}), ...(diagnostics ? { diagnostics } : {}) };
   }
-  const code = typeof task.error === "string" ? task.error : "failed";
-  const reason = typeof task.reason === "string" ? task.reason : code;
-  throw new LookupError(TASK_ERRORS[code] ?? "failed", TASK_ERRORS[code] ? "" : reason, { code });
+  const code = typeof task.error === "string" ? task.error : task.status === "cancelled" ? "cancelled" : "failed";
+  throw new LookupError(TASK_ERRORS[code] ?? "failed", "", { code, status: task.status });
 }
 
 export const nextDelay = (ms: number) => Math.min(MAX_DELAY_MS, Math.round(ms * 1.5));
@@ -306,11 +321,16 @@ export async function awaitLookup(
       if (now() - startedAt > GIVE_UP_MS) throw new LookupError("timeout", "", { code: "poll_timeout" });
     } catch (e) {
       // A dropped connection is retried; an answer from the server is final.
+      if (e instanceof LookupError && e.diagnostic.code === "malformed_task")
+        throw new LookupError("check_failed", "", e.diagnostic);
       const transient =
         e instanceof LookupError &&
         e.kind === "failed" &&
-        (!/^HTTP \d+/.test(e.detail) || /^HTTP 5/.test(e.detail));
-      if (!transient || ++errors >= MAX_CHECK_ERRORS) throw e;
+        (e.diagnostic.code === "transport" ||
+          e.diagnostic.httpStatus !== undefined && e.diagnostic.httpStatus >= 500);
+      if (!transient) throw e;
+      if (++errors >= MAX_CHECK_ERRORS)
+        throw new LookupError("check_failed", "", e instanceof LookupError ? e.diagnostic : {});
     }
     if (signal.aborted) return null;
     delay = nextDelay(delay);

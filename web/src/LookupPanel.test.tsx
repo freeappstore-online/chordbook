@@ -4,7 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import LookupPanel from "./LookupPanel";
 import { fas } from "./App";
-import { getPending, pendingKey, setPending } from "./agent";
+import { GIVE_UP_MS, getPending, pendingKey, setPending } from "./agent";
 import { chordTimeline, newSong, ticksPerPulse } from "./music";
 import { LYRIC_FORMAT } from "./lyric-format";
 import { chartContext } from "./chart-context";
@@ -117,6 +117,82 @@ it("shows the fetching state with Cancel, and Cancel forgets the task", async ()
   expect(button("Get lyrics from my agent")).toBeTruthy();
   expect(diagnosticLog.mock.calls.at(-1)?.[1]).toMatchObject({ event: "local_wait_stopped", code: "local_cancel" });
   expect(diagnosticLog.mock.calls.some(([, data]) => data.status === "cancelled")).toBe(false);
+});
+
+it("keeps a locally timed-out lookup and checks that task without a second paid POST", async () => {
+  vi.useFakeTimers();
+  try {
+    vi.spyOn(fas.keys, "has").mockResolvedValue(true);
+    let completed = false;
+    const call = vi.spyOn(fas.proxy, "fetch").mockImplementation(async (_path, init) => json(200,
+      init?.method === "POST" ? { id: "still-working", status: "running" } : completed ? {
+        id: "still-working", status: "completed", result: { title: "Synthetic", body: "[G]Alpha" }, sources: [],
+      } : { id: "still-working", status: "running" }));
+    const onResult = vi.fn(), key = pendingKey(song, "account-one");
+    await show({ onResult });
+    await act(() => button("Get lyrics from my agent")!.click());
+    const original = getPending(key)!;
+    vi.setSystemTime(original.startedAt + GIVE_UP_MS + 1);
+    await act(() => vi.advanceTimersByTimeAsync(2100));
+    expect(text()).toContain("Chordbook stopped waiting");
+    expect(getPending(key)).toMatchObject({ taskId: original.taskId, startedAt: original.startedAt,
+      targetBody: original.targetBody, targetKey: original.targetKey, targetBpm: original.targetBpm,
+      diagnostic: { attemptId: original.diagnostic!.attemptId, context: original.diagnostic!.context } });
+    expect(onResult).not.toHaveBeenCalled();
+    completed = true;
+    await act(() => button("Check existing lookup")!.click());
+    await act(() => vi.advanceTimersByTimeAsync(2100));
+    expect(onResult).toHaveBeenCalledTimes(1);
+    expect(call.mock.calls.filter(([, init]) => init?.method === "POST")).toHaveLength(1);
+    expect(getPending(key)).toBeUndefined();
+  } finally { vi.useRealTimers(); }
+});
+
+it("retains the original task after failed checks and retries only GET when the connection returns", async () => {
+  vi.useFakeTimers();
+  try {
+    vi.spyOn(fas.keys, "has").mockResolvedValue(true);
+    let available = false;
+    const call = vi.spyOn(fas.proxy, "fetch").mockImplementation(async (_path, init) => {
+      if (init?.method === "POST") return json(200, { id: "network-interrupted", status: "running" });
+      if (!available) throw new TypeError("Synthetic connection failure");
+      return json(200, { id: "network-interrupted", status: "completed", result: { title: "Synthetic", body: "[G]Alpha" }, sources: [] });
+    });
+    const key = pendingKey(song, "account-one"), onResult = vi.fn();
+    await show({ onResult });
+    await act(() => button("Get lyrics from my agent")!.click());
+    await act(() => vi.advanceTimersByTimeAsync(10000));
+    expect(text()).toContain("could not check the existing lookup");
+    expect(getPending(key)?.taskId).toBe("network-interrupted");
+    expect(onResult).not.toHaveBeenCalled();
+    available = true;
+    await act(() => button("Check existing lookup")!.click());
+    await act(() => vi.advanceTimersByTimeAsync(2100));
+    expect(onResult).toHaveBeenCalledTimes(1);
+    expect(call.mock.calls.filter(([, init]) => init?.method === "POST")).toHaveLength(1);
+    expect(getPending(key)).toBeUndefined();
+  } finally { vi.useRealTimers(); }
+});
+
+it.each(["budget_time", "budget_steps", "budget_spend"])("keeps a terminal %s separate from a local waiting failure", async error => {
+  vi.useFakeTimers();
+  try {
+    vi.spyOn(fas.keys, "has").mockResolvedValue(true);
+    const call = vi.spyOn(fas.proxy, "fetch").mockResolvedValue(json(200, {
+      id: "run-limit", status: "failed", error, reason: "PRIVATE_UNSTRUCTURED_REASON",
+    }));
+    const key = pendingKey(song, "account-one"), onResult = vi.fn();
+    setPending(key, { taskId: "run-limit", startedAt: Date.now() });
+    await show({ onResult });
+    await act(() => vi.advanceTimersByTimeAsync(2100));
+    expect(text()).toContain("this lookup's");
+    expect(text()).not.toContain("PRIVATE_UNSTRUCTURED_REASON");
+    expect(text()).not.toContain("account has reached its spend limit");
+    expect(button("Check existing lookup")).toBeUndefined();
+    expect(getPending(key)).toBeUndefined();
+    expect(call).toHaveBeenCalledTimes(1);
+    expect(onResult).not.toHaveBeenCalled();
+  } finally { vi.useRealTimers(); }
 });
 
 it("resumes a pending task after a reload and hands over the song", async () => {

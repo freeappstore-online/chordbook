@@ -8,7 +8,7 @@ import { validDiagnosticAttempt, type DiagnosticAttempt, type DiagnosticContext,
 export { validDiagnosticAttempt } from "./ai-diagnostic-state";
 export type { DiagnosticAttempt, DiagnosticContext, DiagnosticFields, LookupDiagnostics, LookupViewContext } from "./ai-diagnostic-state";
 
-export const LOOKUP_PROMPT_REVISION = "lookup-1";
+export const LOOKUP_PROMPT_REVISION = "lookup-2";
 export const LOOKUP_VALIDATION_REVISION = "arrangement-1";
 // Account-bound @freeappstore/sdk 0.22.2 is pinned and verified (FAS #960).
 export const DIAGNOSTICS_CLOUD_ENABLED = true;
@@ -22,7 +22,7 @@ const knownLesson = (version: string) => {
   const catalog = version.match(/^([a-z0-9-]+)-catalog-([a-f0-9]{1,8})$/);
   return catalog && catalogBySlug(catalog[1]) ? version : version === "none" ? "none" : "unknown";
 };
-const CODES = new Set<string>([...VALIDATION_CODES, "none", "unknown", "legacy", "changed", "review_failed", "save_failed", "storage_read", "storage_write", "account_changed", "empty_draft", "local_cancel", "request_build", "no_task_id", "malformed_task", "transport", "poll_timeout", "signed_out", "not_connected", "no_grant", "forbidden", "daily_cap", "daily_cap_reached", "grant_revoked", "account_spend_limit", "path_not_allowed", "app_mismatch", "spend_limit", "runner_offline", "runner_outdated", "instance_paused", "busy", "invalid", "timing", "too_large", "failed", "timeout", "blocked", "cancelled", "provider_content_filter", "budget_time", "budget_steps", "budget_tokens", "budget_spend", "budget_pool", "schema_mismatch", "no_result", "no_source", "result_too_large"]);
+const CODES = new Set<string>([...VALIDATION_CODES, "none", "unknown", "legacy", "changed", "review_failed", "save_failed", "storage_read", "storage_write", "account_changed", "empty_draft", "local_cancel", "request_build", "no_task_id", "malformed_task", "transport", "poll_timeout", "signed_out", "not_connected", "no_grant", "forbidden", "daily_cap", "daily_cap_reached", "grant_revoked", "account_spend_limit", "path_not_allowed", "app_mismatch", "spend_limit", "runner_offline", "runner_outdated", "instance_paused", "busy", "invalid", "timing", "too_large", "failed", "timeout", "lookup_timeout", "search_limit", "lookup_budget", "check_failed", "blocked", "cancelled", "provider_content_filter", "budget_time", "budget_steps", "budget_tokens", "budget_spend", "budget_pool", "schema_mismatch", "no_result", "no_source", "result_too_large"]);
 export const DIAGNOSTIC_EVENTS = ["request_started", "task_created", "request_failed", "task_terminal", "validation_accepted", "validation_rejected", "review_opened", "review_failed", "save_attempted", "save_failed", "saved", "discarded", "local_wait_stopped", "lookup_failed", "resumed"] as const;
 export type DiagnosticEvent = typeof DIAGNOSTIC_EVENTS[number];
 const number = (value: unknown, min = 0, max = 1_000_000): number | undefined => typeof value === "number" && Number.isFinite(value) && value >= min && value <= max ? value : undefined;

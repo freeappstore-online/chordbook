@@ -142,12 +142,15 @@ describe("starting and checking", () => {
     ["provider_content_filter", "provider_content_filter"],
     ["runner_offline", "runner_offline"],
     ["runner_outdated", "runner_outdated"],
-    ["budget_time", "timeout"],
+    ["budget_time", "lookup_timeout"],
+    ["budget_steps", "search_limit"],
+    ["budget_tokens", "lookup_budget"],
+    ["budget_spend", "lookup_budget"],
     ["budget_pool", "spend_limit"],
     ["schema_mismatch", "invalid"],
     ["no_source", "invalid"],
-    ["blocked", "failed"],
-    ["cancelled", "failed"],
+    ["blocked", "blocked"],
+    ["cancelled", "cancelled"],
   ])("maps a failed task (%s) to %s", async (error, kind) => {
     proxy().mockResolvedValue(json(200, { id: "t1", status: "failed", error }));
     await expect(checkLookup("t1")).rejects.toMatchObject({ kind });
@@ -197,8 +200,28 @@ describe("polling", () => {
     const call = proxy().mockReset().mockRejectedValue(new TypeError("Failed to fetch"));
     await expect(
       awaitLookup("t1", Date.now(), new AbortController().signal, sleep),
-    ).rejects.toMatchObject({ kind: "failed" });
+    ).rejects.toMatchObject({ kind: "check_failed", diagnostic: { code: "transport" } });
     expect(call).toHaveBeenCalledTimes(3);
+  });
+  it("retries server availability failures while keeping a malformed read distinct from a terminal task", async () => {
+    const call = proxy().mockResolvedValueOnce(json(503, { error: "temporarily_unavailable" }))
+      .mockResolvedValueOnce(json(200, done()));
+    expect(await awaitLookup("t1", Date.now(), new AbortController().signal, async () => {}))
+      .toMatchObject({ song: found });
+    expect(call).toHaveBeenCalledTimes(2);
+    call.mockReset().mockResolvedValue(json(200, { status: "unexpected" }));
+    await expect(awaitLookup("t1", Date.now(), new AbortController().signal, async () => {}))
+      .rejects.toMatchObject({ kind: "check_failed", diagnostic: { code: "malformed_task" } });
+    expect(call).toHaveBeenCalledTimes(1);
+  });
+  it.each(["blocked", "cancelled", "failed"])("does not poll a terminal %s reply again", async (error) => {
+    const call = proxy().mockResolvedValue(json(200, {
+      id: "t1", status: error === "cancelled" ? "cancelled" : "failed", error,
+      reason: "Synthetic terminal diagnostic",
+    }));
+    await expect(awaitLookup("t1", Date.now(), new AbortController().signal, async () => {}))
+      .rejects.toBeInstanceOf(LookupError);
+    expect(call).toHaveBeenCalledTimes(1);
   });
 });
 

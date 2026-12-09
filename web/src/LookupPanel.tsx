@@ -105,7 +105,7 @@ export default function LookupPanel({
       if (control.signal.aborted || revision.current !== generation || currentKey.current !== requestKey) return;
       const error = e instanceof LookupError ? e : new LookupError("failed", String(e));
       recordDiagnostic(diagnostics, error.kind === "review_failed" ? "review_failed" : "lookup_failed", lookupDiagnosticFields(error));
-      if (!["review_failed", "signed_out", "not_connected", "no_grant"].includes(error.kind)) {
+      if (!["review_failed", "signed_out", "not_connected", "no_grant", "timeout", "check_failed"].includes(error.kind)) {
         memory.current.delete(requestKey); setPending(requestKey, null);
       }
       setFailure(error);
@@ -215,7 +215,7 @@ export default function LookupPanel({
             onClick={start}
           >
             <Bot size={15} />
-            {failure?.kind === "review_failed" ? "Retry opening fetched result" : connect ? "Connect ProAgentStore" : "Get lyrics from my agent"}
+            {failure?.kind === "review_failed" ? "Retry opening fetched result" : failure?.kind === "timeout" || failure?.kind === "check_failed" ? "Check existing lookup" : connect ? "Connect ProAgentStore" : "Get lyrics from my agent"}
           </button>
         </div>
       )}
