@@ -2,6 +2,7 @@ import { getPreference, removePreference, setPreference } from "@freeappstore/sd
 import { songSlug } from "./catalog";
 import { validChartContext, type ChartContext } from "./chart-context";
 import type { CleanSong } from "./ai";
+import type { DiagnosticAttempt, LookupDiagnostics } from "./ai-diagnostic-state";
 import { KEY_RE, type Song } from "./music";
 export const PROVIDER = "proagentstore";
 
@@ -10,6 +11,7 @@ export type LookupApplyResult = boolean | void | "changed";
 export type LookupActivity = "working" | "failed";
 
 export interface Lookup {
+  diagnostics?: LookupDiagnostics;
   song: CleanSong;
   // Pages the agent read, http(s) only.
   sources: string[];
@@ -18,6 +20,7 @@ export interface Lookup {
 
 // The pending task of each song (by address), kept so a reload resumes it.
 export interface Pending {
+  diagnostic?: DiagnosticAttempt;
   taskId: string;
   startedAt: number;
   chart?: ChartContext;

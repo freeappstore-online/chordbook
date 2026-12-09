@@ -37,6 +37,7 @@ let host: HTMLDivElement;
 let root: ReturnType<typeof createRoot>;
 beforeEach(() => {
   vi.resetModules(); vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  vi.stubGlobal("confirm", vi.fn(() => true));
   storage.values.clear(); storage.writes = []; storage.watchers.clear(); storage.values.set("songs", [own]);
   account.user = null; account.listeners.clear();
   history.replaceState(null, "", "/song/leonard-cohen-hallelujah");
@@ -50,7 +51,7 @@ async function render() {
 async function click(name: string) {
   const button = [...host.querySelectorAll<HTMLButtonElement>("button")].find((item) => item.getAttribute("aria-label") === name || item.textContent === name);
   if (!button) throw new Error(`Missing button ${name}`);
-  await act(() => button.click());
+  await act(async () => { button.click(); if (name === "Settings") await import("./Settings"); });
 }
 async function collection(value: string) {
   const select = host.querySelector<HTMLSelectElement>('[aria-label="Song collection"]')!;

@@ -12,6 +12,8 @@ import legacyHallelujah from "./fixtures/hallelujah-legacy.cho?raw";
 import type { PlaybackPrefs } from "./playback";
 
 beforeEach(() => {
+  vi.spyOn(fas.log, "info").mockImplementation(() => {});
+  vi.spyOn(fas.log, "warn").mockImplementation(() => {});
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.spyOn(fas.auth, "user", "get").mockReturnValue({ id: "account-one", login: "me" } as never);
   vi.spyOn(fas.auth, "token", "get").mockReturnValue("token");
@@ -76,6 +78,8 @@ it("sends the selected chart and keeps its original key/clock snapshot when the 
       expect(instruction).toContain(source ? "{time: 4/4}" : "{time: 12/8}");
       const key = pendingKey(v.song, "account-one");
       expect(getPending(key)?.chart).toMatchObject({ key: "C", bpm: source ? 60 : 168 });
+      expect(getPending(key)?.diagnostic?.context).toMatchObject({ source: source ? "saved" : "standard", bpm: source ? 60 : 168, key: "C", capo: 3, shift: 2, rate: 90 });
+      if (!source) expect(getPending(key)?.diagnostic?.context).toMatchObject({ lesson: "leonard-cohen-hallelujah-bar-changes-3", pulse: 3, displayedPulse: 3, occurrences: 95, ticks: 672 });
       if (!source) {
         expect(instruction).toContain("{pulse: 3}");
         if (starter) {
@@ -86,6 +90,7 @@ it("sends the selected chart and keeps its original key/clock snapshot when the 
         await act(() => v.actions.querySelector<HTMLButtonElement>('[aria-label="Song actions"]')!.click());
         await act(() => [...v.actions.querySelectorAll<HTMLButtonElement>(".source-choice button")].find((button) => button.textContent === "My saved lyrics")!.click());
         expect(getPending(key)?.chart?.bpm).toBe(168);
+        expect(getPending(key)?.diagnostic?.context.source).toBe("standard");
         expect(call.mock.calls.filter(([, init]) => init?.method === "POST")).toHaveLength(1);
       }
       expect(JSON.stringify(v.song)).toBe(original);
@@ -111,7 +116,7 @@ it("resumes a pending lookup with the AI popup closed and completes it after ope
     expect(tools.hasAttribute("open")).toBe(false);
     await act(() => vi.advanceTimersByTimeAsync(2100));
     expect(fetch).toHaveBeenCalled();
-    expect(v.lookedUp).toHaveBeenCalledWith(v.song, found);
+    expect(v.lookedUp).toHaveBeenCalledWith(v.song, expect.objectContaining({ ...found, diagnostics: expect.objectContaining({ attempt: expect.objectContaining({ history: "legacy", context: expect.objectContaining({ source: "unknown" }) }) }) }));
     expect(v.playback()).toMatchObject({ source: "saved", shift: 2, rate: 90 });
     expect(v.song.body).toBe("[D]My saved words");
     expect(v.playing()).toBe(false);

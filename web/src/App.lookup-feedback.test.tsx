@@ -5,10 +5,10 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { Song } from "./music";
 import type { Lookup, LookupActivity, LookupApplyResult } from "./lookup-state";
 
-const state = vi.hoisted(() => ({ values: new Map<string, unknown>(), failSongs: false, fetch: vi.fn(), applied: vi.fn() }));
+const state = vi.hoisted(() => ({ values: new Map<string, unknown>(), failSongs: false, fetch: vi.fn(), applied: vi.fn(), log: vi.fn() }));
 vi.mock("@freeappstore/sdk", () => ({
   initApp: () => ({ auth: { user: { id: "account-one", login: "test" }, token: "test-token", onChange: () => () => {} },
-    keys: { has: async () => true }, proxy: { fetch: (...args: unknown[]) => state.fetch(...args) } }),
+    log: { info: state.log, warn: state.log }, keys: { has: async () => true }, proxy: { fetch: (...args: unknown[]) => state.fetch(...args) } }),
   ProxyNoGrantError: class extends Error {},
 }));
 vi.mock("@freeappstore/sdk/ui", () => ({
@@ -39,7 +39,7 @@ const fetched = { title: "Synthetic", key: "D", body: "[D]Alpha [A]beta" };
 let host: HTMLDivElement, root: ReturnType<typeof createRoot>;
 beforeEach(() => {
   vi.resetModules(); vi.useFakeTimers(); vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  state.values.clear(); state.values.set("songs", []); state.failSongs = false; state.fetch.mockReset(); state.applied.mockReset();
+  state.values.clear(); state.values.set("songs", []); state.failSongs = false; state.fetch.mockReset(); state.applied.mockReset(); state.log.mockReset();
   history.replaceState(null, "", "/song/adele-someone-like-you");
   host = document.createElement("div"); document.body.append(host); root = createRoot(host);
 });
@@ -60,6 +60,7 @@ function task(result: unknown) {
 }
 async function start() { await act(async () => lookup().click()); }
 async function finish() { await act(async () => { await vi.advanceTimersByTimeAsync(2100); await import("./AIPasteDialog"); }); }
+const diagnosticEvents = () => state.log.mock.calls.map(([, data]) => data as { event: string; attemptId: string; saveAttempt?: number; code?: string });
 const review = () => host.querySelector<HTMLElement>(".ai-import-dialog");
 async function saveResult() {
   const button = review()?.querySelector<HTMLButtonElement>(".ai-import-footer button.primary");
@@ -98,7 +99,10 @@ it("opens an unsaved before/result workspace and announces success only after ex
   expect(review()!.querySelectorAll(".ai-import-scroll")).toHaveLength(1);
   expect(review()!.querySelectorAll(".ai-import-pane")).toHaveLength(2);
   expect(review()!.textContent).toContain("Nothing is saved until you save this result.");
+  expect(diagnosticEvents().filter(event => ["task_terminal", "validation_accepted", "review_opened", "saved"].includes(event.event)).map(event => event.event)).toEqual(["task_terminal", "validation_accepted", "review_opened"]);
   await saveResult();
+  expect(diagnosticEvents().slice(-2).map(event => event.event)).toEqual(["save_attempted", "saved"]);
+  expect(new Set(diagnosticEvents().map(event => event.attemptId)).size).toBe(1);
   expect(songs()).toHaveLength(1);
   expect(songs()[0]).toMatchObject({ title: "Someone Like You", artist: "Adele", body: fetched.body, key: "D", kind: "original" });
   expect(songs()[0].note).toContain("https://example.com/source");
@@ -114,6 +118,32 @@ it("does not add a previewed agent result when the review is cancelled", async (
   expect(songs()).toEqual([]);
   expect(review()).toBeNull();
   expect(notice()).toBe("");
+  expect(diagnosticEvents().at(-1)?.event).toBe("discarded");
+  expect(diagnosticEvents().some(event => event.event === "saved")).toBe(false);
+});
+
+it("cannot emit or save an earlier account's reviewed result after sign-in changes", async () => {
+  task({ status: "completed", result: fetched, sources: [] });
+  await render(); await start(); await finish();
+  const count = state.log.mock.calls.length;
+  const { fas } = await import("./App");
+  Object.defineProperty(fas.auth, "user", { configurable: true, value: { id: "account-two", login: "other" } });
+  await saveResult();
+  expect(songs()).toEqual([]);
+  expect(review()).toBeTruthy();
+  expect(review()!.textContent).toContain("Your sign-in changed");
+  expect(state.log).toHaveBeenCalledTimes(count);
+});
+
+it("still imports and explicitly saves when every diagnostic logger call fails", async () => {
+  state.log.mockImplementation(() => { throw new Error("Synthetic diagnostic sink unavailable"); });
+  task({ status: "completed", result: fetched, sources: [] });
+  await render(); await start(); await finish();
+  expect(songs()).toEqual([]); expect(review()).toBeTruthy();
+  await saveResult();
+  expect(songs()).toHaveLength(1);
+  expect(review()).toBeNull();
+  expect(notice()).toContain("AI result saved");
 });
 
 it("keeps the original saved target and preferences until the reviewed result is explicitly saved", async () => {
@@ -144,6 +174,8 @@ it("keeps an unsaved preview for Save retry on persistence failure without anoth
   expect(review()).toBeTruthy();
   expect(review()!.textContent).toContain("The result could not be saved");
   expect(review()!.textContent).toContain("Alpha");
+  expect(diagnosticEvents().at(-1)).toMatchObject({ event: "save_failed", code: "storage_write", saveAttempt: 1 });
+  expect(diagnosticEvents().some(event => event.event === "saved")).toBe(false);
   const calls = state.fetch.mock.calls.length;
   state.failSongs = false;
   await saveResult();
@@ -151,6 +183,7 @@ it("keeps an unsaved preview for Save retry on persistence failure without anoth
   expect(review()).toBeNull();
   expect(state.fetch).toHaveBeenCalledTimes(calls);
   expect(notice()).toContain("AI result saved");
+  expect(diagnosticEvents().at(-1)).toMatchObject({ event: "saved", saveAttempt: 2 });
 });
 
 it("does not mistake a newly saved matching personal copy for a successful import", async () => {

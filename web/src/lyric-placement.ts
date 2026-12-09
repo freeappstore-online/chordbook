@@ -1,4 +1,5 @@
 import { chordTimeline } from "./music";
+import { ArrangementValidationError } from "./ai-validation";
 
 export { LYRIC_FORMAT, type LyricFormat } from "./lyric-format";
 
@@ -122,7 +123,7 @@ export function anchorWordCues(texts: string[], chart: string): string[] {
   const lyrics = texts.join("");
   const matches = cues.map(({ cue }) => cueMatches(lyrics, cue));
   const chosen = uniqueOrderedMatches(matches);
-  if (!chosen) throw new Error("The sourced lyrics do not uniquely match this chart's word cues. Your saved song was not changed.");
+  if (!chosen) throw new ArrangementValidationError("word_cue_ambiguous", "The sourced lyrics do not uniquely match this chart's word cues. Your saved song was not changed.");
   const offsets = texts.map(() => 0);
   for (const [i, cue] of cues.entries()) offsets[cue.id] = chosen[i].start;
   for (let id = 0; id < texts.length; id++) {
@@ -132,12 +133,12 @@ export function anchorWordCues(texts: string[], chart: string): string[] {
     offsets[id] = before >= 0 ? chosen[before].end : 0;
   }
   if (lyrics.slice(0, offsets[0]).trim())
-    throw new Error("The lyrics before the first word cue have no preceding chord in this arrangement.");
+    throw new ArrangementValidationError("cue_pickup", "The lyrics before the first word cue have no preceding chord in this arrangement.");
   offsets[0] = 0;
   if (offsets.some((at, i) => i > 0 && at < offsets[i - 1]))
-    throw new Error("The word cues could not preserve the ordered lyric placements.");
+    throw new ArrangementValidationError("cue_order", "The word cues could not preserve the ordered lyric placements.");
   const anchored = offsets.map((at, i) => lyrics.slice(at, offsets[i + 1] ?? lyrics.length));
-  if (anchored.join("") !== lyrics) throw new Error("The word cues could not preserve the complete sourced lyrics.");
+  if (anchored.join("") !== lyrics) throw new ArrangementValidationError("cue_content", "The word cues could not preserve the complete sourced lyrics.");
   return anchored;
 }
 
@@ -205,7 +206,7 @@ export function anchorPhraseCues(texts: string[], chart: string): string[] {
       return current && part[id].trim() ? [current] : candidates;
     });
     const chosen = uniqueOrderedMatches(matches);
-    if (!chosen) throw new Error("The sourced lyrics do not uniquely match this chart's musical phrases. Your saved song was not changed.");
+    if (!chosen) throw new ArrangementValidationError("phrase_cue_ambiguous", "The sourced lyrics do not uniquely match this chart's musical phrases. Your saved song was not changed.");
     const offsets = [...oldOffsets];
     for (const [i, cue] of cues.entries()) {
       const limit = chosen[i + 1]?.start ?? lyrics.length;
@@ -216,13 +217,13 @@ export function anchorPhraseCues(texts: string[], chart: string): string[] {
         offsets[at] = Math.max(offsets[at - 1], Math.min(limit, Math.max(chosen[i].start + firstWord, oldOffsets[at])));
     }
     for (let at = 0; at < cues[0].id; at++) offsets[at] = Math.min(offsets[at], chosen[0].start);
-    if (lyrics.slice(0, offsets[0]).trim()) throw new Error("This phrase has sourced words before its first available occurrence.");
+    if (lyrics.slice(0, offsets[0]).trim()) throw new ArrangementValidationError("cue_pickup", "This phrase has sourced words before its first available occurrence.");
     offsets[0] = 0;
     const anchored = offsets.map((at, i) => lyrics.slice(at, offsets[i + 1] ?? lyrics.length));
-    if (anchored.join("") !== lyrics) throw new Error("The musical phrases could not preserve the complete sourced lyrics.");
+    if (anchored.join("") !== lyrics) throw new ArrangementValidationError("cue_content", "The musical phrases could not preserve the complete sourced lyrics.");
     output.splice(group.start, part.length, ...anchored);
   }
-  if (output.join("").replace(/\s/g, "") !== texts.join("").replace(/\s/g, "")) throw new Error("The musical phrases could not preserve lyric order.");
+  if (output.join("").replace(/\s/g, "") !== texts.join("").replace(/\s/g, "")) throw new ArrangementValidationError("cue_order", "The musical phrases could not preserve lyric order.");
   return output;
 }
 
@@ -232,7 +233,7 @@ export function anchorPhraseCues(texts: string[], chart: string): string[] {
 export function anchorReviewedOnsets(texts: string[], chart: string, ids: readonly number[]): string[] {
   const available = new Map(inlineWordCues(chart).map(cue => [cue.id, cue.cue]));
   if (!ids.length || ids.some((id, i) => !Number.isInteger(id) || !available.has(id) || (i > 0 && id <= ids[i - 1])))
-    throw new Error("The reviewed lyric anchors do not match this arrangement.");
+    throw new ArrangementValidationError("onset_shape", "The reviewed lyric anchors do not match this arrangement.");
   const groups = phraseCueGroups(chart);
   const output = [...texts];
   for (const [groupIndex, group] of groups.entries()) {
@@ -242,7 +243,7 @@ export function anchorReviewedOnsets(texts: string[], chart: string, ids: readon
     const part = texts.slice(group.start, end), lyrics = part.join("");
     if (!lyrics.trim()) continue;
     const chosen = uniqueOrderedMatches(selected.map(id => cueMatches(lyrics, available.get(id)!)));
-    if (!chosen) throw new Error("The sourced lyrics could not be matched safely to the reviewed chord onsets. Your saved song was not changed.");
+    if (!chosen) throw new ArrangementValidationError("onset_cue_ambiguous", "The sourced lyrics could not be matched safely to the reviewed chord onsets. Your saved song was not changed.");
     let elapsed = 0;
     const offsets = part.map(text => { const at = elapsed; elapsed += text.length; return at; });
     for (let at = 0; at < part.length; at++) {
@@ -270,10 +271,10 @@ export function anchorReviewedOnsets(texts: string[], chart: string, ids: readon
       offsets[previous] = pickup;
     }
     if (lyrics.slice(0, offsets[0]).trim() || offsets.some((at, i) => i > 0 && at < offsets[i - 1]))
-      throw new Error("The reviewed chord onsets could not preserve the complete lyric order.");
+      throw new ArrangementValidationError("cue_order", "The reviewed chord onsets could not preserve the complete lyric order.");
     offsets[0] = 0;
     const anchored = offsets.map((at, i) => lyrics.slice(at, offsets[i + 1] ?? lyrics.length));
-    if (anchored.join("") !== lyrics) throw new Error("The reviewed chord onsets could not preserve the complete sourced lyrics.");
+    if (anchored.join("") !== lyrics) throw new ArrangementValidationError("cue_content", "The reviewed chord onsets could not preserve the complete sourced lyrics.");
     output.splice(group.start, part.length, ...anchored);
   }
   return output;
@@ -283,14 +284,30 @@ export function composePlacements(data: unknown, chart: string, wordCues = false
   const events = chordTimeline(chart);
   const result = data && typeof data === "object" && !Array.isArray(data) ? data as Record<string, unknown> : null;
   const placements = result?.placements;
-  if (!result || Object.keys(result).some(key => !["title", "artist", "placements"].includes(key)) || !Array.isArray(placements) || placements.length !== events.length || placements.some((value, id) =>
-    !value || typeof value !== "object" || Object.keys(value).some(key => !["id", "text"].includes(key)) ||
-    value.id !== id || typeof value.text !== "string" ||
-    value.text.length > 6000 || /[\[\]{}|<>\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value.text)))
-    throw new Error("The AI did not return every lyric occurrence in order. Your saved song was not changed.");
+  const message = "The AI did not return every lyric occurrence in order. Your saved song was not changed.";
+  if (!result || Object.keys(result).some(key => !["title", "artist", "placements"].includes(key)) || !Array.isArray(placements))
+    throw new ArrangementValidationError("placement_shape", message);
+  if (placements.length !== events.length)
+    throw new ArrangementValidationError("placement_count", message, { expected: events.length, actual: placements.length });
+  const ids = new Set<number>();
+  let firstOutOfOrder = -1;
+  for (const [id, value] of placements.entries()) {
+    const details = { occurrence: id, expected: events.length, actual: placements.length };
+    if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).some(key => !["id", "text"].includes(key)))
+      throw new ArrangementValidationError("placement_shape", message, details);
+    if (!Number.isInteger(value.id) || value.id < 0 || value.id >= events.length)
+      throw new ArrangementValidationError("placement_missing", message, details);
+    if (ids.has(value.id)) throw new ArrangementValidationError("placement_duplicate", message, details);
+    ids.add(value.id);
+    if (value.id !== id && firstOutOfOrder < 0) firstOutOfOrder = id;
+    if (typeof value.text !== "string" || /[\[\]{}|<>\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value.text))
+      throw new ArrangementValidationError("placement_text", message, details);
+    if (value.text.length > 6000) throw new ArrangementValidationError("placement_too_large", message, details);
+  }
+  if (firstOutOfOrder >= 0) throw new ArrangementValidationError("placement_order", message, { occurrence: firstOutOfOrder });
   let texts = placements.map(value => value.text.replace(/\r\n?/g, "\n"));
-  if (!/[\p{L}\p{N}]/u.test(texts.join(""))) throw new Error("The AI returned no sung lyrics. Your saved song was not changed.");
-  if (texts.join("").length > 60000) throw new Error("The AI lyric result was too large.");
+  if (!/[\p{L}\p{N}]/u.test(texts.join(""))) throw new ArrangementValidationError("lyrics_empty", "The AI returned no sung lyrics. Your saved song was not changed.");
+  if (texts.join("").length > 60000) throw new ArrangementValidationError("lyrics_too_large", "The AI lyric result was too large.");
   if (wordCues) texts = anchorWordCues(texts, chart);
   if (cueOnly) texts = anchorPhraseCues(texts, chart);
   if (onsetAnchors) texts = anchorReviewedOnsets(texts, chart, onsetAnchors);

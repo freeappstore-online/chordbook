@@ -1,4 +1,5 @@
 import { fas } from "./App";
+import { validationReason, type ValidationDetails, type ValidationCode } from "./ai-validation";
 import { KEY_RE, MAX_BODY, inlineChords } from "./music";
 import { preserveChartTiming } from "./ai-chart";
 import { LYRIC_FORMAT, PLACEMENT_RULES, annotateOccurrences, composePlacements, type LyricFormat } from "./lyric-placement";
@@ -67,6 +68,7 @@ export class CleanupError extends Error {
   constructor(
     readonly kind: CleanupFailure,
     readonly detail = "",
+    readonly validation?: { code: ValidationCode } & ValidationDetails,
   ) {
     super(detail ? `${kind}: ${detail}` : kind);
   }
@@ -158,7 +160,7 @@ export function parseCleanup(response: unknown, chart?: string, format?: LyricFo
 export function parseArrangementSong(data: unknown, chart?: string, format?: LyricFormat, wordCues = false, cueOnly = false, onsetAnchors?: readonly number[]): CleanSong {
   if (chart && format === LYRIC_FORMAT) {
     try { data = composePlacements(data, chart, wordCues, cueOnly, onsetAnchors); }
-    catch (error) { throw new CleanupError("timing", error instanceof Error ? error.message : ""); }
+    catch (error) { throw new CleanupError("timing", error instanceof Error ? error.message : "", validationReason(error)); }
   }
   return validateChartSong(parseSong(data), chart);
 }
@@ -166,21 +168,21 @@ export function parseArrangementSong(data: unknown, chart?: string, format?: Lyr
 export function validateChartSong(song: CleanSong, chart?: string): CleanSong {
   if (!chart) return song;
   try { return { ...song, body: preserveChartTiming(song.body, chart) }; }
-  catch (e) { throw new CleanupError("timing", e instanceof Error ? e.message : ""); }
+  catch (e) { throw new CleanupError("timing", e instanceof Error ? e.message : "", validationReason(e)); }
 }
 
 // Validates a song object (the model's JSON, or an agent's schema-checked result).
 export function parseSong(data: unknown): CleanSong {
   if (!data || typeof data !== "object" || Array.isArray(data))
-    throw new CleanupError("invalid");
+    throw new CleanupError("invalid", "", { code: "song_shape" });
   const o = data as Record<string, unknown>;
   const title = str(o.title, 160);
   const body =
     typeof o.body === "string"
       ? inlineChords(o.body.replace(/\r\n?/g, "\n")).trim()
       : "";
-  if (!title || !body || body.length > MAX_BODY)
-    throw new CleanupError("invalid");
+  if (!title || !body) throw new CleanupError("invalid", "", { code: "song_empty" });
+  if (body.length > MAX_BODY) throw new CleanupError("invalid", "", { code: "song_too_large", actual: body.length, expected: MAX_BODY });
   const artist = str(o.artist, 160);
   const key = str(o.key, 4);
   return {

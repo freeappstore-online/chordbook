@@ -14,6 +14,7 @@ const song = { ...newSong(), title: "Wonderwall", artist: "Oasis", kind: "starte
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
 let host: HTMLElement;
 let root: Root;
+const diagnosticLog = vi.fn();
 const text = () => host.textContent ?? "";
 const button = (label: string) =>
   Array.from(host.querySelectorAll("button")).find((b) => b.textContent?.includes(label));
@@ -24,6 +25,9 @@ const show = async (props: Partial<Parameters<typeof LookupPanel>[0]> = {}) => {
 };
 
 beforeEach(() => {
+  diagnosticLog.mockReset();
+  vi.spyOn(fas.log, "info").mockImplementation((...args) => { diagnosticLog(...args); });
+  vi.spyOn(fas.log, "warn").mockImplementation((...args) => { diagnosticLog(...args); });
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   vi.spyOn(fas.auth, "user", "get").mockReturnValue({ id: "account-one", login: "me" } as never);
   vi.spyOn(fas.auth, "token", "get").mockReturnValue("t");
@@ -111,6 +115,8 @@ it("shows the fetching state with Cancel, and Cancel forgets the task", async ()
   await act(() => button("Cancel")!.click());
   expect(getPending(pendingKey(song, "account-one"))).toBeUndefined();
   expect(button("Get lyrics from my agent")).toBeTruthy();
+  expect(diagnosticLog.mock.calls.at(-1)?.[1]).toMatchObject({ event: "local_wait_stopped", code: "local_cancel" });
+  expect(diagnosticLog.mock.calls.some(([, data]) => data.status === "cancelled")).toBe(false);
 });
 
 it("resumes a pending task after a reload and hands over the song", async () => {
@@ -133,10 +139,11 @@ it("resumes a pending task after a reload and hands over the song", async () => 
     expect(text()).toContain("Your agent is fetching…");
     await act(() => vi.advanceTimersByTimeAsync(2100));
     expect(call.mock.calls[0][0]).toBe("mcp.proagentstore.online/v1/instances/self/tasks/t9");
-    expect(onResult).toHaveBeenCalledWith({
+    expect(onResult).toHaveBeenCalledWith(expect.objectContaining({
       song: { title: "Wonderwall", body: "[Em]Today" },
       sources: ["https://example.com/w"],
-    });
+      diagnostics: expect.objectContaining({ owner: "account-one", attempt: expect.objectContaining({ history: "legacy", context: expect.objectContaining({ prompt: "unknown", source: "unknown" }) }) }),
+    }));
     expect(getPending(pendingKey(song, "account-one"))).toBeUndefined();
   } finally {
     vi.useRealTimers();
@@ -191,6 +198,22 @@ it("resumes a legacy chart task with its body parser after new chart requests us
   } finally { vi.useRealTimers(); }
 });
 
+it("resumes an otherwise valid task when optional diagnostic metadata is corrupt", async () => {
+  vi.useFakeTimers();
+  try {
+    vi.spyOn(fas.keys, "has").mockResolvedValue(true);
+    setPending(pendingKey(song, "account-one"), { taskId: "retained-task", startedAt: Date.now(), diagnostic: { version: 999 } as never });
+    const fetch = vi.spyOn(fas.proxy, "fetch").mockImplementation(async () => json(200, {
+      status: "completed", result: { title: "Synthetic", body: "[C]Synthetic text" },
+    }));
+    const onResult = vi.fn(); await show({ onResult });
+    await act(() => vi.advanceTimersByTimeAsync(2100));
+    expect(onResult).toHaveBeenCalledOnce();
+    expect(onResult.mock.calls[0][0].diagnostics.attempt).toMatchObject({ history: "legacy", context: { source: "unknown", prompt: "unknown" } });
+    expect(fetch.mock.calls.every(([, init]) => init?.method !== "POST")).toBe(true);
+  } finally { vi.useRealTimers(); }
+});
+
 it("retains a completed task after review handoff failure and retries opening it without another task", async () => {
   vi.useFakeTimers();
   try {
@@ -205,9 +228,12 @@ it("retains a completed task after review handoff failure and retries opening it
     await act(() => vi.advanceTimersByTimeAsync(2100));
     expect(getPending(key)?.taskId).toBe("saved-later");
     expect(button("Retry opening fetched result")).toBeTruthy();
+    expect(diagnosticLog.mock.calls.at(-1)?.[1]).toMatchObject({ event: "review_failed" });
     await act(() => button("Retry opening fetched result")!.click());
     await act(() => vi.advanceTimersByTimeAsync(2100));
     expect(onResult).toHaveBeenCalledTimes(2);
+    expect(diagnosticLog.mock.calls.filter(([, data]) => data.event === "task_terminal")).toHaveLength(1);
+    expect(diagnosticLog.mock.calls.filter(([, data]) => data.event === "validation_accepted")).toHaveLength(1);
     expect(getPending(key)).toBeUndefined();
     expect(fetch.mock.calls.every(([, init]) => init?.method !== "POST")).toBe(true);
   } finally { vi.useRealTimers(); }
@@ -277,6 +303,48 @@ it("keeps polling through a same-account session notification without creating a
     expect(fetch).toHaveBeenCalledOnce();
     expect(getPending(key)).toBeUndefined();
   } finally { vi.useRealTimers(); }
+});
+
+it("does not overwrite a newer pending task when a stopped observer finishes recording diagnostics", async () => {
+  vi.useFakeTimers();
+  try {
+    vi.spyOn(fas.keys, "has").mockResolvedValue(true);
+    let resolve: (response: Response) => void = () => {};
+    vi.spyOn(fas.proxy, "fetch").mockImplementation(() => new Promise<Response>(done => { resolve = done; }));
+    const key = pendingKey(song, "account-one"), onResult = vi.fn();
+    setPending(key, { taskId: "earlier-task", startedAt: Date.now() });
+    await show({ onResult }); await act(() => vi.advanceTimersByTimeAsync(2100));
+    await show({ onResult, active: false });
+    setPending(key, { taskId: "newer-task", startedAt: Date.now() });
+    await act(async () => resolve(json(200, { status: "completed", result: { title: "Synthetic", body: "[C]Synthetic" } })));
+    expect(onResult).not.toHaveBeenCalled();
+    expect(getPending(key)?.taskId).toBe("newer-task");
+  } finally { vi.useRealTimers(); }
+});
+
+it("keeps delayed POST context on its original account without logging or applying it under the next account", async () => {
+  let current = { id: "account-one", login: "one" } as typeof fas.auth.user;
+  const listeners = new Set<Parameters<typeof fas.auth.onChange>[0]>();
+  vi.spyOn(fas.auth, "user", "get").mockImplementation(() => current);
+  vi.spyOn(fas.auth, "onChange").mockImplementation(listener => { listeners.add(listener); return () => { listeners.delete(listener); }; });
+  vi.spyOn(fas.keys, "has").mockResolvedValue(true);
+  let resolve: (response: Response) => void = () => {};
+  vi.spyOn(fas.proxy, "fetch").mockImplementation(() => new Promise<Response>(done => { resolve = done; }));
+  const onResult = vi.fn();
+  await show({ onResult });
+  await act(() => button("Get lyrics from my agent")!.click());
+  const count = diagnosticLog.mock.calls.length;
+  expect(count).toBeGreaterThan(0);
+  await act(() => {
+    current = { id: "account-two", login: "two" } as typeof fas.auth.user;
+    for (const listener of listeners) listener(current);
+  });
+  await act(async () => resolve(json(200, { id: "task_11111111-1111-4111-8111-111111111111", status: "running" })));
+  expect(onResult).not.toHaveBeenCalled();
+  expect(diagnosticLog).toHaveBeenCalledTimes(count);
+  expect(getPending(pendingKey(song, "account-one"))?.diagnostic).toMatchObject({ history: "new", context: { source: "unprepared" } });
+  expect(getPending(pendingKey(song, "account-two"))).toBeUndefined();
+  expect(JSON.stringify(diagnosticLog.mock.calls)).not.toMatch(/account-one|account-two|Wonderwall|Oasis/);
 });
 
 it.each(["connection", "post"])("does not resume or save a task after Cancel during %s", async (stage) => {

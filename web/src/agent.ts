@@ -8,6 +8,8 @@ export type { Lookup, Pending } from "./lookup-state";
 import type { Song } from "./music";
 import { LYRIC_FORMAT, PLACEMENT_RULES, annotateOccurrences, placementSchema, type LyricFormat } from "./lyric-placement";
 import { lyricSourceHints } from "./lyric-sources";
+import { diagnosticReceipt, recordDiagnostic, type DiagnosticFields, type LookupDiagnostics } from "./ai-diagnostics";
+import type { ValidationDetails, ValidationCode } from "./ai-validation";
 
 // "Get lyrics from my agent": a web.extract task on the user's own ProAgentStore
 // agent, run through the FAS proxy with the OAuth grant from fas.keys.connect.
@@ -90,6 +92,7 @@ export class LookupError extends Error {
   constructor(
     readonly kind: LookupFailure,
     readonly detail = "",
+    readonly diagnostic: DiagnosticFields = {},
   ) {
     super(detail ? `${kind}: ${detail}` : kind);
   }
@@ -141,14 +144,6 @@ const TASK_ERRORS: Record<string, LookupFailure> = {
   result_too_large: "invalid",
 };
 
-async function reasonOf(res: Response) {
-  const body = (await res.json().catch(() => null)) as {
-    error?: unknown;
-    message?: unknown;
-  } | null;
-  return String(body?.error ?? body?.message ?? res.statusText);
-}
-
 function fromResponse(status: number, reason: string): LookupError {
   if (status === 403) {
     if (reason === "not_connected" || reason === "grant_revoked")
@@ -180,12 +175,26 @@ function fromThrown(e: unknown): LookupError {
   return new LookupError("failed", message);
 }
 
-async function call(path: string, init?: RequestInit): Promise<Response> {
+async function call(path: string, init?: RequestInit, diagnostics?: LookupDiagnostics): Promise<Response> {
   try {
-    return await fas.proxy.fetch(path, init);
+    const response = await fas.proxy.fetch(path, diagnostics ? { ...init, headers: { ...init?.headers,
+      "X-FAS-Attempt-Id": diagnostics.attempt.attemptId } } : init);
+    try { diagnosticReceipt(diagnostics?.attempt, response.headers?.get?.("X-FAS-Request-Id"), response.headers?.get?.("X-FAS-Receipt-State")); } catch { /* Optional proxy metadata must not fail a response. */ }
+    return response;
   } catch (e) {
-    throw fromThrown(e);
+    try { diagnosticReceipt(diagnostics?.attempt, e && typeof e === "object" && "proxyReceiptId" in e ? e.proxyReceiptId : undefined, e && typeof e === "object" && "recordingState" in e ? e.recordingState : undefined); } catch { /* Best effort. */ }
+    const error = fromThrown(e);
+    throw new LookupError(error.kind, error.detail, { code: error.kind === "failed" ? "transport" : error.kind });
   }
+}
+export const lookupDiagnosticFields = (error: unknown): DiagnosticFields => error instanceof LookupError
+  ? { code: error.kind, ...error.diagnostic, category: error.kind } : { code: "unknown", category: "failed" };
+async function responseError(response: Response, diagnostics?: LookupDiagnostics): Promise<LookupError> {
+  const body = await response.json().catch(() => null) as { error?: unknown; message?: unknown; proxyReceiptId?: unknown } | null;
+  diagnosticReceipt(diagnostics?.attempt, body?.proxyReceiptId);
+  const reason = String(body?.error ?? body?.message ?? response.statusText);
+  const error = fromResponse(response.status, reason);
+  return new LookupError(error.kind, error.detail, { code: typeof body?.error === "string" ? body.error : error.kind, httpStatus: response.status });
 }
 
 // Sends the user to ProAgentStore to approve the app unless they already have.
@@ -205,16 +214,17 @@ export async function startLookup(
   chart?: string,
   format?: LyricFormat,
   cueOnly = false,
+  diagnostics?: LookupDiagnostics,
 ): Promise<string> {
   const res = await call(TASKS, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(buildTask(song, chart, format, cueOnly)),
-  });
-  if (!res.ok) throw fromResponse(res.status, await reasonOf(res));
+  }, diagnostics);
+  if (!res.ok) throw await responseError(res, diagnostics);
   const body = (await res.json().catch(() => null)) as { id?: unknown } | null;
   if (typeof body?.id !== "string" || !body.id)
-    throw new LookupError("failed", "no task id");
+    throw new LookupError("failed", "no task id", { code: "no_task_id" });
   return body.id;
 }
 
@@ -222,9 +232,9 @@ export async function startLookup(
 type Check = Lookup | null;
 
 // One look at the task: null while it is still running.
-export async function checkLookup(taskId: string, chart?: ChartContext): Promise<Check> {
-  const res = await call(`${TASKS}/${encodeURIComponent(taskId)}`);
-  if (!res.ok) throw fromResponse(res.status, await reasonOf(res));
+export async function checkLookup(taskId: string, chart?: ChartContext, diagnostics?: LookupDiagnostics): Promise<Check> {
+  const res = await call(`${TASKS}/${encodeURIComponent(taskId)}`, undefined, diagnostics);
+  if (!res.ok) throw await responseError(res, diagnostics);
   const task = (await res.json().catch(() => null)) as {
     status?: unknown;
     result?: unknown;
@@ -232,9 +242,10 @@ export async function checkLookup(taskId: string, chart?: ChartContext): Promise
     error?: unknown;
     reason?: unknown;
   } | null;
-  if (!task || typeof task.status !== "string")
-    throw new LookupError("failed", "unreadable reply");
+  if (!task || typeof task.status !== "string" || !["queued", "running", "completed", "failed", "cancelled"].includes(task.status))
+    throw new LookupError("failed", "unreadable reply", { code: "malformed_task" });
   if (task.status === "queued" || task.status === "running") return null;
+  recordDiagnostic(diagnostics, "task_terminal", { status: task.status, code: typeof task.error === "string" ? task.error : "none" }, true);
   if (task.status === "completed") {
     let song: CleanSong;
     try {
@@ -244,16 +255,19 @@ export async function checkLookup(taskId: string, chart?: ChartContext): Promise
       const detail = timing && "detail" in e && typeof e.detail === "string" ? e.detail : "";
       // The validator's static reason explains a refused arrangement without
       // exposing fetched lyrics, and the user's saved song remains untouched.
-      throw new LookupError(timing ? "timing" : "invalid", detail);
+      const reason = e && typeof e === "object" && "validation" in e ? e.validation as ({ code: ValidationCode } & ValidationDetails) | undefined : undefined;
+      recordDiagnostic(diagnostics, "validation_rejected", reason ?? { code: "unknown" }, true);
+      throw new LookupError(timing ? "timing" : "invalid", detail, reason ?? { code: "unknown" });
     }
     const sources = (Array.isArray(task.sources) ? task.sources : [])
       .filter((s): s is string => typeof s === "string" && /^https?:\/\//i.test(s))
       .slice(0, MAX_SOURCES);
-    return { song, sources, ...(chart ? { chart } : {}) };
+    recordDiagnostic(diagnostics, "validation_accepted", {}, true);
+    return { song, sources, ...(chart ? { chart } : {}), ...(diagnostics ? { diagnostics } : {}) };
   }
   const code = typeof task.error === "string" ? task.error : "failed";
   const reason = typeof task.reason === "string" ? task.reason : code;
-  throw new LookupError(TASK_ERRORS[code] ?? "failed", TASK_ERRORS[code] ? "" : reason);
+  throw new LookupError(TASK_ERRORS[code] ?? "failed", TASK_ERRORS[code] ? "" : reason, { code });
 }
 
 export const nextDelay = (ms: number) => Math.min(MAX_DELAY_MS, Math.round(ms * 1.5));
@@ -278,6 +292,7 @@ export async function awaitLookup(
   sleep: (ms: number, signal: AbortSignal) => Promise<void> = wait,
   now: () => number = Date.now,
   chart?: ChartContext,
+  diagnostics?: LookupDiagnostics,
 ): Promise<Lookup | null> {
   let delay = FIRST_DELAY_MS;
   let errors = 0;
@@ -285,10 +300,10 @@ export async function awaitLookup(
     await sleep(delay, signal);
     if (signal.aborted) return null;
     try {
-      const done = await checkLookup(taskId, chart);
+      const done = await checkLookup(taskId, chart, diagnostics);
       errors = 0;
       if (done) return done;
-      if (now() - startedAt > GIVE_UP_MS) throw new LookupError("timeout");
+      if (now() - startedAt > GIVE_UP_MS) throw new LookupError("timeout", "", { code: "poll_timeout" });
     } catch (e) {
       // A dropped connection is retried; an answer from the server is final.
       const transient =

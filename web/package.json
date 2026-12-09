@@ -11,7 +11,7 @@
     "quality:lyrics": "vitest run scripts/lyrics-quality.test.ts --maxWorkers=1"
   },
   "dependencies": {
-    "@freeappstore/sdk": "^0.22.0",
+    "@freeappstore/sdk": "0.22.2",
     "lucide-react": "^1.72.0",
     "react": "^19",
     "react-dom": "^19"

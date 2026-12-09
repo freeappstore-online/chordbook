@@ -2,36 +2,8 @@ import { useState, type ReactNode } from "react";
 import { ArrowLeft, Minus, Plus, X } from "lucide-react";
 import { transpose, type Song } from "./music";
 
-export interface ReaderPrefs {
-  size: number;
-  flats: boolean;
-  wake: boolean;
-  // Sound each chord's bass note, and a click on every beat, while playing.
-  bass: boolean;
-  metronome: boolean;
-}
-export const DEFAULT_PREFS: ReaderPrefs = {
-  size: 19,
-  flats: false,
-  wake: false,
-  bass: false,
-  metronome: false,
-};
-// Settings saved before an option existed lack it; App fills in the default.
-export function validPrefs(value: unknown): value is Partial<ReaderPrefs> {
-  const p = value as Partial<ReaderPrefs> | null;
-  const flag = (v: unknown) => v === undefined || typeof v === "boolean";
-  return (
-    !!p &&
-    Number.isInteger(p.size) &&
-    p.size! >= 14 &&
-    p.size! <= 34 &&
-    flag(p.flats) &&
-    flag(p.wake) &&
-    flag(p.bass) &&
-    flag(p.metronome)
-  );
-}
+import type { ReaderPrefs } from "./reader-preferences";
+export { DEFAULT_PREFS, validPrefs, type ReaderPrefs } from "./reader-preferences";
 
 // Song text size presets in px, smallest to largest.
 const TEXT_SIZES = [

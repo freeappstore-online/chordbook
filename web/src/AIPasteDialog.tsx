@@ -7,23 +7,27 @@ import { joinReviewLine, moveReviewBoundary, readLyricReview, splitReviewLine, w
 import { useGrowingTextarea } from "./use-growing-textarea";
 import type { Song } from "./music";
 import { fas } from "./App";
+import type { AIImportSaveResult } from "./ai-diagnostic-state";
+import { recordDiagnostic, type LookupDiagnostics } from "./ai-diagnostics";
 
 type History = { past: Song[]; current: Song | null; future: Song[] };
 const unchanged = (a: Song, b: Song) => a.body === b.body && a.key === b.key && a.bpm === b.bpm;
 
 // One shared scroll surface compares the source with the editable result.
 // Manual song creation remains in Editor; AI never saves until review is done.
-export default function AIPasteDialog({ song, chart, initialResult, initialOwner, source, onOwner, onSave, onClose }: {
+export default function AIPasteDialog({ song, chart, initialResult, initialOwner, source, diagnostics, onOwner, onSave, onClose }: {
   song: Song;
   chart?: ChartContext;
   initialResult?: Song;
   initialOwner?: string | null;
   source?: "agent";
+  diagnostics?: LookupDiagnostics;
   onOwner?: (owner: string | null) => void;
-  onSave: (song: Song, owner: string | null) => boolean;
+  onSave: (song: Song, owner: string | null) => AIImportSaveResult;
   onClose: () => void;
 }) {
   const arrangement = chart ?? chartContext(song);
+  useEffect(() => { if (initialResult) recordDiagnostic(diagnostics, "review_opened", {}, true); }, [diagnostics, initialResult]);
   const [history, setHistory] = useState<History>({ past: [], current: initialResult ?? null, future: [] });
   const [selected, setSelected] = useState<number | null>(null);
   const [editText, setEditText] = useState("");
@@ -56,7 +60,10 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
   useGrowingTextarea(selectedArea, editText);
   useGrowingTextarea(plainArea, history.current?.body ?? "", Boolean(history.current && !model?.occurrences.length));
   const close = () => {
-    if ((!dirty.current && !history.current) || window.confirm("Discard this unsaved AI import?")) closeRef.current();
+    if ((!dirty.current && !history.current) || window.confirm("Discard this unsaved AI import?")) {
+      if (history.current) recordDiagnostic(diagnostics, "discarded", {}, true);
+      closeRef.current();
+    }
   };
   const closeCurrent = useRef(close);
   closeCurrent.current = close;
@@ -199,7 +206,17 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
               setFailure("Your sign-in changed. The result was not saved; your original text and result were kept.");
               return;
             }
-            if (history.current && !onSave(history.current, owner)) setFailure("The result could not be saved. Your original text and result are still here.");
+            if (history.current) {
+              const saveAttempt = diagnostics ? (diagnostics.attempt.saveAttempt ?? 0) + 1 : undefined;
+              if (diagnostics) diagnostics.attempt.saveAttempt = saveAttempt;
+              recordDiagnostic(diagnostics, "save_attempted", { saveAttempt });
+              const result = onSave(history.current, owner);
+              if (result === true) recordDiagnostic(diagnostics, "saved", { saveAttempt });
+              else {
+                recordDiagnostic(diagnostics, "save_failed", { saveAttempt, code: result && typeof result === "object" ? result.failed : "save_failed" });
+                setFailure("The result could not be saved. Your original text and result are still here.");
+              }
+            }
           }}><Check size={17} />{history.current && (requestFailed || resultRevision !== sourceRevision) ? "Save previous result" : "Save result"}</button></div>
       </footer>
     </div>

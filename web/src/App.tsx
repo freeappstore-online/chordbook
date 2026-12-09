@@ -2,6 +2,7 @@ import SearchBar from "./SearchBar";
 import { recentSongs, useRecentlyViewed } from "./recently-viewed";
 import SongCollections, { CollectionAction } from "./SongCollections";
 import type { ChartContext } from "./ai-chart";
+import type { AIImportSaveResult, LookupDiagnostics } from "./ai-diagnostic-state";
 import { collectionChange, collectionMember } from "./collections";
 import {
   CATALOG,
@@ -14,11 +15,7 @@ import {
 } from "./catalog";
 import { songPlayback, validPlayback, type PlaybackPrefs, type SongPlayback } from "./playback";
 import { applyLookup, takeConnectResult, type Lookup, type LookupActivity, type LookupApplyResult } from "./lookup-state";
-import Settings, {
-  DEFAULT_PREFS,
-  validPrefs,
-  type ReaderPrefs,
-} from "./Settings";
+import { DEFAULT_PREFS, validPrefs, type ReaderPrefs } from "./reader-preferences";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { initApp } from "@freeappstore/sdk";
 import { ProfilePage, Shell } from "@freeappstore/sdk/ui";
@@ -52,12 +49,14 @@ import { legacyStarterChart } from "./catalog-source";
 import { pwa } from "./pwa";
 import { PWA_ERROR } from "./fas-capabilities/pwa";
 // Opened on demand: keeps the first load small.
+const Settings = lazy(() => import("./Settings"));
 const Editor = lazy(() => import("./Editor"));
 const AIPasteDialog = lazy(() => import("./AIPasteDialog"));
 const DesktopSongBridge = lazy(() => import("./DesktopSongBridge"));
 const Discover = lazy(() => import("./Discover"));
 const Reader = lazy(() => import("./Reader"));
 export const fas = initApp({ appId: "chordbook" });
+
 const INITIAL = getPreference("chordbook", "songs", validSongs);
 // An unreadable library is replaced by the next save: keep a copy of it first.
 if (!INITIAL.ok) {
@@ -131,7 +130,7 @@ export default function App() {
   );
   const playbackFor = (s: Song) => songPlayback(playback, songSlug(s), s);
   const [draft, setDraft] = useState<Song | null>(null);
-  const [aiImport, setAIImport] = useState<{ song: Song; chart?: ChartContext; baseline?: Song; initialResult?: Song; source?: "agent"; owner?: string | null } | null>(null);
+  const [aiImport, setAIImport] = useState<{ song: Song; chart?: ChartContext; baseline?: Song; initialResult?: Song; source?: "agent"; owner?: string | null; diagnostics?: LookupDiagnostics } | null>(null);
   // A Discover song opened before it is added to the library.
   const [preview, setPreview] = useState<Song | null>(opened?.preview ?? null);
   const [notice, setNotice] = useState(
@@ -349,7 +348,7 @@ export default function App() {
       return "changed";
     }
     const next = applyLookup(existing ?? target, found);
-    setAIImport({ song: existing ?? target, chart: found.chart, baseline: existing, initialResult: next, source: "agent", owner: fas.auth.user?.id ?? null });
+    setAIImport({ song: existing ?? target, chart: found.chart, baseline: existing, initialResult: next, source: "agent", owner: fas.auth.user?.id ?? null, diagnostics: found.diagnostics ? { attempt: found.diagnostics.attempt, owner: found.diagnostics.owner } : undefined });
     setPlaying(false);
     setNotice("");
     return true;
@@ -359,27 +358,27 @@ export default function App() {
     setPlaying(false);
     setAIImport({ song: { ...target }, chart, baseline: collectionMember(songsRef.current, target) });
   };
-  const saveAIImport = (next: Song, owner: string | null): boolean => {
+  const saveAIImport = (next: Song, owner: string | null): AIImportSaveResult => {
     if (!aiImport || aiImport.owner === undefined || owner !== aiImport.owner || owner !== (fas.auth.user?.id ?? null)) {
       setNotice("Your sign-in changed. The AI result was not saved.");
-      return false;
+      return { failed: "account_changed" };
     }
     if (!aiImport || !next.title.trim() || !next.body.trim()) {
       setNotice("Give the AI result a title and song text before saving. Nothing was saved.");
-      return false;
+      return { failed: "empty_draft" };
     }
     const latest = getPreference("chordbook", "songs", validSongs);
-    if (!latest.ok) { setNotice("Your library could not be read. The AI result was not saved."); return false; }
+    if (!latest.ok) { setNotice("Your library could not be read. The AI result was not saved."); return { failed: "storage_read" }; }
     const current = (latest.value ?? songsRef.current).map(withDefaultLabels);
     const existing = collectionMember(current, aiImport.baseline ?? next);
     const baseline = aiImport.baseline;
     if (baseline ? !existing || existing.id !== baseline.id || existing.body !== baseline.body || existing.key !== baseline.key || existing.bpm !== baseline.bpm : Boolean(existing)) {
       setNotice("Your library changed during this import. Your saved copy was kept; the AI result was not saved.");
-      return false;
+      return { failed: "changed" };
     }
     const cleaned = { ...(existing ?? next), title: next.title.trim(), artist: next.artist.trim(),
       body: next.body, key: next.key, bpm: next.bpm, kind: next.kind, note: next.note };
-    if (!persist(existing ? current.map(item => item.id === existing.id ? cleaned : item) : [...current, cleaned])) return false;
+    if (!persist(existing ? current.map(item => item.id === existing.id ? cleaned : item) : [...current, cleaned])) return { failed: "storage_write" };
     choose(cleaned);
     changePlayback(cleaned, { ...playbackFor(cleaned), source: "saved" });
     setAIImport(null);
@@ -496,7 +495,7 @@ export default function App() {
     >
       {onSettings && (
         <ProfilePage app={fas} signIn appName="Chordbook">
-          <Settings
+          <Suspense fallback={null}><Settings
             desktopAccessRef={setDesktopAccessSlot}
             song={saved}
             shift={saved ? playbackFor(saved).shift : 0}
@@ -509,7 +508,7 @@ export default function App() {
               setPreference("chordbook", "reader", next, validPrefs);
             }}
             back={() => navigate(`/song/${songSlug(saved)}`)}
-          />
+          /></Suspense>
         </ProfilePage>
       )}
       <div
@@ -740,7 +739,7 @@ export default function App() {
           />
           </Suspense>
         )}
-        {aiImport && <Suspense fallback={null}><AIPasteDialog song={aiImport.song} chart={aiImport.chart} initialResult={aiImport.initialResult} initialOwner={aiImport.owner} source={aiImport.source}
+        {aiImport && <Suspense fallback={null}><AIPasteDialog song={aiImport.song} chart={aiImport.chart} initialResult={aiImport.initialResult} initialOwner={aiImport.owner} source={aiImport.source} diagnostics={aiImport.diagnostics}
           onOwner={owner => setAIImport(current => current ? { ...current, owner } : null)} onSave={saveAIImport} onClose={() => setAIImport(null)} /></Suspense>}
       </div>
       <Suspense fallback={null}><DesktopSongBridge snapshot={{ songs, selected: song, playback }} settingsSlot={desktopAccessSlot} /></Suspense>

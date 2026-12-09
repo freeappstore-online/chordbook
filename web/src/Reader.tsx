@@ -398,6 +398,7 @@ export default function Reader({
               <header><strong>AI song tools</strong><button type="button" aria-label="Close AI song tools" onClick={closeTools}><X size={20} /></button></header>
               <div className="song-tools-content">
                 <Suspense fallback={<p role="status">Loading song tools…</p>}><LookupPanel song={savedSong} chart={selectedChart} active={active}
+                  diagnosticView={{ source: standardView ? "standard" : selectedChart ? "saved" : "unprepared", lessonVersion: standardView ? beatChart?.version : undefined, shift: playback.shift, rate: playback.rate, pulse: playback.pulse }}
                   onActivity={onLookupActivity ?? (() => notify(""))}
                   onResult={(found) => {
                     const applied = lookedUp(savedSong, found);
