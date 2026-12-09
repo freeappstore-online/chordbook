@@ -28,10 +28,10 @@ vi.mock("./pwa", () => ({ pwa: { addBusyGuard: () => () => {} } }));
 vi.mock("./fas-capabilities/pwa", () => ({ PWA_ERROR: "pwa-error" }));
 vi.mock("./Reader", async () => {
   const { default: LookupPanel } = await import("./LookupPanel");
-  return { default: ({ song, lookedUp, collectionActions, onLookupActivity }: {
-    song: Song; lookedUp: (target: Song, found: Lookup) => LookupApplyResult;
+  return { default: ({ song, bodySource, lookedUp, collectionActions, onLookupActivity }: {
+    song: Song; bodySource?: "catalog" | "saved"; lookedUp: (target: Song, found: Lookup) => LookupApplyResult;
     collectionActions: ReactNode; onLookupActivity: (activity: LookupActivity) => void;
-  }) => <article>{collectionActions}<LookupPanel song={song} onActivity={onLookupActivity} onPaste={() => {}}
+  }) => <article>{collectionActions}<LookupPanel song={song} diagnosticView={{ source: bodySource ?? "unknown" }} onActivity={onLookupActivity} onPaste={() => {}}
     onResult={found => { state.applied(found); return lookedUp(song, found); }} /></article> };
 });
 const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
@@ -93,6 +93,7 @@ it("opens an unsaved before/result workspace and announces success only after ex
   expect(songs()).toEqual([]);
   expect(notice()).toBe("");
   expect(review()).toBeTruthy();
+  expect(state.log.mock.calls.find(([, data]) => data.event === "request_started")?.[1].context.source).toBe("catalog");
   expect(review()!.querySelector('[aria-label="Before import"] .sheet-lines')).toBeTruthy();
   expect(review()!.querySelector('[aria-label="AI result"]')?.textContent).toContain("Alpha");
   expect(review()!.querySelector(".ai-import-original textarea")).toBeNull(); // No raw fetched page was returned.
@@ -155,6 +156,7 @@ it("keeps the original saved target and preferences until the reviewed result is
   await render(); await start(); await finish();
   expect(songs()).toEqual([own]);
   expect(state.values.get("playback")).toEqual(playback);
+  expect(state.log.mock.calls.find(([, data]) => data.event === "request_started")?.[1].context.source).toBe("saved");
   expect(notice()).toBe("");
   await saveResult();
   expect(songs()).toEqual([{ ...own, body: fetched.body, note: expect.stringContaining("https://example.com/source") }]);

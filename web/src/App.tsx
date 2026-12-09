@@ -655,6 +655,7 @@ export default function App() {
                 memory={readerMemory.current}
                 key={song.id}
                 song={song}
+                bodySource={preview ? "catalog" : "saved"}
                 collectionActions={<SongCollections
                   inLibrary={Boolean(membership)}
                   inSetlist={Boolean(membership?.favorite)}

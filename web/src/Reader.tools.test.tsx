@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import Reader from "./Reader";
 import { DEFAULT_PREFS } from "./Settings";
-import { catalogBySlug, catalogSong } from "./catalog";
+import { CATALOG, catalogBySlug, catalogSong, songSlug } from "./catalog";
 import { beatLesson } from "./beat-lessons";
 import { fas } from "./App";
 import { getPending, pendingKey, setPending } from "./agent";
@@ -32,7 +32,7 @@ async function view(source?: "saved", initiallyPlaying = false, hallelujah = fal
   let playback: PlaybackPrefs = { shift: 2, rate: 90, source };
   const edit = vi.fn(), lookedUp = vi.fn(), notify = vi.fn();
   let playing = initiallyPlaying;
-  const render = () => root.render(<Reader song={song} beatChart={beatLesson(song, slug)}
+  const render = () => root.render(<Reader song={song} bodySource="saved" beatChart={beatLesson(song, slug)}
     playback={playback} setPlayback={(next) => { playback = next; render(); }} prefs={DEFAULT_PREFS}
     memory={new Map()} active playing={playing} setPlaying={(value) => { playing = value; render(); }} edit={edit} lookedUp={lookedUp}
     actionsSlot={actions} notify={notify} next={() => {}} />);
@@ -97,6 +97,33 @@ it("sends the selected chart and keeps its original key/clock snapshot when the 
     } finally {
       await v.close(); localStorage.clear(); call.mockRestore();
     }
+  }
+});
+
+it("records the actual catalog or personal body origin independently of whether it contains chords", async () => {
+  vi.useFakeTimers();
+  const entry = CATALOG.find(candidate => candidate.chart && !candidate.starter && candidate.chart.body.length < 1000 && !beatLesson(catalogSong(candidate), songSlug(catalogSong(candidate))))!;
+  expect(entry).toBeTruthy();
+  const catalog = Object.freeze(catalogSong(entry));
+  const saved = Object.freeze({ ...catalog, id: "synthetic-personal-copy", title: "Synthetic personal title", artist: "Synthetic artist", kind: "original" as const, body: "Synthetic personal text without chord notation" });
+  for (const [song, bodySource] of [[catalog, "catalog"], [saved, "saved"]] as const) {
+    const host = document.createElement("div"), actions = document.createElement("div");
+    document.body.append(actions, host); const root = createRoot(host);
+    const before = JSON.stringify(song);
+    const fetch = vi.spyOn(fas.proxy, "fetch").mockResolvedValue(new Response(JSON.stringify({ id: "origin-task", status: "running" })));
+    try {
+      await act(async () => { root.render(<Reader song={song} bodySource={bodySource} playback={{ shift: 2, rate: 90 }}
+        setPlayback={() => {}} prefs={DEFAULT_PREFS} memory={new Map()} active playing={false} setPlaying={() => {}}
+        edit={() => {}} lookedUp={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />); await import("./LookupPanel"); });
+      await act(() => actions.querySelector<HTMLButtonElement>('[aria-label="AI song tools"]')!.click());
+      const start = [...actions.querySelectorAll<HTMLButtonElement>(".song-tools button")].find(button => button.textContent?.includes("Get lyrics from my agent"))!;
+      await act(() => start.click());
+      expect(fetch.mock.calls.filter(([, init]) => init?.method === "POST")).toHaveLength(1);
+      const pending = getPending(pendingKey(song, "account-one"));
+      expect(pending?.diagnostic?.context).toMatchObject({ source: bodySource, lesson: "none", shift: 2, rate: 90 });
+      expect(Boolean(pending?.chart)).toBe(bodySource === "catalog");
+      expect(JSON.stringify(song)).toBe(before);
+    } finally { await act(() => root.unmount()); host.remove(); actions.remove(); localStorage.clear(); fetch.mockRestore(); }
   }
 });
 

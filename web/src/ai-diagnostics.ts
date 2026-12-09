@@ -15,7 +15,7 @@ export const DIAGNOSTICS_CLOUD_ENABLED = true;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const observerId = crypto.randomUUID();
 const TASK_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,199}$/;
-const SOURCES = ["standard", "saved", "unprepared", "unknown"] as const;
+const SOURCES = ["standard", "catalog", "saved", "unprepared", "unknown"] as const;
 const knownLesson = (version: string) => {
   const prepared = version.match(/^([a-z0-9-]+)-bar-changes-([1-9]\d{0,4})$/);
   if (prepared && Object.prototype.hasOwnProperty.call(PREPARED_CHARTS, prepared[1])) return version;
@@ -49,7 +49,7 @@ export function createDiagnosticAttempt(song: Song, chart?: ChartContext, view?:
     const meters = [...new Set(events.map(event => event.meter))];
     Object.assign(context, { build: import.meta.env.VITE_COMMIT_SHA ?? "unknown", prompt: LOOKUP_PROMPT_REVISION,
       protocol: chart?.lyricFormat ?? "song-body-v1", validation: LOOKUP_VALIDATION_REVISION,
-      source: view?.source ?? (chart ? "unknown" : "unprepared"), lesson: view?.lessonVersion ?? "none",
+      source: view?.source ?? "unknown", lesson: view?.lessonVersion ?? "none",
       bpm: chart?.bpm ?? song.bpm, key: chart?.key ?? song.key, capo: song.capo,
       shift: view?.shift, rate: view?.rate,
       ...(chart ? { cueOnly: chart.cueOnly === true, wordCues: chart.wordCues === true, onsetAnchorCount: chart.onsetAnchors?.length ?? 0, occurrences: events.length, ticks: events.reduce((total, event) => total + event.beats, 0), pulse: ticksPerPulse(chart.body, events),

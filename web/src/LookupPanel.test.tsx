@@ -342,7 +342,7 @@ it("keeps delayed POST context on its original account without logging or applyi
   await act(async () => resolve(json(200, { id: "task_11111111-1111-4111-8111-111111111111", status: "running" })));
   expect(onResult).not.toHaveBeenCalled();
   expect(diagnosticLog).toHaveBeenCalledTimes(count);
-  expect(getPending(pendingKey(song, "account-one"))?.diagnostic).toMatchObject({ history: "new", context: { source: "unprepared" } });
+  expect(getPending(pendingKey(song, "account-one"))?.diagnostic).toMatchObject({ history: "new", context: { source: "unknown" } });
   expect(getPending(pendingKey(song, "account-two"))).toBeUndefined();
   expect(JSON.stringify(diagnosticLog.mock.calls)).not.toMatch(/account-one|account-two|Wonderwall|Oasis/);
 });

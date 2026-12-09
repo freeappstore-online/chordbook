@@ -36,7 +36,7 @@ describe("AI request diagnostics", () => {
   });
   it("leaves no-chart musical facts absent and old pending request context unknown", () => {
     const none = createDiagnosticAttempt(source);
-    expect(none.context).toMatchObject({ source: "unprepared", protocol: "song-body-v1" });
+    expect(none.context).toMatchObject({ source: "unknown", protocol: "song-body-v1" });
     expect(none.context.occurrences).toBeUndefined();
     const legacy = createDiagnosticAttempt(source, chartContext(source), { source: "saved" }, true);
     expect(legacy).toMatchObject({ history: "legacy", context: { source: "unknown", lesson: "unknown", prompt: "unknown", protocol: "unknown", validation: "unknown" } });

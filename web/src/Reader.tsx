@@ -61,6 +61,7 @@ const CHORD_SITES: [string, (q: string) => string][] = [
 ];
 export default function Reader({
   song: savedSong,
+  bodySource = "unknown",
   beatChart,
   playback,
   setPlayback,
@@ -79,6 +80,8 @@ export default function Reader({
   next,
 }: {
   song: Song;
+  // The body App actually passed, independent of library membership or chords.
+  bodySource?: "catalog" | "saved" | "unknown";
   beatChart?: BeatLesson;
   playback: PlaybackPrefs;
   setPlayback: (value: PlaybackPrefs) => void;
@@ -398,7 +401,7 @@ export default function Reader({
               <header><strong>AI song tools</strong><button type="button" aria-label="Close AI song tools" onClick={closeTools}><X size={20} /></button></header>
               <div className="song-tools-content">
                 <Suspense fallback={<p role="status">Loading song tools…</p>}><LookupPanel song={savedSong} chart={selectedChart} active={active}
-                  diagnosticView={{ source: standardView ? "standard" : selectedChart ? "saved" : "unprepared", lessonVersion: standardView ? beatChart?.version : undefined, shift: playback.shift, rate: playback.rate, pulse: playback.pulse }}
+                  diagnosticView={{ source: standardView ? "standard" : bodySource, lessonVersion: standardView ? beatChart?.version : undefined, shift: playback.shift, rate: playback.rate, pulse: playback.pulse }}
                   onActivity={onLookupActivity ?? (() => notify(""))}
                   onResult={(found) => {
                     const applied = lookedUp(savedSong, found);

@@ -1,9 +1,9 @@
 import type { ValidationDetails } from "./ai-validation";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export interface LookupViewContext { source: "standard" | "saved" | "unprepared" | "unknown"; lessonVersion?: string; shift?: number; rate?: number; pulse?: number }
+export interface LookupViewContext { source: "standard" | "catalog" | "saved" | "unprepared" | "unknown"; lessonVersion?: string; shift?: number; rate?: number; pulse?: number }
 export interface DiagnosticContext {
-  build: string; prompt: string; protocol: string; validation: string; source: "standard" | "saved" | "unprepared" | "unknown"; lesson: string;
+  build: string; prompt: string; protocol: string; validation: string; source: "standard" | "catalog" | "saved" | "unprepared" | "unknown"; lesson: string;
   cueOnly?: boolean; wordCues?: boolean; onsetAnchorCount?: number;
   occurrences?: number; ticks?: number; pulse?: number; pickup?: number; bpm?: number; capo?: number; key?: string;
   meters?: string[]; metersComplete?: boolean; shift?: number; rate?: number; displayedPulse?: number;
