@@ -66,6 +66,7 @@ async function start() { await act(async () => lookup().click()); }
 async function finish() { await act(async () => { await vi.advanceTimersByTimeAsync(2100); await import("./AIPasteDialog"); }); }
 const diagnosticEvents = () => state.log.mock.calls.map(([, data]) => data as { event: string; attemptId: string; saveAttempt?: number; code?: string });
 const review = () => host.querySelector<HTMLElement>(".ai-import-dialog");
+const conflictReplace = () => [...review()!.querySelectorAll<HTMLButtonElement>("button")].find(button => button.textContent === "Replace my saved copy with this result");
 async function saveResult() {
   const button = review()?.querySelector<HTMLButtonElement>(".ai-import-footer button.primary");
   expect(button).toBeTruthy();
@@ -241,8 +242,15 @@ it("rechecks a new matching personal copy created after the preview opened", asy
   await saveResult();
   expect(songs()).toEqual([personal]);
   expect(review()).toBeTruthy();
-  expect(notice()).toContain("library changed during this import");
+  expect(review()!.textContent).toContain("Your saved copy of this song changed while this was open");
   expect(notice()).not.toContain("AI result saved");
+  expect(state.log).toHaveBeenCalledWith("chordbook.import_conflict", { fields: ["added"] });
+  // An explicit choice saves over the current copy, once.
+  await act(() => conflictReplace()!.click());
+  expect(songs()).toHaveLength(1);
+  expect(songs()[0]).toMatchObject({ id: personal.id, favorite: true, body: fetched.body });
+  expect(review()).toBeNull();
+  expect(notice()).toContain("AI result saved to My library on this device.");
 });
 
 it.each(["edit", "delete"])("rechecks a personal %s after the preview opened", async change => {
@@ -255,6 +263,11 @@ it.each(["edit", "delete"])("rechecks a personal %s after the preview opened", a
   await saveResult();
   expect(songs()).toEqual(current);
   expect(review()).toBeTruthy();
-  expect(notice()).toContain("library changed during this import");
+  expect(review()!.textContent).toContain("Your saved copy of this song changed while this was open");
   expect(notice()).not.toContain("AI result saved");
+  expect(state.log).toHaveBeenCalledWith("chordbook.import_conflict", { fields: change === "delete" ? ["missing"] : ["body"] });
+  await act(() => conflictReplace()!.click());
+  expect(songs()).toHaveLength(1);
+  expect(songs()[0]).toMatchObject({ body: fetched.body, kind: "original" });
+  expect(review()).toBeNull();
 });

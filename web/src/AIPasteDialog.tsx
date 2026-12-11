@@ -26,7 +26,7 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
   note?: string;
   diagnostics?: LookupDiagnostics;
   onOwner?: (owner: string | null) => void;
-  onSave: (song: Song, owner: string | null) => AIImportSaveResult;
+  onSave: (song: Song, owner: string | null, replace?: boolean) => AIImportSaveResult;
   onClose: () => void;
 }) {
   const arrangement = chart ?? chartContext(song);
@@ -36,6 +36,8 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
   const [selected, setSelected] = useState<number | null>(null);
   const [editText, setEditText] = useState("");
   const [failure, setFailure] = useState("");
+  // The library copy changed while this was open: saving needs a choice (#98).
+  const [conflict, setConflict] = useState(false);
   const [invalid, setInvalid] = useState(false);
   const [pane, setPane] = useState<"original" | "result">(initialResult ? "result" : "original");
   const [details, setDetails] = useState(false);
@@ -57,6 +59,25 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
   latest.current = { song, current: history.current };
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
+  const save = (replace: boolean) => {
+    if (owner === undefined || owner !== (fas.auth.user?.id ?? null)) {
+      setFailure("Your sign-in changed. The result was not saved; your original text and result were kept.");
+      return;
+    }
+    if (!history.current) return;
+    const saveAttempt = diagnostics ? (diagnostics.attempt.saveAttempt ?? 0) + 1 : undefined;
+    if (diagnostics) diagnostics.attempt.saveAttempt = saveAttempt;
+    recordDiagnostic(diagnostics, "save_attempted", { saveAttempt });
+    const result = onSave(history.current, owner, replace);
+    setConflict(false); setFailure("");
+    if (result === true) recordDiagnostic(diagnostics, "saved", { saveAttempt });
+    else {
+      const code = result && typeof result === "object" ? result.failed : "save_failed";
+      recordDiagnostic(diagnostics, "save_failed", { saveAttempt, code });
+      if (code === "changed") setConflict(true);
+      else setFailure("The result could not be saved. Your original text and result are still here.");
+    }
+  };
   let model: ReturnType<typeof readLyricReview> | null = null;
   try { if (history.current) model = readLyricReview(history.current.body); }
   catch { /* An uncharted result remains editable as plain song text. */ }
@@ -199,28 +220,16 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
             </> : <label className="ai-plain-result">Song text<textarea ref={plainArea} value={history.current.body} onChange={event => commit({ ...history.current!, body: event.target.value })} /></label>}
           </> : <p className="ai-import-empty">Populate the result to review and adjust it here.</p>}
           {failure && <p className="field-error" role="alert">{failure}</p>}
+          {conflict && <p className="field-error" role="alert">
+            Your saved copy of this song changed while this was open, maybe in another tab. Nothing was saved yet.{" "}
+            <button type="button" className="underline" onClick={() => save(true)}>Replace my saved copy with this result</button>
+          </p>}
         </section>
       </div>
       <footer className="editor-footer ai-import-footer">
         <span className="draft-note">Nothing is saved until you save this result.</span>
         <div><button type="button" className="secondary" onClick={close}>Cancel</button>
-          <button type="button" className="primary" disabled={!history.current || invalid || busy || accountChanged} onClick={() => {
-            if (owner === undefined || owner !== (fas.auth.user?.id ?? null)) {
-              setFailure("Your sign-in changed. The result was not saved; your original text and result were kept.");
-              return;
-            }
-            if (history.current) {
-              const saveAttempt = diagnostics ? (diagnostics.attempt.saveAttempt ?? 0) + 1 : undefined;
-              if (diagnostics) diagnostics.attempt.saveAttempt = saveAttempt;
-              recordDiagnostic(diagnostics, "save_attempted", { saveAttempt });
-              const result = onSave(history.current, owner);
-              if (result === true) recordDiagnostic(diagnostics, "saved", { saveAttempt });
-              else {
-                recordDiagnostic(diagnostics, "save_failed", { saveAttempt, code: result && typeof result === "object" ? result.failed : "save_failed" });
-                setFailure("The result could not be saved. Your original text and result are still here.");
-              }
-            }
-          }}><Check size={17} />{history.current && (requestFailed || resultRevision !== sourceRevision) ? "Save previous result" : "Save result"}</button></div>
+          <button type="button" className="primary" disabled={!history.current || invalid || busy || accountChanged} onClick={() => save(false)}><Check size={17} />{history.current && (requestFailed || resultRevision !== sourceRevision) ? "Save previous result" : "Save result"}</button></div>
       </footer>
     </div>
   </div>;

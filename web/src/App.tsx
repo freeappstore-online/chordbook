@@ -358,7 +358,9 @@ export default function App() {
     setPlaying(false);
     setAIImport({ song: { ...target }, chart, baseline: collectionMember(songsRef.current, target) });
   };
-  const saveAIImport = (next: Song, owner: string | null): AIImportSaveResult => {
+  // replace: the user chose to save over a library copy that changed while
+  // the import was open (#98).
+  const saveAIImport = (next: Song, owner: string | null, replace = false): AIImportSaveResult => {
     if (!aiImport || aiImport.owner === undefined || owner !== aiImport.owner || owner !== (fas.auth.user?.id ?? null)) {
       setNotice("Your sign-in changed. The AI result was not saved.");
       return { failed: "account_changed" };
@@ -372,8 +374,12 @@ export default function App() {
     const current = (latest.value ?? songsRef.current).map(withDefaultLabels);
     const existing = collectionMember(current, aiImport.baseline ?? next);
     const baseline = aiImport.baseline;
-    if (baseline ? !existing || existing.id !== baseline.id || existing.body !== baseline.body || existing.key !== baseline.key || existing.bpm !== baseline.bpm : Boolean(existing)) {
-      setNotice("Your library changed during this import. Your saved copy was kept; the AI result was not saved.");
+    const changed = baseline
+      ? !existing ? ["missing"] : (["id", "body", "key", "bpm"] as const).filter(field => existing[field] !== baseline[field])
+      : existing ? ["added"] : [];
+    if (changed.length && !replace) {
+      // Field names only, never lyrics, so a report can be diagnosed.
+      fas.log?.warn?.("chordbook.import_conflict", { fields: changed });
       return { failed: "changed" };
     }
     const cleaned = { ...(existing ?? next), title: next.title.trim(), artist: next.artist.trim(),

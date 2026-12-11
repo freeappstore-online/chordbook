@@ -45,7 +45,7 @@ it("separates AI input and natural result preview from manual metadata controls,
   expect(save).not.toHaveBeenCalled();
   expect(host.querySelectorAll(".ai-result-sheet .chord-name")).toHaveLength(2);
   await act(() => action("Save result").click());
-  expect(save).toHaveBeenCalledWith(expect.objectContaining({ title: original.title, artist: original.artist, key: "D", bpm: 168, capo: 3, kind: "original" }), null);
+  expect(save).toHaveBeenCalledWith(expect.objectContaining({ title: original.title, artist: original.artist, key: "D", bpm: 168, capo: 3, kind: "original" }), null, false);
   expect(original.body).toBe("[D]My saved words");
 });
 
@@ -58,7 +58,7 @@ it("parses lyrics the agent copied as pasted text and keeps where they came from
   expect(host.textContent).toContain(note);
   await act(() => cleanup.onResult({ title: "Synthetic", body: "{time: 12/8}\n{pulse: 3}\n{beats: 6,6}\n[D]one [A]two" }, true));
   await act(() => action("Save result").click());
-  expect(save).toHaveBeenCalledWith(expect.objectContaining({ note, kind: "original", key: "D", bpm: 168 }), null);
+  expect(save).toHaveBeenCalledWith(expect.objectContaining({ note, kind: "original", key: "D", bpm: 168 }), null, false);
 });
 
 it("edits one occurrence in place and moves words/lines with undo while preserving the complete clock", async () => {
@@ -174,7 +174,7 @@ it("binds a result after a guest signs in rather than binding the empty workspac
   expect(owner).toHaveBeenCalledWith("signed-in-account");
   expect(action("Save result").disabled).toBe(false);
   await act(() => action("Save result").click());
-  expect(save).toHaveBeenCalledWith(expect.objectContaining({ body: result.body }), "signed-in-account");
+  expect(save).toHaveBeenCalledWith(expect.objectContaining({ body: result.body }), "signed-in-account", false);
 });
 
 it("discards a late paste result from the request's previous account", async () => {
