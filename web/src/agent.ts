@@ -6,7 +6,7 @@ import { PROVIDER, type Lookup } from "./lookup-state";
 export { PROVIDER, getPending, lookupNote, pendingKey, setPending, takeConnectResult } from "./lookup-state";
 export type { Lookup, Pending } from "./lookup-state";
 import type { Song } from "./music";
-import { lyricSourceHints } from "./lyric-sources";
+import { AVOID_LYRIC_SITES, lyricPages, lyricSourceHints } from "./lyric-sources";
 import { diagnosticReceipt, recordDiagnostic, type DiagnosticFields, type LookupDiagnostics } from "./ai-diagnostics";
 
 // "Get lyrics from my agent": a web.extract copy-mode task on the user's own
@@ -25,9 +25,13 @@ const MAX_SOURCES = 3;
 
 export function buildTask(song: Pick<Song, "title" | "artist">) {
   const name = `"${song.title}"${song.artist ? ` by ${song.artist}` : ""}`;
-  const hints = lyricSourceHints(song);
-  const instruction = `Find a web page that shows the complete lyrics of the song ${name}. Verify the song title and artist on the page itself: a search snippet or a page for another song does not count. Prefer an official artist or publisher page; if a page is blocked, move on.` +
-    (hints.length ? ` Start with this previously checked page: ${hints.join(" ")}.` : "");
+  const pages = lyricPages(song);
+  const hints = pages.length ? [] : lyricSourceHints(song);
+  // The tested site order (#101): open pages directly, search only as a fallback.
+  const instruction = `Find a web page that shows the complete lyrics of the song ${name}. Verify the song title and artist on the page itself: a search snippet or a page for another song does not count. If a page is blocked, missing or incomplete, move on.` +
+    (pages.length ? ` Open these pages directly, in this order, and use the first one that shows the complete lyrics: ${pages.map((page, i) => `${i + 1}) ${page.url}`).join(" ")}. Do not reach AZLyrics through a search result: its search links go through a redirect that blocks.` : "") +
+    (hints.length ? ` Start with this previously checked page: ${hints.join(" ")}.` : "") +
+    ` If none of them works, search the web; good sources are elyrics.net, lyrics.az and lyrics.com, and hymnary.org or hymnal.net for hymns. Skip ${AVOID_LYRIC_SITES.join(", ")}: they block automated visitors or no longer exist.`;
   return { type: "web.extract", input: { mode: "copy", instruction } };
 }
 

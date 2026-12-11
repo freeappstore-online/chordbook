@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { lyricPages } from "./lyric-sources";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ProxyNoGrantError } from "@freeappstore/sdk";
 import { fas } from "./App";
@@ -50,6 +51,26 @@ describe("request building", () => {
     expect(buildTask({ title: "Let It Be", artist: "Different Artist" }).input.instruction).not.toContain("thebeatles.com");
     expect(buildTask({ title: "Hey Jude", artist: "The Beatles" }).input.instruction).toContain("https://www.thebeatles.com/hey-jude");
     expect(buildTask({ title: "Hallelujah", artist: "Leonard Cohen" }).input.instruction).toContain("hallelujah-chords-64977");
+  });
+  it("sends the tested lyric pages in order, with the sites to skip (#101)", () => {
+    const text = buildTask({ title: "Let It Be", artist: "The Beatles" }).input.instruction;
+    const order = ["https://www.thebeatles.com/let-it-be-1", "https://www.azlyrics.com/lyrics/beatles/letitbe.html",
+      "https://www.songfacts.com/lyrics/the-beatles/let-it-be", "https://www.musixmatch.com/lyrics/The-Beatles/Let-It-Be"];
+    expect(order.map(url => text.indexOf(url))).toEqual([...order.map(url => text.indexOf(url))].sort((a, b) => a - b));
+    expect(order.every(url => text.includes(url))).toBe(true);
+    expect(text).toContain("Skip genius.com");
+    expect(text).toContain("Do not reach AZLyrics through a search result");
+  });
+  it("builds each site's own address from the title and artist", () => {
+    expect(lyricPages({ title: "Don't Stop Believin'", artist: "Journey" }).map(page => page.url)).toEqual([
+      "https://www.azlyrics.com/lyrics/journey/dontstopbelievin.html",
+      "https://www.songfacts.com/lyrics/journey/dont-stop-believin",
+      "https://www.musixmatch.com/lyrics/Journey/Dont-Stop-Believin",
+    ]);
+    expect(lyricPages({ title: "Have You Ever Seen the Rain?", artist: "Creedence Clearwater Revival" })[0].url)
+      .toBe("https://www.azlyrics.com/lyrics/creedenceclearwaterrevival/haveyoueverseentherain.html");
+    expect(lyricPages({ title: "The Rain", artist: "The" })[0].url).toBe("https://www.azlyrics.com/lyrics/the/therain.html");
+    expect(lyricPages({ title: "Song", artist: "" })).toEqual([]);
   });
 });
 
