@@ -12,6 +12,7 @@ import {
 import { SignInPrompt } from "@freeappstore/sdk/ui";
 import { fas } from "./App";
 import { useGrowingTextarea } from "./use-growing-textarea";
+import { lyricSearchLinks } from "./lyric-sources";
 
 export default function CleanupPanel({
   onResult,
@@ -97,6 +98,7 @@ export default function CleanupPanel({
       if (alive.current) { setBusy(false); onBusyChange?.(false); }
     }
   };
+  const searchLinks = songIdentity ? lyricSearchLinks({ title: songIdentity.title, artist: songIdentity.artist ?? "" }) : [];
   const started = useRef(false);
   useEffect(() => {
     if (!initialText || started.current) return;
@@ -117,6 +119,16 @@ export default function CleanupPanel({
             />
             Use the practice chart's chords: paste only the lyrics
           </label>
+        )}
+        {searchLinks.length > 0 && (
+          <p className="text-[0.625rem] text-[var(--cb-muted)]">
+            Find it on:{" "}
+            {searchLinks.map((link, i) => <span key={link.url}>
+              {i > 0 && " · "}
+              <a className="underline" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
+            </span>)}
+            {" "}(new tab). Copy the page and paste it here.
+          </p>
         )}
         <label htmlFor="cleanup-text">
           <span className={standalone ? "visually-hidden" : undefined}>{chart ? "Pasted lyrics" : "Pasted song text"}</span>

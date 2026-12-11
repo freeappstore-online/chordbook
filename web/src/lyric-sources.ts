@@ -13,3 +13,18 @@ const LYRIC_SOURCES: Readonly<Record<string, readonly string[]>> = {
 export function lyricSourceHints(song: Pick<Song, "title" | "artist">): readonly string[] {
   return LYRIC_SOURCES[identity(song.title, song.artist)] ?? [];
 }
+
+// Pages to open in a new tab, copy and paste into Paste with AI (#97). Links
+// only: the app fetches nothing from them.
+export function lyricSearchLinks(song: Pick<Song, "title" | "artist">): { label: string; url: string }[] {
+  const title = song.title.trim();
+  if (!title) return [];
+  const query = encodeURIComponent(`${title} ${song.artist.trim()}`.trim());
+  return [
+    ...lyricSourceHints(song).map(url => ({ label: new URL(url).hostname.replace(/^www\./, ""), url })),
+    { label: "Musixmatch", url: `https://www.musixmatch.com/search?query=${query}` },
+    { label: "Lyrics.com", url: `https://www.lyrics.com/serp.php?st=${query}` },
+    { label: "Ultimate Guitar (chords)", url: `https://www.ultimate-guitar.com/search.php?search_type=title&value=${query}` },
+    { label: "Web search", url: `https://duckduckgo.com/?q=${encodeURIComponent(`${title} ${song.artist.trim()} lyrics`.trim())}` },
+  ];
+}

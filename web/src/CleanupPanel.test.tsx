@@ -61,7 +61,7 @@ it.each([
   await act(() => root.render(<CleanupPanel onResult={onResult} chart={chart} chartFirst songIdentity={identity} open />));
   await input(original);
   await act(async () => action().click());
-  const link = host.querySelector<HTMLAnchorElement>("a")!;
+  const link = host.querySelector<HTMLAnchorElement>(".field-error a")!;
   expect(link.textContent).toContain(`${label} (new tab)`);
   expect(link.href).toBe(settingsUrl);
   expect(link.target).toBe("_blank");
@@ -95,7 +95,7 @@ it("keeps denied or revoked consent actionable and spends only on explicit retry
   await act(async () => action().click());
   expect(cleanUpSong).toHaveBeenCalledTimes(2);
   expect(area().value).toBe("Alpha beta");
-  expect(host.querySelector<HTMLAnchorElement>("a")!.href).toBe(settingsUrl);
+  expect(host.querySelector<HTMLAnchorElement>(".field-error a")!.href).toBe(settingsUrl);
   expect(onResult).not.toHaveBeenCalled();
 });
 
@@ -168,4 +168,21 @@ it("parses text copied by the agent once, straight away, as if it had been paste
   expect(onResult).toHaveBeenCalledWith(result, true);
   await act(() => root.render(<CleanupPanel onResult={onResult} chart={chart} chartFirst initialText="Copied page text" onDirtyChange={onDirtyChange} open />));
   expect(cleanUpSong).toHaveBeenCalledTimes(1);
+});
+
+it("suggests lyric sites for the selected song, opening in a new tab", async () => {
+  await act(() => root.render(<CleanupPanel onResult={() => {}} songIdentity={{ title: "Let It Be", artist: "The Beatles" }} open />));
+  const links = [...host.querySelectorAll<HTMLAnchorElement>("a")];
+  expect(links.map(link => link.textContent)).toEqual(["thebeatles.com", "Musixmatch", "Lyrics.com", "Ultimate Guitar (chords)", "Web search"]);
+  expect(links[1].href).toBe("https://www.musixmatch.com/search?query=Let%20It%20Be%20The%20Beatles");
+  for (const link of links) {
+    expect(link.target).toBe("_blank");
+    expect(link.rel.split(" ")).toEqual(expect.arrayContaining(["noopener", "noreferrer"]));
+  }
+  expect(cleanUpSong).not.toHaveBeenCalled();
+});
+
+it("suggests no sites for a song without a title", async () => {
+  await act(() => root.render(<CleanupPanel onResult={() => {}} songIdentity={{ title: " " }} open />));
+  expect(host.querySelectorAll("a")).toHaveLength(0);
 });
