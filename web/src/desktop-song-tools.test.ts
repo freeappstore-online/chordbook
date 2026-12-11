@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { desktopSongTools, type DesktopSongSnapshot } from "./desktop-song-tools";
+import { desktopSongTools, remoteSongTools, type DesktopSongSnapshot } from "./desktop-song-tools";
 import { newSong, type Song } from "./music";
 import { songSlug } from "./catalog";
 
@@ -62,5 +62,21 @@ describe("read-only local desktop song tools", () => {
     const metadata = excessiveMetadata.call("list_songs");
     expect(metadata).toMatchObject({ songs: [{ id: null, title: "t".repeat(160), artist: "a".repeat(160) }] });
     expect(JSON.stringify(metadata).length).toBeLessThan(2000);
+  });
+});
+
+describe("remote song tools", () => {
+  const big = { ...newSong(), id: "big", title: "Big", artist: "Synthetic", body: Array.from({ length: 200 }, (_, i) => `[G]synthetic line ${i} ${"x".repeat(60)}`).join("\n"), note: "n".repeat(5000) };
+  const tools = remoteSongTools(() => ({ songs: [big], selected: big, playback: {} }));
+  const call = (name: string, args: Record<string, unknown>) => tools.find(tool => tool.name === name)!.handler(args, { signal: new AbortController().signal, deadline: 0 }) as Record<string, any>;
+  it("are read-only and keep every reply under the relay's 12 KiB limit", () => {
+    expect(tools.every(tool => tool.readOnly && !tool.destructive)).toBe(true);
+    const page = call("read_song", { id: "big" });
+    expect(new TextEncoder().encode(JSON.stringify(page)).length).toBeLessThan(12 * 1024);
+    expect(page.body.nextLine).toBeGreaterThan(0);
+    expect(call("read_song", { id: "big", startLine: page.body.nextLine }).body.startLine).toBe(page.body.nextLine);
+  });
+  it("return errors as { error } instead of throwing", () => {
+    expect(call("read_song", { id: "missing" })).toEqual({ error: expect.stringContaining("not in this window/tab") });
   });
 });

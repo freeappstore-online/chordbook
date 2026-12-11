@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { Song } from "./music";
 
 const storage = vi.hoisted(() => ({ values: new Map<string, unknown>(), fail: false }));
-vi.mock("@freeappstore/sdk", () => ({ initApp: () => ({}) }));
+vi.mock("@freeappstore/sdk", () => ({ initApp: () => ({ auth: { user: null, onChange: () => () => {} } }) }));
 vi.mock("@freeappstore/sdk/ui", () => ({
   Shell: ({ children, headerActions }: { children: ReactNode; headerActions: ReactNode }) => <div>{headerActions}{children}</div>,
   ProfilePage: ({ children }: { children: ReactNode }) => <div>{children}</div>,

@@ -1,4 +1,5 @@
 import type { AppTool } from "@freeappstore/sdk/bridge";
+import { RUNTIME_LIMITS, type RuntimeTool } from "@freeappstore/sdk";
 import { beatLesson } from "./beat-lessons";
 import { legacyStarterChart } from "./catalog-source";
 import { songSlug } from "./catalog";
@@ -19,7 +20,8 @@ const summary = (song: Song) => ({ ...identity(song), key: song.key,
 
 // Strict projections keep auth state, arbitrary app state and storage keys out
 // of the bridge. Every read runs against the latest local snapshot.
-export function desktopSongTools(snapshot: () => DesktopSongSnapshot): AppTool[] {
+// bodyChars/noteChars bound one read_song reply; the remote relay caps a reply at 12 KiB.
+export function desktopSongTools(snapshot: () => DesktopSongSnapshot, { bodyChars = 40000, noteChars = 4000 } = {}): AppTool[] {
   return [{
     name: "list_songs",
     description: "Search this open Chordbook window/tab's local saved library. Returns bounded song identities and metadata, never lyrics. The same account in another browser or device has a separate library. Use read_song with an exact returned id to inspect one copy.",
@@ -53,21 +55,37 @@ export function desktopSongTools(snapshot: () => DesktopSongSnapshot): AppTool[]
       if (start > lines.length) throw new Error(`This song has ${lines.length} lines. Choose startLine from 0 to ${lines.length}.`);
       const excerpt: string[] = []; let characters = 0;
       for (const line of lines.slice(start, start + count)) {
-        const available = 40000 - characters;
+        const available = bodyChars - characters;
         if (line.length + 1 > available) break;
         excerpt.push(line); characters += line.length + 1;
       }
-      if (start < lines.length && !excerpt.length) throw new Error("This lyric line is too long for the read-only bridge's 40,000-character response limit. Use ChordPro export on this device to inspect it.");
+      if (start < lines.length && !excerpt.length) throw new Error(`This lyric line is too long for the read-only bridge's ${bodyChars.toLocaleString("en")}-character response limit. Use ChordPro export on this device to inspect it.`);
       const timeline = chordTimeline(song.body), pulse = ticksPerPulse(song.body, timeline);
       const playbackDetails = { shift: preferences.shift, rate: preferences.rate, source: preferences.source ?? "default", pulse: preferences.pulse ?? null };
       return { scope: "This window/tab's local saved library", song: summary(saved), selected: selected?.id === saved.id,
         view: displayed ? "standard" : "saved", source, lessonVersion: displayed ? standard!.version : null,
         currentlyDisplayedSource: standardSelected ? standard!.source : "My saved lyrics",
         standardVersion: standard?.version ?? null, standardAvailable: !!standard,
-        note: (song.note ?? "").slice(0, 4000), playback: playbackDetails,
+        note: (song.note ?? "").slice(0, noteChars), playback: playbackDetails,
         arrangement: { key: song.key, bpm: song.bpm, capo: song.capo, pulse, occurrences: timeline.length, ticks: timeline.reduce((total, event) => total + event.beats, 0),
           sections: song.body.split("\n").flatMap(line => { const match = line.match(/^\s*\{section:\s*([^}]+)\}\s*$/i); return match ? [match[1].slice(0, 160)] : []; }).slice(0, 200) },
         body: { startLine: start, endLine: start + excerpt.length, totalLines: lines.length, text: excerpt.join("\n"), nextLine: start + excerpt.length < lines.length ? start + excerpt.length : null } };
     },
   }];
+}
+
+// The same read-only tools for remote AI access (fas.runtime). The relay passes a
+// thrown error on only as tool_failed, so errors come back as { error }.
+export function remoteSongTools(snapshot: () => DesktopSongSnapshot): RuntimeTool[] {
+  return desktopSongTools(snapshot, { bodyChars: 6000, noteChars: 1500 }).map(tool => ({
+    name: tool.name, description: tool.description, inputSchema: tool.inputSchema as RuntimeTool["inputSchema"],
+    readOnly: true, destructive: false,
+    handler(args) {
+      try {
+        const result = tool.handler(args);
+        return new TextEncoder().encode(JSON.stringify(result)).length < RUNTIME_LIMITS.maxResultBytes - 512 ? result
+          : { error: "This reply is too large for remote access. Ask for fewer lines with lineCount." };
+      } catch (error) { return { error: error instanceof Error ? error.message : "This request failed." }; }
+    },
+  }));
 }
