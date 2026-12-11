@@ -78,7 +78,7 @@ it("opens settings from either playbar readout and returns focus to the actual t
   const song = { ...newSong(), key: "C", bpm: 100, body: "[C]one [G]two" };
   const render = () => root.render(<Reader song={song} playback={{ shift: 2, rate: 90 }} setPlayback={() => {}}
     prefs={DEFAULT_PREFS} memory={new Map()} active playing={false} setPlaying={() => {}}
-    edit={() => {}} lookedUp={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />);
+    edit={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />);
   try {
     await act(render);
     const tempo = host.querySelector<HTMLButtonElement>(".tempo-readout")!;

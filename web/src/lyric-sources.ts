@@ -25,6 +25,10 @@ export function lyricSearchLinks(song: Pick<Song, "title" | "artist">): { label:
     { label: "Musixmatch", url: `https://www.musixmatch.com/search?query=${query}` },
     { label: "Lyrics.com", url: `https://www.lyrics.com/serp.php?st=${query}` },
     { label: "Ultimate Guitar (chords)", url: `https://www.ultimate-guitar.com/search.php?search_type=title&value=${query}` },
+    { label: "Chordify", url: `https://chordify.net/search/${query}` },
+    { label: "E-Chords", url: `https://www.e-chords.com/search-all/${query}` },
+    { label: "Songsterr", url: `https://www.songsterr.com/?pattern=${query}` },
+    { label: "Chordie", url: `https://www.chordie.com/results.php?q=${query}` },
     { label: "Web search", url: `https://duckduckgo.com/?q=${encodeURIComponent(`${title} ${song.artist.trim()} lyrics`.trim())}` },
   ];
 }

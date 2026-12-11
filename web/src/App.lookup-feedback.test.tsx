@@ -3,9 +3,8 @@ import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { Song } from "./music";
-import type { Lookup, LookupActivity, LookupApplyResult } from "./lookup-state";
 
-const state = vi.hoisted(() => ({ values: new Map<string, unknown>(), failSongs: false, fetch: vi.fn(), applied: vi.fn(), log: vi.fn(), clean: vi.fn() }));
+const state = vi.hoisted(() => ({ values: new Map<string, unknown>(), failSongs: false, fetch: vi.fn(), log: vi.fn(), clean: vi.fn() }));
 // Paste with AI parses the copied page text; its own request is covered in ai.test.ts.
 vi.mock("./ai", async (original) => ({ ...await original<typeof import("./ai")>(), cleanUpSong: (...args: unknown[]) => state.clean(...args) }));
 vi.mock("@freeappstore/sdk", () => ({
@@ -28,21 +27,16 @@ vi.mock("@freeappstore/sdk/persist", () => ({
 }));
 vi.mock("./pwa", () => ({ pwa: { addBusyGuard: () => () => {} } }));
 vi.mock("./fas-capabilities/pwa", () => ({ PWA_ERROR: "pwa-error" }));
-vi.mock("./Reader", async () => {
-  const { default: LookupPanel } = await import("./LookupPanel");
-  return { default: ({ song, bodySource, lookedUp, collectionActions, onLookupActivity }: {
-    song: Song; bodySource?: "catalog" | "saved"; lookedUp: (target: Song, found: Lookup) => LookupApplyResult;
-    collectionActions: ReactNode; onLookupActivity: (activity: LookupActivity) => void;
-  }) => <article>{collectionActions}<LookupPanel song={song} diagnosticView={{ source: bodySource ?? "unknown" }} onActivity={onLookupActivity} onPaste={() => {}}
-    onResult={found => { state.applied(found); return lookedUp(song, found); }} /></article> };
-});
+// The song's ✨ button opens the one AI pop-up, which holds the agent lookup (#100).
+vi.mock("./Reader", () => ({ default: ({ collectionActions, edit }: { collectionActions: ReactNode; edit: (paste?: boolean) => void }) =>
+  <article>{collectionActions}<button type="button" aria-label="Import with AI" onClick={() => edit(true)}>AI</button></article> }));
 const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
 const copied = { text: "Alpha beta", url: "https://example.com/source", title: "Synthetic lyrics" };
 const fetched = { title: "Synthetic", key: "D", body: "[D]Alpha [A]beta" };
 let host: HTMLDivElement, root: ReturnType<typeof createRoot>;
 beforeEach(() => {
   vi.resetModules(); vi.useFakeTimers(); vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  state.values.clear(); state.values.set("songs", []); state.failSongs = false; state.fetch.mockReset(); state.applied.mockReset(); state.log.mockReset();
+  state.values.clear(); state.values.set("songs", []); state.failSongs = false; state.fetch.mockReset(); state.log.mockReset();
   state.clean.mockReset().mockResolvedValue(fetched);
   history.replaceState(null, "", "/song/adele-someone-like-you");
   host = document.createElement("div"); document.body.append(host); root = createRoot(host);
@@ -62,7 +56,10 @@ function task(result: unknown) {
   state.fetch.mockImplementation(async (_path, init) => json(init?.method === "POST"
     ? { id: "feedback-task", status: "running" } : result));
 }
-async function start() { await act(async () => lookup().click()); }
+async function start() {
+  await act(async () => { host.querySelector<HTMLButtonElement>('[aria-label="Import with AI"]')!.click(); await import("./AIPasteDialog"); });
+  await act(async () => lookup().click());
+}
 async function finish() { await act(async () => { await vi.advanceTimersByTimeAsync(2100); await import("./AIPasteDialog"); }); }
 const diagnosticEvents = () => state.log.mock.calls.map(([, data]) => data as { event: string; attemptId: string; saveAttempt?: number; code?: string });
 const review = () => host.querySelector<HTMLElement>(".ai-import-dialog");
@@ -88,7 +85,6 @@ it.each([
   expect(notice()).toBe("");
   expect(host.textContent).toContain("No lyrics were imported.");
   expect(host.textContent).not.toContain("Fetched lyrics saved");
-  expect(state.applied).not.toHaveBeenCalled();
   expect(songs()).toEqual([{ ...chart, favorite: true }]);
 });
 
@@ -98,7 +94,6 @@ it("opens an unsaved before/result workspace and announces success only after ex
   expect(songs()).toEqual([]);
   expect(notice()).toBe("");
   expect(review()).toBeTruthy();
-  expect(state.log.mock.calls.find(([, data]) => data.event === "request_started")?.[1].context.source).toBe("catalog");
   expect(review()!.querySelector('[aria-label="AI result"]')?.textContent).toContain("Alpha");
   expect(state.clean).toHaveBeenCalledTimes(1);
   expect(state.clean.mock.calls[0][0]).toBe(copied.text); // The copied page text is parsed like a paste.
@@ -161,7 +156,6 @@ it("keeps the original saved target and preferences until the reviewed result is
   await render(); await start(); await finish();
   expect(songs()).toEqual([own]);
   expect(state.values.get("playback")).toEqual(playback);
-  expect(state.log.mock.calls.find(([, data]) => data.event === "request_started")?.[1].context.source).toBe("saved");
   expect(notice()).toBe("");
   await saveResult();
   expect(songs()).toEqual([{ ...own, body: fetched.body, note: expect.stringContaining("https://example.com/source") }]);
@@ -191,46 +185,6 @@ it("keeps an unsaved preview for Save retry on persistence failure without anoth
   expect(state.fetch).toHaveBeenCalledTimes(calls);
   expect(notice()).toContain("AI result saved");
   expect(diagnosticEvents().at(-1)).toMatchObject({ event: "saved", saveAttempt: 2 });
-});
-
-it("does not mistake a newly saved matching personal copy for a successful import", async () => {
-  task({ status: "completed", result: copied, sources: [] });
-  await render(); await start();
-  const personal: Song = { id: "personal-copy", title: "Someone Like You", artist: "Adele", body: "[E]Personal words", key: "E", bpm: 84, capo: 4, kind: "original", favorite: true, labels: ["Mine"] };
-  state.values.set("songs", [personal]); // Another tab saves before the React watcher runs.
-  await finish();
-  expect(songs()).toEqual([personal]);
-  expect(host.textContent).toContain("No lyrics were imported.");
-  expect(host.textContent).toContain("saved arrangement changed");
-  expect(host.textContent).not.toContain("Retry opening fetched result");
-  expect(notice()).not.toMatch(/saved|added/i);
-});
-
-it("keeps a same-id personal edit discovered in storage before the successful response is applied", async () => {
-  const original: Song = { id: "personal-copy", title: "Someone Like You", artist: "Adele", body: "[D]Original words", key: "D", bpm: 72, capo: 3, kind: "original", favorite: false };
-  state.values.set("songs", [original]);
-  task({ status: "completed", result: copied, sources: [] });
-  await render(); await start();
-  const edited = { ...original, body: "[D]Newer personal words" };
-  state.values.set("songs", [edited]);
-  await finish();
-  expect(songs()).toEqual([edited]);
-  expect(host.textContent).toContain("No lyrics were imported.");
-  expect(host.textContent).toContain("saved arrangement changed");
-  expect(notice()).toBe("");
-});
-
-it("does not resurrect a library song removed in another tab while its lookup was running", async () => {
-  const original: Song = { id: "personal-copy", title: "Someone Like You", artist: "Adele", body: "[D]Original words", key: "D", bpm: 72, capo: 3, kind: "original", favorite: false };
-  state.values.set("songs", [original]);
-  task({ status: "completed", result: copied, sources: [] });
-  await render(); await start();
-  state.values.set("songs", []);
-  await finish();
-  expect(songs()).toEqual([]);
-  expect(notice()).toContain("No lyrics were imported.");
-  expect(notice()).toContain("removed from My library");
-  expect(notice()).not.toContain("Fetched lyrics saved");
 });
 
 it("rechecks a new matching personal copy created after the preview opened", async () => {

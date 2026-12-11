@@ -18,7 +18,7 @@ it("plays a repeated chord at its own position and resumes its duration dots aft
   const render = () => root.render(<Reader song={song} playback={{ shift: 2, rate: 100 }} setPlayback={() => {}}
     prefs={DEFAULT_PREFS} memory={new Map()} active playing={playing}
     setPlaying={(value) => { playing = value; render(); }}
-    edit={() => {}} lookedUp={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />);
+    edit={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />);
   const buttons = () => [...host.querySelectorAll<HTMLButtonElement>(".sheet-lines .chord-name")];
   const position = () => buttons().findIndex((button) => button.classList.contains("active"));
   const filled = () => host.querySelector(".chord-name.active")?.querySelectorAll("i.filled").length;

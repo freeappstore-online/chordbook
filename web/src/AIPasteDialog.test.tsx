@@ -4,6 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import AIPasteDialog from "./AIPasteDialog";
 import type CleanupPanel from "./CleanupPanel";
+import type LookupPanel from "./LookupPanel";
 import { chordTimeline, newSong } from "./music";
 
 const auth = vi.hoisted(() => ({ id: null as string | null, changed: undefined as ((user: { id: string } | null) => void) | undefined }));
@@ -13,6 +14,8 @@ vi.mock("./App", () => ({ fas: { auth: {
 } } }));
 let cleanup: Parameters<typeof CleanupPanel>[0];
 vi.mock("./CleanupPanel", () => ({ default: (props: Parameters<typeof CleanupPanel>[0]) => { cleanup = props; return <textarea aria-label="Original song text" />; } }));
+let lookup: Parameters<typeof LookupPanel>[0] | undefined;
+vi.mock("./LookupPanel", () => ({ default: (props: Parameters<typeof LookupPanel>[0]) => { lookup = props; return <button type="button">Get lyrics from my agent</button>; } }));
 let host: HTMLDivElement, root: Root;
 const original = Object.freeze({ ...newSong(), title: "Synthetic song", artist: "Test artist", key: "D", bpm: 60, capo: 3, body: "[D]My saved words" });
 const chart = { key: "D", bpm: 168, body: "{time: 12/8}\n{pulse: 3}\n{beats: 6,6}\n[D]cue [A]cue" };
@@ -24,7 +27,7 @@ const type = async (area: HTMLTextAreaElement, value: string) => act(() => {
   area.dispatchEvent(new Event("input", { bubbles: true }));
 });
 beforeEach(() => {
-  auth.id = null; auth.changed = undefined;
+  auth.id = null; auth.changed = undefined; lookup = undefined;
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   host = document.createElement("div"); document.body.append(host); root = createRoot(host);
 });
@@ -59,6 +62,28 @@ it("parses lyrics the agent copied as pasted text and keeps where they came from
   await act(() => cleanup.onResult({ title: "Synthetic", body: "{time: 12/8}\n{pulse: 3}\n{beats: 6,6}\n[D]one [A]two" }, true));
   await act(() => action("Save result").click());
   expect(save).toHaveBeenCalledWith(expect.objectContaining({ note, kind: "original", key: "D", bpm: 168 }), null, false);
+});
+
+it("asks your agent from the same pop-up and populates the copied text there (#100)", async () => {
+  const save = vi.fn().mockReturnValue(true);
+  await show({ chart, onSave: save });
+  expect(lookup?.song).toBe(original);
+  expect(lookup?.chart).toBe(chart);
+  const before = cleanup;
+  let applied: unknown;
+  await act(() => { applied = lookup!.onResult({ text: "Copied page text", sources: ["https://lyrics.example/song"] }); });
+  expect(applied).toBe(true);
+  expect(cleanup).not.toBe(before);
+  expect(cleanup.initialText).toBe("Copied page text");
+  expect(host.textContent).toContain("https://lyrics.example/song");
+  await act(() => cleanup.onResult({ title: "Synthetic", body: "{time: 12/8}\n{pulse: 3}\n{beats: 6,6}\n[D]one [A]two" }, true));
+  await act(() => action("Save result").click());
+  expect(save).toHaveBeenCalledWith(expect.objectContaining({ note: expect.stringContaining("https://lyrics.example/song") }), null, false);
+});
+
+it("offers the agent only for a song with a title", async () => {
+  await show({ song: { ...original, title: "" } });
+  expect(lookup).toBeUndefined();
 });
 
 it("edits one occurrence in place and moves words/lines with undo while preserving the complete clock", async () => {

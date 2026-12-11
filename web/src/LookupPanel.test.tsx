@@ -20,7 +20,7 @@ const button = (label: string) =>
   Array.from(host.querySelectorAll("button")).find((b) => b.textContent?.includes(label));
 const show = async (props: Partial<Parameters<typeof LookupPanel>[0]> = {}) => {
   await act(() =>
-    root.render(<LookupPanel song={song} onResult={() => {}} onPaste={() => {}} {...props} />),
+    root.render(<LookupPanel song={song} onResult={() => {}} {...props} />),
   );
 };
 
@@ -72,13 +72,11 @@ it("opens per-app consent after no_grant even when a provider connection already
 it("shows the offline message with the paste fallback", async () => {
   vi.spyOn(fas.keys, "has").mockResolvedValue(true);
   vi.spyOn(fas.proxy, "fetch").mockResolvedValue(json(503, { error: "runner_offline" }));
-  const onPaste = vi.fn();
-  await show({ onPaste });
+  await show();
   await act(() => button("Get lyrics from my agent")!.click());
   expect(text()).toContain("computer is off or offline");
   expect(getPending(pendingKey(song, "account-one"))).toBeUndefined();
-  await act(() => button("Paste with AI")!.click());
-  expect(onPaste).toHaveBeenCalled();
+  expect(text()).toContain("You can paste the lyrics below instead.");
 });
 
 it("reports a provider content refusal without retry or paste suggestions", async () => {
@@ -88,19 +86,17 @@ it("reports a provider content refusal without retry or paste suggestions", asyn
     const fetch = vi.spyOn(fas.proxy, "fetch").mockResolvedValue(json(200, {
       id: "provider-refusal", status: "failed", error: "provider_content_filter", reason: "Private provider diagnostics",
     }));
-    const key = pendingKey(song, "account-one"), onResult = vi.fn(), onPaste = vi.fn();
+    const key = pendingKey(song, "account-one"), onResult = vi.fn();
     setPending(key, { taskId: "provider-refusal", startedAt: Date.now() });
-    await show({ onResult, onPaste });
+    await show({ onResult });
     await act(() => vi.advanceTimersByTimeAsync(2100));
     expect(text()).toContain("The AI provider blocked this lyric request under its content policy");
     expect(text()).not.toContain("Private provider diagnostics");
     expect(text()).not.toMatch(/try again|retry|paste/i);
-    expect(button("Paste with AI")).toBeUndefined();
     expect(button("Get lyrics from my agent")!.disabled).toBe(true);
     await act(() => vi.advanceTimersByTimeAsync(10000));
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(onResult).not.toHaveBeenCalled();
-    expect(onPaste).not.toHaveBeenCalled();
     expect(getPending(key)).toBeUndefined();
   } finally { vi.useRealTimers(); }
 });

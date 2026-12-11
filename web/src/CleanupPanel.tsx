@@ -91,6 +91,8 @@ export default function CleanupPanel({
       if (alive.current) {
         const error = e instanceof CleanupError ? e : new CleanupError("failed", String(e));
         if (error.kind === "provider_content_filter") setRefusedRequest(requestSignature);
+        // Kind and validation code only, never the text (#100).
+        fas.log?.warn?.("chordbook.cleanup_failed", { kind: error.kind, code: error.validation?.code ?? null, chart: withChart });
         setFailure(error);
         onFailure?.();
       }

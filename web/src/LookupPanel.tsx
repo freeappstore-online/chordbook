@@ -26,7 +26,6 @@ import { createDiagnosticAttempt, recordDiagnostic, validDiagnosticAttempt, type
 export default function LookupPanel({
   song,
   onResult,
-  onPaste,
   onActivity,
   chart,
   diagnosticView,
@@ -38,8 +37,6 @@ export default function LookupPanel({
   chart?: ChartContext;
   diagnosticView?: LookupViewContext;
   active?: boolean;
-  // Opens the paste-and-clean editor, offered after a failure.
-  onPaste: () => void;
 }) {
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<LookupError | null>(null);
@@ -220,8 +217,8 @@ export default function LookupPanel({
         </div>
       )}
       <p className="text-[0.625rem] text-[var(--cb-muted)]">
-        Your own ProAgentStore agent looks the song up on the web. Review the
-        result before saving it to this device.
+        Your own ProAgentStore agent finds the song on the web and copies its
+        lyrics into the box below.
       </p>
       <div role="status" aria-live="polite">
         {failure && (
@@ -237,9 +234,7 @@ export default function LookupPanel({
                 Connect ProAgentStore
               </button>
             )}
-            {failure.kind !== "provider_content_filter" && <button type="button" className="underline" onClick={onPaste}>
-              Paste with AI
-            </button>}
+            {failure.kind !== "provider_content_filter" && "You can paste the lyrics below instead."}
           </p>
         )}
       </div>

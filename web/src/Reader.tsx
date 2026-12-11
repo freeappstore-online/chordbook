@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
-  ExternalLink,
   Minus,
   Pause,
   Play,
@@ -9,7 +8,6 @@ import {
   Sparkles,
   SkipForward,
   Maximize,
-  X,
 } from "lucide-react";
 import {
   bassPitch,
@@ -24,44 +22,14 @@ import {
 import { Sheet } from "./Sheet";
 import type { ReaderPrefs } from "./Settings";
 import type { PlaybackPrefs } from "./playback";
-import type { Lookup } from "./agent";
 import type { BeatLesson } from "./beat-lessons";
 import { copyText, displayedSong, songCopyText } from "./song-copy";
 import SongInfo from "./SongInfo";
 import SongMenu from "./SongMenu";
-import type { LookupApplyResult, LookupActivity } from "./lookup-state";
 import { chartContext, type ChartContext } from "./chart-context";
-const LookupPanel = lazy(() => import("./LookupPanel"));
 const PlaybackControls = lazy(() => import("./PlaybackControls"));
-// Song search on the popular chord and tab sites.
-const CHORD_SITES: [string, (q: string) => string][] = [
-  [
-    "Ultimate Guitar",
-    (q) =>
-      `https://www.ultimate-guitar.com/search.php?search_type=title&value=${encodeURIComponent(q)}`,
-  ],
-  [
-    "Songsterr",
-    (q) => `https://www.songsterr.com/?pattern=${encodeURIComponent(q)}`,
-  ],
-  ["Chordify", (q) => `https://chordify.net/search/${encodeURIComponent(q)}`],
-  [
-    "E-Chords",
-    (q) => `https://www.e-chords.com/search-all/${encodeURIComponent(q)}`,
-  ],
-  [
-    "Chordie",
-    (q) => `https://www.chordie.com/results.php?q=${encodeURIComponent(q)}`,
-  ],
-  [
-    "Google",
-    (q) =>
-      `https://www.google.com/search?q=${encodeURIComponent(q + " chords")}`,
-  ],
-];
 export default function Reader({
   song: savedSong,
-  bodySource = "unknown",
   beatChart,
   playback,
   setPlayback,
@@ -71,8 +39,6 @@ export default function Reader({
   playing,
   setPlaying,
   edit,
-  lookedUp,
-  onLookupActivity,
   restore,
   actionsSlot,
   collectionActions,
@@ -80,8 +46,6 @@ export default function Reader({
   next,
 }: {
   song: Song;
-  // The body App actually passed, independent of library membership or chords.
-  bodySource?: "catalog" | "saved" | "unknown";
   beatChart?: BeatLesson;
   playback: PlaybackPrefs;
   setPlayback: (value: PlaybackPrefs) => void;
@@ -93,9 +57,6 @@ export default function Reader({
   setPlaying: (v: boolean) => void;
   // Paste opens the separate AI import workspace; manual edit opens Editor.
   edit: (paste?: boolean, chart?: ChartContext) => void;
-  // The agent lookup finished: open the unsaved result for review.
-  lookedUp: (song: Song, found: Lookup) => LookupApplyResult;
-  onLookupActivity?: (activity: LookupActivity) => void;
   // Explicitly replace a personal Amazing Grace arrangement with the standard.
   restore?: () => void;
   // Top-bar element that holds this song's actions.
@@ -115,18 +76,6 @@ export default function Reader({
   const setRate = (rate: number) => setPlayback({ ...playback, rate: Math.max(50, Math.min(150, rate)) });
   const [controls, setControls] = useState(false);
   const [information, setInformation] = useState(false);
-  const [toolsOpen, setToolsOpen] = useState(false);
-  const toolsDialog = useRef<HTMLDialogElement>(null);
-  const toolsTrigger = useRef<HTMLButtonElement>(null);
-  const closeTools = () => {
-    const wasOpen = toolsDialog.current?.open;
-    toolsDialog.current?.close(); setToolsOpen(false);
-    if (wasOpen) toolsTrigger.current?.focus();
-  };
-  const pasteWithAI = () => {
-    const selected = selectedChart;
-    closeTools(); edit(true, selected);
-  };
   const controlsTrigger = useRef<HTMLButtonElement>(null);
   const openControls = (trigger: HTMLButtonElement) => {
     controlsTrigger.current = trigger;
@@ -168,7 +117,7 @@ export default function Reader({
   const toolbarSlot = fullscreen ? fullscreenSlot : actionsSlot;
   useEffect(() => {
     const changed = () => {
-      setToolsOpen(false); setInformation(false);
+      setInformation(false);
       setFullscreen(document.fullscreenElement === reader.current);
     };
     document.addEventListener("fullscreenchange", changed);
@@ -377,8 +326,8 @@ export default function Reader({
       {toolbarSlot &&
         createPortal(
           <>
-            <button ref={toolsTrigger} type="button" className="header-icon" aria-label="AI song tools" title="AI song tools"
-              aria-haspopup="dialog" aria-expanded={toolsOpen} onClick={() => { toolsDialog.current?.showModal(); setToolsOpen(true); }}>
+            <button type="button" className="header-icon" aria-label="Import with AI" title="Import with AI"
+              aria-haspopup="dialog" onClick={() => edit(true, selectedChart)}>
               <Sparkles size={19} aria-hidden="true" />
             </button>
             <button type="button" className="header-icon" aria-label={fullscreen ? "Exit fullscreen" : "Fullscreen song"} title={fullscreen ? "Exit fullscreen" : "Fullscreen"}
@@ -396,26 +345,6 @@ export default function Reader({
               source={beatChart ? standardView ? beatChart.source : "My saved lyrics" : undefined}
               hint={beatChart ? standardView ? beatChart.hint : "Your device’s saved arrangement. Edit changes this copy." : undefined}
               holdHint={song.id === "amazing-grace" && song.body.includes("]—")} />
-            <dialog ref={toolsDialog} className="chord-shapes song-tools" aria-label="AI song tools" onClose={() => setToolsOpen(false)}
-              onCancel={(e) => { e.preventDefault(); closeTools(); }} onClick={(e) => e.target === e.currentTarget && closeTools()}>
-              <header><strong>AI song tools</strong><button type="button" aria-label="Close AI song tools" onClick={closeTools}><X size={20} /></button></header>
-              <div className="song-tools-content">
-                <Suspense fallback={<p role="status">Loading song tools…</p>}><LookupPanel song={savedSong} chart={selectedChart} active={active}
-                  diagnosticView={{ source: standardView ? "standard" : bodySource, lessonVersion: standardView ? beatChart?.version : undefined, shift: playback.shift, rate: playback.rate, pulse: playback.pulse }}
-                  onActivity={onLookupActivity ?? (() => notify(""))}
-                  onResult={(found) => {
-                    const applied = lookedUp(savedSong, found);
-                    if (applied === false || applied === "changed") return applied;
-                    setPlaying(false); setBeat(-1);
-                    closeTools();
-                    return true;
-                  }} onPaste={pasteWithAI} /></Suspense>
-                <button type="button" className="secondary" onClick={pasteWithAI}><Sparkles size={15} aria-hidden="true" /> Paste with AI</button>
-                <ul className="chord-sites">{CHORD_SITES.map(([name, url]) => <li key={name}>
-                  <a href={url(`${savedSong.title} ${savedSong.artist}`)} target="_blank" rel="noreferrer">{name} <ExternalLink size={12} /></a>
-                </li>)}</ul>
-              </div>
-            </dialog>
           </>,
           toolbarSlot,
         )}

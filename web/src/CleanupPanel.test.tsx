@@ -173,7 +173,7 @@ it("parses text copied by the agent once, straight away, as if it had been paste
 it("suggests lyric sites for the selected song, opening in a new tab", async () => {
   await act(() => root.render(<CleanupPanel onResult={() => {}} songIdentity={{ title: "Let It Be", artist: "The Beatles" }} open />));
   const links = [...host.querySelectorAll<HTMLAnchorElement>("a")];
-  expect(links.map(link => link.textContent)).toEqual(["thebeatles.com", "Musixmatch", "Lyrics.com", "Ultimate Guitar (chords)", "Web search"]);
+  expect(links.map(link => link.textContent)).toEqual(["thebeatles.com", "Musixmatch", "Lyrics.com", "Ultimate Guitar (chords)", "Chordify", "E-Chords", "Songsterr", "Chordie", "Web search"]);
   expect(links[1].href).toBe("https://www.musixmatch.com/search?query=Let%20It%20Be%20The%20Beatles");
   for (const link of links) {
     expect(link.target).toBe("_blank");

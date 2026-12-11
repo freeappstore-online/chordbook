@@ -9,13 +9,15 @@ import type { Song } from "./music";
 import { fas } from "./App";
 import type { AIImportSaveResult } from "./ai-diagnostic-state";
 import { recordDiagnostic, type LookupDiagnostics } from "./ai-diagnostics";
+import LookupPanel from "./LookupPanel";
+import { lookupNote, type LookupActivity } from "./lookup-state";
 
 type History = { past: Song[]; current: Song | null; future: Song[] };
 const unchanged = (a: Song, b: Song) => a.body === b.body && a.key === b.key && a.bpm === b.bpm;
 
-// One shared scroll surface compares the source with the editable result.
-// Manual song creation remains in Editor; AI never saves until review is done.
-export default function AIPasteDialog({ song, chart, initialResult, initialOwner, initialText, note, diagnostics, onOwner, onSave, onClose }: {
+// The one AI pop-up (#100): agent lookup, site links, paste, and review of the
+// result. Manual song creation remains in Editor; AI never saves until review is done.
+export default function AIPasteDialog({ song, chart, initialResult, initialOwner, initialText, note: initialNote, diagnostics: initialDiagnostics, onOwner, onLookupActivity, onSave, onClose }: {
   song: Song;
   chart?: ChartContext;
   initialResult?: Song;
@@ -26,10 +28,14 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
   note?: string;
   diagnostics?: LookupDiagnostics;
   onOwner?: (owner: string | null) => void;
+  onLookupActivity?: (activity: LookupActivity) => void;
   onSave: (song: Song, owner: string | null, replace?: boolean) => AIImportSaveResult;
   onClose: () => void;
 }) {
   const arrangement = chart ?? chartContext(song);
+  // Text your agent copied replaces the paste box and is populated straight away.
+  const [fetched, setFetched] = useState({ run: 0, text: initialText, note: initialNote, diagnostics: initialDiagnostics });
+  const { note, diagnostics } = fetched;
   const reviewOpened = useRef(Boolean(initialResult));
   useEffect(() => { if (initialResult) recordDiagnostic(diagnostics, "review_opened", {}, true); }, [diagnostics, initialResult]);
   const [history, setHistory] = useState<History>({ past: [], current: initialResult ?? null, future: [] });
@@ -155,7 +161,14 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
           <h3>Original</h3>
           {song.title.trim() && <p className="ai-import-song">{song.title}{song.artist.trim() && <span> · {song.artist}</span>}</p>}
           {note && <p className="ai-alignment-hint">{note}</p>}
-          <CleanupPanel standalone open initialText={initialText} songIdentity={{ title: song.title, artist: song.artist }}
+          {song.title.trim() && <LookupPanel song={song} chart={chart} onActivity={onLookupActivity}
+            onResult={found => {
+              setFetched(old => ({ run: old.run + 1, text: found.text, note: lookupNote(found),
+                diagnostics: found.diagnostics ? { attempt: found.diagnostics.attempt, owner: found.diagnostics.owner } : undefined }));
+              setSourceRevision(value => value + 1); setPane("original");
+              return true;
+            }} />}
+          <CleanupPanel key={fetched.run} standalone open initialText={fetched.text} songIdentity={{ title: song.title, artist: song.artist }}
             disabled={accountChanged} beforeRun={() => {
               if (owner === undefined || owner === (fas.auth.user?.id ?? null)) return true;
               setFailure("Your sign-in changed. This import belongs to the previous account; start another import separately.");

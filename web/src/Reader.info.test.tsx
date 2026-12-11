@@ -23,7 +23,7 @@ it("moves the actual chart guidance into information without changing playable s
   try {
     await act(() => root.render(<Reader song={song} beatChart={lesson} playback={{ shift: 0, rate: 100 }} setPlayback={() => {}}
       prefs={DEFAULT_PREFS} memory={new Map()} active playing={false} setPlaying={() => {}}
-      edit={() => {}} lookedUp={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />));
+      edit={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />));
     expect(host.querySelector(".source-hint")).toBeNull();
     expect(host.textContent).not.toContain(lesson.hint);
     expect(host.textContent).not.toContain("Album-form beginner chart");

@@ -13,6 +13,7 @@ vi.mock("./App", () => ({ fas: { auth: {
   onChange(callback: (user: { id: string; login: string }) => void) { auth.callbacks.add(callback); return () => { auth.callbacks.delete(callback); }; },
 } } }));
 vi.mock("@freeappstore/sdk/ui", () => ({ SignInPrompt: () => null }));
+vi.mock("./LookupPanel", () => ({ default: () => null }));
 vi.mock("./ai", async (original) => ({ ...await original<typeof import("./ai")>(), cleanUpSong: vi.fn(), manageKeyUrl: vi.fn() }));
 
 const original = Object.freeze({ ...newSong(), title: "Synthetic song", artist: "Test artist", key: "G", bpm: 60, capo: 3, body: "{time: 4/4}\n[G]My saved words" });

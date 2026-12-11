@@ -2,7 +2,7 @@ import SearchBar from "./SearchBar";
 import { recentSongs, useRecentlyViewed } from "./recently-viewed";
 import SongCollections, { CollectionAction } from "./SongCollections";
 import type { ChartContext } from "./ai-chart";
-import type { AIImportSaveResult, LookupDiagnostics } from "./ai-diagnostic-state";
+import type { AIImportSaveResult } from "./ai-diagnostic-state";
 import { collectionChange, collectionMember } from "./collections";
 import {
   CATALOG,
@@ -14,7 +14,7 @@ import {
   withDefaultLabels,
 } from "./catalog";
 import { songPlayback, validPlayback, type PlaybackPrefs, type SongPlayback } from "./playback";
-import { lookupNote, takeConnectResult, type Lookup, type LookupActivity, type LookupApplyResult } from "./lookup-state";
+import { takeConnectResult, type LookupActivity } from "./lookup-state";
 import { DEFAULT_PREFS, validPrefs, type ReaderPrefs } from "./reader-preferences";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { initApp } from "@freeappstore/sdk";
@@ -130,7 +130,7 @@ export default function App() {
   );
   const playbackFor = (s: Song) => songPlayback(playback, songSlug(s), s);
   const [draft, setDraft] = useState<Song | null>(null);
-  const [aiImport, setAIImport] = useState<{ song: Song; chart?: ChartContext; baseline?: Song; initialText?: string; note?: string; owner?: string | null; diagnostics?: LookupDiagnostics } | null>(null);
+  const [aiImport, setAIImport] = useState<{ song: Song; chart?: ChartContext; baseline?: Song; owner?: string | null } | null>(null);
   // A Discover song opened before it is added to the library.
   const [preview, setPreview] = useState<Song | null>(opened?.preview ?? null);
   const [notice, setNotice] = useState(
@@ -324,34 +324,6 @@ export default function App() {
     setSelected(s.id);
     setPlaying(false);
     setMobileSheet(true);
-  };
-  // A lookup by the user's agent: the song's own sheet, or a new library song
-  // when it was still a Discover preview.
-  const lookedUp = (target: Song, found: Lookup): LookupApplyResult => {
-    const latest = getPreference("chordbook", "songs", validSongs);
-    if (!latest.ok) {
-      setNotice("Saved library could not be read. No lyrics were imported.");
-      return false;
-    }
-    const wasSaved = songsRef.current.some(song => song.id === target.id);
-    const current = (latest.value ?? songsRef.current).map(withDefaultLabels);
-    const existing = collectionMember(current, target);
-    if (wasSaved && !existing) {
-      songsRef.current = current; setSongs(current);
-      setNotice("No lyrics were imported. The song was removed from My library while the lookup was running.");
-      return "changed";
-    }
-    if (existing && (existing.id !== target.id || existing.body !== target.body || existing.key !== target.key || existing.bpm !== target.bpm)) {
-      // Do not treat catalog membership/deduplication as a saved lyric import.
-      // Keep the newer personal copy, including copies created in another tab.
-      songsRef.current = current; setSongs(current);
-      return "changed";
-    }
-    // The copied page text opens in Paste with AI, which parses it for review.
-    setAIImport({ song: existing ?? target, chart: found.chart, baseline: existing, initialText: found.text, note: lookupNote(found), owner: fas.auth.user?.id ?? null, diagnostics: found.diagnostics ? { attempt: found.diagnostics.attempt, owner: found.diagnostics.owner } : undefined });
-    setPlaying(false);
-    setNotice("");
-    return true;
   };
   const openAIImport = (target: Song, chart?: ChartContext) => {
     setNotice("");
@@ -661,7 +633,6 @@ export default function App() {
                 memory={readerMemory.current}
                 key={song.id}
                 song={song}
-                bodySource={preview ? "catalog" : "saved"}
                 collectionActions={<SongCollections
                   inLibrary={Boolean(membership)}
                   inSetlist={Boolean(membership?.favorite)}
@@ -685,8 +656,6 @@ export default function App() {
                   if (paste) openAIImport(song, chart);
                   else setDraft({ ...song });
                 }}
-                lookedUp={lookedUp}
-                onLookupActivity={lookupActivity}
                 actionsSlot={readerSlot}
                 notify={setNotice}
                 next={() => {
@@ -746,8 +715,8 @@ export default function App() {
           />
           </Suspense>
         )}
-        {aiImport && <Suspense fallback={null}><AIPasteDialog song={aiImport.song} chart={aiImport.chart} initialOwner={aiImport.owner} initialText={aiImport.initialText} note={aiImport.note} diagnostics={aiImport.diagnostics}
-          onOwner={owner => setAIImport(current => current ? { ...current, owner } : null)} onSave={saveAIImport} onClose={() => setAIImport(null)} /></Suspense>}
+        {aiImport && <Suspense fallback={null}><AIPasteDialog song={aiImport.song} chart={aiImport.chart} initialOwner={aiImport.owner}
+          onOwner={owner => setAIImport(current => current ? { ...current, owner } : null)} onLookupActivity={lookupActivity} onSave={saveAIImport} onClose={() => setAIImport(null)} /></Suspense>}
       </div>
       <Suspense fallback={null}><DesktopSongBridge snapshot={{ songs, selected: song, playback }} settingsSlot={desktopAccessSlot} /></Suspense>
     </Shell>

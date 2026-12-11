@@ -48,7 +48,7 @@ it("keeps main-beat tempo, source selection and saved Hallelujah preferences con
     const render = () => root.render(<Reader song={saved} beatChart={lesson} playback={playback}
       setPlayback={(next) => { playback = next; render(); }} prefs={DEFAULT_PREFS}
       memory={new Map()} active playing={false} setPlaying={() => {}}
-      edit={() => {}} lookedUp={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />);
+      edit={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />);
     try {
       await act(render);
       expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "24" : "56");
@@ -94,7 +94,7 @@ it("exports the displayed Hallelujah tempo with portable main-beat counting and 
     await act(() => root.render(<Reader song={song} beatChart={beatLesson(song, "leonard-cohen-hallelujah")}
       playback={{ shift: 2, rate: 90 }} setPlayback={() => {}} prefs={DEFAULT_PREFS}
       memory={new Map()} active playing={false} setPlaying={() => {}}
-      edit={() => {}} lookedUp={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />));
+      edit={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />));
     expect(host.querySelector(".tempo-readout strong")?.textContent).toBe("50");
     await songAction("Export song");
     const text = await exported!.text();
@@ -122,7 +122,7 @@ it("applies popup transpose/tempo immediately, resets to saved defaults, and cla
   const render = () => root.render(<Reader
     song={song} playback={playback} setPlayback={(next) => { playback = next; render(); }}
     prefs={DEFAULT_PREFS} memory={new Map()} active playing={false}
-    setPlaying={() => {}} edit={() => {}} lookedUp={() => {}} actionsSlot={null}
+    setPlaying={() => {}} edit={() => {}} actionsSlot={null}
     notify={() => {}} next={() => {}}
   />);
   const click = async (label: string) => {
@@ -171,7 +171,7 @@ it("shows the time signature by the key and in the popup, including playback met
   const render = (playing = false) => root.render(<Reader
     song={song} playback={playbackDefaults(song)} setPlayback={() => {}}
     prefs={DEFAULT_PREFS} memory={new Map()} active playing={playing}
-    setPlaying={setPlaying} edit={() => {}} lookedUp={() => {}} actionsSlot={null}
+    setPlaying={setPlaying} edit={() => {}} actionsSlot={null}
     notify={() => {}} next={() => {}}
   />);
   try {
@@ -208,7 +208,7 @@ it("accents actual bar starts through the pickup and repeated chord boxes", asyn
   try {
     await act(() => root.render(<Reader song={song} playback={playbackDefaults(song)} setPlayback={() => {}}
       prefs={DEFAULT_PREFS} memory={new Map()} active playing setPlaying={() => {}}
-      edit={() => {}} lookedUp={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />));
+      edit={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />));
     const active = () => host.querySelector(".chord-name.active")!;
     expect(active().querySelectorAll("i")).toHaveLength(1);
     expect(active().classList.contains("downbeat")).toBe(false); // The opening A- is a pickup.
@@ -240,7 +240,7 @@ it("offers an explicit restore for a personal arrangement and updates its key co
   const render = () => root.render(<Reader song={song} playback={{shift: 2, rate: 90}} setPlayback={() => {}}
     restore={() => { song = correctedAmazingGrace(song); render(); }}
     prefs={DEFAULT_PREFS} memory={new Map()} active playing={false} setPlaying={() => {}}
-    edit={() => {}} lookedUp={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />);
+    edit={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />);
   try {
     await act(render);
     await openControls(host);
@@ -269,7 +269,7 @@ it("copies the displayed song from its toolbar and reports clipboard success or 
   try {
     await act(() => root.render(<Reader song={song} playback={{ shift: 2, rate: 90 }} setPlayback={() => {}}
       prefs={DEFAULT_PREFS} memory={new Map()} active playing={false} setPlaying={() => {}}
-      edit={() => {}} lookedUp={() => {}} actionsSlot={actions} notify={notify} next={() => {}} />));
+      edit={() => {}} actionsSlot={actions} notify={notify} next={() => {}} />));
     await openSongActions();
     const button = actions.querySelector<HTMLButtonElement>('[aria-label="Copy song"]')!;
     expect(button).not.toBeNull();
@@ -301,7 +301,7 @@ it("defaults old saved copies to the current beat lesson and preserves the selec
   const render = () => root.render(<Reader song={saved} beatChart={lesson} playback={playback}
     setPlayback={(next) => { playback = next; render(); }} prefs={DEFAULT_PREFS}
     memory={new Map()} active playing={false} setPlaying={() => {}}
-    edit={edit} lookedUp={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />);
+    edit={edit} actionsSlot={actions} notify={() => {}} next={() => {}} />);
   try {
     await act(render);
     expect((await sourceChoice("Chord chart")).getAttribute("aria-pressed")).toBe("true");
@@ -347,7 +347,7 @@ it("pauses and resets playback when another tab changes the selected source", as
   const setPlaying = vi.fn((next: boolean) => { playing = next; render(); });
   const render = () => root.render(<Reader song={saved} beatChart={lesson} playback={playback}
     setPlayback={() => {}} prefs={DEFAULT_PREFS} memory={new Map()} active playing={playing}
-    setPlaying={setPlaying} edit={() => {}} lookedUp={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />);
+    setPlaying={setPlaying} edit={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />);
   try {
     await act(render);
     await act(() => vi.advanceTimersByTime(2000));

@@ -27,7 +27,7 @@ it.each([
   const render = () => root.render(<Reader song={saved} beatChart={beatLesson(saved, slug)} playback={playback}
     setPlayback={(next) => { playback = next; render(); }} prefs={DEFAULT_PREFS}
     memory={new Map()} active playing={false} setPlaying={() => {}}
-    edit={() => {}} lookedUp={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />);
+    edit={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />);
   const click = async (label: string) => {
     const button = actions.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`);
     if (!button) throw new Error(`Missing action: ${label}`);

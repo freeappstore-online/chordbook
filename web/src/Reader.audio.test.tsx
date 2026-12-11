@@ -106,13 +106,13 @@ async function reader(initial: Song, initialPlayback: PlaybackPrefs = { shift: 0
   const host = document.createElement("div"); document.body.append(host);
   const root = createRoot(host), memory = new Map<string, number>();
   let song = initial, playback = initialPlayback, playing = false;
-  const notify = vi.fn(), edit = vi.fn(), lookedUp = vi.fn(), next = vi.fn();
+  const notify = vi.fn(), edit = vi.fn(), next = vi.fn();
   const setPlaying = (value: boolean) => { playing = value; render(); };
   const setPlayback = (value: PlaybackPrefs) => { playback = value; render(); };
   const render = () => root.render(<Reader song={song} beatChart={chart} playback={playback}
     setPlayback={setPlayback} prefs={{ ...DEFAULT_PREFS, bass: true, metronome: true }}
     memory={memory} active playing={playing} setPlaying={setPlaying} edit={edit}
-    lookedUp={lookedUp} actionsSlot={null} notify={notify} next={next} />);
+    actionsSlot={null} notify={notify} next={next} />);
   await act(render);
   return {
     host,

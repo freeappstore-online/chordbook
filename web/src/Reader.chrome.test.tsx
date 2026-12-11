@@ -26,7 +26,7 @@ it("leaves the song between one icon toolbar and one playbar and switches source
     active playing={playing} setPlaying={(next) => { playing = next; render(); }}
     collectionActions={<SongCollections inLibrary={inLibrary} inSetlist={inSetlist}
       save={() => { inLibrary = true; render(); }} setlist={() => { inLibrary = true; inSetlist = !inSetlist; render(); }} />}
-    edit={() => {}} lookedUp={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />);
+    edit={() => {}} actionsSlot={actions} notify={() => {}} next={() => {}} />);
   try {
     await act(render);
     const reader = host.querySelector("article")!;
@@ -34,7 +34,7 @@ it("leaves the song between one icon toolbar and one playbar and switches source
     const toolbar = [...actions.children].filter((el) => el.tagName === "BUTTON");
     expect(toolbar).toHaveLength(3);
     expect(toolbar.every((button) => button.textContent === "")).toBe(true);
-    expect(actions.querySelector(".song-tools")?.hasAttribute("open")).toBe(false);
+    expect(actions.querySelector(".song-tools")).toBeNull();
     expect(host.querySelector(".song-collections")).toBeNull();
     expect(host.querySelector(".source-choice")).toBeNull();
     expect(host.querySelectorAll(".transport")).toHaveLength(1);

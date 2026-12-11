@@ -854,8 +854,6 @@
   .song-menu-collections { display: flex; gap: 8px; padding: 8px 12px; }
   .fullscreen-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex: 0 0 44px; }
   .fullscreen-toolbar > strong { margin-inline-end: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; }
-  .song-tools { margin: auto; max-height: calc(100dvh - 24px); overflow: auto; }
-  .song-tools-content { padding: 16px; display: grid; gap: 16px; }
   .song-menu-actions { padding: 6px 10px 10px; }
   .song-info-dialog { margin: auto; max-height: min(80dvh, 45rem); overflow: auto; }
   .song-info-dialog > header { position: sticky; top: 0; background: var(--paper); z-index: 1; }
@@ -1147,31 +1145,6 @@
     font-size: 1.25rem;
     color: var(--ink);
     margin: 0 0 4px;
-  }
-  .chord-sites {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 12px 0 18px;
-    padding: 0;
-    list-style: none;
-  }
-  .chord-sites a {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    min-height: 36px;
-    padding: 6px 12px;
-    border: 1px solid var(--cb-border);
-    border-radius: 999px;
-    background: var(--paper);
-    color: var(--ink);
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .chord-sites a:hover {
-    border-color: var(--cb-orange);
-    color: var(--cb-orange);
   }
   .import-ways {
     display: grid;

@@ -107,7 +107,7 @@ it("sounds the transposed optional bass with capo rather than dropping or misrea
   try {
     await act(() => root.render(<Reader song={{ ...newSong(), key: "G", capo: 2, bpm: 60, body: "{time: 3/4}\n{beats: 1,1,1}\n[G]before [(D7)]optional [Em]after" }}
       playback={{ shift: 5, rate: 100 }} setPlayback={() => {}} prefs={{ ...DEFAULT_PREFS, bass: true }}
-      memory={new Map()} active playing setPlaying={() => {}} edit={() => {}} lookedUp={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />));
+      memory={new Map()} active playing setPlaying={() => {}} edit={() => {}} actionsSlot={null} notify={() => {}} next={() => {}} />));
     expect(frequencies.at(-1)).toBeCloseTo(146.832, 2); // G +5 -> C, capo2 -> D3.
     await act(() => vi.advanceTimersByTime(1000));
     expect(frequencies.at(-1)).toBeCloseTo(110, 2); // optional D7 +5 -> G7, capo2 -> A2.
