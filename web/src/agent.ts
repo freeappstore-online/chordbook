@@ -117,6 +117,8 @@ const TASK_ERRORS: Record<string, LookupFailure> = {
   no_result: "invalid",
   no_source: "invalid",
   result_too_large: "invalid",
+  bad_ref: "invalid",
+  no_text: "invalid",
 };
 
 function fromResponse(status: number, reason: string): LookupError {

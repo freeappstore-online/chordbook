@@ -114,6 +114,8 @@ describe("starting and checking", () => {
     ["budget_pool", "spend_limit"],
     ["schema_mismatch", "invalid"],
     ["no_source", "invalid"],
+    ["bad_ref", "invalid"],
+    ["no_text", "invalid"],
     ["blocked", "blocked"],
     ["cancelled", "cancelled"],
   ])("maps a failed task (%s) to %s", async (error, kind) => {
