@@ -14,7 +14,7 @@ import {
   withDefaultLabels,
 } from "./catalog";
 import { songPlayback, validPlayback, type PlaybackPrefs, type SongPlayback } from "./playback";
-import { applyLookup, takeConnectResult, type Lookup, type LookupActivity, type LookupApplyResult } from "./lookup-state";
+import { lookupNote, takeConnectResult, type Lookup, type LookupActivity, type LookupApplyResult } from "./lookup-state";
 import { DEFAULT_PREFS, validPrefs, type ReaderPrefs } from "./reader-preferences";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { initApp } from "@freeappstore/sdk";
@@ -130,7 +130,7 @@ export default function App() {
   );
   const playbackFor = (s: Song) => songPlayback(playback, songSlug(s), s);
   const [draft, setDraft] = useState<Song | null>(null);
-  const [aiImport, setAIImport] = useState<{ song: Song; chart?: ChartContext; baseline?: Song; initialResult?: Song; source?: "agent"; owner?: string | null; diagnostics?: LookupDiagnostics } | null>(null);
+  const [aiImport, setAIImport] = useState<{ song: Song; chart?: ChartContext; baseline?: Song; initialText?: string; note?: string; owner?: string | null; diagnostics?: LookupDiagnostics } | null>(null);
   // A Discover song opened before it is added to the library.
   const [preview, setPreview] = useState<Song | null>(opened?.preview ?? null);
   const [notice, setNotice] = useState(
@@ -347,8 +347,8 @@ export default function App() {
       songsRef.current = current; setSongs(current);
       return "changed";
     }
-    const next = applyLookup(existing ?? target, found);
-    setAIImport({ song: existing ?? target, chart: found.chart, baseline: existing, initialResult: next, source: "agent", owner: fas.auth.user?.id ?? null, diagnostics: found.diagnostics ? { attempt: found.diagnostics.attempt, owner: found.diagnostics.owner } : undefined });
+    // The copied page text opens in Paste with AI, which parses it for review.
+    setAIImport({ song: existing ?? target, chart: found.chart, baseline: existing, initialText: found.text, note: lookupNote(found), owner: fas.auth.user?.id ?? null, diagnostics: found.diagnostics ? { attempt: found.diagnostics.attempt, owner: found.diagnostics.owner } : undefined });
     setPlaying(false);
     setNotice("");
     return true;
@@ -740,7 +740,7 @@ export default function App() {
           />
           </Suspense>
         )}
-        {aiImport && <Suspense fallback={null}><AIPasteDialog song={aiImport.song} chart={aiImport.chart} initialResult={aiImport.initialResult} initialOwner={aiImport.owner} source={aiImport.source} diagnostics={aiImport.diagnostics}
+        {aiImport && <Suspense fallback={null}><AIPasteDialog song={aiImport.song} chart={aiImport.chart} initialOwner={aiImport.owner} initialText={aiImport.initialText} note={aiImport.note} diagnostics={aiImport.diagnostics}
           onOwner={owner => setAIImport(current => current ? { ...current, owner } : null)} onSave={saveAIImport} onClose={() => setAIImport(null)} /></Suspense>}
       </div>
       <Suspense fallback={null}><DesktopSongBridge snapshot={{ songs, selected: song, playback }} settingsSlot={desktopAccessSlot} /></Suspense>

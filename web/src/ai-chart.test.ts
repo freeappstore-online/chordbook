@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("./App", () => ({ fas: {} }));
-import { parseCleanup } from "./ai";
-import { applyLookup } from "./lookup-state";
-import { chartContext, compactChart, preserveChartTiming, validChartContext } from "./ai-chart";
+import { parseArrangementSong } from "./ai";
+import { savedImport } from "./fixtures/positions";
+import { chartContext, preserveChartTiming, validChartContext } from "./ai-chart";
 import { chordTimeline, newSong, ticksPerPulse, parseLine, toChordPro, fromChordPro } from "./music";
 import { HALLELUJAH_BODY } from "./hallelujah";
 import { AMAZING_GRACE_BODY } from "./library";
@@ -48,9 +48,9 @@ describe("AI arrangement timing", () => {
     // the split; its extra timing boxes do not require repeated lyric words.
     const source = "{time: 4/4}\n{section: Verse}\nAlpha…\n| [C] | [G] |\nGamma…\n| [F] | [C] |\n{section: Chorus}\n{beats: 2,2,4}\n| [F] — [G] — | [C] — |";
     const body = "{section: Verse}\n[C]Alpha [G]beta\n[F]gamma [C]delta.\n{section: Chorus}\n[F]Sol[G]ar[C]";
-    const song = parseCleanup({ content: [{ type: "text", text: JSON.stringify({ title: "Synthetic", body }) }] }, source);
+    const song = parseArrangementSong({ title: "Synthetic", body }, source);
     const base = { ...newSong(), key: "D", bpm: 84, capo: 3, body: "[D]Personal words" };
-    const saved = applyLookup(base, { song, chart: { body: source, key: "C", bpm: 72 }, sources: [] });
+    const saved = savedImport(base, song.body, { key: "C", bpm: 72 });
     const imported = fromChordPro(toChordPro(saved));
     const lyricRows = imported.body.split("\n").filter(line => line.includes("["));
     expect(lyricRows.map(line => parseLine(line).map(piece => piece.text).join("")))
@@ -86,11 +86,10 @@ describe("AI arrangement timing", () => {
     expect(() => preserveChartTiming("[C]one [G]two", "{time: 4/4}\n[C]one\n{time: 3/4}\n[G]two")).toThrow(/meter changes/);
   });
 
-  it("keeps selected custom metadata and removes only explanations from compact requests", () => {
+  it("keeps selected custom metadata", () => {
     const song = { ...newSong(), key: "D", bpm: 72, body: "{time: 3/4}\n{comment: details}\n[D]My words" };
     expect(chartContext(song)).toEqual({ body: song.body, key: "D", bpm: 72, lyricFormat: "occurrence-text-v1" });
     expect(chartContext({ ...song, kind: "starter" })).toBeUndefined();
-    expect(compactChart(song.body)).toBe("{time: 3/4}\n[D]My words");
     expect(validChartContext({ body: "no music", key: "D", bpm: 72 })).toBe(false);
   });
 });

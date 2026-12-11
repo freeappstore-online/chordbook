@@ -2,9 +2,6 @@ import { BAR_LINE, bars, chordTimeline } from "./music";
 import { ArrangementValidationError } from "./ai-validation";
 
 export { chartContext, validChartContext, type ChartContext } from "./chart-context";
-// Remove explanation, never music, to fit the web agent's bounded instruction.
-export const compactChart = (body: string) => body.split("\n")
-  .filter((line) => line.trim() && !/^\s*\{(?:comment|c)(?::|\s)/i.test(line)).join("\n");
 
 const SECTION = /^\s*\{(?:section|start_of_chorus|soc|start_of_verse|sov):?\s*(.*?)\}\s*$/i;
 const TIMING = /^\s*\{(?:time|beats|pickup|pulse|tempo|key|capo|title|artist)\s*:/i;

@@ -2,12 +2,12 @@ import { describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 vi.mock("./App", () => ({ fas: {} }));
-import { buildTask } from "./agent";
+import { buildRequest } from "./ai";
 import { parseArrangementSong } from "./ai";
 import { preserveChartTiming } from "./ai-chart";
 import { beatLesson } from "./beat-lessons";
 import { catalogBySlug, catalogSong } from "./catalog";
-import { LYRIC_FORMAT, placementSchema } from "./lyric-placement";
+import { LYRIC_FORMAT } from "./lyric-placement";
 import { bars, chordTimeline, fromChordPro, parseLine, toChordPro, transpose } from "./music";
 import { PREPARED_CHARTS } from "./prepared-charts";
 import { Sheet } from "./Sheet";
@@ -96,13 +96,10 @@ describe("Someone Like You checked beginner practice form", () => {
     expect(checks).toBe(304);
   });
 
-  it("fits every occurrence into one bounded agent request without truncating the form", () => {
-    const task = buildTask(song, song.body, LYRIC_FORMAT, true);
-    expect(new TextEncoder().encode(task.input.instruction).length).toBeLessThanOrEqual(4096);
-    expect(task.input.schema).toEqual(placementSchema(song.body));
-    expect(task.input.schema).toHaveProperty("properties.placements", expect.objectContaining({ minItems: 118, maxItems: 118 }));
-    expect(task.input.instruction).toContain("[117:C]");
-    expect(task.input.instruction.match(/\{time: 2\/4\}/g)).toHaveLength(2);
+  it("sends every occurrence in one placement request without truncating the form", () => {
+    const content = buildRequest("Synthetic lyrics", song.body, true).messages[0].content;
+    expect(content).toContain("[117:C]");
+    expect(content.match(/\{time: 2\/4\}/g)).toHaveLength(2);
   });
 
   it("composes synthetic full-form lyrics through the real parser and preserves both short bars on copy/import", () => {

@@ -67,7 +67,7 @@ export function chordSymbol(chord: string) {
     ? { name: inner, optional: true }
     : { name: chord, optional: false };
 }
-const isChordToken = (chord: string) => CHORD_TOKEN.test(chordSymbol(chord).name);
+export const isChordToken = (chord: string) => CHORD_TOKEN.test(chordSymbol(chord).name);
 export function transpose(chord: string, steps: number, flats = false): string {
   // No shift keeps the song's own spelling (Bb stays Bb). Any chord the
   // importer accepts is transposed, extended ones like Dm7b5 included.

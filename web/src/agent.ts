@@ -1,18 +1,19 @@
 import { ProxyNoGrantError } from "@freeappstore/sdk";
 import { fas } from "./App";
-import { CHART_RULES, SYSTEM_PROMPT, parseArrangementSong, type CleanSong } from "./ai";
-import { compactChart, type ChartContext } from "./ai-chart";
+import { MAX_PASTE } from "./ai";
+import type { ChartContext } from "./ai-chart";
 import { PROVIDER, type Lookup } from "./lookup-state";
-export { PROVIDER, applyLookup, getPending, pendingKey, setPending, takeConnectResult } from "./lookup-state";
+export { PROVIDER, getPending, lookupNote, pendingKey, setPending, takeConnectResult } from "./lookup-state";
 export type { Lookup, Pending } from "./lookup-state";
 import type { Song } from "./music";
-import { LYRIC_FORMAT, PLACEMENT_RULES, annotateOccurrences, placementSchema, type LyricFormat } from "./lyric-placement";
 import { lyricSourceHints } from "./lyric-sources";
 import { diagnosticReceipt, recordDiagnostic, type DiagnosticFields, type LookupDiagnostics } from "./ai-diagnostics";
-import type { ValidationDetails, ValidationCode } from "./ai-validation";
 
-// "Get lyrics from my agent": a web.extract task on the user's own ProAgentStore
-// agent, run through the FAS proxy with the OAuth grant from fas.keys.connect.
+// "Get lyrics from my agent": a web.extract copy-mode task on the user's own
+// ProAgentStore agent, run through the FAS proxy with the OAuth grant from
+// fas.keys.connect. The agent only finds the page and points at the lyrics;
+// ProAgentStore copies that text verbatim and no AI writes lyrics (#96).
+// Paste with AI then parses the copied text like any pasted page.
 const TASKS = "mcp.proagentstore.online/v1/instances/self/tasks";
 // The agent's own limit is 3 minutes; this is how long we wait before giving up.
 export const GIVE_UP_MS = 5 * 60_000;
@@ -20,52 +21,14 @@ export const FIRST_DELAY_MS = 2000;
 export const MAX_DELAY_MS = 10000;
 // Consecutive failed checks tolerated before the lookup counts as failed.
 const MAX_CHECK_ERRORS = 3;
-// web.extract refuses an instruction over 4 KB rather than cutting it.
-const MAX_INSTRUCTION_BYTES = 4096;
 const MAX_SOURCES = 3;
 
-// Keep the arrangement formatting rules shared with paste-and-clean. Lookup
-// guidance adds source verification and an explicit finish instead of browsing on.
-const LOOKUP_NOTE = `You are not given pasted text. You find the song's page on the web yourself; wherever the rules below say "pasted text" or "page copy", they mean the page you read. Put the result in the required schema.
-Verify the song title and artist on the actual source page. A search snippet or a page for another song is not a lyric source. Once a readable matching source has the requested lyrics, use it and finish instead of continuing to search. If a source is blocked, do not revisit it or try to defeat its restrictions. If readable sources do not provide the requested content, finish with status blocked and a concise reason rather than filling gaps from memory.
-
-`;
-
-// The CleanSong shape, in the keywords web.extract's validator enforces.
-export const SONG_SCHEMA = {
-  type: "object",
-  properties: {
-    title: { type: "string", minLength: 1, maxLength: 160 },
-    artist: { type: "string", maxLength: 160 },
-    key: { type: "string", maxLength: 4 },
-    body: { type: "string", minLength: 1, maxLength: 60000 },
-  },
-  required: ["title", "body"],
-  additionalProperties: false,
-} as const;
-
-const bytes = (s: string) => new TextEncoder().encode(s).length;
-
-export function buildTask(song: Pick<Song, "title" | "artist">, chart?: string, format?: LyricFormat, cueOnly = false) {
+export function buildTask(song: Pick<Song, "title" | "artist">) {
   const name = `"${song.title}"${song.artist ? ` by ${song.artist}` : ""}`;
-  const head = chart
-    ? `Find the lyrics of the song ${name} on the web and return them as a Chordbook song using the supplied chart. The chart already supplies every chord: fetch lyrics only, not another chord arrangement. Prefer an official artist or publisher lyric page; use a publicly readable source and move on immediately if a page is blocked.`
-    : `Find the lyrics and chords of the song ${name} on the web and return them as a Chordbook song.`;
-  const kept = chart ? compactChart(format === LYRIC_FORMAT ? annotateOccurrences(chart, cueOnly) : chart) : "";
-  const hints = chart ? lyricSourceHints(song) : [];
-  const source = hints.length
-    ? `\nStart by opening this previously checked lyric page: ${hints.join(" ")}. Open and read it now, verify the song title and artist, and use only lyrics actually present; if unavailable, find another readable source. This is a lyric-source hint, not arrangement provenance.`
-    : "";
-  const instruction = kept ? `${head}${source}\n<chart>\n${kept}\n</chart>` : head;
-  if (bytes(instruction) > MAX_INSTRUCTION_BYTES) throw new LookupError("too_large");
-  return {
-    type: "web.extract",
-    input: {
-      instruction,
-      formatRules: LOOKUP_NOTE + (chart && format === LYRIC_FORMAT ? PLACEMENT_RULES : SYSTEM_PROMPT + (chart ? "\n" + CHART_RULES : "")),
-      schema: chart && format === LYRIC_FORMAT ? placementSchema(chart) : SONG_SCHEMA,
-    },
-  };
+  const hints = lyricSourceHints(song);
+  const instruction = `Find a web page that shows the complete lyrics of the song ${name}. Verify the song title and artist on the page itself: a search snippet or a page for another song does not count. Prefer an official artist or publisher page; if a page is blocked, move on.` +
+    (hints.length ? ` Start with this previously checked page: ${hints.join(" ")}.` : "");
+  return { type: "web.extract", input: { mode: "copy", instruction } };
 }
 
 export type LookupFailure =
@@ -81,8 +44,6 @@ export type LookupFailure =
   | "busy"
   | "forbidden"
   | "invalid"
-  | "timing"
-  | "too_large"
   | "review_failed"
   | "legacy_pending"
   | "changed"
@@ -127,9 +88,7 @@ export const LOOKUP_MESSAGES: Record<LookupFailure, string> = {
   forbidden:
     "ProAgentStore refused this request. Connect ProAgentStore again, or paste the song instead.",
   invalid: "Your agent could not find a usable song." + PASTE,
-  timing: "The fetched lyrics did not preserve the selected arrangement. Your saved song was not changed." + PASTE,
-  too_large: "This arrangement is too large for one agent lookup. Use Paste with AI to keep the complete chart.",
-  review_failed: "The fetched result could not be opened for review. Nothing was saved. Keep this song open and retry opening the result.",
+  review_failed: "The copied lyrics could not be opened for review. Nothing was saved. Keep this song open and retry opening the result.",
   legacy_pending: "An older request on this device has no account information. Start a new lookup with the account you want to use.",
   changed: "Your saved arrangement changed during this lookup and was kept. Start a new lookup to use your current copy.",
   blocked: "Your agent stopped without returning a usable lyric result. Your saved song was not changed." + PASTE,
@@ -227,15 +186,12 @@ export async function ensureConnected(): Promise<boolean> {
 
 export async function startLookup(
   song: Pick<Song, "title" | "artist">,
-  chart?: string,
-  format?: LyricFormat,
-  cueOnly = false,
   diagnostics?: LookupDiagnostics,
 ): Promise<string> {
   const res = await call(TASKS, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(buildTask(song, chart, format, cueOnly)),
+    body: JSON.stringify(buildTask(song)),
   }, diagnostics);
   if (!res.ok) throw await responseError(res, diagnostics);
   const body = (await res.json().catch(() => null)) as { id?: unknown } | null;
@@ -263,23 +219,18 @@ export async function checkLookup(taskId: string, chart?: ChartContext, diagnost
   if (task.status === "queued" || task.status === "running") return null;
   recordDiagnostic(diagnostics, "task_terminal", { status: task.status, code: typeof task.error === "string" ? task.error : "none" }, true);
   if (task.status === "completed") {
-    let song: CleanSong;
-    try {
-      song = parseArrangementSong(task.result, chart?.body, chart?.lyricFormat, chart?.wordCues, chart?.cueOnly, chart?.onsetAnchors);
-    } catch (e) {
-      const timing = e && typeof e === "object" && "kind" in e && e.kind === "timing";
-      const detail = timing && "detail" in e && typeof e.detail === "string" ? e.detail : "";
-      // The validator's static reason explains a refused arrangement without
-      // exposing fetched lyrics, and the user's saved song remains untouched.
-      const reason = e && typeof e === "object" && "validation" in e ? e.validation as ({ code: ValidationCode } & ValidationDetails) | undefined : undefined;
-      recordDiagnostic(diagnostics, "validation_rejected", reason ?? { code: "unknown" }, true);
-      throw new LookupError(timing ? "timing" : "invalid", detail, reason ?? { code: "unknown" });
+    // Copy mode returns the page's own text; it is parsed later, in review.
+    const copied = task.result as { text?: unknown } | null;
+    const text = typeof copied?.text === "string" ? copied.text.replace(/\r\n?/g, "\n").trim() : "";
+    if (!/[\p{L}\p{N}]/u.test(text) || text.length > MAX_PASTE) {
+      recordDiagnostic(diagnostics, "validation_rejected", { code: text ? "lyrics_too_large" : "lyrics_empty" }, true);
+      throw new LookupError("invalid", "", { code: text ? "lyrics_too_large" : "lyrics_empty" });
     }
     const sources = (Array.isArray(task.sources) ? task.sources : [])
       .filter((s): s is string => typeof s === "string" && /^https?:\/\//i.test(s))
       .slice(0, MAX_SOURCES);
     recordDiagnostic(diagnostics, "validation_accepted", {}, true);
-    return { song, sources, ...(chart ? { chart } : {}), ...(diagnostics ? { diagnostics } : {}) };
+    return { text, sources, ...(chart ? { chart } : {}), ...(diagnostics ? { diagnostics } : {}) };
   }
   const code = typeof task.error === "string" ? task.error : task.status === "cancelled" ? "cancelled" : "failed";
   throw new LookupError(TASK_ERRORS[code] ?? "failed", "", { code, status: task.status });

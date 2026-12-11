@@ -5,7 +5,9 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { Song } from "./music";
 import type { Lookup, LookupActivity, LookupApplyResult } from "./lookup-state";
 
-const state = vi.hoisted(() => ({ values: new Map<string, unknown>(), failSongs: false, fetch: vi.fn(), applied: vi.fn(), log: vi.fn() }));
+const state = vi.hoisted(() => ({ values: new Map<string, unknown>(), failSongs: false, fetch: vi.fn(), applied: vi.fn(), log: vi.fn(), clean: vi.fn() }));
+// Paste with AI parses the copied page text; its own request is covered in ai.test.ts.
+vi.mock("./ai", async (original) => ({ ...await original<typeof import("./ai")>(), cleanUpSong: (...args: unknown[]) => state.clean(...args) }));
 vi.mock("@freeappstore/sdk", () => ({
   initApp: () => ({ auth: { user: { id: "account-one", login: "test" }, token: "test-token", onChange: () => () => {} },
     log: { info: state.log, warn: state.log }, keys: { has: async () => true }, proxy: { fetch: (...args: unknown[]) => state.fetch(...args) } }),
@@ -35,11 +37,13 @@ vi.mock("./Reader", async () => {
     onResult={found => { state.applied(found); return lookedUp(song, found); }} /></article> };
 });
 const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
+const copied = { text: "Alpha beta", url: "https://example.com/source", title: "Synthetic lyrics" };
 const fetched = { title: "Synthetic", key: "D", body: "[D]Alpha [A]beta" };
 let host: HTMLDivElement, root: ReturnType<typeof createRoot>;
 beforeEach(() => {
   vi.resetModules(); vi.useFakeTimers(); vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   state.values.clear(); state.values.set("songs", []); state.failSongs = false; state.fetch.mockReset(); state.applied.mockReset(); state.log.mockReset();
+  state.clean.mockReset().mockResolvedValue(fetched);
   history.replaceState(null, "", "/song/adele-someone-like-you");
   host = document.createElement("div"); document.body.append(host); root = createRoot(host);
 });
@@ -88,15 +92,15 @@ it.each([
 });
 
 it("opens an unsaved before/result workspace and announces success only after explicit Save", async () => {
-  task({ status: "completed", result: fetched, sources: ["https://example.com/source"] });
+  task({ status: "completed", result: copied, sources: ["https://example.com/source"] });
   await render(); await start(); await finish();
   expect(songs()).toEqual([]);
   expect(notice()).toBe("");
   expect(review()).toBeTruthy();
   expect(state.log.mock.calls.find(([, data]) => data.event === "request_started")?.[1].context.source).toBe("catalog");
-  expect(review()!.querySelector('[aria-label="Before import"] .sheet-lines')).toBeTruthy();
   expect(review()!.querySelector('[aria-label="AI result"]')?.textContent).toContain("Alpha");
-  expect(review()!.querySelector(".ai-import-original textarea")).toBeNull(); // No raw fetched page was returned.
+  expect(state.clean).toHaveBeenCalledTimes(1);
+  expect(state.clean.mock.calls[0][0]).toBe(copied.text); // The copied page text is parsed like a paste.
   expect(review()!.querySelectorAll(".ai-import-scroll")).toHaveLength(1);
   expect(review()!.querySelectorAll(".ai-import-pane")).toHaveLength(2);
   expect(review()!.textContent).toContain("Nothing is saved until you save this result.");
@@ -105,14 +109,14 @@ it("opens an unsaved before/result workspace and announces success only after ex
   expect(diagnosticEvents().slice(-2).map(event => event.event)).toEqual(["save_attempted", "saved"]);
   expect(new Set(diagnosticEvents().map(event => event.attemptId)).size).toBe(1);
   expect(songs()).toHaveLength(1);
-  expect(songs()[0]).toMatchObject({ title: "Someone Like You", artist: "Adele", body: fetched.body, key: "D", kind: "original" });
+  expect(songs()[0]).toMatchObject({ title: "Someone Like You", artist: "Adele", body: fetched.body, kind: "original" });
   expect(songs()[0].note).toContain("https://example.com/source");
   expect(notice()).toContain("AI result saved to My library on this device.");
   expect(review()).toBeNull();
 });
 
 it("does not add a previewed agent result when the review is cancelled", async () => {
-  task({ status: "completed", result: fetched, sources: [] });
+  task({ status: "completed", result: copied, sources: [] });
   await render(); await start(); await finish();
   vi.stubGlobal("confirm", vi.fn(() => true));
   await act(() => review()!.querySelector<HTMLButtonElement>('[aria-label="Close AI import"]')!.click());
@@ -124,7 +128,7 @@ it("does not add a previewed agent result when the review is cancelled", async (
 });
 
 it("cannot emit or save an earlier account's reviewed result after sign-in changes", async () => {
-  task({ status: "completed", result: fetched, sources: [] });
+  task({ status: "completed", result: copied, sources: [] });
   await render(); await start(); await finish();
   const count = state.log.mock.calls.length;
   const { fas } = await import("./App");
@@ -138,7 +142,7 @@ it("cannot emit or save an earlier account's reviewed result after sign-in chang
 
 it("still imports and explicitly saves when every diagnostic logger call fails", async () => {
   state.log.mockImplementation(() => { throw new Error("Synthetic diagnostic sink unavailable"); });
-  task({ status: "completed", result: fetched, sources: [] });
+  task({ status: "completed", result: copied, sources: [] });
   await render(); await start(); await finish();
   expect(songs()).toEqual([]); expect(review()).toBeTruthy();
   await saveResult();
@@ -152,7 +156,7 @@ it("keeps the original saved target and preferences until the reviewed result is
   state.values.set("songs", [own]);
   const playback = { "adele-someone-like-you": { shift: 2, rate: 90, source: "saved", pulse: 2 } };
   state.values.set("playback", playback);
-  task({ status: "completed", result: fetched, sources: ["https://example.com/source"] });
+  task({ status: "completed", result: copied, sources: ["https://example.com/source"] });
   await render(); await start(); await finish();
   expect(songs()).toEqual([own]);
   expect(state.values.get("playback")).toEqual(playback);
@@ -165,7 +169,7 @@ it("keeps the original saved target and preferences until the reviewed result is
 });
 
 it("keeps an unsaved preview for Save retry on persistence failure without another provider call", async () => {
-  task({ status: "completed", result: fetched, sources: [] });
+  task({ status: "completed", result: copied, sources: [] });
   await render(); await start(); await finish();
   expect(songs()).toEqual([]);
   state.failSongs = true;
@@ -189,7 +193,7 @@ it("keeps an unsaved preview for Save retry on persistence failure without anoth
 });
 
 it("does not mistake a newly saved matching personal copy for a successful import", async () => {
-  task({ status: "completed", result: fetched, sources: [] });
+  task({ status: "completed", result: copied, sources: [] });
   await render(); await start();
   const personal: Song = { id: "personal-copy", title: "Someone Like You", artist: "Adele", body: "[E]Personal words", key: "E", bpm: 84, capo: 4, kind: "original", favorite: true, labels: ["Mine"] };
   state.values.set("songs", [personal]); // Another tab saves before the React watcher runs.
@@ -204,7 +208,7 @@ it("does not mistake a newly saved matching personal copy for a successful impor
 it("keeps a same-id personal edit discovered in storage before the successful response is applied", async () => {
   const original: Song = { id: "personal-copy", title: "Someone Like You", artist: "Adele", body: "[D]Original words", key: "D", bpm: 72, capo: 3, kind: "original", favorite: false };
   state.values.set("songs", [original]);
-  task({ status: "completed", result: fetched, sources: [] });
+  task({ status: "completed", result: copied, sources: [] });
   await render(); await start();
   const edited = { ...original, body: "[D]Newer personal words" };
   state.values.set("songs", [edited]);
@@ -218,7 +222,7 @@ it("keeps a same-id personal edit discovered in storage before the successful re
 it("does not resurrect a library song removed in another tab while its lookup was running", async () => {
   const original: Song = { id: "personal-copy", title: "Someone Like You", artist: "Adele", body: "[D]Original words", key: "D", bpm: 72, capo: 3, kind: "original", favorite: false };
   state.values.set("songs", [original]);
-  task({ status: "completed", result: fetched, sources: [] });
+  task({ status: "completed", result: copied, sources: [] });
   await render(); await start();
   state.values.set("songs", []);
   await finish();
@@ -229,7 +233,7 @@ it("does not resurrect a library song removed in another tab while its lookup wa
 });
 
 it("rechecks a new matching personal copy created after the preview opened", async () => {
-  task({ status: "completed", result: fetched, sources: [] });
+  task({ status: "completed", result: copied, sources: [] });
   await render(); await start(); await finish();
   expect(review()).toBeTruthy();
   const personal: Song = { id: "other-personal", title: "Someone Like You", artist: "Adele", body: "[E]Personal words", key: "E", bpm: 84, capo: 4, kind: "original", favorite: true, labels: ["Mine"] };
@@ -244,7 +248,7 @@ it("rechecks a new matching personal copy created after the preview opened", asy
 it.each(["edit", "delete"])("rechecks a personal %s after the preview opened", async change => {
   const own: Song = { id: "personal-copy", title: "Someone Like You", artist: "Adele", body: "[D]Prior words", key: "D", bpm: 84, capo: 4, kind: "original", favorite: false };
   state.values.set("songs", [own]);
-  task({ status: "completed", result: fetched, sources: [] });
+  task({ status: "completed", result: copied, sources: [] });
   await render(); await start(); await finish();
   const current = change === "delete" ? [] : [{ ...own, body: "[D]Newer words" }];
   state.values.set("songs", current);

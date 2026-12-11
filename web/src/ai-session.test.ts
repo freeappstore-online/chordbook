@@ -8,8 +8,9 @@ function deferred<T>() {
   const promise = new Promise<T>((yes, no) => { resolve = yes; reject = no; });
   return { promise, resolve, reject };
 }
-const song = { title: "Synthetic", body: "[C]Original supplied words" };
-const success = { stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(song) }] };
+// «0»Supplied «1»words: the reply gives positions; the words come from the paste.
+const song = { title: "Synthetic", body: "[C]Supplied words" };
+const success = { stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify({ title: "Synthetic", lines: [{ from: 0, to: 2, chords: [{ at: 0, chord: "C" }] }] }) }] };
 const response = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
 
 function session() {

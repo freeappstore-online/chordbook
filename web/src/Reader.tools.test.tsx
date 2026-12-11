@@ -75,13 +75,12 @@ it("sends the selected chart and keeps its original key/clock snapshot when the 
       await act(() => start.click());
       const post = call.mock.calls.find(([, init]) => init?.method === "POST")!;
       const instruction = JSON.parse(String(post[1]!.body)).input.instruction as string;
-      expect(instruction).toContain(source ? "{time: 4/4}" : "{time: 12/8}");
+      expect(instruction).not.toMatch(/\{time:|\[[A-G]/); // The agent only copies lyrics; the chart stays here.
       const key = pendingKey(v.song, "account-one");
       expect(getPending(key)?.chart).toMatchObject({ key: "C", bpm: source ? 60 : 168 });
       expect(getPending(key)?.diagnostic?.context).toMatchObject({ source: source ? "saved" : "standard", bpm: source ? 60 : 168, key: "C", capo: 3, shift: 2, rate: 90 });
       if (!source) expect(getPending(key)?.diagnostic?.context).toMatchObject({ lesson: "leonard-cohen-hallelujah-bar-changes-3", pulse: 3, displayedPulse: 3, occurrences: 95, ticks: 672 });
       if (!source) {
-        expect(instruction).toContain("{pulse: 3}");
         if (starter) {
           const paste = [...v.actions.querySelectorAll<HTMLButtonElement>(".song-tools button")].find((button) => button.textContent?.includes("Paste with AI"))!;
           await act(() => paste.click());
@@ -131,8 +130,8 @@ it("resumes a pending lookup with the AI popup closed and completes it after ope
   vi.useFakeTimers();
   const song = catalogSong(catalogBySlug("the-beatles-let-it-be")!);
   setPending(pendingKey(song, "account-one"), { taskId: "resume-me", startedAt: Date.now() });
-  const found = { song: { title: "Let It Be", body: "[D]Fetched cue" }, sources: ["https://example.com/source"] };
-  const fetch = vi.spyOn(fas.proxy, "fetch").mockResolvedValue(new Response(JSON.stringify({ id: "resume-me", status: "completed", result: found.song, sources: found.sources }), { status: 200 }));
+  const found = { text: "Copied lyric text", sources: ["https://example.com/source"] };
+  const fetch = vi.spyOn(fas.proxy, "fetch").mockResolvedValue(new Response(JSON.stringify({ id: "resume-me", status: "completed", result: { text: found.text }, sources: found.sources }), { status: 200 }));
   const v = await view("saved", true);
   try {
     const tools = v.actions.querySelector<HTMLDialogElement>(".song-tools")!;
@@ -155,7 +154,7 @@ it("keeps the AI dialog and displayed source when the result cannot be opened fo
   vi.useFakeTimers();
   const song = catalogSong(catalogBySlug("the-beatles-let-it-be")!);
   setPending(pendingKey(song, "account-one"), { taskId: "save-failure", startedAt: Date.now() });
-  vi.spyOn(fas.proxy, "fetch").mockResolvedValue(new Response(JSON.stringify({ id: "save-failure", status: "completed", result: { title: "Let It Be", body: "[C]Fetched cue" }, sources: [] }), { status: 200 }));
+  vi.spyOn(fas.proxy, "fetch").mockResolvedValue(new Response(JSON.stringify({ id: "save-failure", status: "completed", result: { text: "[C]Fetched cue" }, sources: [] }), { status: 200 }));
   const v = await view();
   v.lookedUp.mockReturnValue(false);
   try {
@@ -172,7 +171,7 @@ it.each([false, "changed"] as const)("keeps reader source/dialog/playback when a
   vi.useFakeTimers();
   const song = catalogSong(catalogBySlug("the-beatles-let-it-be")!);
   setPending(pendingKey(song, "account-one"), { taskId: "not-imported", startedAt: Date.now() });
-  vi.spyOn(fas.proxy, "fetch").mockResolvedValue(new Response(JSON.stringify({ id: "not-imported", status: "completed", result: { title: "Synthetic", body: "[C]Fetched cue" }, sources: [] }), { status: 200 }));
+  vi.spyOn(fas.proxy, "fetch").mockResolvedValue(new Response(JSON.stringify({ id: "not-imported", status: "completed", result: { text: "[C]Fetched cue" }, sources: [] }), { status: 200 }));
   const v = await view(undefined, true);
   v.lookedUp.mockReturnValue(outcome);
   try {

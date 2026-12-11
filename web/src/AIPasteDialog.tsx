@@ -15,18 +15,22 @@ const unchanged = (a: Song, b: Song) => a.body === b.body && a.key === b.key && 
 
 // One shared scroll surface compares the source with the editable result.
 // Manual song creation remains in Editor; AI never saves until review is done.
-export default function AIPasteDialog({ song, chart, initialResult, initialOwner, source, diagnostics, onOwner, onSave, onClose }: {
+export default function AIPasteDialog({ song, chart, initialResult, initialOwner, initialText, note, diagnostics, onOwner, onSave, onClose }: {
   song: Song;
   chart?: ChartContext;
   initialResult?: Song;
   initialOwner?: string | null;
-  source?: "agent";
+  // Lyrics your agent copied from a web page, parsed here like pasted text.
+  initialText?: string;
+  // Where the text came from, kept on the saved song.
+  note?: string;
   diagnostics?: LookupDiagnostics;
   onOwner?: (owner: string | null) => void;
   onSave: (song: Song, owner: string | null) => AIImportSaveResult;
   onClose: () => void;
 }) {
   const arrangement = chart ?? chartContext(song);
+  const reviewOpened = useRef(Boolean(initialResult));
   useEffect(() => { if (initialResult) recordDiagnostic(diagnostics, "review_opened", {}, true); }, [diagnostics, initialResult]);
   const [history, setHistory] = useState<History>({ past: [], current: initialResult ?? null, future: [] });
   const [selected, setSelected] = useState<number | null>(null);
@@ -122,23 +126,21 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
         <button type="button" className="icon-button" aria-label="Close AI import" onClick={close}><X size={22} /></button>
       </header>
       <div className="ai-import-tabs" role="tablist" aria-label="AI import view">
-        <button type="button" role="tab" aria-selected={pane === "original"} onClick={() => setPane("original")}>{source === "agent" ? "Before import" : "Original"}</button>
+        <button type="button" role="tab" aria-selected={pane === "original"} onClick={() => setPane("original")}>Original</button>
         <button type="button" role="tab" aria-selected={pane === "result"} onClick={() => setPane("result")}>Result</button>
       </div>
       <div className="ai-import-scroll">
-        <section className={`ai-import-pane ai-import-original ${pane === "original" ? "is-current" : ""}`} aria-label={source === "agent" ? "Before import" : "Original text"}>
-          <h3>{source === "agent" ? "Before import" : "Original"}</h3>
+        <section className={`ai-import-pane ai-import-original ${pane === "original" ? "is-current" : ""}`} aria-label="Original text">
+          <h3>Original</h3>
           {song.title.trim() && <p className="ai-import-song">{song.title}{song.artist.trim() && <span> · {song.artist}</span>}</p>}
-          {source === "agent" ? <>
-            <p className="ai-alignment-hint">The arrangement before import. Your agent returned the result on the right, not a copy of the source page.</p>
-            <div className="ai-result-sheet"><Sheet body={arrangement?.body ?? song.body} hideComments /></div>
-          </> : <CleanupPanel standalone open songIdentity={{ title: song.title, artist: song.artist }}
+          {note && <p className="ai-alignment-hint">{note}</p>}
+          <CleanupPanel standalone open initialText={initialText} songIdentity={{ title: song.title, artist: song.artist }}
             disabled={accountChanged} beforeRun={() => {
               if (owner === undefined || owner === (fas.auth.user?.id ?? null)) return true;
               setFailure("Your sign-in changed. This import belongs to the previous account; start another import separately.");
               return false;
             }}
-            chart={arrangement?.body} lyricFormat={arrangement?.lyricFormat} wordCues={arrangement?.wordCues}
+            chart={arrangement?.body} wordCues={arrangement?.wordCues}
             cueOnly={arrangement?.cueOnly} onsetAnchors={arrangement?.onsetAnchors}
             chartFirst={Boolean(chart) || song.kind === "chart"} onDirtyChange={(value) => { dirty.current = value; }}
             onRequestChange={() => { setSourceRevision(value => value + 1); setRequestFailed(false); }}
@@ -151,7 +153,7 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
                 return false;
               }
               if (!unchanged(latest.current.song, song) || latest.current.current !== history.current) return false;
-              commit({ ...latest.current.song, kind: "original", body: result.body,
+              commit({ ...latest.current.song, kind: "original", body: result.body, ...(note ? { note } : {}),
                 ...(usedChart ? { key: arrangement!.key, bpm: arrangement!.bpm } : {
                   title: song.title.trim() || result.title, artist: song.artist.trim() || result.artist || "", key: result.key ?? song.key,
                 }),
@@ -159,8 +161,9 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
               setSelected(null); setPane("result"); setDetails(!song.title.trim() && !result.title.trim());
               setResultRevision(sourceRevision); setRequestFailed(false);
               setOwner(currentAccount); onOwner?.(currentAccount);
+              if (!reviewOpened.current) { reviewOpened.current = true; recordDiagnostic(diagnostics, "review_opened", {}, true); }
               return true;
-            }} />}
+            }} />
         </section>
         <section className={`ai-import-pane ai-import-result ${pane === "result" ? "is-current" : ""}`} aria-label="AI result">
           <div className="ai-import-result-heading"><h3 ref={resultHeading} tabIndex={-1}>Result</h3><div>

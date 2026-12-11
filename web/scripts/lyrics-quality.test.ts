@@ -16,7 +16,7 @@ const currentManifest = () => freezeManifest(slugs.map(slug => {
   if (process.env.CHORDBOOK_QUALITY_LEGACY === '1') delete chart.lyricFormat;
   return { caseId: slug, revision: lesson?.version ?? 'catalog-v1', protocol: chart.lyricFormat ?? 'chordpro-v1',
     expected: 'success' as const, provenance: 'external_unreviewed' as const, saved, chart,
-    task: buildTask(saved, chart.body, chart.lyricFormat, chart.cueOnly) };
+    task: buildTask(saved) };
 }));
 it.skipIf(!process.env.CHORDBOOK_QUALITY_REQUESTS && !process.env.CHORDBOOK_QUALITY_RESULTS)(
   'exports frozen production requests and evaluates external results without contacting AI', () => {

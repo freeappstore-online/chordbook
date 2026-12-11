@@ -1,7 +1,6 @@
 import { getPreference, removePreference, setPreference } from "@freeappstore/sdk/persist";
 import { songSlug } from "./catalog";
 import { validChartContext, type ChartContext } from "./chart-context";
-import type { CleanSong } from "./ai";
 import type { DiagnosticAttempt, LookupDiagnostics } from "./ai-diagnostic-state";
 import { KEY_RE, type Song } from "./music";
 export const PROVIDER = "proagentstore";
@@ -12,7 +11,8 @@ export type LookupActivity = "working" | "failed";
 
 export interface Lookup {
   diagnostics?: LookupDiagnostics;
-  song: CleanSong;
+  // The lyrics text the agent copied verbatim from a page.
+  text: string;
   // Pages the agent read, http(s) only.
   sources: string[];
   chart?: ChartContext;
@@ -57,24 +57,10 @@ export function setPending(key: string, pending: Pending | null) {
   else removePreference("chordbook", "lookups");
 }
 
-// The song a successful lookup produces, from the song it was asked for. The
-// song keeps its identity (title, artist, id, labels); the fetched sheet is the
-// user's own editable copy, with the source pages in the note.
-export function applyLookup(song: Song, found: Lookup): Song {
-  const { key, body } = found.song;
-  return {
-    ...song,
-    key: found.chart?.key ?? key ?? song.key,
-    bpm: found.chart?.bpm ?? song.bpm,
-    body,
-    kind: "original",
-    note: (found.sources.length
-      ? `Fetched by your agent from: ${found.sources.join(" ")}`
-      : "Fetched by your agent from the web.") + (found.chart
-        ? " Chords and timing follow the arrangement selected for this request."
-        : " Timing has not been checked against a selected arrangement."),
-  };
-}
+// Kept on the saved song: where the copied lyrics came from.
+export const lookupNote = (found: Lookup) => found.sources.length
+  ? `Lyrics copied by your agent from: ${found.sources.join(" ")}`
+  : "Lyrics copied by your agent from the web.";
 
 export type ConnectResult = "connected" | "denied" | "error";
 

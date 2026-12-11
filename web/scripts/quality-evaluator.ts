@@ -47,7 +47,7 @@ export function readManifest(value: unknown): Manifest {
         typeof c.saved.key !== 'string' || !KEY_RE.test(c.saved.key) || !finite(c.saved.bpm) || !Number.isInteger(c.saved.capo) ||
         c.saved.capo < 0 || c.saved.capo > 24 || !object(c.task) || c.task.type !== 'web.extract' || !object(c.task.input) ||
         !text(c.task.input.instruction) || c.task.input.instruction.length === 0 ||
-        (c.task.input.formatRules !== undefined && !text(c.task.input.formatRules)) || !object(c.task.input.schema)) throw new QualityInputError('invalid_manifest');
+        c.task.input.mode !== 'copy') throw new QualityInputError('invalid_manifest');
     const events = chordTimeline(c.chart.body);
     if (events.length > QUALITY_LIMITS.occurrences || events.reduce((s, e) => s + e.beats, 0) > QUALITY_LIMITS.ticks) throw new QualityInputError('input_limit');
     if (c.gold !== undefined && (!object(c.gold) || !id(c.gold.revision) || !Array.isArray(c.gold.onsets) || !c.gold.onsets.length ||

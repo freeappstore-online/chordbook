@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Sheet } from '../src/Sheet';
 import { parseArrangementSong } from '../src/ai';
 import type { ChartContext } from '../src/chart-context';
-import { applyLookup } from '../src/lookup-state';
+import { savedImport } from '../src/fixtures/positions';
 import { chordTimeline, fromChordPro, parseLine, ticksPerPulse, toChordPro, type Song } from '../src/music';
 
 export type CheckState = 'pass' | 'fail' | 'not_observed' | 'not_reviewed';
@@ -82,7 +82,7 @@ export function evaluateMusic(input: unknown, source: MusicCase): MusicReport {
     return { stages, source: musicMetrics(source.chart.body, source.chart.bpm), musicAccepted: false };
   }
   stages.timing = equal(clock(clean.body), clock(source.chart.body)) ? stage('pass') : stage('fail', 'clock_changed');
-  const applied = applyLookup(source.saved, { song: clean, chart: source.chart, sources: [] });
+  const applied = savedImport(source.saved, clean.body, source.chart);
   stages.transformation = applied.key === source.chart.key && applied.bpm === source.chart.bpm && applied.capo === source.saved.capo
     ? stage('pass') : stage('fail', 'settings_changed');
   try {

@@ -152,7 +152,7 @@ export default function LookupPanel({
       inFlightDiagnostic.current = { key: requestKey, diagnostics };
       recordDiagnostic(diagnostics, "request_started", {}, true);
       const { title, artist } = snapshot.song;
-      const taskId = await startLookup({ title, artist }, snapshot.chart?.body, snapshot.chart?.lyricFormat, snapshot.chart?.cueOnly, diagnostics);
+      const taskId = await startLookup({ title, artist }, diagnostics);
       diagnostics.attempt.taskId = taskId;
       recordDiagnostic(diagnostics, "task_created", {}, true);
       if ((cancelled.current.get(requestKey) ?? -1) >= generation) return;

@@ -104,7 +104,7 @@ describe("AI request diagnostics", () => {
   it("links an additive proxy receipt without changing the PAGS task envelope", async () => {
     const diagnostics = request(); delete diagnostics.attempt.taskId;
     state.fetch.mockResolvedValue(new Response(JSON.stringify({ id: taskId }), { headers: { "X-FAS-Request-Id": "22222222-2222-4222-8222-222222222222", "X-FAS-Receipt-State": "quota_limited" } }));
-    expect(await startLookup(source, undefined, undefined, false, diagnostics)).toBe(taskId);
+    expect(await startLookup(source, diagnostics)).toBe(taskId);
     const [, init] = state.fetch.mock.calls[0];
     expect(init.headers["X-FAS-Attempt-Id"]).toBe(diagnostics.attempt.attemptId);
     expect(Object.keys(JSON.parse(init.body))).toEqual(["type", "input"]);
@@ -113,9 +113,9 @@ describe("AI request diagnostics", () => {
   });
   it("separates provider completion from app rejection without logging the result or raw reasons", async () => {
     const diagnostics = request();
-    state.fetch.mockResolvedValue(json({ status: "completed", result: { title: "Synthetic", placements: [{ id: 0, text: "Synthetic private text" }] } }));
-    await expect(checkLookup(taskId, chartContext(source), diagnostics)).rejects.toMatchObject({ kind: "timing", diagnostic: { code: "placement_count", expected: 2, actual: 1 } });
-    expect(events().map(event => [event.event, event.code])).toEqual([["task_terminal", "none"], ["validation_rejected", "placement_count"]]);
+    state.fetch.mockResolvedValue(json({ status: "completed", result: { title: "Synthetic private text", text: " " } }));
+    await expect(checkLookup(taskId, chartContext(source), diagnostics)).rejects.toMatchObject({ kind: "invalid", diagnostic: { code: "lyrics_empty" } });
+    expect(events().map(event => [event.event, event.code])).toEqual([["task_terminal", "none"], ["validation_rejected", "lyrics_empty"]]);
     expect(JSON.stringify(events())).not.toMatch(/Synthetic|private/);
   });
   it.each(["provider_content_filter", "blocked", "budget_time", "budget_steps", "budget_tokens"])("preserves original task cause %s separately from its UI category", async code => {
@@ -128,15 +128,14 @@ describe("AI request diagnostics", () => {
   it("distinguishes build rejection, malformed task, transport and polling deadline without raw messages", async () => {
     const diagnostics = request();
     const failures: unknown[] = [];
-    try { await startLookup(source, "| [C] |\n".repeat(2000), undefined, false, diagnostics); } catch (error) { failures.push(error); }
     state.fetch.mockResolvedValueOnce(json({ status: "synthetic-malformed-state" }));
     try { await checkLookup(taskId, undefined, diagnostics); } catch (error) { failures.push(error); }
     state.fetch.mockRejectedValueOnce(new Error("Synthetic private network detail"));
-    try { await startLookup(source, undefined, undefined, false, diagnostics); } catch (error) { failures.push(error); }
+    try { await startLookup(source, diagnostics); } catch (error) { failures.push(error); }
     state.fetch.mockResolvedValue(json({ status: "running" }));
     try { await awaitLookup(taskId, 0, new AbortController().signal, async () => {}, () => GIVE_UP_MS + 1, undefined, diagnostics); } catch (error) { failures.push(error); }
     for (const failure of failures) recordDiagnostic(diagnostics, "lookup_failed", lookupDiagnosticFields(failure));
-    expect(events().map(event => event.code)).toEqual(["too_large", "malformed_task", "transport", "poll_timeout"]);
+    expect(events().map(event => event.code)).toEqual(["malformed_task", "transport", "poll_timeout"]);
     expect(JSON.stringify(events())).not.toContain("Synthetic");
   });
 });

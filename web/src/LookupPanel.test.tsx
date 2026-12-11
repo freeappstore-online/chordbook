@@ -126,7 +126,7 @@ it("keeps a locally timed-out lookup and checks that task without a second paid 
     let completed = false;
     const call = vi.spyOn(fas.proxy, "fetch").mockImplementation(async (_path, init) => json(200,
       init?.method === "POST" ? { id: "still-working", status: "running" } : completed ? {
-        id: "still-working", status: "completed", result: { title: "Synthetic", body: "[G]Alpha" }, sources: [],
+        id: "still-working", status: "completed", result: { text: "[G]Alpha" }, sources: [],
       } : { id: "still-working", status: "running" }));
     const onResult = vi.fn(), key = pendingKey(song, "account-one");
     await show({ onResult });
@@ -156,7 +156,7 @@ it("retains the original task after failed checks and retries only GET when the 
     const call = vi.spyOn(fas.proxy, "fetch").mockImplementation(async (_path, init) => {
       if (init?.method === "POST") return json(200, { id: "network-interrupted", status: "running" });
       if (!available) throw new TypeError("Synthetic connection failure");
-      return json(200, { id: "network-interrupted", status: "completed", result: { title: "Synthetic", body: "[G]Alpha" }, sources: [] });
+      return json(200, { id: "network-interrupted", status: "completed", result: { text: "[G]Alpha" }, sources: [] });
     });
     const key = pendingKey(song, "account-one"), onResult = vi.fn();
     await show({ onResult });
@@ -205,7 +205,7 @@ it("resumes a pending task after a reload and hands over the song", async () => 
         json(200, {
           id: "t9",
           status: "completed",
-          result: { title: "Wonderwall", body: "[Em]Today" },
+          result: { text: "[Em]Today" },
           sources: ["https://example.com/w"],
         }),
       );
@@ -216,7 +216,7 @@ it("resumes a pending task after a reload and hands over the song", async () => 
     await act(() => vi.advanceTimersByTimeAsync(2100));
     expect(call.mock.calls[0][0]).toBe("mcp.proagentstore.online/v1/instances/self/tasks/t9");
     expect(onResult).toHaveBeenCalledWith(expect.objectContaining({
-      song: { title: "Wonderwall", body: "[Em]Today" },
+      text: "[Em]Today",
       sources: ["https://example.com/w"],
       diagnostics: expect.objectContaining({ owner: "account-one", attempt: expect.objectContaining({ history: "legacy", context: expect.objectContaining({ prompt: "unknown", source: "unknown" }) }) }),
     }));
@@ -226,7 +226,7 @@ it("resumes a pending task after a reload and hands over the song", async () => 
   }
 });
 
-it("snapshots the occurrence protocol in the actual task and resumes that original arrangement after reload", async () => {
+it("asks only for copied lyrics and resumes the originally selected arrangement after reload", async () => {
   vi.useFakeTimers();
   try {
     vi.spyOn(fas.keys, "has").mockResolvedValue(true);
@@ -234,14 +234,15 @@ it("snapshots the occurrence protocol in the actual task and resumes that origin
     const chart = chartContext({ ...personal, key: "C", bpm: 168, body: "{time: 12/8}\n{pulse: 3}\n{beats: 6,6}\n[C]Alpha [G]beta" }, true, true)!;
     const fetch = vi.spyOn(fas.proxy, "fetch").mockImplementation(async (_path, init) => json(200,
       init?.method === "POST" ? { id: "placements", status: "running" } : {
-        id: "placements", status: "completed", result: { title: "Synthetic", placements: [{ id: 0, text: "Alpha " }, { id: 1, text: "beta" }] }, sources: [],
+        id: "placements", status: "completed", result: { text: "Alpha beta" }, sources: [],
       }));
     const onResult = vi.fn();
     await show({ song: personal, chart, onResult });
     await act(() => button("Get lyrics from my agent")!.click());
     const sent = JSON.parse(String(fetch.mock.calls.find(([, init]) => init?.method === "POST")![1]!.body));
-    expect(sent.input.schema.properties.placements).toMatchObject({ minItems: 2, maxItems: 2 });
-    expect(sent.input.instruction).toContain("[0:C]Alpha [1:G]beta");
+    expect(sent.input.mode).toBe("copy");
+    expect(sent.input).not.toHaveProperty("schema");
+    expect(sent.input.instruction).not.toContain("[C]");
     expect(getPending(pendingKey(personal, "account-one"))?.chart).toEqual(chart);
     await act(() => root.unmount()); root = createRoot(host);
     await show({ song: personal, chart: { ...chart, body: "[D]Different selected source" }, onResult });
@@ -249,27 +250,25 @@ it("snapshots the occurrence protocol in the actual task and resumes that origin
     expect(fetch.mock.calls.filter(([, init]) => init?.method === "POST")).toHaveLength(1);
     const found = onResult.mock.calls[0][0];
     expect(found.chart).toEqual(chart);
-    expect(found.chart.lyricFormat).toBe(LYRIC_FORMAT);
-    expect(ticksPerPulse(found.song.body)).toBe(3);
-    expect(chordTimeline(found.song.body).map(event => event.beats)).toEqual([6, 6]);
+    expect(found.text).toBe("Alpha beta");
     expect(personal.body).toBe("[D]Personal words");
   } finally { vi.useRealTimers(); }
 });
 
-it("resumes a legacy chart task with its body parser after new chart requests use occurrence text", async () => {
+it("resumes a task with the arrangement stored when it started", async () => {
   vi.useFakeTimers();
   try {
     vi.spyOn(fas.keys, "has").mockResolvedValue(true);
     const legacy = { key: "C", bpm: 72, body: "{time: 4/4}\n[C] [G]" };
     setPending(pendingKey(song, "account-one"), { taskId: "legacy-body", startedAt: Date.now(), chart: legacy });
     const fetch = vi.spyOn(fas.proxy, "fetch").mockResolvedValue(json(200, {
-      id: "legacy-body", status: "completed", result: { title: "Synthetic", body: "[C]Alpha [G]beta" }, sources: [],
+      id: "legacy-body", status: "completed", result: { text: "[C]Alpha [G]beta" }, sources: [],
     }));
     const onResult = vi.fn();
     await show({ chart: { ...legacy, lyricFormat: LYRIC_FORMAT }, onResult });
     await act(() => vi.advanceTimersByTimeAsync(2100));
     expect(onResult.mock.calls[0][0].chart).toEqual(legacy);
-    expect(onResult.mock.calls[0][0].song.body).toContain("[C]Alpha [G]beta");
+    expect(onResult.mock.calls[0][0].text).toBe("[C]Alpha [G]beta");
     expect(fetch.mock.calls.every(([, init]) => init?.method !== "POST")).toBe(true);
   } finally { vi.useRealTimers(); }
 });
@@ -280,7 +279,7 @@ it("resumes an otherwise valid task when optional diagnostic metadata is corrupt
     vi.spyOn(fas.keys, "has").mockResolvedValue(true);
     setPending(pendingKey(song, "account-one"), { taskId: "retained-task", startedAt: Date.now(), diagnostic: { version: 999 } as never });
     const fetch = vi.spyOn(fas.proxy, "fetch").mockImplementation(async () => json(200, {
-      status: "completed", result: { title: "Synthetic", body: "[C]Synthetic text" },
+      status: "completed", result: { text: "[C]Synthetic text" },
     }));
     const onResult = vi.fn(); await show({ onResult });
     await act(() => vi.advanceTimersByTimeAsync(2100));
@@ -295,7 +294,7 @@ it("retains a completed task after review handoff failure and retries opening it
   try {
     vi.spyOn(fas.keys, "has").mockResolvedValue(true);
     const fetch = vi.spyOn(fas.proxy, "fetch").mockImplementation(async () => json(200, {
-      id: "saved-later", status: "completed", result: { title: "Synthetic", body: "[C]cue" }, sources: [],
+      id: "saved-later", status: "completed", result: { text: "[C]cue" }, sources: [],
     }));
     const key = pendingKey(song, "account-one");
     setPending(key, { taskId: "saved-later", startedAt: Date.now() });
@@ -347,7 +346,7 @@ it("aborts and ignores an old account's result after sign-in changes, keeping bo
       current = { id: "account-two", login: "two" } as typeof fas.auth.user;
       for (const listener of listeners) listener(current);
     });
-    await act(async () => resolve(json(200, { id: "owner-request", status: "completed", result: { title: "Synthetic", body: "[C]old account" }, sources: [] })));
+    await act(async () => resolve(json(200, { id: "owner-request", status: "completed", result: { text: "[C]old account" }, sources: [] })));
     expect(onResult).not.toHaveBeenCalled();
     expect(getPending(firstKey)?.taskId).toBe("owner-request");
     expect(getPending(secondKey)).toBeUndefined();
@@ -374,7 +373,7 @@ it("keeps polling through a same-account session notification without creating a
     await show({ onResult });
     await act(() => vi.advanceTimersByTimeAsync(2100));
     await act(() => { for (const listener of listeners) listener({ ...current! }); });
-    await act(async () => resolve(json(200, { id: "same-account", status: "completed", result: { title: "Synthetic", body: "[C]cue" }, sources: [] })));
+    await act(async () => resolve(json(200, { id: "same-account", status: "completed", result: { text: "[C]cue" }, sources: [] })));
     expect(onResult).toHaveBeenCalledOnce();
     expect(fetch).toHaveBeenCalledOnce();
     expect(getPending(key)).toBeUndefined();
@@ -392,7 +391,7 @@ it("does not overwrite a newer pending task when a stopped observer finishes rec
     await show({ onResult }); await act(() => vi.advanceTimersByTimeAsync(2100));
     await show({ onResult, active: false });
     setPending(key, { taskId: "newer-task", startedAt: Date.now() });
-    await act(async () => resolve(json(200, { status: "completed", result: { title: "Synthetic", body: "[C]Synthetic" } })));
+    await act(async () => resolve(json(200, { status: "completed", result: { text: "[C]Synthetic" } })));
     expect(onResult).not.toHaveBeenCalled();
     expect(getPending(key)?.taskId).toBe("newer-task");
   } finally { vi.useRealTimers(); }
@@ -465,7 +464,7 @@ it.each(["body", "key", "bpm"] as const)("keeps personal %s edits made while a l
     await act(() => vi.advanceTimersByTimeAsync(2100));
     const edited = { ...personal, ...(field === "body" ? { body: "[D]My newer personal cue" } : field === "key" ? { key: "D" } : { bpm: 72 }) };
     await show({ song: edited, onResult });
-    await act(async () => resolve(json(200, { id: "before-edit", status: "completed", result: { title: "Synthetic", body: "[C]Old fetched cue" }, sources: [] })));
+    await act(async () => resolve(json(200, { id: "before-edit", status: "completed", result: { text: "[C]Old fetched cue" }, sources: [] })));
     expect(onResult).not.toHaveBeenCalled();
     expect(edited[field]).toBe(field === "body" ? "[D]My newer personal cue" : field === "key" ? "D" : 72);
     expect(text()).toContain("saved arrangement changed");
@@ -484,10 +483,10 @@ it("defers applying an in-flight lookup while the personal editor is active", as
     await show({ onResult });
     await act(() => vi.advanceTimersByTimeAsync(2100));
     await show({ onResult, active: false });
-    await act(async () => resolve(json(200, { id: "editing", status: "completed", result: { title: "Synthetic", body: "[C]cue" }, sources: [] })));
+    await act(async () => resolve(json(200, { id: "editing", status: "completed", result: { text: "[C]cue" }, sources: [] })));
     expect(onResult).not.toHaveBeenCalled();
     expect(getPending(key)?.taskId).toBe("editing");
-    fetch.mockImplementation(async () => json(200, { id: "editing", status: "completed", result: { title: "Synthetic", body: "[C]cue" }, sources: [] }));
+    fetch.mockImplementation(async () => json(200, { id: "editing", status: "completed", result: { text: "[C]cue" }, sources: [] }));
     await show({ onResult, active: true });
     await act(() => vi.advanceTimersByTimeAsync(2100));
     expect(onResult).toHaveBeenCalledOnce();

@@ -11,14 +11,12 @@ import {
 } from "./ai";
 import { SignInPrompt } from "@freeappstore/sdk/ui";
 import { fas } from "./App";
-import type { LyricFormat } from "./lyric-placement";
 import { useGrowingTextarea } from "./use-growing-textarea";
 
 export default function CleanupPanel({
   onResult,
   chart,
   chartFirst,
-  lyricFormat,
   wordCues,
   cueOnly,
   onsetAnchors,
@@ -31,12 +29,12 @@ export default function CleanupPanel({
   disabled = false,
   beforeRun,
   open,
+  initialText = "",
 }: {
   onResult: (s: CleanSong, usedChart: boolean) => boolean | void;
   // The song's practice chart: with it, the pasted text is the song's lyrics and
   // AI places the chart's chords on them.
   chart?: string;
-  lyricFormat?: LyricFormat;
   wordCues?: boolean;
   cueOnly?: boolean;
   onsetAnchors?: readonly number[];
@@ -51,8 +49,10 @@ export default function CleanupPanel({
   // Start in chart mode (the song is still a chart).
   chartFirst?: boolean;
   open?: boolean;
+  // Text copied from a web page by the user's agent: it is parsed straight away.
+  initialText?: string;
 }) {
-  const [text, setText] = useState("");
+  const [text, setText] = useState(initialText);
   const area = useRef<HTMLTextAreaElement>(null);
   useGrowingTextarea(area, text, standalone);
   const [useChart, setUseChart] = useState(Boolean(chart && chartFirst));
@@ -66,7 +66,7 @@ export default function CleanupPanel({
     setRefusedRequest(null);
     setFailure(null);
   }), []);
-  const requestSignature = JSON.stringify([text, withChart ? chart : null, withChart ? lyricFormat : null,
+  const requestSignature = JSON.stringify([text, withChart ? chart : null,
     withChart && wordCues, withChart && cueOnly, withChart ? onsetAnchors : null, songIdentity, sessionRevision]);
   const refusalBlocked = refusedRequest === requestSignature;
   const shownFailure = failure?.kind === "provider_content_filter" && !refusalBlocked ? null : failure;
@@ -84,7 +84,7 @@ export default function CleanupPanel({
     onBusyChange?.(true);
     setFailure(null);
     try {
-      const result = await cleanUpSong(text, withChart ? chart : undefined, withChart ? lyricFormat : undefined, withChart && wordCues, withChart && cueOnly, withChart ? onsetAnchors : undefined, songIdentity);
+      const result = await cleanUpSong(text, withChart ? chart : undefined, withChart && wordCues, withChart && cueOnly, withChart ? onsetAnchors : undefined, songIdentity);
       if (alive.current && onResult(result, withChart) === false) throw new CleanupError("changed");
     } catch (e) {
       if (alive.current) {
@@ -97,6 +97,13 @@ export default function CleanupPanel({
       if (alive.current) { setBusy(false); onBusyChange?.(false); }
     }
   };
+  const started = useRef(false);
+  useEffect(() => {
+    if (!initialText || started.current) return;
+    started.current = true;
+    onDirtyChange?.(true);
+    void run();
+  }, []); // Once, for the text the agent copied.
   const content = (
       <div className="flex flex-col gap-2">
         {chart && (

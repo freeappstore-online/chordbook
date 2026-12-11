@@ -45,7 +45,7 @@ it("keeps an edited unsaved review and selected standard chart during separate-t
   await type(pasted(), "Alpha beta\nGamma delta");
   vi.mocked(cleanUpSong).mockRejectedValueOnce(new CleanupError("no_grant"));
   await act(async () => button("Populate result").click());
-  expect(cleanUpSong).toHaveBeenCalledWith("Alpha beta\nGamma delta", chart.body, LYRIC_FORMAT, undefined, undefined, undefined, { title: original.title, artist: original.artist });
+  expect(cleanUpSong).toHaveBeenCalledWith("Alpha beta\nGamma delta", chart.body, undefined, undefined, undefined, { title: original.title, artist: original.artist });
   const link = host.querySelector<HTMLAnchorElement>(".field-error a")!;
   expect(link.href).toBe("https://keys.example.test/anthropic-consent");
   expect(link.target).toBe("_blank");

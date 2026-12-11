@@ -4,7 +4,6 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import CleanupPanel from "./CleanupPanel";
 import { CleanupError, cleanUpSong, manageKeyUrl } from "./ai";
-import { LYRIC_FORMAT } from "./lyric-format";
 import { fas } from "./App";
 
 vi.mock("./App", () => ({ fas: { auth: { user: { id: "test-account", login: "test" }, onChange: vi.fn() } } }));
@@ -59,7 +58,7 @@ it.each([
   const result = { title: "Synthetic title", body: chart };
   const onResult = vi.fn();
   vi.mocked(cleanUpSong).mockRejectedValueOnce(new CleanupError(kind));
-  await act(() => root.render(<CleanupPanel onResult={onResult} chart={chart} chartFirst lyricFormat={LYRIC_FORMAT} songIdentity={identity} open />));
+  await act(() => root.render(<CleanupPanel onResult={onResult} chart={chart} chartFirst songIdentity={identity} open />));
   await input(original);
   await act(async () => action().click());
   const link = host.querySelector<HTMLAnchorElement>("a")!;
@@ -80,7 +79,7 @@ it.each([
   expect(onResult).not.toHaveBeenCalled();
   vi.mocked(cleanUpSong).mockResolvedValueOnce(result);
   await act(async () => action().click());
-  expect(cleanUpSong).toHaveBeenLastCalledWith(original, chart, LYRIC_FORMAT, undefined, undefined, undefined, identity);
+  expect(cleanUpSong).toHaveBeenLastCalledWith(original, chart, undefined, undefined, undefined, identity);
   expect(onResult).toHaveBeenCalledWith(result, true);
 });
 
@@ -140,7 +139,7 @@ it("keeps refused pasted text and blocks duplicate submission while a modified l
 it("allows a new selected arrangement without resubmitting the refused context", async () => {
   const onResult = vi.fn(), songIdentity = { title: "Synthetic", artist: "Test Artist" };
   vi.mocked(cleanUpSong).mockRejectedValueOnce(new CleanupError("provider_content_filter"));
-  const render = (chart: string) => root.render(<CleanupPanel onResult={onResult} chart={chart} chartFirst lyricFormat={LYRIC_FORMAT} songIdentity={songIdentity} />);
+  const render = (chart: string) => root.render(<CleanupPanel onResult={onResult} chart={chart} chartFirst songIdentity={songIdentity} />);
   await act(() => render("{time: 4/4}\n[C] [G]"));
   await input("Alpha beta");
   await act(async () => action().click());
@@ -151,6 +150,22 @@ it("allows a new selected arrangement without resubmitting the refused context",
   expect(area().value).toBe("Alpha beta");
   vi.mocked(cleanUpSong).mockResolvedValueOnce({ title: "Synthetic", body: "[D]Alpha [A]beta" });
   await act(async () => action().click());
-  expect(cleanUpSong).toHaveBeenLastCalledWith("Alpha beta", "{time: 3/4}\n[D] [A]", LYRIC_FORMAT, undefined, undefined, undefined, songIdentity);
+  expect(cleanUpSong).toHaveBeenLastCalledWith("Alpha beta", "{time: 3/4}\n[D] [A]", undefined, undefined, undefined, songIdentity);
   expect(onResult).toHaveBeenCalledWith({ title: "Synthetic", body: "[D]Alpha [A]beta" }, true);
+});
+
+it("parses text copied by the agent once, straight away, as if it had been pasted", async () => {
+  const chart = "{time: 4/4}\n[C]Alpha [G]beta";
+  const result = { title: "Synthetic", body: chart };
+  const onResult = vi.fn();
+  const onDirtyChange = vi.fn();
+  vi.mocked(cleanUpSong).mockResolvedValueOnce(result);
+  await act(async () => root.render(<CleanupPanel onResult={onResult} chart={chart} chartFirst initialText="Copied page text" onDirtyChange={onDirtyChange} open />));
+  expect(area().value).toBe("Copied page text");
+  expect(onDirtyChange).toHaveBeenCalledWith(true);
+  expect(cleanUpSong).toHaveBeenCalledTimes(1);
+  expect(cleanUpSong).toHaveBeenLastCalledWith("Copied page text", chart, undefined, undefined, undefined, undefined);
+  expect(onResult).toHaveBeenCalledWith(result, true);
+  await act(() => root.render(<CleanupPanel onResult={onResult} chart={chart} chartFirst initialText="Copied page text" onDirtyChange={onDirtyChange} open />));
+  expect(cleanUpSong).toHaveBeenCalledTimes(1);
 });

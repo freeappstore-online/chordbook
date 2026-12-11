@@ -49,11 +49,21 @@ it("separates AI input and natural result preview from manual metadata controls,
   expect(original.body).toBe("[D]My saved words");
 });
 
+it("parses lyrics the agent copied as pasted text and keeps where they came from on the saved song", async () => {
+  const save = vi.fn().mockReturnValue(true);
+  const note = "Lyrics copied by your agent from: https://lyrics.example/song";
+  await show({ chart, initialText: "Copied page text", note, onSave: save });
+  expect(cleanup.initialText).toBe("Copied page text");
+  expect(cleanup.chart).toBe(chart.body);
+  expect(host.textContent).toContain(note);
+  await act(() => cleanup.onResult({ title: "Synthetic", body: "{time: 12/8}\n{pulse: 3}\n{beats: 6,6}\n[D]one [A]two" }, true));
+  await act(() => action("Save result").click());
+  expect(save).toHaveBeenCalledWith(expect.objectContaining({ note, kind: "original", key: "D", bpm: 168 }), null);
+});
+
 it("edits one occurrence in place and moves words/lines with undo while preserving the complete clock", async () => {
   const save = vi.fn().mockReturnValue(true);
-  await show({ initialResult: result, source: "agent", onSave: save });
-  expect(host.textContent).toContain("Before import");
-  expect(host.querySelector(".ai-import-original textarea")).toBeNull();
+  await show({ initialResult: result, onSave: save });
   await act(() => action("Edit lyrics at G chord 2").click());
   expect(host.querySelectorAll(".ai-result-sheet textarea")).toHaveLength(1);
   let area = host.querySelector<HTMLTextAreaElement>('[aria-label="Lyrics at chord 2"]')!;
@@ -135,7 +145,7 @@ it("keeps invalid musical markup out of lyric edits and focuses the selected occ
 it("keeps an account-owned preview but prevents saving it after switching accounts", async () => {
   const save = vi.fn().mockReturnValue(true);
   auth.id = "first-account";
-  await show({ initialResult: result, initialOwner: "first-account", source: "agent", onSave: save });
+  await show({ initialResult: result, initialOwner: "first-account", onSave: save });
   await act(() => { auth.id = "next-account"; auth.changed?.({ id: auth.id }); });
   expect(action("Save result").disabled).toBe(true);
   expect(host.textContent).toContain("belongs to the previous account");

@@ -4,14 +4,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 vi.mock("./App", () => ({ fas: {} }));
 import { parseArrangementSong } from "./ai";
-import { buildTask } from "./agent";
 import { beatLesson } from "./beat-lessons";
 import { catalogBySlug, catalogSong } from "./catalog";
 import { chartContext } from "./chart-context";
 import { APPROVED_LET_IT_BE_SYNTHETIC as fixture } from "./fixtures/let-it-be-approved.synthetic";
 import { LET_IT_BE_BODY } from "./let-it-be";
 import { inlineWordCues, startsWithWordCue } from "./lyric-placement";
-import { applyLookup } from "./lookup-state";
+import { savedImport } from "./fixtures/positions";
 import { chordTimeline, countingPulse, fromChordPro, ticksPerPulse, toChordPro, transpose } from "./music";
 import { displayedSong, songCopyText } from "./song-copy";
 import { Sheet } from "./Sheet";
@@ -109,7 +108,7 @@ describe("approved Let It Be lookup reference", () => {
     const lesson = beatLesson(personal, slug)!;
     const chart = chartContext({ ...lesson.song, body: syntheticChart(lesson.song.body) }, true, lesson.wordCues, lesson.cueOnly)!;
     const clean = parseArrangementSong({ title: "Synthetic approved structure", placements: fixture.placements }, chart.body, chart.lyricFormat, chart.wordCues, chart.cueOnly);
-    const saved = applyLookup(personal, { song: clean, chart, sources: ["https://example.com/synthetic"] });
+    const saved = savedImport(personal, clean.body, chart);
     expect(saved).toMatchObject({ id: personal.id, title: personal.title, artist: personal.artist, key: "D", bpm: 88, capo: 3 });
     expect(clock(saved.body)).toEqual(clock(chart.body));
     expect(clock(fromChordPro(toChordPro(saved)).body)).toEqual(clock(chart.body));
@@ -124,10 +123,6 @@ describe("approved Let It Be lookup reference", () => {
     expect(copied).toContain(`lesson version: ${lesson.version}`);
     const personalSource = chartContext(personal)!;
     expect(personalSource.wordCues).toBeUndefined();
-    expect(buildTask(personal, personalSource.body, personalSource.lyricFormat, personalSource.cueOnly).input.schema.properties)
-      .toHaveProperty("placements", expect.objectContaining({ minItems: 2, maxItems: 2 }));
-    expect(buildTask(personal, chart.body, chart.lyricFormat, chart.cueOnly).input.schema.properties)
-      .toHaveProperty("placements", expect.objectContaining({ minItems: 144, maxItems: 144 }));
     expect(JSON.stringify({ personal, preferences })).toBe(before);
   });
 });

@@ -1,11 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("./App", () => ({ fas: {} }));
 import { buildRequest, parseArrangementSong, parseCleanup } from "./ai";
-import { buildTask } from "./agent";
 import { chartContext, validChartContext } from "./chart-context";
-import { anchorPhraseCues, anchorReviewedOnsets, anchorWordCues, annotateOccurrences, LYRIC_FORMAT, PLACEMENT_RULES, placementSchema } from "./lyric-placement";
+import { anchorPhraseCues, anchorReviewedOnsets, anchorWordCues, annotateOccurrences, LYRIC_FORMAT, PLACEMENT_RULES } from "./lyric-placement";
 import { chordTimeline, fromChordPro, newSong, parseLine, ticksPerPulse, toChordPro } from "./music";
-import { applyLookup } from "./lookup-state";
+import { aiReply, positional, savedImport } from "./fixtures/positions";
 
 const result = (texts: string[]) => ({ title: "Synthetic", placements: texts.map((text, id) => ({ id, text })) });
 const words = (body: string) => body.split("\n").filter(line => !line.trim().startsWith("{")).map(line => parseLine(line).map(piece => piece.text).join("")).join("\n");
@@ -62,26 +61,23 @@ describe("occurrence lyric placement", () => {
     expect(() => anchorReviewedOnsets(["Alpha ", "\nBefore Gamma then Gamma", "", ""], chart, [0, 3])).toThrow(/matched safely/);
   });
 
-  it("sends an independent bounded schema and stable ids for repeated and optional harmonies", () => {
+  it("sends stable ids for repeated and optional harmonies and asks for positions, not lyric text", () => {
     const chart = "{time: 3/4}\n{section: Verse}\n{beats: 2,1,3}\n[G]Green [(D7)]garden [G]";
-    const task = buildTask({ title: "Synthetic", artist: "Example" }, chart, LYRIC_FORMAT);
-    expect(task.input.schema).toEqual(placementSchema(chart));
-    expect(task.input.schema.properties).toHaveProperty("placements", expect.objectContaining({ minItems: 3, maxItems: 3 }));
-    expect(task.input.formatRules).toContain(PLACEMENT_RULES);
-    expect(task.input.formatRules).not.toContain('"body": string');
-    expect(task.input.instruction).toContain("[0:G]Green [1:(D7)]garden [2:G]");
     expect(annotateOccurrences("{comment: [C] is an example}\n[C][C]")).toContain("[0:C][1:C]");
-    const paste = buildRequest("Green garden", chart, LYRIC_FORMAT);
+    const paste = buildRequest("Green garden", chart);
     expect(paste.system).toBe(PLACEMENT_RULES);
-    expect(paste.messages[0].content).toContain("[1:(D7)]");
+    expect(paste.system).toContain('{"id":0,"from":A,"to":B}');
+    expect(paste.system).not.toMatch(/"text"/);
+    expect(paste.messages[0].content).toContain("[0:G]Green [1:(D7)]garden [2:G]");
+    expect(paste.messages[0].content).toContain("<source>\n«0»Green «1»garden\n</source>");
   });
 
   it("attaches cue-only phrase locators to the first id of their own row without touching full lyrics", () => {
     const chart = "{time: 4/4}\n{section: Verse}\nAlpha beta…\n| [C] | [G] |\nGamma… | [F] — [C] — |";
-    const task = buildTask({ title: "Synthetic", artist: "Example" }, chart, LYRIC_FORMAT, true);
-    expect(task.input.instruction).toContain("[0:C] <phrase-cue>Alpha beta…</phrase-cue>");
-    expect(task.input.instruction).toContain("[2:F] <phrase-cue>Gamma…</phrase-cue>");
-    expect(task.input.formatRules).toContain("never add the missing cue word");
+    const paste = buildRequest("Alpha beta gamma", chart, true);
+    expect(paste.messages[0].content).toContain("[0:C] <phrase-cue>Alpha beta…</phrase-cue>");
+    expect(paste.messages[0].content).toContain("[2:F] <phrase-cue>Gamma…</phrase-cue>");
+    expect(paste.system).toContain("never add the missing cue word");
     expect(annotateOccurrences(chart)).toContain("Alpha beta…\n| [0:C]");
     expect(annotateOccurrences(chart)).not.toContain("<phrase-cue>");
     const context = chartContext({ ...newSong(), kind: "chart", body: chart })!;
@@ -139,7 +135,7 @@ describe("occurrence lyric placement", () => {
     expect(chordTimeline(cleaned.body)[0]).toMatchObject({ barBeat: 9 });
     expect(ticksPerPulse(cleaned.body)).toBe(3);
     const base = { ...newSong(), key: "D", bpm: 72, capo: 2, body: "[D]Personal words" };
-    const saved = applyLookup(base, { song: cleaned, chart: { body: chart, key: "C", bpm: 168, lyricFormat: LYRIC_FORMAT, wordCues: true }, sources: [] });
+    const saved = savedImport(base, cleaned.body, { key: "C", bpm: 168 });
     const imported = fromChordPro(toChordPro(saved));
     expect(timing(imported.body)).toEqual(timing(chart));
     expect(imported).toMatchObject({ key: "C", bpm: 168, capo: 2 });
@@ -208,7 +204,7 @@ describe("occurrence lyric placement", () => {
     expect(validChartContext({ ...context, lyricFormat: "future-unknown" })).toBe(false);
     // Pending requests written before the protocol flag keep their body parser.
     expect(parseArrangementSong({ title: "Synthetic", body: "{section: Verse}\n[C]blue [G]garden" }, chart).body).toContain("[C]blue [G]garden");
-    const reply = { content: [{ type: "text", text: JSON.stringify(result(["blue ", "garden"])) }] };
-    expect(parseCleanup(reply, chart, LYRIC_FORMAT).body).toContain("[C]blue [G]garden");
+    const { source, placements } = positional(result(["blue ", "garden"]).placements);
+    expect(parseCleanup(aiReply({ title: "Synthetic", placements }), source, chart).body).toContain("[C]blue [G]garden");
   });
 });

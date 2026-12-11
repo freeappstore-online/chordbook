@@ -25,7 +25,7 @@ const manifest = (caseIds = ['fixture'], expected: ExpectedOutcome = 'success', 
   return freezeManifest(caseIds.map(caseId => ({ ...s, caseId, revision: 'fixture-v1', protocol: s.chart.lyricFormat!,
     expected, provenance: 'synthetic', ...(reviewed ? { gold: { revision: 'review-v1', onsets: [
       { id: 0, text: 'alpha' }, { id: 1, text: 'beta' }, { id: 2, text: 'gamma' },
-    ] } } : {}), task: buildTask(s.saved, s.chart.body, s.chart.lyricFormat) })));
+    ] } } : {}), task: buildTask(s.saved) })));
 };
 const good = { title: 'Synthetic', placements: ['alpha', 'beta', 'gamma'].map((text, id) => ({ id, text })) };
 const wrong = { title: 'Synthetic', placements: ['beta', 'alpha', 'gamma'].map((text, id) => ({ id, text })) };

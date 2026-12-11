@@ -7,7 +7,7 @@ import { chartContext, validChartContext } from "./chart-context";
 import { HALLELUJAH_BODY } from "./hallelujah";
 import { LYRIC_FORMAT } from "./lyric-format";
 import { inlineWordCues, startsWithWordCue } from "./lyric-placement";
-import { applyLookup } from "./lookup-state";
+import { aiReply, positional, savedImport } from "./fixtures/positions";
 import { chordTimeline, fromChordPro, parseLine, ticksPerPulse, toChordPro } from "./music";
 
 const IDS = [4, 6, 7, 10, 11, 12, 13];
@@ -72,8 +72,9 @@ describe("Hallelujah reviewed lyric onsets", () => {
     expect(validChartContext({ ...context, onsetAnchors: [11, 10] })).toBe(false);
     expect(validChartContext({ ...context, onsetAnchors: [95] })).toBe(false);
     const input = fixture();
-    const clean = parseCleanup({ content: [{ type: "text", text: JSON.stringify(input) }] }, context.body, context.lyricFormat, context.wordCues, context.cueOnly, context.onsetAnchors);
-    const applied = applyLookup(saved, { song: clean, chart: context, sources: [] });
+    const reply = positional(input.placements);
+    const clean = parseCleanup(aiReply({ ...input, placements: reply.placements }), reply.source, context.body, context.wordCues, context.cueOnly, context.onsetAnchors);
+    const applied = savedImport(saved, clean.body, context);
     const imported = fromChordPro(toChordPro(applied));
     expect(clock(imported.body)).toEqual(clock(applied.body));
     expect(imported).toMatchObject({ key: "D", capo: 2, bpm: 150 });
