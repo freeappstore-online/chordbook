@@ -47,6 +47,12 @@ export function chordSymbol(chord: string) {
     : { name: chord, optional: false };
 }
 export const isChordToken = (chord: string) => CHORD_TOKEN.test(chordSymbol(chord).name);
+// The pitch class and minor/major of a chord: what two charts of a song share
+// when one writes G7 or G/B and the other G.
+export function chordRoot(chord: string) {
+  const [, root = "", minor] = chordSymbol(chord).name.match(/^([A-G][#b]?)(m(?!aj))?/) ?? [];
+  return { pitch: PITCH[root] ?? -1, minor: !!minor };
+}
 export function transpose(chord: string, steps: number, flats = false): string {
   // No shift keeps the song's own spelling (Bb stays Bb). Any chord the
   // importer accepts is transposed, extended ones like Dm7b5 included.

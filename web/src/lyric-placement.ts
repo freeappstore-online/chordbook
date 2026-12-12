@@ -148,13 +148,21 @@ function phraseCueGroups(chart: string) {
 }
 // A page may omit or repeat a cue word: that phrase keeps the AI's placement,
 // between its matched neighbours, and its occurrence is returned in `check`.
-export function anchorPhraseCues(texts: string[], chart: string): { texts: string[]; check: number[] } {
-  const groups = phraseCueGroups(chart);
+// A section placed from the page's own chords (`paged`) needs no locators; there
+// only a chord change the page does not show is returned.
+export function anchorPhraseCues(texts: string[], chart: string, paged: ReadonlySet<number> = new Set()): { texts: string[]; check: number[] } {
+  const groups = phraseCueGroups(chart), chords = chordTimeline(chart).map(({ chord }) => chord);
   const output = [...texts];
   const check: number[] = [];
   let matched = 0;
   for (const [groupIndex, group] of groups.entries()) {
     const end = groups[groupIndex + 1]?.start ?? texts.length;
+    const ids = texts.slice(group.start, end).map((_, i) => group.start + i);
+    if (ids.some(id => paged.has(id))) {
+      matched++;
+      check.push(...ids.filter(id => !paged.has(id) && chords[id] !== chords[id - 1]));
+      continue;
+    }
     if (!group.cues.length || end === group.start) continue;
     const part = texts.slice(group.start, end);
     const localCues = group.cues.map(cue => ({ ...cue, id: cue.id - group.start }));
@@ -231,7 +239,7 @@ export function anchorPhraseCues(texts: string[], chart: string): { texts: strin
 // retain other boundaries wherever the verified words allow them to remain.
 // A word the page lacks or repeats keeps the AI's placement and is returned in
 // `check`, as for phrase cues.
-export function anchorReviewedOnsets(texts: string[], chart: string, ids: readonly number[]): { texts: string[]; check: number[] } {
+export function anchorReviewedOnsets(texts: string[], chart: string, ids: readonly number[], paged: ReadonlySet<number> = new Set()): { texts: string[]; check: number[] } {
   const available = new Map(inlineWordCues(chart).map(cue => [cue.id, cue.cue]));
   if (!ids.length || ids.some((id, i) => !Number.isInteger(id) || !available.has(id) || (i > 0 && id <= ids[i - 1])))
     throw new ArrangementValidationError("onset_shape", "The reviewed lyric anchors do not match this arrangement.");
@@ -281,7 +289,7 @@ export function anchorReviewedOnsets(texts: string[], chart: string, ids: readon
     // existing newline; never infer a pickup from words in an unbroken line.
     for (const [i, id] of selected.entries()) {
       const at = id - group.start, previous = at - 1;
-      if (previous < 0 || selected.includes(id - 1)) continue;
+      if (previous < 0 || selected.includes(id - 1) || paged.has(id - 1)) continue;
       const lineBreak = lyrics.lastIndexOf("\n", chosen[i].start - 1);
       const pickup = lineBreak + 1;
       const lower = i > 0 ? chosen[i - 1].end : 0;
@@ -297,7 +305,8 @@ export function anchorReviewedOnsets(texts: string[], chart: string, ids: readon
     if (anchored.join("") !== lyrics) throw new ArrangementValidationError("cue_content", "The reviewed chord onsets could not preserve the complete sourced lyrics.");
     output.splice(group.start, part.length, ...anchored);
   }
-  if (check.length && !matched) throw new ArrangementValidationError("onset_cue_ambiguous", "None of this chart's checked words were found in these lyrics. Check that they are for this song.");
+  // One or two wrong words in a contributed chart must not block the song.
+  if (check.length > 2 && !matched) throw new ArrangementValidationError("onset_cue_ambiguous", "None of this chart's checked words were found in these lyrics. Check that they are for this song.");
   return { texts: output, check };
 }
 
@@ -314,7 +323,7 @@ export function composePlacements(data: unknown, chart: string, wordCues = false
   let firstOutOfOrder = -1;
   for (const [id, value] of placements.entries()) {
     const details = { occurrence: id, expected: events.length, actual: placements.length };
-    if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).some(key => !["id", "text"].includes(key)))
+    if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).some(key => !["id", "text", "paged"].includes(key)))
       throw new ArrangementValidationError("placement_shape", message, details);
     if (!Number.isInteger(value.id) || value.id < 0 || value.id >= events.length)
       throw new ArrangementValidationError("placement_missing", message, details);
@@ -331,9 +340,10 @@ export function composePlacements(data: unknown, chart: string, wordCues = false
   if (texts.join("").length > 60000) throw new ArrangementValidationError("lyrics_too_large", "The AI lyric result was too large.");
   if (wordCues) texts = anchorWordCues(texts, chart);
   let check: number[] = [];
-  if (cueOnly) ({ texts, check } = anchorPhraseCues(texts, chart));
+  const paged = new Set(placements.filter(value => value.paged === true).map(value => value.id as number));
+  if (cueOnly) ({ texts, check } = anchorPhraseCues(texts, chart, paged));
   if (onsetAnchors) {
-    const anchored = anchorReviewedOnsets(texts, chart, onsetAnchors);
+    const anchored = anchorReviewedOnsets(texts, chart, onsetAnchors, paged);
     texts = anchored.texts;
     // A chord on its checked word needs no second look.
     check = [...new Set([...check.filter(id => !onsetAnchors.includes(id)), ...anchored.check])].sort((a, b) => a - b);

@@ -133,7 +133,7 @@ export function parseCleanup(response: unknown, text: string, chart?: string, wo
     throw new CleanupError("invalid");
   }
   const source = sourceText(text);
-  try { data = chart ? placementsFromSource(data, source) : songFromSource(data, source); }
+  try { data = chart ? placementsFromSource(data, source, chart) : songFromSource(data, source); }
   catch (error) { throw new CleanupError(chart ? "timing" : "invalid", error instanceof Error ? error.message : "", validationReason(error)); }
   return parseArrangementSong(data, chart, chart ? LYRIC_FORMAT : undefined, wordCues, cueOnly, onsetAnchors);
 }

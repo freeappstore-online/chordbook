@@ -7,7 +7,7 @@ export function toChordPro(song: Song) {
 const FILLER = /^(?:\|+|-+|%|\(?x\d+\)?|N\.?C\.?)$/i;
 const SECTION =
   /^(?:\[([^\]]+)\]|((?:intro|verse|pre-?chorus|chorus|bridge|outro|solo|instrumental|interlude|refrain)(?: ?\d+)?):?)$/i;
-const isChordLine = (line: string) => {
+export const isChordLine = (line: string) => {
   const tokens = line.trim().split(/\s+/);
   return (
     tokens.some(isChordToken) &&
