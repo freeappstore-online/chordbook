@@ -58,8 +58,9 @@ export function inlineWordCues(chart: string): Cue[] {
 // belongs to the latest preceding chord. No new word onset is claimed for them.
 function cuePattern(cue: string) {
   const words = cue.match(/[a-z0-9]+(?:['’][a-z0-9]+)*/gi) ?? [];
-  return words.map(word => [...word].map(letter =>
-    /['’]/.test(letter) ? "['’]" : letter.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("-?")).join("[^a-z0-9]+");
+  // Pages differ on sung endings: driving, drivin' and drivin are one word.
+  return words.map(word => [...word.replace(/(?<=[a-z]{2}in)g$/i, "")].map(letter =>
+    /['’]/.test(letter) ? "['’]" : letter.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("-?") + (/[a-z]{2}ing$/i.test(word) ? "(?:-?g|['’])?" : "")).join("[^a-z0-9]+");
 }
 export const startsWithWordCue = (text: string, cue: string) =>
   new RegExp(`^\\s*${cuePattern(cue)}(?![a-z0-9])`, "i").test(text);
@@ -144,9 +145,13 @@ function phraseCueGroups(chart: string) {
   }
   return groups;
 }
-export function anchorPhraseCues(texts: string[], chart: string): string[] {
+// A page may omit or repeat a cue word: that phrase keeps the AI's placement,
+// between its matched neighbours, and its occurrence is returned in `check`.
+export function anchorPhraseCues(texts: string[], chart: string): { texts: string[]; check: number[] } {
   const groups = phraseCueGroups(chart);
   const output = [...texts];
+  const check: number[] = [];
+  let matched = 0;
   for (const [groupIndex, group] of groups.entries()) {
     const end = groups[groupIndex + 1]?.start ?? texts.length;
     if (!group.cues.length || end === group.start) continue;
@@ -167,8 +172,7 @@ export function anchorPhraseCues(texts: string[], chart: string): string[] {
     if (!lyrics.trim()) continue; // An unsourced section may keep empty timing slots.
     let elapsed = 0;
     const oldOffsets = part.map(text => { const at = elapsed; elapsed += text.length; return at; });
-    const cues = localCues;
-    const matches = cues.map(({ id, cue }) => {
+    const found = localCues.map(({ id, cue }) => {
       let candidates = cueMatches(lyrics, cue);
       if (id === 0) {
         const atStart = (match: CueMatch) => !/[\p{L}\p{N}]/u.test(lyrics.slice(0, match.start));
@@ -182,16 +186,24 @@ export function anchorPhraseCues(texts: string[], chart: string): string[] {
       }
       // One locator for a contiguous repeated-word chant names its first word,
       // not every identical syllable inside that same uninterrupted run.
-      if (cues.filter(other => other.cue.toLowerCase() === cue.toLowerCase()).length === 1)
+      if (localCues.filter(other => other.cue.toLowerCase() === cue.toLowerCase()).length === 1)
         candidates = candidates.filter((match, i, all) => i === 0 || /[\p{L}\p{N}]/u.test(lyrics.slice(all[i - 1].end, match.start)));
       // Already matching occurrence positions are constraints supplied by the
       // response, not an independent claim about an unverified musical onset.
       const wordOffset = oldOffsets[id] + (part[id].match(/^\s*/)?.[0].length ?? 0);
       const current = candidates.find(match => match.start === wordOffset);
-      return current && part[id].trim() ? [current] : candidates;
+      return { id, matches: current && part[id].trim() ? [current] : candidates };
     });
-    const chosen = uniqueOrderedMatches(matches);
-    if (!chosen) throw new ArrangementValidationError("phrase_cue_ambiguous", "The sourced lyrics do not uniquely match this chart's musical phrases. Your saved song was not changed.");
+    let cues = found.filter(cue => cue.matches.length);
+    let chosen = cues.length ? uniqueOrderedMatches(cues.map(cue => cue.matches)) : null;
+    if (!chosen) {
+      cues = cues.filter(cue => cue.matches.length === 1);
+      chosen = cues.length ? uniqueOrderedMatches(cues.map(cue => cue.matches)) : null;
+    }
+    const anchoredIds = new Set(chosen ? cues.map(cue => cue.id) : []);
+    check.push(...localCues.filter(cue => !anchoredIds.has(cue.id)).map(cue => cue.id + group.start));
+    if (!chosen) { output.splice(group.start, part.length, ...part); continue; }
+    matched += cues.length;
     const offsets = [...oldOffsets];
     for (const [i, cue] of cues.entries()) {
       const limit = chosen[i + 1]?.start ?? lyrics.length;
@@ -208,8 +220,9 @@ export function anchorPhraseCues(texts: string[], chart: string): string[] {
     if (anchored.join("") !== lyrics) throw new ArrangementValidationError("cue_content", "The musical phrases could not preserve the complete sourced lyrics.");
     output.splice(group.start, part.length, ...anchored);
   }
+  if (check.length && !matched) throw new ArrangementValidationError("phrase_cue_ambiguous", "None of this chart's phrases were found in these lyrics. Check that they are for this song.");
   if (output.join("").replace(/\s/g, "") !== texts.join("").replace(/\s/g, "")) throw new ArrangementValidationError("cue_order", "The musical phrases could not preserve lyric order.");
-  return output;
+  return { texts: output, check };
 }
 
 // A partially reviewed chart can constrain known onsets without relocating all
@@ -265,7 +278,7 @@ export function anchorReviewedOnsets(texts: string[], chart: string, ids: readon
   return output;
 }
 
-export function composePlacements(data: unknown, chart: string, wordCues = false, cueOnly = false, onsetAnchors?: readonly number[]): Record<string, unknown> {
+export function composePlacements(data: unknown, chart: string, wordCues = false, cueOnly = false, onsetAnchors?: readonly number[]): { title?: unknown; artist?: unknown; body: string; check?: number[] } {
   const events = chordTimeline(chart);
   const result = data && typeof data === "object" && !Array.isArray(data) ? data as Record<string, unknown> : null;
   const placements = result?.placements;
@@ -294,7 +307,8 @@ export function composePlacements(data: unknown, chart: string, wordCues = false
   if (!/[\p{L}\p{N}]/u.test(texts.join(""))) throw new ArrangementValidationError("lyrics_empty", "The AI returned no sung lyrics. Your saved song was not changed.");
   if (texts.join("").length > 60000) throw new ArrangementValidationError("lyrics_too_large", "The AI lyric result was too large.");
   if (wordCues) texts = anchorWordCues(texts, chart);
-  if (cueOnly) texts = anchorPhraseCues(texts, chart);
+  let check: number[] = [];
+  if (cueOnly) ({ texts, check } = anchorPhraseCues(texts, chart));
   if (onsetAnchors) texts = anchorReviewedOnsets(texts, chart, onsetAnchors);
   const headings = new Map<number, string[]>();
   const phraseStarts = new Set<number>();
@@ -317,5 +331,5 @@ export function composePlacements(data: unknown, chart: string, wordCues = false
     if (id > 0 && events[id].meter !== events[id - 1].meter) breakLine();
     body += `[${events[id].chord}]${texts[id]}`;
   }
-  return { ...result, body };
+  return { ...result, body, ...(check.length ? { check } : {}) };
 }

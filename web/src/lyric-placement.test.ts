@@ -24,16 +24,31 @@ describe("occurrence lyric placement", () => {
     expect(pieces[4].text.trim()).toBe("She hears she");
     expect(words(cleaned.body).replace(/\s+/g, " ").trim()).toBe(texts.join("").replace(/\s+/g, " ").trim());
   });
-  it("refuses genuinely ambiguous repeated phrase cues when a locator slot starts inside a syllable", () => {
+  it("keeps the AI placement and flags a repeated phrase cue it cannot tell apart", () => {
     const chart = "{section: Chorus}\nSunlight… | [F] | [Am] |\nSunlight… | [F] [C] [G] | [C] |";
-    // Three complete repeated words survive, but the second phrase's first
-    // slot begins inside word two. Either later whole word could be intended;
-    // whitespace handling must not choose one or invent another repetition.
+    // The second phrase's first slot begins inside word two, so either later
+    // word could be meant: no choice is made and no word is added or lost.
     const texts = ["Sun", "light, Sun", "light, Sun", "li", "ght\n", ""];
-    const before = texts.join("");
-    expect(() => anchorPhraseCues(texts, chart)).toThrow(/uniquely match/);
-    expect(texts.join("")).toBe(before);
-    expect(() => parseArrangementSong(result(texts), chart, LYRIC_FORMAT, false, true)).toThrow(/timing/);
+    const song = parseArrangementSong(result(texts), chart, LYRIC_FORMAT, false, true);
+    expect(song.check).toEqual([2]);
+    expect(words(song.body).replace(/\s/g, "")).toBe(texts.join("").replace(/\s/g, ""));
+    expect(timing(song.body)).toEqual(timing(chart));
+  });
+
+  it("imports lyrics whose page omits a cue word, flagging only that phrase (#110)", () => {
+    const chart = "{section: Bridge}\nMorning…\n| [Em] | [D] |\nAnd…\n| [C] | [G] |\nEvening…\n| [Em] | [D] |";
+    const texts = ["Morning glow ", "shines\n", "Walking down ", "the lane\n", "Evening falls ", "slowly"];
+    const song = parseArrangementSong(result(texts), chart, LYRIC_FORMAT, false, true);
+    expect(song.check).toEqual([2]);
+    expect([...song.body.matchAll(/\[C\]([^[]*)/g)][0][1].trim()).toBe("Walking down");
+    expect(timing(song.body)).toEqual(timing(chart));
+    expect(parseArrangementSong(result(texts), chart.replace("And…", "Walkin'…"), LYRIC_FORMAT, false, true).check).toEqual([2]);
+    expect(parseArrangementSong(result(texts.map(t => t.replace("Walking", "Walkin'"))), chart.replace("And…", "Walking…"), LYRIC_FORMAT, false, true)).not.toHaveProperty("check");
+  });
+
+  it("refuses lyrics in which none of the chart's phrases appear", () => {
+    const chart = "{section: Verse}\nMorning…\n| [C] | [G] |\nEvening…\n| [C] | [G] |";
+    expect(() => parseArrangementSong(result(["Other words ", "entirely\n", "from another ", "song"]), chart, LYRIC_FORMAT, false, true)).toThrow(/None of this chart's phrases/);
   });
 
   it("carries a supplied line-prefix pickup under the immediate uncued chord before a reviewed onset", () => {
@@ -111,20 +126,24 @@ describe("occurrence lyric placement", () => {
   it("starts a repeated chant at its first syllable before locking a later matching slot", () => {
     const chart = "{section: Verse}\nAlpha…\n| [C] |\nNa…\n| [F] | [G] |";
     const original = ["Alpha Na ", "Na ", "Na"];
-    const anchored = anchorPhraseCues(original, chart);
+    const anchored = anchorPhraseCues(original, chart).texts;
     expect(anchored[0].trim()).toBe("Alpha");
     expect(anchored[1]).toBe("Na Na ");
     expect(anchored.join("")).toBe(original.join(""));
   });
 
-  it("keeps sourced section-start variants and refuses ambiguous phrase locators", () => {
+  it("keeps sourced section-start variants and flags ambiguous or missing phrase locators", () => {
     const variant = "{section: Verse}\nAlpha beta gamma…\n| [C] | [G] |";
     const cleaned = parseArrangementSong(result(["beta gamma delta", ""]), variant, LYRIC_FORMAT, false, true);
     expect(words(cleaned.body).trim()).toBe("beta gamma delta");
     expect(cleaned.body).not.toContain("Alpha");
     const ambiguous = "{section: Verse}\nAlpha…\n| [C] |\nBeta…\n| [G] |\nGamma…\n| [F] |";
-    expect(() => anchorPhraseCues(["Alpha Beta spare Beta Gamma", "", ""], ambiguous)).toThrow(/uniquely/);
-    expect(() => anchorPhraseCues(["Alpha missing Gamma", "", ""], ambiguous)).toThrow(/uniquely/);
+    for (const lyrics of ["Alpha Beta spare Beta Gamma", "Alpha missing Gamma"]) {
+      const placed = anchorPhraseCues([lyrics, "", ""], ambiguous);
+      expect(placed.check).toEqual([1]);
+      expect(placed.texts[2]).toBe("Gamma");
+      expect(placed.texts.join("")).toBe(lyrics);
+    }
   });
 
   it("composes every source occurrence, section, pickup, optional symbol and pulse without AI music", () => {

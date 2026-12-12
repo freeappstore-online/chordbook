@@ -65,6 +65,17 @@ it("parses lyrics the agent copied as pasted text and keeps where they came from
   expect(save).toHaveBeenCalledWith(expect.objectContaining({ note, kind: "original", key: "D", bpm: 168 }), null, false);
 });
 
+it("names the chords whose words need checking and opens them (#110)", async () => {
+  await show({ chart });
+  const body = "{time: 12/8}\n{pulse: 3}\n{beats: 6,6}\n[D]one [A]two";
+  await act(() => cleanup.onResult({ title: "Synthetic", body, check: [1] }, true));
+  expect(host.textContent).toContain("Check the words at chord 2.");
+  await act(() => action("chord 2").click());
+  expect(host.querySelector<HTMLTextAreaElement>('[aria-label="Lyrics at chord 2"]')?.value).toBe("two");
+  await act(() => cleanup.onResult({ title: "Synthetic", body }, true));
+  expect(host.textContent).not.toContain("Check the words at");
+});
+
 it("asks your agent from the same pop-up and populates the copied text there (#100)", async () => {
   const save = vi.fn().mockReturnValue(true);
   await show({ chart, onSave: save });

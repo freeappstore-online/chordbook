@@ -16,6 +16,8 @@ export interface CleanSong {
   artist?: string;
   key?: string;
   body: string;
+  // Chords whose phrase could not be matched to the chart: for the reader to check.
+  check?: number[];
 }
 
 export type CleanupFailure =
@@ -59,7 +61,7 @@ export const CLEANUP_MESSAGES: Record<CleanupFailure, string> = {
   truncated: "The AI reply was cut off before it finished. Your pasted text and saved song were kept.",
   invalid:
     "The AI reply could not be turned into a song. Your text is still here, so try again.",
-  timing: "The AI changed the arrangement or could not preserve its timing. Your saved song was not changed; your pasted text is still here.",
+  timing: "The lyrics could not be placed on this chart's chords. Your saved song was not changed; your pasted text is still here.",
   changed: "Your draft changed while AI was working and was kept. Review your current draft before trying again; your pasted text is still here.",
   failed: "AI clean-up failed. Your text is still here, so try again.",
 };
@@ -137,8 +139,11 @@ export function parseCleanup(response: unknown, text: string, chart?: string, wo
 
 export function parseArrangementSong(data: unknown, chart?: string, format?: LyricFormat, wordCues = false, cueOnly = false, onsetAnchors?: readonly number[]): CleanSong {
   if (chart && format === LYRIC_FORMAT) {
-    try { data = composePlacements(data, chart, wordCues, cueOnly, onsetAnchors); }
+    let placed: ReturnType<typeof composePlacements>;
+    try { placed = composePlacements(data, chart, wordCues, cueOnly, onsetAnchors); }
     catch (error) { throw new CleanupError("timing", error instanceof Error ? error.message : "", validationReason(error)); }
+    const song = validateChartSong(parseSong(placed), chart);
+    return placed.check ? { ...song, check: placed.check } : song;
   }
   return validateChartSong(parseSong(data), chart);
 }

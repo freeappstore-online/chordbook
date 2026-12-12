@@ -46,6 +46,7 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
   const [conflict, setConflict] = useState(false);
   const [invalid, setInvalid] = useState(false);
   const [pane, setPane] = useState<"original" | "result">(initialResult ? "result" : "original");
+  const [check, setCheck] = useState<number[]>([]);
   const [details, setDetails] = useState(false);
   const [sourceRevision, setSourceRevision] = useState(0);
   const [resultRevision, setResultRevision] = useState(initialResult ? 0 : -1);
@@ -192,6 +193,7 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
                   title: song.title.trim() || result.title, artist: song.artist.trim() || result.artist || "", key: result.key ?? song.key,
                 }),
               });
+              setCheck(result.check ?? []);
               setSelected(null); setPane("result"); setDetails(!song.title.trim() && !result.title.trim());
               setResultRevision(sourceRevision); setRequestFailed(false);
               setOwner(currentAccount); onOwner?.(currentAccount);
@@ -216,6 +218,10 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
               <label>Artist<input maxLength={160} value={history.current.artist} onChange={event => commit({ ...history.current!, artist: event.target.value })} /></label>
             </div>}
             {model?.occurrences.length ? <>
+              {check.length > 0 && <p className="ai-alignment-hint" role="status">
+                These lyrics differ from the chart's phrases here. Check the words at{" "}
+                {check.map((id, i) => <span key={id}>{i > 0 && ", "}<button type="button" className="underline" onClick={() => select(id)}>chord {id + 1}</button></span>)}.
+              </p>}
               <div className="ai-alignment-tools" aria-label="Lyric alignment controls">
                 {icon("Move first word to previous chord", <ArrowLeft size={17} />, () => editLyrics(moveReviewBoundary(texts, selected!, -1)), selected === null || selected === 0)}
                 {icon("Move last word to next chord", <ArrowRight size={17} />, () => editLyrics(moveReviewBoundary(texts, selected!, 1)), selected === null || selected >= texts.length - 1)}

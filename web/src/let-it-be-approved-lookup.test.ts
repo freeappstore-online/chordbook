@@ -101,7 +101,7 @@ describe("approved Let It Be lookup reference", () => {
       elapsed += event.beats;
     }
     expect(checks).toBe(284);
-  }, 15000);
+  });
 
   it("keeps selected source, customized saved text and current playback settings independent through copy/import", () => {
     const personal = Object.freeze({ ...standard, key: "D", bpm: 88, capo: 3, body: "{time: 4/4}\n[D]Personal draft [A]words", kind: "original" as const });
