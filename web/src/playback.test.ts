@@ -3,7 +3,7 @@ import { afterEach, expect, it } from "vitest";
 import { getPreference, setPreference } from "@freeappstore/sdk/persist";
 import { CATALOG, catalogSong, songSlug } from "./catalog";
 import { newSong } from "./song";
-import { playbackDefaults, songPlayback, validPlayback, type SongPlayback } from "./playback";
+import { playbackDefaults, songPlayback, shownBpm, stepTempo, validPlayback, type SongPlayback } from "./playback";
 
 afterEach(() => localStorage.clear());
 
@@ -45,7 +45,7 @@ it("rejects corrupt preference shapes and out-of-range playback values", () => {
     { song: { shift: 0.5, rate: 100 } }, { song: { shift: 0, rate: 24 } },
     { song: { shift: 0, rate: 201 } }, { song: { shift: 0, rate: "100" } }])
     expect(validPlayback(value)).toBe(false);
-  for (const rate of [25, 200]) expect(validPlayback({ song: { shift: -11, rate } })).toBe(true);
+  for (const rate of [25, 81.70731707317073, 200]) expect(validPlayback({ song: { shift: -11, rate } })).toBe(true);
 });
 
 it("remembers source choices per song while accepting older shift/rate preferences", () => {
@@ -65,4 +65,21 @@ it("persists each song's counting choice independently without changing its sour
   expect(setPreference("chordbook", "playback", preferences, validPlayback).ok).toBe(true);
   const result = getPreference("chordbook", "playback", validPlayback);
   expect(result.ok && result.value).toEqual(preferences);
+});
+
+it("steps the shown tempo one BPM at a time, in whole counts, within the limits", () => {
+  for (const [bpm, pulse] of [[82, 1], [67, 1], [168, 3], [100, 3], [145, 2], [240, 1], [30, 1]]) {
+    const song = { ...newSong(), bpm };
+    const original = shownBpm(song, 100, pulse);
+    for (const by of [1, -1] as const) {
+      let rate = 100, shown = original, next: number | null;
+      while ((next = stepTempo(song, rate, pulse, by)) !== null) {
+        rate = next;
+        expect(shownBpm(song, rate, pulse)).toBe(shown += by);
+        expect(validPlayback({ song: { shift: 0, rate } })).toBe(true);
+      }
+      expect(Math.abs(shown - (original * (by > 0 ? 2 : 0.25)))).toBeLessThanOrEqual(1);
+    }
+    expect(stepTempo(song, stepTempo(song, 100, pulse, 1)!, pulse, -1)).toBe(100);
+  }
 });

@@ -29,7 +29,7 @@ export function songCopyText(
   const details = [
     `Song ID: ${song.id}`,
     `View source: ${context.source ?? "My saved lyrics"}${context.lessonVersion ? `; lesson version: ${context.lessonVersion}` : ""}`,
-    `Base key: ${song.key}; transpose: ${playback.shift > 0 ? "+" : ""}${playback.shift} semitones; tempo: ${playback.rate}% of ${Math.round(song.bpm / pulse)}${pulse > 1 ? ` ${unit}` : ""} BPM; displayed time: ${context.meter ?? initialMeter(song.body).label}`,
+    `Base key: ${song.key}; transpose: ${playback.shift > 0 ? "+" : ""}${playback.shift} semitones; tempo: ${Math.round(playback.rate)}% of ${Math.round(song.bpm / pulse)}${pulse > 1 ? ` ${unit}` : ""} BPM; displayed time: ${context.meter ?? initialMeter(song.body).label}`,
     ...(pulse > 1 ? [`Displayed tempo: ${Math.round(view.bpm / pulse)} ${unit} BPM; ChordPro tempo: ${view.bpm} ${tickUnit} ticks/min; one dot and metronome click = ${pulse === 3 && tickUnit === "eighth-note" ? "three eighth notes" : `${pulse} original beats`}`] : []),
     `Page: ${url.origin}${url.pathname}`,
     `App bundle: ${bundle}`,

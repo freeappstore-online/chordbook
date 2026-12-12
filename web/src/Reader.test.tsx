@@ -60,23 +60,24 @@ it("keeps main-beat tempo, source selection and saved Hallelujah preferences con
       expect(host.querySelector('[aria-label="Tempo"] output')?.textContent).toContain(custom ? "24 BPM" : "56 BPM");
       expect(host.querySelector('[aria-label="Tempo"] small')?.textContent).toContain("dotted-quarter beats");
       await act(() => host.querySelector<HTMLButtonElement>('[aria-label="Slower tempo"]')!.click());
-      expect(playback).toEqual({ shift: 2, rate: 95 });
-      expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "23" : "53");
+      expect(playback.shift).toBe(2);
+      expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "23" : "55");
+      const stepped = playback.rate;
       await act(() => host.querySelector<HTMLButtonElement>('[aria-label="Close transpose and tempo"]')!.click());
       const personalSource = await sourceChoice("My saved lyrics");
       await act(() => personalSource.click());
-      expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "68" : "57");
+      expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "69" : "59");
       expect(host.querySelector(".chord-name")?.querySelectorAll("i")).toHaveLength(4);
       await act(() => root.unmount());
       root = createRoot(host);
       await act(render);
       expect((await sourceChoice("My saved lyrics")).getAttribute("aria-pressed")).toBe("true");
-      expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "68" : "57");
+      expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "69" : "59");
       const standardSource = await sourceChoice("Chord chart");
       await act(() => standardSource.click());
-      expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "23" : "53");
+      expect(host.querySelector(".tempo-readout strong")?.textContent).toBe(custom ? "23" : "55");
       expect(JSON.stringify(saved)).toBe(original);
-      expect(playback).toEqual({ shift: 2, rate: 95, source: "beats" });
+      expect(playback).toEqual({ shift: 2, rate: stepped, source: "beats" });
     } finally { await act(() => root.unmount()); host.remove(); actions.remove(); }
   }
 }, 15000); // Two cold chart/dialog mounts need headroom when the full suite compiles concurrently.
@@ -141,18 +142,14 @@ it("applies popup transpose/tempo immediately, resets to saved defaults, and cla
     expect(host.querySelector(".sheet-scroll")?.textContent).toContain("D#");
     expect(host.querySelector(".playback-summary")?.textContent).toContain("+3 st");
     await click("Slower tempo");
-    expect(playback.rate).toBe(95);
-    expect(host.querySelector(".tempo-readout")?.textContent).toContain("95");
+    expect(host.querySelector(".tempo-readout")?.textContent).toBe("99−1");
     await click("Reset to song defaults");
     expect(playback).toEqual({ shift: 2, rate: 100 });
-    playback = { shift: 0, rate: 26 };
-    await act(render);
-    await click("Slower tempo");
-    expect(playback.rate).toBe(25);
-    playback = { shift: 0, rate: 199 };
-    await act(render);
-    await click("Faster tempo");
-    expect(playback.rate).toBe(200);
+    for (const [rate, label] of [[25, "Slower tempo"], [200, "Faster tempo"]] as const) {
+      playback = { shift: 0, rate };
+      await act(render);
+      expect(host.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!.disabled).toBe(true);
+    }
     await click("Close transpose and tempo");
     expect(host.querySelector("dialog")).toBeNull();
     expect(document.activeElement).toBe(host.querySelector(".playback-summary"));

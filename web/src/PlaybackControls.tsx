@@ -3,7 +3,7 @@ import { Minus, Plus, X } from "lucide-react";
 import { bassPitch, chordSymbol, transpose } from "./chords";
 import { chordTimeline, countingPulse, countUnit, safePulseGroups } from "./timeline";
 import type { Song } from "./song";
-import { MAX_RATE, MIN_RATE, playbackDefaults, type PlaybackPrefs } from "./playback";
+import { playbackDefaults, shownBpm, stepTempo, type PlaybackPrefs } from "./playback";
 import { ChordDiagram } from "./Sheet";
 
 // Native modal provides focus trapping, Escape and focus return to its trigger.
@@ -24,6 +24,7 @@ export default function PlaybackControls({ song, playback, meter, restore, flats
   }, []);
   const { shift, rate } = playback;
   const pulse = countingPulse(song.body, playback.pulse);
+  const slower = stepTempo(song, rate, pulse, -1), faster = stepTempo(song, rate, pulse, 1);
   const groups = safePulseGroups(song.body);
   const groupIndex = groups.indexOf(pulse);
   const unit = countUnit(song.body, pulse);
@@ -72,14 +73,14 @@ export default function PlaybackControls({ song, playback, meter, restore, flats
         </div>
         <div className="playback-option" role="group" aria-label="Tempo">
           <span>Tempo</span>
-          <button type="button" aria-label="Slower tempo" disabled={rate <= MIN_RATE} onClick={() => change({ ...playback, rate: Math.max(MIN_RATE, rate - 5) })}>
+          <button type="button" aria-label="Slower tempo" disabled={slower === null} onClick={() => change({ ...playback, rate: slower! })}>
             <Minus size={18} />
           </button>
           <output aria-live="polite">
-            <strong>{Math.round(Math.round(song.bpm * rate / 100) / pulse)} BPM</strong>
-            <small>{rate}% of {Math.round(song.bpm / pulse)} BPM{pulse > 1 ? ` · ${unit} beats` : ""}</small>
+            <strong>{shownBpm(song, rate, pulse)} BPM</strong>
+            <small>Original {shownBpm(song, 100, pulse)} BPM{pulse > 1 ? ` · ${unit} beats` : ""}</small>
           </output>
-          <button type="button" aria-label="Faster tempo" disabled={rate >= MAX_RATE} onClick={() => change({ ...playback, rate: Math.min(MAX_RATE, rate + 5) })}>
+          <button type="button" aria-label="Faster tempo" disabled={faster === null} onClick={() => change({ ...playback, rate: faster! })}>
             <Plus size={18} />
           </button>
         </div>

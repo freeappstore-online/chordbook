@@ -1,6 +1,6 @@
 import { Minus, Pause, Play, Plus, SkipForward } from "lucide-react";
 import { transpose } from "./chords";
-import { MAX_RATE, MIN_RATE, type PlaybackPrefs } from "./playback";
+import { shownBpm, stepTempo, type PlaybackPrefs } from "./playback";
 import type { Song } from "./song";
 import { countUnit } from "./timeline";
 
@@ -21,10 +21,11 @@ export default function Transport({ song, playback, setPlayback, flats, meter, p
   next: () => void;
 }) {
   const { shift, rate } = playback;
-  const setRate = (rate: number) => setPlayback({ ...playback, rate: Math.max(MIN_RATE, Math.min(MAX_RATE, rate)) });
+  const slower = stepTempo(song, rate, pulse, -1), faster = stepTempo(song, rate, pulse, 1);
   const unit = countUnit(song.body, pulse);
-  const displayBpm = Math.round(Math.round((song.bpm * rate) / 100) / pulse);
-  const defaultBpm = Math.round(song.bpm / pulse);
+  const displayBpm = shownBpm(song, rate, pulse);
+  const defaultBpm = shownBpm(song, 100, pulse);
+  const change = displayBpm - defaultBpm;
   return (
     <div className="transport">
       <button
@@ -56,30 +57,28 @@ export default function Transport({ song, playback, setPlayback, flats, meter, p
       <div className="tempo-rate" role="group" aria-label="Playback tempo">
         <button
           aria-label="Slower"
-          disabled={rate <= MIN_RATE}
-          onClick={() => setRate(rate - 5)}
+          disabled={slower === null}
+          onClick={() => setPlayback({ ...playback, rate: slower! })}
         >
           <Minus size={16} />
         </button>
         <button
           className="tempo-readout"
-          aria-label={`Transpose and tempo: ${displayBpm} BPM${pulse > 1 ? ` in ${unit} beats` : ""}, ${rate === 100 ? "original tempo" : `${Math.abs(rate - 100)}% ${rate < 100 ? "slower" : "faster"} than the original ${defaultBpm}`}`}
+          aria-label={`Transpose and tempo: ${displayBpm} BPM${pulse > 1 ? ` in ${unit} beats` : ""}, ${change === 0 ? "original tempo" : `${Math.abs(change)} BPM ${change < 0 ? "slower" : "faster"} than the original ${defaultBpm}`}`}
           aria-haspopup="dialog"
           aria-expanded={controlsOpen}
           title="Transpose, tempo and chord shapes"
           onClick={(e) => openControls(e.currentTarget)}
         >
           <strong>{displayBpm}</strong>
-          <small className={rate === 100 ? "" : "changed"}>
-            {rate === 100
-              ? "BPM"
-              : `${rate > 100 ? "+" : "−"}${Math.abs(rate - 100)}%`}
+          <small className={change === 0 ? "" : "changed"}>
+            {change === 0 ? "BPM" : `${change > 0 ? "+" : "−"}${Math.abs(change)}`}
           </small>
         </button>
         <button
           aria-label="Faster"
-          disabled={rate >= MAX_RATE}
-          onClick={() => setRate(rate + 5)}
+          disabled={faster === null}
+          onClick={() => setPlayback({ ...playback, rate: faster! })}
         >
           <Plus size={16} />
         </button>
