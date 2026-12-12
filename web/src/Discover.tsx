@@ -17,7 +17,7 @@ import {
   identity,
   type CatalogKind,
 } from "./catalog";
-import type { Song } from "./music";
+import type { Song } from "./song";
 import { CollectionAction } from "./SongCollections";
 const PAGE_SIZE = 24;
 const LABELS = {

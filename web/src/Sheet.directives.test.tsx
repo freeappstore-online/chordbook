@@ -2,7 +2,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { readLyricReview } from "./lyric-review";
-import { chordsIn, fromChordPro } from "./music";
+import { chordsIn } from "./chords";
+import { fromChordPro } from "./chordpro";
 import { Sheet } from "./Sheet";
 
 const headings = (body: string) =>

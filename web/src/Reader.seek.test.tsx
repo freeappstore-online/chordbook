@@ -3,8 +3,8 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
 import Reader from "./Reader";
-import { newSong } from "./music";
-import { DEFAULT_PREFS } from "./Settings";
+import { newSong } from "./song";
+import { DEFAULT_PREFS } from "./reader-preferences";
 
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); document.body.innerHTML = ""; });
 

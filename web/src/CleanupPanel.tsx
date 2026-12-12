@@ -10,7 +10,7 @@ import {
   type CleanupIdentity,
 } from "./ai";
 import { SignInPrompt } from "@freeappstore/sdk/ui";
-import { fas } from "./App";
+import { fas } from "./fas";
 import { useGrowingTextarea } from "./use-growing-textarea";
 import { lyricSearchLinks } from "./lyric-sources";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bars, chordTimeline, initialMeter } from "./music";
+import { bars, chordTimeline, initialMeter } from "./timeline";
 import {
   HOUSE_OF_THE_RISING_SUN_BODY as body,
   HOUSE_OF_THE_RISING_SUN_BPM as bpm,

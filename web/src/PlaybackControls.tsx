@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Minus, Plus, X } from "lucide-react";
-import { bassPitch, chordSymbol, chordTimeline, countingPulse, countUnit, safePulseGroups, transpose, type Song } from "./music";
+import { bassPitch, chordSymbol, transpose } from "./chords";
+import { chordTimeline, countingPulse, countUnit, safePulseGroups } from "./timeline";
+import type { Song } from "./song";
 import { MAX_RATE, MIN_RATE, playbackDefaults, type PlaybackPrefs } from "./playback";
 import { ChordDiagram } from "./Sheet";
 

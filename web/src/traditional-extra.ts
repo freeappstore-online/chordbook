@@ -1,4 +1,4 @@
-import type { Song } from "./music";
+import type { Song } from "./song";
 // Historical lyric selections; these are our simple practice arrangements,
 // not transcriptions of any modern recording. Provenance is retained per song.
 const DATA: [string, string, string, number, string, string][] = [

@@ -2,7 +2,7 @@
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import type { Song } from "./music";
+import type { Song } from "./song";
 
 const storage = vi.hoisted(() => ({ values: new Map<string, unknown>(), fail: false }));
 vi.mock("@freeappstore/sdk", () => ({ initApp: () => ({ auth: { user: null, onChange: () => () => {} } }) }));

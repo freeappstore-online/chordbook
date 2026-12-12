@@ -4,7 +4,7 @@ import { act, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import Editor from "./Editor";
-import { newSong, type Song } from "./music";
+import { newSong, type Song } from "./song";
 
 let root: Root, host: HTMLDivElement;
 let draft: Song, change: (song: Song) => void;

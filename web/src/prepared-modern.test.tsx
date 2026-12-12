@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import Reader from "./Reader";
 import { beatLesson } from "./beat-lessons";
 import { catalogBySlug, catalogSong } from "./catalog";
-import { DEFAULT_PREFS } from "./Settings";
+import { DEFAULT_PREFS } from "./reader-preferences";
 import type { PlaybackPrefs } from "./playback";
 
 afterEach(() => { document.body.innerHTML = ""; vi.unstubAllGlobals(); });

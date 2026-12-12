@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from "react";
 import { ArrowLeft, Minus, Plus, X } from "lucide-react";
-import { transpose, type Song } from "./music";
+import { transpose } from "./chords";
+import type { Song } from "./song";
 
 import type { ReaderPrefs } from "./reader-preferences";
-export { DEFAULT_PREFS, validPrefs, type ReaderPrefs } from "./reader-preferences";
 
 // Song text size presets in px, smallest to largest.
 const TEXT_SIZES = [

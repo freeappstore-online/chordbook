@@ -1,5 +1,5 @@
 import { ArrangementValidationError } from "./ai-validation";
-import { isChordToken } from "./music";
+import { isChordToken } from "./chords";
 
 // The AI never writes lyrics (#96). It reads the source text with every word
 // numbered and answers with positions; the words themselves are only ever

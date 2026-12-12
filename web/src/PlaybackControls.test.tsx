@@ -4,8 +4,8 @@ import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
 import PlaybackControls from "./PlaybackControls";
 import Reader from "./Reader";
-import { DEFAULT_PREFS } from "./Settings";
-import { newSong } from "./music";
+import { DEFAULT_PREFS } from "./reader-preferences";
+import { newSong } from "./song";
 import type { PlaybackPrefs } from "./playback";
 
 afterEach(() => { document.body.innerHTML = ""; vi.unstubAllGlobals(); });

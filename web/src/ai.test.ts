@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildRequest, CLEANUP_MESSAGES, cleanUpSong, parseCleanup } from "./ai";
-import { fas } from "./App";
+import { fas } from "./fas";
 import { LYRIC_FORMAT } from "./lyric-format";
-import { chordTimeline } from "./music";
+import { chordTimeline } from "./timeline";
 
 const reply = (text: string, stop_reason = "end_turn") => ({
   stop_reason,

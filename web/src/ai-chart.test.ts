@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-vi.mock("./App", () => ({ fas: {} }));
+vi.mock("./fas", () => ({ fas: {} }));
 import { parseArrangementSong } from "./ai";
 import { savedImport } from "./fixtures/positions";
 import { chartContext, preserveChartTiming, validChartContext } from "./ai-chart";
-import { chordTimeline, newSong, ticksPerPulse, parseLine, toChordPro, fromChordPro } from "./music";
+import { chordTimeline, ticksPerPulse, parseLine } from "./timeline";
+import { newSong } from "./song";
+import { toChordPro, fromChordPro } from "./chordpro";
 import { HALLELUJAH_BODY } from "./hallelujah";
 import { AMAZING_GRACE_BODY } from "./library";
 import { catalogBySlug, catalogSong } from "./catalog";

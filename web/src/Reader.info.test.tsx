@@ -3,10 +3,10 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
 import Reader from "./Reader";
-import { DEFAULT_PREFS } from "./Settings";
+import { DEFAULT_PREFS } from "./reader-preferences";
 import { catalogBySlug, catalogSong } from "./catalog";
 import { beatLesson } from "./beat-lessons";
-import { chordTimeline } from "./music";
+import { chordTimeline } from "./timeline";
 
 afterEach(() => { document.body.innerHTML = ""; vi.unstubAllGlobals(); });
 

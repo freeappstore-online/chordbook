@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from "vitest";
 const state = vi.hoisted(() => ({ owner: "account-one", token: "synthetic-session", log: vi.fn(), fetch: vi.fn() }));
-vi.mock("./App", () => ({ fas: { auth: { get user() { return { id: state.owner }; }, get token() { return state.token; } },
+vi.mock("./fas", () => ({ fas: { auth: { get user() { return { id: state.owner }; }, get token() { return state.token; } },
   log: { info: state.log, warn: state.log }, proxy: { fetch: state.fetch } } }));
 import { createDiagnosticAttempt, recordDiagnostic, validDiagnosticAttempt, type LookupDiagnostics } from "./ai-diagnostics";
 import { awaitLookup, checkLookup, GIVE_UP_MS, lookupDiagnosticFields, startLookup } from "./agent";
@@ -9,7 +9,7 @@ import { parseArrangementSong } from "./ai";
 import { chartContext } from "./chart-context";
 import { beatLesson } from "./beat-lessons";
 import { catalogBySlug, catalogSong } from "./catalog";
-import { newSong } from "./music";
+import { newSong } from "./song";
 import { LYRIC_FORMAT } from "./lyric-format";
 
 const taskId = "task_11111111-1111-4111-8111-111111111111";

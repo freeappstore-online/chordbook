@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { bars, chordTimeline, fromChordPro, initialMeter, ticksPerPulse, toChordPro } from "./music";
+import { bars, chordTimeline, initialMeter, ticksPerPulse } from "./timeline";
+import { fromChordPro, toChordPro } from "./chordpro";
 import { songCopyText } from "./song-copy";
 import { HALLELUJAH_BODY, HALLELUJAH_BPM, HALLELUJAH_KEY, HALLELUJAH_NOTE } from "./hallelujah";
 import { inlineWordCues } from "./lyric-placement";

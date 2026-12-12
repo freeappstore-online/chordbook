@@ -4,9 +4,9 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import CleanupPanel from "./CleanupPanel";
 import { CleanupError, cleanUpSong, manageKeyUrl } from "./ai";
-import { fas } from "./App";
+import { fas } from "./fas";
 
-vi.mock("./App", () => ({ fas: { auth: { user: { id: "test-account", login: "test" }, onChange: vi.fn() } } }));
+vi.mock("./fas", () => ({ fas: { auth: { user: { id: "test-account", login: "test" }, onChange: vi.fn() } } }));
 vi.mock("@freeappstore/sdk/ui", () => ({ SignInPrompt: () => null }));
 vi.mock("./ai", async (original) => ({ ...await original<typeof import("./ai")>(), cleanUpSong: vi.fn(), manageKeyUrl: vi.fn() }));
 const settingsUrl = "https://keys.example.test/anthropic-consent";

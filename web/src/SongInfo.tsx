@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Info, X } from "lucide-react";
-import { commentText, type Song } from "./music";
+import { commentText } from "./timeline";
+import type { Song } from "./song";
 
 const URL = /(https?:\/\/[^\s<>]*[^\s<>.,;:!?)'\"])/;
 

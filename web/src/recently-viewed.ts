@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getPreference, setPreference, watchPreference } from "@freeappstore/sdk/persist";
 import { CATALOG, catalogBySlug, catalogSong, identity, songSlug } from "./catalog";
-import type { Song } from "./music";
+import type { Song } from "./song";
 
 export interface RecentView { id: string; viewedAt: number }
 export const RECENT_LIMIT = 30;

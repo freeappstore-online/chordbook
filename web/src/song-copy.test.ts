@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, it, vi } from "vitest";
-import { newSong } from "./music";
+import { newSong } from "./song";
 import { copyText, displayedSong, songCopyText } from "./song-copy";
 
 afterEach(() => {

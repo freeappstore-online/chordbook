@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { chordTimeline, fromChordPro, initialMeter, parseLine, toChordPro } from "./music";
+import { chordTimeline, initialMeter, parseLine } from "./timeline";
+import { fromChordPro, toChordPro } from "./chordpro";
 import { WHEN_THE_SAINTS_BODY, WHEN_THE_SAINTS_NOTE } from "./when-the-saints";
 
 const lines = (name: string) => WHEN_THE_SAINTS_BODY.split(`{section: ${name}}\n`)[1]

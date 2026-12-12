@@ -5,7 +5,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { Sheet } from "./Sheet";
 import { LIBRARY, correctedAmazingGrace } from "./library";
-import { bars, parseLine, beatsPerBar, chordTimeline, toChordPro, fromChordPro } from "./music";
+import { bars, parseLine, initialMeter, chordTimeline } from "./timeline";
+import { toChordPro, fromChordPro } from "./chordpro";
 import { HALLELUJAH_BODY } from "./hallelujah";
 
 const amazing = LIBRARY.find((song) => song.id === "amazing-grace")!;
@@ -44,7 +45,7 @@ it("groups Hallelujah's eighths into main-beat dots without moving chord changes
 
 it("fills untimed three-beat chords independently, including repeated names", () => {
   const body = "{time: 3/4}\n[G]one [C]two [G]three [D]four";
-  expect(beatsPerBar(body)).toBe(3);
+  expect(initialMeter(body).beats).toBe(3);
   for (let beat = 0; beat < 3; beat++)
     expect(counts(body, beat, 0).slice(0, 3)).toEqual([
       { dots: 3, filled: beat + 1 }, { dots: 3, filled: 0 }, { dots: 3, filled: 0 },

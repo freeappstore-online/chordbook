@@ -2,12 +2,15 @@
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
-import { bassPitch, chordSymbol, chordTimeline, chordsIn, fromChordPro, inlineChords, newSong, parseLine, toChordPro, transpose } from "./music";
+import { bassPitch, chordSymbol, chordsIn, transpose } from "./chords";
+import { chordTimeline, parseLine } from "./timeline";
+import { fromChordPro, inlineChords, toChordPro } from "./chordpro";
+import { newSong } from "./song";
 import { AMAZING_GRACE_BODY, LIBRARY } from "./library";
 import { Sheet } from "./Sheet";
 import PlaybackControls from "./PlaybackControls";
 import Reader from "./Reader";
-import { DEFAULT_PREFS } from "./Settings";
+import { DEFAULT_PREFS } from "./reader-preferences";
 import { displayedSong } from "./song-copy";
 
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); document.body.innerHTML = ""; });

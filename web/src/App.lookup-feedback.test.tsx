@@ -2,7 +2,7 @@
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import type { Song } from "./music";
+import type { Song } from "./song";
 
 const state = vi.hoisted(() => ({ values: new Map<string, unknown>(), failSongs: false, fetch: vi.fn(), log: vi.fn(), clean: vi.fn() }));
 // Paste with AI parses the copied page text; its own request is covered in ai.test.ts.
@@ -127,7 +127,7 @@ it("cannot emit or save an earlier account's reviewed result after sign-in chang
   task({ status: "completed", result: copied, sources: [] });
   await render(); await start(); await finish();
   const count = state.log.mock.calls.length;
-  const { fas } = await import("./App");
+  const { fas } = await import("./fas");
   Object.defineProperty(fas.auth, "user", { configurable: true, value: { id: "account-two", login: "other" } });
   await saveResult();
   expect(songs()).toEqual([]);

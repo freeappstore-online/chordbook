@@ -1,5 +1,7 @@
 import { catalogBySlug, identity } from "./catalog";
-import { bars, bassPitch, chordTimeline, initialMeter, ticksPerPulse, transpose, type Song } from "./music";
+import { bars, chordTimeline, initialMeter, ticksPerPulse } from "./timeline";
+import { bassPitch, transpose } from "./chords";
+import type { Song } from "./song";
 import { PREPARED_CHARTS } from "./prepared-charts";
 
 export interface BeatLesson {

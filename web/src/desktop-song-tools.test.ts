@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { desktopSongTools, remoteSongTools, type DesktopSongSnapshot } from "./desktop-song-tools";
-import { newSong, type Song } from "./music";
+import { newSong, type Song } from "./song";
 import { songSlug } from "./catalog";
 
 const saved = () => ({ ...newSong(), id: "private-adele-copy", title: "Someone Like You", artist: "Adele", kind: "original" as const,

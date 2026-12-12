@@ -6,7 +6,7 @@ import Reader from "./Reader";
 import SongCollections from "./SongCollections";
 import { LIBRARY } from "./library";
 import { beatLesson } from "./beat-lessons";
-import { DEFAULT_PREFS } from "./Settings";
+import { DEFAULT_PREFS } from "./reader-preferences";
 import type { PlaybackPrefs } from "./playback";
 
 afterEach(() => { document.body.innerHTML = ""; vi.useRealTimers(); vi.unstubAllGlobals(); });

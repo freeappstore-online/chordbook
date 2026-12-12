@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { getPreference, setPreference, watchPreference } from "@freeappstore/sdk/persist";
 import type { BridgeStatus, ToolBridge } from "@freeappstore/sdk/bridge";
 import type { RuntimeSession, RuntimeStatus } from "@freeappstore/sdk";
-import { fas } from "./App";
+import { fas } from "./fas";
 import { desktopSongTools, remoteSongTools, type DesktopSongSnapshot } from "./desktop-song-tools";
 
 const consent = (value: unknown): value is boolean => typeof value === "boolean";

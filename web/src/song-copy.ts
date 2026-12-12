@@ -1,4 +1,7 @@
-import { initialMeter, countingPulse, countUnit, toChordPro, transpose, withCountingPulse, type Song } from "./music";
+import { initialMeter, countingPulse, countUnit, withCountingPulse } from "./timeline";
+import { toChordPro } from "./chordpro";
+import { transpose } from "./chords";
+import type { Song } from "./song";
 import type { PlaybackPrefs } from "./playback";
 
 // Copy and export both use the current view, not the catalog or saved shift.

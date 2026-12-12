@@ -1,4 +1,4 @@
-import type { Song } from "./music";
+import type { Song } from "./song";
 
 export interface PlaybackPrefs {
   shift: number;

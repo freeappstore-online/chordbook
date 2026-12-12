@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { chordTimeline } from "./music";
+import { chordTimeline } from "./timeline";
 import { readLyricReview, writeLyricReview, moveReviewBoundary, splitReviewLine, joinReviewLine } from "./lyric-review";
 import { HALLELUJAH_BODY } from "./hallelujah";
 import { LET_IT_BE_BODY } from "./let-it-be";
 import { composePlacements } from "./lyric-placement";
 import { preserveChartTiming } from "./ai-chart";
-import { ticksPerPulse } from "./music";
+import { ticksPerPulse } from "./timeline";
 const clock = (body: string) => chordTimeline(body).map(({ chord, beats, meter, barBeat }) => ({ chord, beats, meter, barBeat }));
 const source = `{comment: Personal provenance}
 {time: 3/4}

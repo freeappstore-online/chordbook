@@ -2,7 +2,7 @@
 import { afterEach, expect, it } from "vitest";
 import { getPreference, setPreference } from "@freeappstore/sdk/persist";
 import { CATALOG, catalogSong, songSlug } from "./catalog";
-import { newSong } from "./music";
+import { newSong } from "./song";
 import { playbackDefaults, songPlayback, validPlayback, type SongPlayback } from "./playback";
 
 afterEach(() => localStorage.clear());

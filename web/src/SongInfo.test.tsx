@@ -3,7 +3,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";
 import SongInfo, { songComments } from "./SongInfo";
-import { newSong, type Song } from "./music";
+import { newSong, type Song } from "./song";
 
 afterEach(() => { document.body.innerHTML = ""; vi.unstubAllGlobals(); });
 

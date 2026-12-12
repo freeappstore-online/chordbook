@@ -3,7 +3,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vitest";
 import Editor from "./Editor";
-import { newSong } from "./music";
+import { newSong } from "./song";
 
 it("keeps manual editing focused on song fields without AI import controls", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);

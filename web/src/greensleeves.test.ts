@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chordTimeline, initialMeter, parseLine } from "./music";
+import { chordTimeline, initialMeter, parseLine } from "./timeline";
 import { GREENSLEEVES_BODY, GREENSLEEVES_BPM, GREENSLEEVES_KEY, GREENSLEEVES_NOTE } from "./greensleeves";
 
 const timeline = chordTimeline(GREENSLEEVES_BODY);

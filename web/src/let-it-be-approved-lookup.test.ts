@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-vi.mock("./App", () => ({ fas: {} }));
+vi.mock("./fas", () => ({ fas: {} }));
 import { parseArrangementSong } from "./ai";
 import { beatLesson } from "./beat-lessons";
 import { catalogBySlug, catalogSong } from "./catalog";
@@ -11,7 +11,9 @@ import { APPROVED_LET_IT_BE_SYNTHETIC as fixture } from "./fixtures/let-it-be-ap
 import { LET_IT_BE_BODY } from "./let-it-be";
 import { inlineWordCues, startsWithWordCue } from "./lyric-placement";
 import { savedImport } from "./fixtures/positions";
-import { chordTimeline, countingPulse, fromChordPro, ticksPerPulse, toChordPro, transpose } from "./music";
+import { chordTimeline, countingPulse, ticksPerPulse } from "./timeline";
+import { fromChordPro, toChordPro } from "./chordpro";
+import { transpose } from "./chords";
 import { displayedSong, songCopyText } from "./song-copy";
 import { Sheet } from "./Sheet";
 

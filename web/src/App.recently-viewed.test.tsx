@@ -2,7 +2,7 @@
 import { act, type ReactNode, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import type { Song } from "./music";
+import type { Song } from "./song";
 import type { PlaybackPrefs } from "./playback";
 
 const storage = vi.hoisted(() => ({ values: new Map<string, unknown>(), writes: [] as string[], watchers: new Map<string, Set<() => void>>() }));

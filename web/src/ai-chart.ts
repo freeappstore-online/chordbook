@@ -1,4 +1,4 @@
-import { BAR_LINE, bars, chordTimeline } from "./music";
+import { BAR_LINE, bars, chordTimeline } from "./timeline";
 import { ArrangementValidationError } from "./ai-validation";
 
 export { chartContext, validChartContext, type ChartContext } from "./chart-context";

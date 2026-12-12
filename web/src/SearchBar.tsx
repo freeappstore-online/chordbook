@@ -7,7 +7,7 @@ import {
   normalizeSearch,
   type CatalogEntry,
 } from "./catalog";
-import type { Song } from "./music";
+import type { Song } from "./song";
 const LIMIT = 8;
 // One search over the library and the catalog, in the top bar (#55).
 export default function SearchBar({

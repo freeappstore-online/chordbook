@@ -1,5 +1,5 @@
 import { identity } from "./catalog";
-import type { Song } from "./music";
+import type { Song } from "./song";
 
 // Public lyric pages individually checked on 2026-12-08. These are lookup
 // starting points, independent of the chart's musical provenance. The agent

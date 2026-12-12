@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { beatLesson } from "./beat-lessons";
 import { catalogBySlug, catalogSong, songSlug } from "./catalog";
 import { LIBRARY } from "./library";
-import { chordTimeline } from "./music";
+import { chordTimeline } from "./timeline";
 import { songCopyText } from "./song-copy";
 import { PREPARED_CHARTS } from "./prepared-charts";
 import legacy from "./fixtures/amazing-grace-legacy.cho?raw";

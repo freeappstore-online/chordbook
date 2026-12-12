@@ -1,5 +1,5 @@
 import { preserveChartTiming } from "./ai-chart";
-import { chordTimeline, sectionName } from "./music";
+import { chordTimeline, sectionName } from "./timeline";
 
 export interface ReviewOccurrence { id: number; chord: string; text: string; section: string }
 export interface LyricReview {

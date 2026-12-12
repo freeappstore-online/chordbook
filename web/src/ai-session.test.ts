@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanUpSong } from "./ai";
-import { fas } from "./App";
+import { fas } from "./fas";
 
 function deferred<T>() {
   let resolve!: (value: T) => void;

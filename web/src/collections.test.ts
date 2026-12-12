@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { collectionChange, collectionMember } from "./collections";
-import type { Song } from "./music";
+import type { Song } from "./song";
 
 const preview: Song = { id: "preview", title: "Hallelujah", artist: "Leonard Cohen", key: "C", capo: 0, bpm: 60, body: "[C]Cue", kind: "chart", favorite: false };
 

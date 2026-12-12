@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { bars, chordTimeline, fromChordPro, initialMeter, toChordPro, transpose } from "./music";
+import { bars, chordTimeline, initialMeter } from "./timeline";
+import { fromChordPro, toChordPro } from "./chordpro";
+import { transpose } from "./chords";
 import { STAND_BY_ME_BODY, STAND_BY_ME_BPM, STAND_BY_ME_CAPO, STAND_BY_ME_KEY, STAND_BY_ME_NOTE } from "./stand-by-me";
 
 const bodyOf = (name: string) => STAND_BY_ME_BODY.split(`{section: ${name}}\n`)[1].split("{section:")[0];

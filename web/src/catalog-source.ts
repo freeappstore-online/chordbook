@@ -1,7 +1,8 @@
 import { catalogBySlug, catalogSong, identity } from "./catalog";
 import type { BeatLesson } from "./beat-lessons";
 import { popularStarterBody } from "./library";
-import { bassPitch, transpose, type Song } from "./music";
+import { bassPitch, transpose } from "./chords";
+import type { Song } from "./song";
 
 const normalizedBody = (body: string) => body.trim().replace(/\r\n/g, "\n");
 

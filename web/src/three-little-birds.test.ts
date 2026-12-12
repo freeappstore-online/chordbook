@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { bars, chordTimeline, fromChordPro, initialMeter, toChordPro, transpose } from "./music";
+import { bars, chordTimeline, initialMeter } from "./timeline";
+import { fromChordPro, toChordPro } from "./chordpro";
+import { transpose } from "./chords";
 import { THREE_LITTLE_BIRDS_BODY, THREE_LITTLE_BIRDS_BPM, THREE_LITTLE_BIRDS_KEY, THREE_LITTLE_BIRDS_NOTE } from "./three-little-birds";
 
 const section = (name: string) => "{time: 4/4}\n" + THREE_LITTLE_BIRDS_BODY.split(`{section: ${name}}\n`)[1].split("{section:")[0];

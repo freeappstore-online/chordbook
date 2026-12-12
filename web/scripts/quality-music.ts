@@ -4,7 +4,9 @@ import { Sheet } from '../src/Sheet';
 import { parseArrangementSong } from '../src/ai';
 import type { ChartContext } from '../src/chart-context';
 import { savedImport } from '../src/fixtures/positions';
-import { chordTimeline, fromChordPro, parseLine, ticksPerPulse, toChordPro, type Song } from '../src/music';
+import { fromChordPro, toChordPro } from '../src/chordpro';
+import type { Song } from '../src/song';
+import { chordTimeline, parseLine, ticksPerPulse } from '../src/timeline';
 
 export type CheckState = 'pass' | 'fail' | 'not_observed' | 'not_reviewed';
 export interface Stage { state: CheckState; reason?: string }

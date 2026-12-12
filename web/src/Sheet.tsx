@@ -1,18 +1,5 @@
-import {
-  BAR_LINE,
-  leadIn,
-  VOICINGS,
-  bars,
-  chordTimeline,
-  chordSymbol,
-  commentText,
-  meterOf,
-  parseLine,
-  sectionName,
-  transpose,
-  ticksPerPulse,
-  countingPulse,
-} from "./music";
+import { BAR_LINE, leadIn, bars, chordTimeline, commentText, meterOf, parseLine, sectionName, ticksPerPulse, countingPulse } from "./timeline";
+import { VOICINGS, chordSymbol, transpose } from "./chords";
 import type { ReactNode } from "react";
 export function ChordDiagram({
   chord,

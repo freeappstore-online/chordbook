@@ -3,7 +3,8 @@ import { RUNTIME_LIMITS, type RuntimeTool } from "@freeappstore/sdk";
 import { beatLesson } from "./beat-lessons";
 import { legacyStarterChart } from "./catalog-source";
 import { songSlug } from "./catalog";
-import { chordTimeline, ticksPerPulse, type Song } from "./music";
+import { chordTimeline, ticksPerPulse } from "./timeline";
+import type { Song } from "./song";
 import { songPlayback, type SongPlayback } from "./playback";
 
 export interface DesktopSongSnapshot { songs: readonly Song[]; selected?: Song; playback: SongPlayback }

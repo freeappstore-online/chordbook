@@ -2,7 +2,7 @@
 import { lyricPages } from "./lyric-sources";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ProxyNoGrantError } from "@freeappstore/sdk";
-import { fas } from "./App";
+import { fas } from "./fas";
 import {
   GIVE_UP_MS,
   LookupError,

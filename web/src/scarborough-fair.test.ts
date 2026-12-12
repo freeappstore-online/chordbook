@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chordTimeline, initialMeter, parseLine } from "./music";
+import { chordTimeline, initialMeter, parseLine } from "./timeline";
 import { SCARBOROUGH_FAIR_BODY, SCARBOROUGH_FAIR_KEY, SCARBOROUGH_FAIR_BPM, SCARBOROUGH_FAIR_NOTE } from "./scarborough-fair";
 
 const lyricLines = SCARBOROUGH_FAIR_BODY.split("\n").filter((line) => line.includes("["));

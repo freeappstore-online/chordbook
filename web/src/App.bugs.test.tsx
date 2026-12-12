@@ -2,7 +2,7 @@
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { newSong, type Song } from "./music";
+import { newSong, type Song } from "./song";
 
 // Storage is the real SDK's here, so its key rules apply.
 const account = vi.hoisted(() => ({ user: null as { id: string } | null }));

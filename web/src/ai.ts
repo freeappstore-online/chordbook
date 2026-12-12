@@ -1,6 +1,7 @@
-import { fas } from "./App";
+import { fas } from "./fas";
 import { validationReason, type ValidationDetails, type ValidationCode } from "./ai-validation";
-import { KEY_RE, MAX_BODY, inlineChords } from "./music";
+import { KEY_RE, MAX_BODY } from "./song";
+import { inlineChords } from "./chordpro";
 import { preserveChartTiming } from "./ai-chart";
 import { LYRIC_FORMAT, PLACEMENT_RULES, annotateOccurrences, composePlacements, type LyricFormat } from "./lyric-placement";
 import { SONG_RULES, numberedSource, placementsFromSource, songFromSource } from "./source-positions";

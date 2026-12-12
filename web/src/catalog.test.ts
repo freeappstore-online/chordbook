@@ -7,7 +7,8 @@ import {
   identity,
   songSlug,
 } from "./catalog";
-import { chordsIn, isChordToken, validSongs } from "./music";
+import { chordsIn, isChordToken } from "./chords";
+import { validSongs } from "./song";
 describe("expanded catalog", () => {
   it("contains a large unique collection with real playable sheets and practice palettes", () => {
     expect(CATALOG.length).toBeGreaterThan(750);

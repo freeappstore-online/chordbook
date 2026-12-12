@@ -1,4 +1,4 @@
-import { chordTimeline } from "./music";
+import { chordTimeline } from "./timeline";
 import { ArrangementValidationError } from "./ai-validation";
 import { POSITION_RULES } from "./source-positions";
 

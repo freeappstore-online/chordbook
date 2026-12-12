@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 vi.mock('../src/App', () => ({ fas: {} }));
 import { buildTask } from '../src/agent';
 import { chartContext } from '../src/chart-context';
-import { newSong } from '../src/music';
+import { newSong } from '../src/song';
 import { APPROVED_LET_IT_BE_SYNTHETIC } from '../src/fixtures/let-it-be-approved.synthetic';
 import { runQualityCommand } from './quality-command';
 import { compareResults, digest, evaluateObservation, freezeManifest, inspectResults, parseQualityJson, QUALITY_LIMITS,

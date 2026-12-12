@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-vi.mock("./App", () => ({ fas: {} }));
+vi.mock("./fas", () => ({ fas: {} }));
 import { buildRequest, parseArrangementSong, parseCleanup } from "./ai";
 import { chartContext, validChartContext } from "./chart-context";
 import { anchorPhraseCues, anchorReviewedOnsets, anchorWordCues, annotateOccurrences, LYRIC_FORMAT, PLACEMENT_RULES } from "./lyric-placement";
-import { chordTimeline, fromChordPro, newSong, parseLine, ticksPerPulse, toChordPro } from "./music";
+import { chordTimeline, parseLine, ticksPerPulse } from "./timeline";
+import { fromChordPro, toChordPro } from "./chordpro";
+import { newSong } from "./song";
 import { aiReply, positional, savedImport } from "./fixtures/positions";
 
 const result = (texts: string[]) => ({ title: "Synthetic", placements: texts.map((text, id) => ({ id, text })) });

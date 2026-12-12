@@ -3,10 +3,10 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import Reader from "./Reader";
-import { DEFAULT_PREFS } from "./Settings";
+import { DEFAULT_PREFS } from "./reader-preferences";
 import { LIBRARY } from "./library";
 import { beatLesson, type BeatLesson } from "./beat-lessons";
-import { newSong, type Song } from "./music";
+import { newSong, type Song } from "./song";
 import type { PlaybackPrefs } from "./playback";
 import { catalogBySlug, catalogSong } from "./catalog";
 

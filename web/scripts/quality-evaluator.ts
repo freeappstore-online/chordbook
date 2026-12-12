@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { validChartContext, type ChartContext } from '../src/chart-context';
-import { chordTimeline, KEY_RE, type Song } from '../src/music';
+import { KEY_RE, type Song } from '../src/song';
+import { chordTimeline } from '../src/timeline';
 import { evaluateMusic, stage, type GoldReview, type Stage } from './quality-music';
 
 export const QUALITY_LIMITS = { bytes: 2 * 1024 * 1024, cases: 16, occurrences: 512, ticks: 2048, text: 60000 } as const;

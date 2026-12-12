@@ -2,7 +2,8 @@ import { expect, it } from "vitest";
 import { catalogBySlug, catalogSong } from "./catalog";
 import { legacyStarterChart } from "./catalog-source";
 import { popularStarter } from "./library";
-import { chordTimeline, transpose } from "./music";
+import { chordTimeline } from "./timeline";
+import { transpose } from "./chords";
 import { PREPARED_CHARTS } from "./prepared-charts";
 
 const slugs = ["the-beatles-hey-jude", "john-denver-take-me-home-country-roads"];

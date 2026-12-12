@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Bot, Loader2 } from "lucide-react";
 import { SignInPrompt } from "@freeappstore/sdk/ui";
-import { fas } from "./App";
+import { fas } from "./fas";
 import {
   LOOKUP_MESSAGES,
   LookupError,
@@ -17,7 +17,7 @@ import {
   type Pending,
 } from "./agent";
 import type { ChartContext } from "./ai-chart";
-import type { Song } from "./music";
+import type { Song } from "./song";
 import type { LookupApplyResult, LookupActivity } from "./lookup-state";
 import { createDiagnosticAttempt, recordDiagnostic, validDiagnosticAttempt, type LookupDiagnostics, type LookupViewContext } from "./ai-diagnostics";
 

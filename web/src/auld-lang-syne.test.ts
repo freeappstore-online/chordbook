@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { chordTimeline, fromChordPro, initialMeter, parseLine, toChordPro } from "./music";
+import { chordTimeline, initialMeter, parseLine } from "./timeline";
+import { fromChordPro, toChordPro } from "./chordpro";
 import { AULD_LANG_SYNE_BODY, AULD_LANG_SYNE_BPM, AULD_LANG_SYNE_KEY, AULD_LANG_SYNE_NOTE } from "./auld-lang-syne";
 
 const lines = AULD_LANG_SYNE_BODY.split("\n").filter((line) => line.includes("["));

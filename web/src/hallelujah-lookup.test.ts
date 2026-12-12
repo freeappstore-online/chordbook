@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-vi.mock("./App", () => ({ fas: {} }));
+vi.mock("./fas", () => ({ fas: {} }));
 import { parseArrangementSong, parseCleanup } from "./ai";
 import { beatLesson } from "./beat-lessons";
 import { catalogBySlug, catalogSong } from "./catalog";
@@ -8,7 +8,8 @@ import { HALLELUJAH_BODY } from "./hallelujah";
 import { LYRIC_FORMAT } from "./lyric-format";
 import { inlineWordCues, startsWithWordCue } from "./lyric-placement";
 import { aiReply, positional, savedImport } from "./fixtures/positions";
-import { chordTimeline, fromChordPro, parseLine, ticksPerPulse, toChordPro } from "./music";
+import { chordTimeline, parseLine, ticksPerPulse } from "./timeline";
+import { fromChordPro, toChordPro } from "./chordpro";
 
 const IDS = [4, 6, 7, 10, 11, 12, 13];
 const clock = (body: string) => chordTimeline(body).map(({ chord, beats, meter, barBeat }) => ({ chord, beats, meter, barBeat }));

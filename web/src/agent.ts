@@ -1,11 +1,11 @@
 import { ProxyNoGrantError } from "@freeappstore/sdk";
-import { fas } from "./App";
+import { fas } from "./fas";
 import { MAX_PASTE } from "./ai";
 import type { ChartContext } from "./ai-chart";
 import { PROVIDER, type Lookup } from "./lookup-state";
 export { PROVIDER, getPending, lookupNote, pendingKey, setPending, takeConnectResult } from "./lookup-state";
 export type { Lookup, Pending } from "./lookup-state";
-import type { Song } from "./music";
+import type { Song } from "./song";
 import { AVOID_LYRIC_SITES, lyricPages, lyricSourceHints } from "./lyric-sources";
 import { diagnosticReceipt, recordDiagnostic, type DiagnosticFields, type LookupDiagnostics } from "./ai-diagnostics";
 

@@ -1,5 +1,6 @@
-import { fas } from "./App";
-import { chordTimeline, countingPulse, KEY_RE, ticksPerPulse, type Song } from "./music";
+import { fas } from "./fas";
+import { chordTimeline, countingPulse, ticksPerPulse } from "./timeline";
+import { KEY_RE, type Song } from "./song";
 import type { ChartContext } from "./chart-context";
 import { MAX_RATE, MIN_RATE } from "./playback";
 import { PREPARED_CHARTS } from "./prepared-charts";

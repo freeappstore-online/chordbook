@@ -1,4 +1,4 @@
-import type { Song } from "./music";
+import type { Song } from "./song";
 import { EXTRA_TRADITIONAL } from "./traditional-extra";
 import { SCARBOROUGH_FAIR_BODY, SCARBOROUGH_FAIR_NOTE } from "./scarborough-fair";
 import { GREENSLEEVES_BODY, GREENSLEEVES_NOTE, GREENSLEEVES_BPM } from "./greensleeves";

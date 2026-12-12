@@ -3,7 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import DesktopSongBridge from "./DesktopSongBridge";
-import { newSong } from "./music";
+import { newSong } from "./song";
 
 const mocks = vi.hoisted(() => ({ value: undefined as unknown, watch: undefined as (() => void) | undefined,
   close: vi.fn(), exposeTools: vi.fn(), failed: false }));
@@ -15,7 +15,7 @@ vi.mock("@freeappstore/sdk/persist", () => ({
 vi.mock("@freeappstore/sdk/bridge", () => ({ exposeTools: mocks.exposeTools }));
 const remote = vi.hoisted(() => ({ user: { id: "gh:1", login: "me" } as { id: string; login: string } | null, listener: undefined as ((user: unknown) => void) | undefined,
   stop: vi.fn(), expose: vi.fn() }));
-vi.mock("./App", () => ({ fas: {
+vi.mock("./fas", () => ({ fas: {
   auth: { get user() { return remote.user; }, onChange: (listener: (user: unknown) => void) => { remote.listener = listener; return () => { remote.listener = undefined; }; } },
   runtime: { expose: remote.expose },
 } }));

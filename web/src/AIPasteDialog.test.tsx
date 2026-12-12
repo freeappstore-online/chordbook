@@ -5,10 +5,11 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import AIPasteDialog from "./AIPasteDialog";
 import type CleanupPanel from "./CleanupPanel";
 import type LookupPanel from "./LookupPanel";
-import { chordTimeline, newSong } from "./music";
+import { chordTimeline } from "./timeline";
+import { newSong } from "./song";
 
 const auth = vi.hoisted(() => ({ id: null as string | null, changed: undefined as ((user: { id: string } | null) => void) | undefined }));
-vi.mock("./App", () => ({ fas: { auth: {
+vi.mock("./fas", () => ({ fas: { auth: {
   get user() { return auth.id ? { id: auth.id } : null; },
   onChange(callback: (user: { id: string } | null) => void) { auth.changed = callback; return () => { auth.changed = undefined; }; },
 } } }));

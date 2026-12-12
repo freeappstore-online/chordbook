@@ -1,22 +1,8 @@
 import { describe, expect, it } from "vitest";
-import {
-  transpose,
-  parseLine,
-  fromChordPro,
-  inlineChords,
-  toChordPro,
-  validSongs,
-  chordsIn,
-  chordTimeline,
-  beatsPerBar,
-  initialMeter,
-  isEmptyBody,
-  newSong,
-  bassPitch,
-  bars,
-  BAR_LINE,
-  leadIn,
-} from "./music";
+import { transpose, chordsIn, bassPitch } from "./chords";
+import { parseLine, chordTimeline, initialMeter, bars, BAR_LINE, leadIn } from "./timeline";
+import { fromChordPro, inlineChords, toChordPro } from "./chordpro";
+import { validSongs, newSong } from "./song";
 import { LIBRARY, POPULAR, popularStarter } from "./library";
 describe("guitar chord sheets", () => {
   it("transposes roots and slash basses without changing chord quality", () => {
@@ -97,8 +83,8 @@ describe("guitar chord sheets", () => {
   it("times chart bars and lyric chords for play-along", () => {
     const chart =
       "{time: 3/4}\n{section: Verse}\nCue…\n| [C] | [G] [D] |\n[Am]la [F]la";
-    expect(beatsPerBar(chart)).toBe(3);
-    expect(beatsPerBar("| [C] |")).toBe(4);
+    expect(initialMeter(chart).beats).toBe(3);
+    expect(initialMeter("| [C] |").beats).toBe(4);
     expect(chordTimeline(chart)).toEqual([
       { chord: "C", beats: 3, first: true, meter: "3/4" },
       { chord: "G", beats: 1, first: true, meter: "3/4" },
@@ -121,13 +107,7 @@ describe("guitar chord sheets", () => {
       { chord: "D", beats: 2, first: false, meter: "3/4" },
       { chord: "Am", beats: 3, first: true, meter: "3/4" },
     ]);
-    expect(beatsPerBar(chart)).toBe(4);
-  });
-  it("treats a body of only section headers as empty", () => {
-    expect(isEmptyBody(newSong().body)).toBe(true);
-    expect(isEmptyBody("{section: Verse}\n\n{section: Chorus}\n")).toBe(true);
-    expect(isEmptyBody("{section: Verse}\nHello")).toBe(false);
-    expect(isEmptyBody("| [G] | [C] |")).toBe(false);
+    expect(initialMeter(chart).beats).toBe(4);
   });
   it("keeps flats as written and transposes extended chords", () => {
     expect(transpose("Bb", 0)).toBe("Bb");

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { catalogBySlug, catalogSong } from "./catalog";
-import { chordTimeline } from "./music";
+import { chordTimeline } from "./timeline";
 import { PREPARED_CHARTS } from "./prepared-charts";
 
 describe("Hey Jude limited source review", () => {

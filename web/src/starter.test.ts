@@ -10,9 +10,8 @@ it('uses this scaffold id for synthetic authenticated SDK requests', async () =>
     requests.push(String(input));
     return new Response('null', { status: 200 });
   });
-  const { fas } = await import('./App');
+  const { fas } = await import('./fas');
   await fas.kv.get('identity-probe');
   expect(requests).toContain('https://api.freeappstore.online/v1/apps/chordbook/roles/ensure-member');
   expect(requests).toContain('https://api.freeappstore.online/v1/apps/chordbook/kv/identity-probe');
-  // Importing App loads the whole song catalog, which takes seconds here.
-}, 30_000);
+});

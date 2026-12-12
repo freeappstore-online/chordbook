@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CHARTS } from "./charts";
 import { catalogBySlug, catalogSong, songSlug } from "./catalog";
-import { bars, chordTimeline, initialMeter } from "./music";
+import { bars, chordTimeline, initialMeter } from "./timeline";
 import { LET_IT_BE_BODY } from "./let-it-be";
 
 const section = (name: string) => LET_IT_BE_BODY

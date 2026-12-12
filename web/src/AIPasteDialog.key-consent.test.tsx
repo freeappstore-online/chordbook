@@ -4,11 +4,12 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import AIPasteDialog from "./AIPasteDialog";
 import { CleanupError, cleanUpSong, manageKeyUrl } from "./ai";
-import { chordTimeline, newSong } from "./music";
+import { chordTimeline } from "./timeline";
+import { newSong } from "./song";
 import { LYRIC_FORMAT } from "./lyric-format";
 
 const auth = vi.hoisted(() => ({ id: "account-one", callbacks: new Set<(user: { id: string; login: string }) => void>() }));
-vi.mock("./App", () => ({ fas: { auth: {
+vi.mock("./fas", () => ({ fas: { auth: {
   get user() { return { id: auth.id, login: auth.id }; },
   onChange(callback: (user: { id: string; login: string }) => void) { auth.callbacks.add(callback); return () => { auth.callbacks.delete(callback); }; },
 } } }));

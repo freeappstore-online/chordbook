@@ -2,7 +2,7 @@ import { getPreference, removePreference, setPreference } from "@freeappstore/sd
 import { songSlug } from "./catalog";
 import { validChartContext, type ChartContext } from "./chart-context";
 import type { DiagnosticAttempt, LookupDiagnostics } from "./ai-diagnostic-state";
-import { KEY_RE, type Song } from "./music";
+import { KEY_RE, type Song } from "./song";
 export const PROVIDER = "proagentstore";
 
 // A personal copy can appear or change before a completed lookup is reviewed or saved.

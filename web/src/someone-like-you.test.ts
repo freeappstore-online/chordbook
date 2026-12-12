@@ -1,14 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-vi.mock("./App", () => ({ fas: {} }));
+vi.mock("./fas", () => ({ fas: {} }));
 import { buildRequest } from "./ai";
 import { parseArrangementSong } from "./ai";
 import { preserveChartTiming } from "./ai-chart";
 import { beatLesson } from "./beat-lessons";
 import { catalogBySlug, catalogSong } from "./catalog";
 import { LYRIC_FORMAT } from "./lyric-placement";
-import { bars, chordTimeline, fromChordPro, parseLine, toChordPro, transpose } from "./music";
+import { bars, chordTimeline, parseLine } from "./timeline";
+import { fromChordPro, toChordPro } from "./chordpro";
+import { transpose } from "./chords";
 import { PREPARED_CHARTS } from "./prepared-charts";
 import { Sheet } from "./Sheet";
 

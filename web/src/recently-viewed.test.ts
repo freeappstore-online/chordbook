@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CATALOG, catalogSong } from "./catalog";
-import type { Song } from "./music";
+import type { Song } from "./song";
 import { RECENT_LIMIT, recentIdentity, recentPreferenceKey, recentSongs, rememberView, validRecentViews } from "./recently-viewed";
 
 const personal: Song = { id: "personal", title: "My own song", artist: "Me", key: "D", bpm: 70, capo: 2, body: "[D]My words", kind: "original", favorite: false };

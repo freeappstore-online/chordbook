@@ -1,5 +1,6 @@
 import { LYRIC_FORMAT, type LyricFormat } from "./lyric-format";
-import { chordTimeline, KEY_RE, MAX_BODY, type Song } from "./music";
+import { chordTimeline } from "./timeline";
+import { KEY_RE, MAX_BODY, type Song } from "./song";
 
 // Snapshot the selected arrangement, independently of the personal save target.
 export interface ChartContext { body: string; key: string; bpm: number; lyricFormat?: LyricFormat; wordCues?: boolean; cueOnly?: boolean; onsetAnchors?: readonly number[] }

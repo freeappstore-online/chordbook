@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, Check, Edit3, Plus, Trash2, X } from "lucide-react";
-import { MAX_BODY, SHARPS, inlineChords, isChordToken, type Song } from "./music";
+import { MAX_BODY, type Song } from "./song";
+import { SHARPS, isChordToken } from "./chords";
+import { inlineChords } from "./chordpro";
 import { Sheet } from "./Sheet";
 import { useGrowingTextarea } from "./use-growing-textarea";
 const KEYS = [
