@@ -46,10 +46,10 @@ describe("Hallelujah checked beginner chart", () => {
 
   it("puts the short fourth/fifth changes on their checked words and keeps the pickup before C", () => {
     const verseRows = rows(section("Verse 1"));
-    expect(verseRows[1]).toBe("| [C] David… [Am] — |");
-    expect(verseRows[2]).toBe("| [F] you… [G] care… | [C] — [G] — |");
+    expect(verseRows[1]).toBe("| [C] David [Am] pleased |");
+    expect(verseRows[2]).toBe("| [F] you [G] care | [C] do [G] — |");
     const shortChanges = verseRows[3];
-    expect(shortChanges).toBe("| [C] goes… [F] fourth… [G] fifth… |");
+    expect(shortChanges).toBe("| [C] goes [F] fourth [G] fifth |");
     expect(inlineWordCues(HALLELUJAH_BODY).filter(({ id }) => [4, 6, 7, 10, 11, 12, 13].includes(id))).toEqual([
       { id: 4, cue: "David" }, { id: 6, cue: "you" }, { id: 7, cue: "care" },
       { id: 10, cue: "goes" }, { id: 11, cue: "fourth" }, { id: 12, cue: "fifth" },
@@ -82,7 +82,7 @@ describe("Hallelujah checked beginner chart", () => {
     expect(fromChordPro(toChordPro(song)).body).toBe(HALLELUJAH_BODY);
     const copied = songCopyText(song, { shift: 2, rate: 90 }, false, {
       url: "https://chordbook.freeappstore.online/song/leonard-cohen-hallelujah",
-      source: "Standard chord chart: Hallelujah", lessonVersion: "leonard-cohen-hallelujah-bar-changes-3",
+      source: "Standard chord chart: Hallelujah", lessonVersion: "leonard-cohen-hallelujah-bar-changes-4",
     });
     const imported = fromChordPro(copied);
     expect(ticksPerPulse(imported.body)).toBe(3);
@@ -90,10 +90,10 @@ describe("Hallelujah checked beginner chart", () => {
     expect(imported.body).toContain("[D]");
     expect(copied).toContain("Displayed tempo: 50 dotted-quarter BPM; ChordPro tempo: 151 eighth-note ticks/min");
     expect(copied).toContain("tempo: 90% of 56 dotted-quarter BPM");
-    expect(copied).toContain("lesson version: leonard-cohen-hallelujah-bar-changes-3");
+    expect(copied).toContain("lesson version: leonard-cohen-hallelujah-bar-changes-4");
     expect(HALLELUJAH_NOTE).toContain("MN0053359");
     expect(HALLELUJAH_NOTE).toContain("MN0115783");
-    expect(HALLELUJAH_NOTE).toContain("Later phrase cues are reminders");
+    expect(HALLELUJAH_NOTE).toContain("The word under a chord is where that chord starts");
   });
 
   it("only groups an explicitly marked compound-meter chart with complete main beats", () => {

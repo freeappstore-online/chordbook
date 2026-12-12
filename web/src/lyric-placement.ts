@@ -59,8 +59,9 @@ export function inlineWordCues(chart: string): Cue[] {
 function cuePattern(cue: string) {
   const words = cue.match(/[a-z0-9]+(?:['’][a-z0-9]+)*/gi) ?? [];
   // Pages differ on sung endings: driving, drivin' and drivin are one word.
+  // and a held vowel may be written out: hallelu-u-jah.
   return words.map(word => [...word.replace(/(?<=[a-z]{2}in)g$/i, "")].map(letter =>
-    /['’]/.test(letter) ? "['’]" : letter.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("-?") + (/[a-z]{2}ing$/i.test(word) ? "(?:-?g|['’])?" : "")).join("[^a-z0-9]+");
+    /['’]/.test(letter) ? "['’]" : /[aeiou]/i.test(letter) ? `${letter}(?:-${letter})*` : letter.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("-?") + (/[a-z]{2}ing$/i.test(word) ? "(?:-?g|['’])?" : "")).join("[^a-z0-9]+");
 }
 export const startsWithWordCue = (text: string, cue: string) =>
   new RegExp(`^\\s*${cuePattern(cue)}(?![a-z0-9])`, "i").test(text);
@@ -228,20 +229,39 @@ export function anchorPhraseCues(texts: string[], chart: string): { texts: strin
 // A partially reviewed chart can constrain known onsets without relocating all
 // its uncued verses or held boxes. Work within each original musical section;
 // retain other boundaries wherever the verified words allow them to remain.
-export function anchorReviewedOnsets(texts: string[], chart: string, ids: readonly number[]): string[] {
+// A word the page lacks or repeats keeps the AI's placement and is returned in
+// `check`, as for phrase cues.
+export function anchorReviewedOnsets(texts: string[], chart: string, ids: readonly number[]): { texts: string[]; check: number[] } {
   const available = new Map(inlineWordCues(chart).map(cue => [cue.id, cue.cue]));
   if (!ids.length || ids.some((id, i) => !Number.isInteger(id) || !available.has(id) || (i > 0 && id <= ids[i - 1])))
     throw new ArrangementValidationError("onset_shape", "The reviewed lyric anchors do not match this arrangement.");
   const groups = phraseCueGroups(chart);
-  const output = [...texts];
+  const output = [...texts], check: number[] = [];
+  let matched = 0;
   for (const [groupIndex, group] of groups.entries()) {
     const end = groups[groupIndex + 1]?.start ?? texts.length;
-    const selected = ids.filter(id => id >= group.start && id < end);
+    let selected = ids.filter(id => id >= group.start && id < end);
     if (!selected.length) continue;
-    const part = texts.slice(group.start, end), lyrics = part.join("");
+    const part = texts.slice(group.start, end);
+    // The pickup sung before this section, given again at its start: keep it once.
+    const pickup = output[group.start - 1]?.trim();
+    if (pickup && selected[0] === group.start && startsWithWordCue(part[0], `${pickup} ${available.get(group.start)}`))
+      part[0] = part[0].slice(part[0].search(/\S/) + pickup.length).trimStart();
+    const lyrics = part.join("");
     if (!lyrics.trim()) continue;
-    const chosen = uniqueOrderedMatches(selected.map(id => cueMatches(lyrics, available.get(id)!)));
-    if (!chosen) throw new ArrangementValidationError("onset_cue_ambiguous", "The sourced lyrics could not be matched safely to the reviewed chord onsets. Your saved song was not changed.");
+    const found = selected.map(id => ({ id, matches: cueMatches(lyrics, available.get(id)!)
+      .filter(match => id !== group.start || !/[\p{L}\p{N}]/u.test(lyrics.slice(0, match.start))) }));
+    let usable = found.filter(({ matches }) => matches.length);
+    let chosen = usable.length ? uniqueOrderedMatches(usable.map(({ matches }) => matches)) : null;
+    if (!chosen) {
+      usable = usable.filter(({ matches }) => matches.length === 1);
+      chosen = usable.length ? uniqueOrderedMatches(usable.map(({ matches }) => matches)) : null;
+    }
+    const anchoredIds = chosen ? usable.map(({ id }) => id) : [];
+    check.push(...selected.filter(id => !anchoredIds.includes(id)));
+    if (!chosen) continue;
+    selected = anchoredIds;
+    matched += selected.length;
     let elapsed = 0;
     const offsets = part.map(text => { const at = elapsed; elapsed += text.length; return at; });
     for (let at = 0; at < part.length; at++) {
@@ -249,7 +269,9 @@ export function anchorReviewedOnsets(texts: string[], chart: string, ids: readon
       if (exact >= 0) { offsets[at] = chosen[exact].start; continue; }
       const next = selected.findIndex(anchor => anchor > id);
       const before = next < 0 ? selected.length - 1 : next - 1;
-      const lower = before >= 0 ? chosen[before].end : 0;
+      // A chord the AI placed inside the checked word (Hallelu-[G]jah) stays there.
+      const inside = before >= 0 && offsets[at] > chosen[before].start && offsets[at] < chosen[before].end;
+      const lower = before >= 0 && !inside ? chosen[before].end : 0;
       const upper = next >= 0 ? chosen[next].start : lyrics.length;
       offsets[at] = Math.max(lower, Math.min(upper, offsets[at]));
       if (at > 0) offsets[at] = Math.max(offsets[at - 1], offsets[at]);
@@ -275,7 +297,8 @@ export function anchorReviewedOnsets(texts: string[], chart: string, ids: readon
     if (anchored.join("") !== lyrics) throw new ArrangementValidationError("cue_content", "The reviewed chord onsets could not preserve the complete sourced lyrics.");
     output.splice(group.start, part.length, ...anchored);
   }
-  return output;
+  if (check.length && !matched) throw new ArrangementValidationError("onset_cue_ambiguous", "None of this chart's checked words were found in these lyrics. Check that they are for this song.");
+  return { texts: output, check };
 }
 
 export function composePlacements(data: unknown, chart: string, wordCues = false, cueOnly = false, onsetAnchors?: readonly number[]): { title?: unknown; artist?: unknown; body: string; check?: number[] } {
@@ -309,7 +332,12 @@ export function composePlacements(data: unknown, chart: string, wordCues = false
   if (wordCues) texts = anchorWordCues(texts, chart);
   let check: number[] = [];
   if (cueOnly) ({ texts, check } = anchorPhraseCues(texts, chart));
-  if (onsetAnchors) texts = anchorReviewedOnsets(texts, chart, onsetAnchors);
+  if (onsetAnchors) {
+    const anchored = anchorReviewedOnsets(texts, chart, onsetAnchors);
+    texts = anchored.texts;
+    // A chord on its checked word needs no second look.
+    check = [...new Set([...check.filter(id => !onsetAnchors.includes(id)), ...anchored.check])].sort((a, b) => a - b);
+  }
   const headings = new Map<number, string[]>();
   const phraseStarts = new Set<number>();
   let at = 0;

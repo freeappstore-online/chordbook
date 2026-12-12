@@ -14,28 +14,37 @@
 // Earlier C/F downbeats use their checked words, leaving the preceding
 // phrase's pickup under Am rather than binding it to the new bar.
 // Ukulele Magazine also explicitly checks the following Am on "minor".
-// Only sparse word/phrase cues are retained. The later verse/refrain
+// The verse/refrain
 // form is our beginner practice cycle, not a synchronized recording transcript.
 // Each clock tick is one eighth note; each displayed dot is three ticks.
 // 168 ticks/min = displayed dotted-quarter tempo 56; timing stays unchanged.
 export const HALLELUJAH_KEY = "C";
 export const HALLELUJAH_BPM = 168;
 
+// Landing words of verses 1-4 and the refrain, checked 2026-12-12 against the
+// word under each chord at
+// https://tabs.ultimate-guitar.com/tab/leonard-cohen/hallelujah-chords-64977
+// (G shapes, capo 5 = C; same progression) and the two main beats each
+// six-eighth chord holds. Verse 4 has "fool" where the page is one word later,
+// as the same line of the other verses has it. "—": a held chord with no word.
 const row = (cue: string, chords: string, durations: string) =>
   `{beats: ${durations}}\n${cue ? `${cue}… ` : ""}${chords}`;
-const verse = (name: string, cues: string[], checkedOpening = false) =>
-  `{section: ${name}}\n${[
-    row(checkedOpening ? "" : cues[0], `| [C] ${checkedOpening ? "heard" : "—"} [Am] — |`, "6,6"),
-    row(checkedOpening ? "" : cues[1], checkedOpening ? "| [C] David… [Am] — |" : "| [C] — [Am] — |", "6,6"),
-    row(checkedOpening ? "" : cues[2], checkedOpening ? "| [F] you… [G] care… | [C] — [G] — |" : "| [F] — [G] — | [C] — [G] — |", "6,6,6,6"),
-    row(checkedOpening ? "" : cues[3], checkedOpening ? "| [C] goes… [F] fourth… [G] fifth… |" : "| [C] — [F] — [G] — |", "6,3,3"),
-    row(checkedOpening ? "" : cues[4], checkedOpening ? "| [Am] minor… [F] — |" : "| [Am] — [F] — |", "6,6"),
-    row(cues[5], "| [G] — [E7] — | [Am] — |", "6,6,12"),
+const verse = (name: string, words: string, cues: string[] = []) => {
+  const [a, b, c, d, e, f, g, h, i, j, k, l, m, n] = words.split(" ");
+  return `{section: ${name}}\n${[
+    row(cues[0], `| [C] ${a} [Am] ${b} |`, "6,6"),
+    row(cues[1], `| [C] ${c} [Am] ${d} |`, "6,6"),
+    row("", `| [F] ${e} [G] ${f} | [C] ${g} [G] — |`, "6,6,6,6"),
+    row("", `| [C] ${h} [F] ${i} [G] ${j} |`, "6,3,3"),
+    row("", `| [Am] ${k} [F] ${l} |`, "6,6"),
+    row("", `| [G] ${m} [E7] ${n} | [Am] — |`, "6,6,12"),
   ].join("\n")}`;
+};
+// The last word is held over three chords: Hallelu-u-jah.
 const chorus = `{section: Chorus}
-Hallelujah… | [F] — | [Am] — |
+| [F] Hallelujah | [Am] Hallelujah |
 {beats: 12,6,6,12}
-Hallelujah… | [F] — | [C] — [G] — | [C] — |`;
+| [F] Hallelujah | [C] Hallelujah [G] -u- | [C] -jah |`;
 
 export const HALLELUJAH_BODY = [
   "{time: 12/8}",
@@ -43,16 +52,24 @@ export const HALLELUJAH_BODY = [
   "{comment: Main-beat counting: one dot and metronome click per dotted-quarter beat (three eighth notes); four main beats per 12/8 bar. ChordPro tempo and beat durations remain in eighth-note clock ticks; divide the tempo by three for the displayed main-beat BPM.}",
   "{section: Intro}",
   row("", "| [C] — [G] (eighths 11–12) Now I've |", "6,6"),
-  verse("Verse 1", ["Now I've heard", "That", "But", "It", "The", "The"], true),
+  verse("Verse 1", "heard secret David pleased you care do goes fourth fifth minor major baffled composing"),
   chorus,
-  verse("Verse 2", ["Your faith was", "You", "Her", "She", "She", "And"]),
+  verse("Verse 2", "— needed saw on beauty moonlight overthrew tied kitchen chair broke cut from drew", ["Your faith was"]),
   chorus,
-  verse("Verse 3", ["You say I", "I", "But", "There's", "It", "The"]),
+  verse("Verse 3", "— name — know if really to blaze every word doesn't which holy broken", ["You say I", "I don't"]),
   chorus,
-  verse("Verse 4", ["I did my", "I", "I've", "And", "I'll", "With"]),
+  verse("Verse 4", "— wasn't couldn't tried told didn't fool even all wrong stand Lord nothing tongue", ["I did my"]),
   chorus,
   "{section: Outro}",
   row("", "| [C] — [Am] — | [C] — [Am] — | [C] — |", "6,6,6,6,12"),
 ].join("\n\n");
 
-export const HALLELUJAH_NOTE = "Leonard Cohen; beginner cue-only practice chart in C. 12/8: each dot, displayed BPM beat and metronome click counts one main dotted-quarter beat (three eighth notes); count 1-and-a, 2-and-a, 3-and-a, 4-and-a. A six-eighth-note chord has two dots, a full bar four, and each short F/G change one. The internal clock and ChordPro tempo retain eighth-note units (168 ticks/min = 56 dotted-quarter pulses/min), so the arrangement plays at the same speed. The publisher-checked C/G intro and opening verse include the 6+3+3 C/F/G bar. In that first-verse bar C starts on its checked inline cue after a pickup under the preceding G; F and G start on the fourth/fifth word cues, each for one main beat. Four existing verse selections and five-bar refrain cycles are retained as a practice form; the outro finishes on C. Later phrase cues are reminders, not verified word-by-word placements or a recording-synchronization claim. Full lyrics are not included. Sources: Musicnotes Sony/ATV MN0053359 and MN0115783; Ukulele Magazine's Cohen lesson: https://www.musicnotes.com/sheetmusic/leonard-cohen/hallelujah/MN0053359 ; https://www.musicnotes.com/sheetmusic/leonard-cohen/hallelujah/MN0115783 ; https://ukulelemagazine.com/lessons/watch-sarah-maisel-perform-leonard-cohens-hallelujah .";
+// Every chord with a landing word, for the AI import: 2 intro chords, then 16
+// verse and 6 refrain chords four times.
+export const HALLELUJAH_ANCHORS = [
+  2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21,
+  25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 40, 41, 42, 43,
+  47, 49, 50, 51, 52, 54, 55, 56, 57, 58, 59, 60, 62, 63, 64, 65,
+  69, 70, 71, 72, 73, 74, 76, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87,
+];
+export const HALLELUJAH_NOTE = "Leonard Cohen; beginner cue-only practice chart in C. 12/8: each dot, displayed BPM beat and metronome click counts one main dotted-quarter beat (three eighth notes); count 1-and-a, 2-and-a, 3-and-a, 4-and-a. A six-eighth-note chord has two dots, a full bar four, and each short F/G change one. The internal clock and ChordPro tempo retain eighth-note units (168 ticks/min = 56 dotted-quarter pulses/min), so the arrangement plays at the same speed. The publisher-checked C/G intro and opening verse include the 6+3+3 C/F/G bar. In that first-verse bar C starts on its checked inline cue after a pickup under the preceding G; F and G start on the fourth/fifth word cues, each for one main beat. Four existing verse selections and five-bar refrain cycles are retained as a practice form; the outro finishes on C. The word under a chord is where that chord starts; these were checked against a published chord page for all four verses and the refrain, and are not a recording-synchronization claim. The album repeats the refrain more times at the end than this chart does. Full lyrics are not included. Sources: Musicnotes Sony/ATV MN0053359 and MN0115783; Ukulele Magazine's Cohen lesson; chord placement: https://tabs.ultimate-guitar.com/tab/leonard-cohen/hallelujah-chords-64977 ; https://www.musicnotes.com/sheetmusic/leonard-cohen/hallelujah/MN0053359 ; https://www.musicnotes.com/sheetmusic/leonard-cohen/hallelujah/MN0115783 ; https://ukulelemagazine.com/lessons/watch-sarah-maisel-perform-leonard-cohens-hallelujah .";

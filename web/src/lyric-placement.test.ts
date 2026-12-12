@@ -67,15 +67,24 @@ describe("occurrence lyric placement", () => {
   it("does not invent pickup boundaries without a newline or cross a consecutive reviewed onset", () => {
     const chart = "{section: Verse}\n[C]Alpha [C] [G] [C]Gamma";
     const unbroken = ["Alpha glow. ", "Before ", "", "Gamma rises."];
-    const unchanged = anchorReviewedOnsets(unbroken, chart, [0, 3]);
+    const unchanged = anchorReviewedOnsets(unbroken, chart, [0, 3]).texts;
     expect(unchanged[2]).toBe("");
     expect(unchanged.join("")).toBe(unbroken.join(""));
     const noPrefix = ["Alpha glow. ", "\n", "", "Gamma rises."];
-    expect(anchorReviewedOnsets(noPrefix, chart, [0, 3])[2]).toBe("");
+    expect(anchorReviewedOnsets(noPrefix, chart, [0, 3]).texts[2]).toBe("");
     const consecutive = "{section: Verse}\n[C]Alpha [G]Before [C]Gamma";
     const exact = ["Alpha glow.\n", "Before ", "Gamma rises."];
-    expect(anchorReviewedOnsets(exact, consecutive, [0, 1, 2])).toEqual(exact);
-    expect(() => anchorReviewedOnsets(["Alpha ", "\nBefore Gamma then Gamma", "", ""], chart, [0, 3])).toThrow(/matched safely/);
+    expect(anchorReviewedOnsets(exact, consecutive, [0, 1, 2])).toEqual({ texts: exact, check: [] });
+    expect(anchorReviewedOnsets(["Alpha ", "\nBefore Gamma then Gamma", "", ""], chart, [0, 3]).check).toEqual([3]);
+  });
+
+  it("never copies the page's chord lines, section labels or chord marks as lyrics", () => {
+    const chart = "{time: 4/4}\n{section: Verse}\n[C]Alpha [G]\n{section: Chorus}\n[C]Gamma [G]";
+    const page = "[Verse 1]\nG    D\nAlpha glow\n[Chorus]\nG   D\nGamma [D]rises";
+    const reply = { title: "Synthetic", placements: [{ id: 0, from: 4, to: 5 }, { id: 1, from: 5, to: 9 }, { id: 2, from: 8, to: 10 }, { id: 3, from: 10, to: 11 }] };
+    const song = parseCleanup({ stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(reply) }] }, page, chart);
+    expect(timing(song.body)).toEqual(timing(chart));
+    expect(words(song.body).replace(/\s+/g, " ").trim()).toBe("Alpha glow Gamma rises");
   });
 
   it("sends stable ids for repeated and optional harmonies and asks for positions, not lyric text", () => {

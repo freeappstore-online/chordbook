@@ -14,6 +14,14 @@ const isChordLine = (line: string) => {
     tokens.every((t) => isChordToken(t) || FILLER.test(t))
   );
 };
+// The same text with chord lines, section labels and [chord] marks blanked out,
+// every other character at its old place: what is left is the lyric (#117).
+export const blankChords = (text: string) =>
+  text.split("\n").map((line) => {
+    const label = line.trim().match(SECTION);
+    return label || isChordLine(line) ? " ".repeat(line.length)
+      : line.replace(/\[([^\]\s]+)\]/g, (mark, chord: string) => isChordToken(chord) ? " ".repeat(mark.length) : mark);
+  }).join("\n");
 // Chord sites put chords on their own line above the lyric. Fold each chord
 // line into the lyric below it; text that is already ChordPro passes through.
 export function inlineChords(text: string, sections = true): string {

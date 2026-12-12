@@ -1,3 +1,5 @@
+import { HALLELUJAH_ANCHORS } from "./hallelujah";
+
 // Only register individually checked arrangements. Unreviewed catalog entries
 // retain their existing personal/import workflow instead of gaining a guessed
 // standard chart. Versions are per song, so a batch never changes an approved
@@ -24,6 +26,6 @@ export const PREPARED_CHARTS: Readonly<Record<string, PreparedChart>> = {
   "when-the-saints": { version: 1, cueOnly: false },
   "auld-lang-syne": { version: 1, cueOnly: false },
   "the-animals-house-of-the-rising-sun": { version: 1, cueOnly: true },
-  "leonard-cohen-hallelujah": { version: 3, cueOnly: true, onsetAnchors: [4, 6, 7, 10, 11, 12, 13],
+  "leonard-cohen-hallelujah": { version: 4, cueOnly: true, onsetAnchors: HALLELUJAH_ANCHORS,
     legacyTempo: { bpm: 60, bodyHash: 3141846127 } },
 };

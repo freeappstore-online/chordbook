@@ -1,4 +1,5 @@
 import { ArrangementValidationError } from "./ai-validation";
+import { blankChords } from "./chordpro";
 import { isChordToken } from "./chords";
 
 // The AI never writes lyrics (#96). It reads the source text with every word
@@ -45,12 +46,13 @@ export function sourceRange(text: string, words: Word[], from: unknown, to: unkn
 export function placementsFromSource(data: unknown, text: string): unknown {
   const result = data && typeof data === "object" && !Array.isArray(data) ? data as Record<string, unknown> : null;
   if (!result || !Array.isArray(result.placements)) return data;
-  const words = sourceWords(text);
+  // Ranges often run across the page's chord lines; only its lyrics are copied.
+  const words = sourceWords(text), lyrics = blankChords(text);
   return { ...result, placements: result.placements.map((value: unknown) => {
     const item = value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null;
     if (!item || Object.keys(item).some(key => !["id", "from", "to"].includes(key)) || (item.from === undefined) !== (item.to === undefined))
       throw new ArrangementValidationError("placement_shape", "The AI did not return every lyric occurrence in order. Your saved song was not changed.");
-    return { id: item.id, text: item.from === undefined ? "" : sourceRange(text, words, item.from, item.to) };
+    return { id: item.id, text: item.from === undefined ? "" : sourceRange(lyrics, words, item.from, item.to) };
   }) };
 }
 
