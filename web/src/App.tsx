@@ -373,6 +373,10 @@ export default function App() {
                   else if (!update(corrected)) return;
                   setPlaying(false);
                 } : undefined}
+                retime={(body) => {
+                  if (preview) { setPreview({ ...song, body }); return true; }
+                  return !!update({ ...song, body });
+                }}
                 playback={playbackFor(song)}
                 setPlayback={(value) => changePlayback(song, value)}
                 prefs={prefs}

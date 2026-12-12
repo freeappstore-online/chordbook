@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Maximize, Sparkles } from "lucide-react";
 import { transpose } from "./chords";
@@ -13,6 +13,7 @@ import { copyText, displayedSong, songCopyText } from "./song-copy";
 import SongInfo from "./SongInfo";
 import SongMenu from "./SongMenu";
 import { chartContext, type ChartContext } from "./chart-context";
+import { checkedTiming } from "./ai-chart";
 import Transport from "./Transport";
 import { usePlaybackClock } from "./use-playback-clock";
 import { useWakeLock } from "./use-wake-lock";
@@ -29,6 +30,7 @@ export default function Reader({
   setPlaying,
   edit,
   restore,
+  retime,
   actionsSlot,
   collectionActions,
   notify,
@@ -48,6 +50,8 @@ export default function Reader({
   edit: (paste?: boolean, chart?: ChartContext) => void;
   // Explicitly replace a personal Amazing Grace arrangement with the standard.
   restore?: () => void;
+  // Save this copy with the checked timing; false when it could not be saved.
+  retime?: (body: string) => boolean;
   // Top-bar element that holds this song's actions.
   actionsSlot: HTMLElement | null;
   collectionActions?: ReactNode;
@@ -59,6 +63,9 @@ export default function Reader({
   const song = standardView ? beatChart!.song : savedSong;
   const selectedChart = chartContext(song, standardView, standardView && beatChart?.wordCues,
     standardView ? beatChart?.cueOnly : song.kind === "chart", standardView ? beatChart?.onsetAnchors : undefined);
+  const checkedBody = beatChart?.song.body;
+  const retimed = useMemo(() => savedView && checkedBody ? checkedTiming(savedSong.body, checkedBody) : undefined,
+    [savedView, savedSong.body, checkedBody]);
   const readingId = beatChart ? `${song.id}:${standardView ? "beats" : "saved"}` : song.id;
   const { shift } = playback,
     { size, flats, wake, bass, metronome } = prefs;
@@ -177,6 +184,14 @@ export default function Reader({
             playback={playback}
             meter={meter}
             restore={!standardView && restore ? (() => { restore(); rewind(); }) : undefined}
+            retime={retimed && retime ? () => {
+              setPlaying(false);
+              if (!retime(retimed)) return;
+              // The old tempo change made up for the wrong durations.
+              setPlayback({ ...playback, rate: 100 });
+              rewind();
+              notify("Checked timing applied. Your words and chords are unchanged.");
+            } : undefined}
             flats={flats}
             change={setPlayback}
             close={() => {

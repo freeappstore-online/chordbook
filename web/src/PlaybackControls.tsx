@@ -7,11 +7,12 @@ import { playbackDefaults, shownBpm, stepTempo, type PlaybackPrefs } from "./pla
 import { ChordDiagram } from "./Sheet";
 
 // Native modal provides focus trapping, Escape and focus return to its trigger.
-export default function PlaybackControls({ song, playback, meter, restore, flats, change, close }: {
+export default function PlaybackControls({ song, playback, meter, restore, retime, flats, change, close }: {
   song: Song;
   playback: PlaybackPrefs;
   meter: string;
   restore?: () => void;
+  retime?: () => void;
   flats: boolean;
   change: (value: PlaybackPrefs) => void;
   close: () => void;
@@ -110,6 +111,12 @@ export default function PlaybackControls({ song, playback, meter, restore, flats
           <p>Replace this song’s lyrics and chords with the corrected standard arrangement in G.</p>
           <button type="button" className="playback-reset" onClick={() => { dismiss(); restore(); }}>
             Use corrected standard arrangement in G
+          </button>
+        </>}
+        {retime && <>
+          <p>Some chords in this saved copy last longer or shorter than in the checked chart. Fix the timing and return to the original tempo; your words and chords stay the same.</p>
+          <button type="button" className="playback-reset" onClick={() => { dismiss(); retime(); }}>
+            Use checked timing
           </button>
         </>}
         <section className="playback-chord-section" aria-labelledby="playback-chords-title">

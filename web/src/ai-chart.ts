@@ -1,4 +1,4 @@
-import { BAR_LINE, bars, chordTimeline } from "./timeline";
+import { BAR_LINE, bars, chordTimeline, initialMeter } from "./timeline";
 import { ArrangementValidationError } from "./ai-validation";
 
 export { chartContext, validChartContext, type ChartContext } from "./chart-context";
@@ -87,4 +87,15 @@ export function preserveChartTiming(body: string, chart: string): string {
     event.meter !== events[i].meter || event.barBeat !== events[i].at))
     throw new ArrangementValidationError("timing_changed", "The AI result could not preserve this arrangement's timing.");
   return restored;
+}
+
+// A saved copy with the checked chart's chords, sections and meter but other
+// durations (#114): the same words and chords on the checked clock, or
+// undefined when there is nothing to repair or the music differs.
+export function checkedTiming(body: string, chart: string): string | undefined {
+  if (initialMeter(body).label !== initialMeter(chart).label) return;
+  const saved = chordTimeline(body), checked = chordTimeline(chart);
+  if (saved.length !== checked.length || saved.every((event, i) => event.beats === checked[i].beats)) return;
+  try { return preserveChartTiming(body, chart); }
+  catch { return; }
 }
