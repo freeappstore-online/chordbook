@@ -20,16 +20,17 @@ import {
 import type { Song } from "./song";
 import { CollectionAction } from "./SongCollections";
 const PAGE_SIZE = 24;
+const CONTRIBUTE = "https://github.com/freeappstore-online/chordbook/blob/main/docs/chord-chart.md#contribute-one";
 const LABELS = {
   sheet: "Lyrics + chords",
-  chart: "Song chart",
+  chart: "Chord chart",
   starter: "Chord starter",
   reference: "Chart reference",
 };
 // Availability filters, in button order.
 const TYPES = {
   all: "All songs",
-  chart: "Song charts",
+  chart: "Chord charts",
   sheet: "Ready to play",
   starter: "Chord starters",
   reference: "Chart links",
@@ -236,7 +237,8 @@ export default function Discover({
         practice chords. Chord starters contain a palette, not a full
         transcription. Open a chord starter or chart reference to find the song
         on chord sites and bring it in, by pasting the page for AI to import or
-        by copying it in yourself. No song charts are inferred from titles.
+        by copying it in yourself. No chord charts are inferred from titles.{" "}
+        <a href={CONTRIBUTE} target="_blank" rel="noreferrer" className="underline">Contribute a chord chart</a>
       </p>
     </div>
   );

@@ -139,6 +139,19 @@ export default function App() {
     const t = setTimeout(() => setNotice(""), 6500);
     return () => clearTimeout(t);
   }, [notice]);
+  // A contributed chart's link (#chart=…) plays it without saving it, so a
+  // reviewer can try it. Only a chart that passes the checks is opened.
+  useEffect(() => {
+    const text = location.hash.match(/^#chart=(.+)$/)?.[1];
+    if (!text) return;
+    void import("./chart-check").then(({ checkChart }) => {
+      const { song, errors } = checkChart(decodeURIComponent(text));
+      if (errors.length) return setNotice(`This chord chart could not be opened. ${errors[0]}`);
+      setPreview(song);
+      setMobileSheet(true);
+      setNotice("Contributed chord chart, not reviewed yet. It is not saved.");
+    }).catch(() => setNotice("This chord chart link could not be opened."));
+  }, []);
   useEffect(() => {
     const result = takeConnectResult();
     if (result === "connected")

@@ -3,6 +3,7 @@ import { CHORD_STARTERS } from "./chord-starters";
 import { CATALOG_DATA } from "./catalog-data";
 import { sheetGenre } from "./catalog-genres";
 import { LIBRARY, POPULAR, popularStarter, type PopularSong } from "./library";
+import { CONTRIBUTED } from "./contributed";
 import { newSong, type Song } from "./song";
 import { normalizeSearch, searchText } from "./song-names";
 export type CatalogKind = "sheet" | "chart" | "starter" | "reference";
@@ -60,8 +61,15 @@ for (const starter of POPULAR) {
     });
   }
 }
+// Charts people contributed for songs not listed above.
+for (const { title, artist, genre } of CONTRIBUTED) {
+  const id = identity(title, artist);
+  if (seen.has(id)) continue;
+  seen.add(id);
+  modern.push({ id, title, artist, genre, kind: "reference" });
+}
 export const CHART_BY_ID = new Map(
-  CHARTS.map((c) => [identity(c.title, c.artist), c]),
+  [...CONTRIBUTED, ...CHARTS].map((c) => [identity(c.title, c.artist), c]),
 );
 for (const entry of modern) {
   const chart = CHART_BY_ID.get(entry.id);

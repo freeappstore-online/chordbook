@@ -1,0 +1,71 @@
+name: Contributed chord charts
+
+# Checks a "Chord chart:" issue and replies. When an admin adds the "approved"
+# label, adds the chart to the app and deploys it. See docs/chord-chart.md.
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.event.action != 'labeled' && github.event.issue.state == 'open' && startsWith(github.event.issue.title, 'Chord chart:')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: chart-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/contributed-chart.mjs check "$RUNNER_TEMP/reply.md"
+        working-directory: web
+      - run: gh issue comment "$ISSUE" --edit-last --create-if-none --body-file "$RUNNER_TEMP/reply.md"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+
+  publish:
+    if: github.event.action == 'labeled' && github.event.label.name == 'approved' && github.event.issue.state == 'open' && startsWith(github.event.issue.title, 'Chord chart:')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-charts
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - name: Only admins approve
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$SENDER/permission" --jq .permission)" = admin
+        env:
+          SENDER: ${{ github.event.sender.login }}
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - id: chart
+        run: node scripts/contributed-chart.mjs publish "$RUNNER_TEMP/reply.md"
+        working-directory: web
+      - name: Add the chart and deploy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/src/contributed
+          git commit -m "feat(charts): add a contributed chord chart (Refs #$ISSUE)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
+      - if: always() && steps.chart.outcome != 'skipped'
+        run: gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/reply.md"
+      - run: gh issue close "$ISSUE"

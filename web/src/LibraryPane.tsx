@@ -10,7 +10,7 @@ const Discover = lazy(() => import("./Discover"));
 
 export type LibraryTab = "library" | "discover" | "setlist" | "recent";
 const KIND_LABELS: Record<Song["kind"], string> = {
-  chart: "Song chart",
+  chart: "Chord chart",
   starter: "Chord starter",
   traditional: "Traditional",
   original: "Your song",

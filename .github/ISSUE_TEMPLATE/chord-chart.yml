@@ -1,0 +1,58 @@
+name: Contribute a chord chart
+description: Chords bar by bar with a few cue words, for everyone's Discover list.
+title: "Chord chart: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [What a chord chart is](https://github.com/freeappstore-online/chordbook/blob/main/docs/chord-chart.md) first. It has the rules, the format and a prompt for your AI assistant.
+        Your chart is checked automatically, then an admin plays it before it is published.
+  - type: textarea
+    id: chart
+    attributes:
+      label: Chord chart
+      description: The whole ChordPro text, starting with {title}.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: genre
+    attributes:
+      label: Genre
+      options:
+        - "Children & rounds"
+        - "Christmas"
+        - "Classic rock"
+        - "Classical & opera"
+        - "Country"
+        - "Folk & acoustic"
+        - "Grunge & punk"
+        - "Hymns & spirituals"
+        - "Indie & alternative"
+        - "Parlour & Tin Pan Alley"
+        - "Pop"
+        - "Reggae"
+        - "Rock singalongs"
+        - "Sea shanties"
+        - "Soul & blues"
+        - "Traditional folk"
+    validations:
+      required: true
+  - type: textarea
+    id: made
+    attributes:
+      label: How it was made
+      description: By ear, by playing, with which AI assistant, and which sources you checked it against.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send it
+      options:
+        - label: I played it along with the song and corrected it.
+          required: true
+        - label: It is not copied or converted from a chord site, a lyric site or a songbook.
+          required: true
+        - label: I release it under CC0, so anyone can use it freely.
+          required: true
