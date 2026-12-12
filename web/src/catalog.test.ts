@@ -54,6 +54,7 @@ describe("expanded catalog", () => {
         (s) => s.title,
       ),
     ).toEqual(["Frère Jacques"]);
+    expect(filterCatalog("dont stop me now", "all", "all", "title").map((s) => s.title)).toEqual(["Don't Stop Me Now"]);
     expect(identity("Knockin’ on Heaven’s Door", "Bob Dylan")).toBe(
       identity("Knockin' on Heaven's Door", "Bob Dylan"),
     );

@@ -29,8 +29,8 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
   // Where the text came from, kept on the saved song.
   note?: string;
   diagnostics?: LookupDiagnostics;
-  // Adding a new song: what is here already, and how to open it.
-  find?: { songs: Song[]; open: (song: Song) => void };
+  // Adding a new song: the one picked in search, what is here already, and how to open it.
+  find?: { songs: Song[]; name?: SongName; open: (song: Song) => void };
   onOwner?: (owner: string | null) => void;
   onLookupActivity?: (activity: LookupActivity) => void;
   onSave: (song: Song, owner: string | null, replace?: boolean, notice?: string) => AIImportSaveResult;
@@ -186,7 +186,7 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
               return true;
             }} />}
           {find && <>
-            <FindSongPanel songs={find.songs} open={find.open} disabled={busy || accountChanged} onActivity={onLookupActivity}
+            <FindSongPanel songs={find.songs} initial={find.name} open={find.open} disabled={busy || accountChanged} onActivity={onLookupActivity}
               onDirtyChange={value => { dirty.current = value; setNamed(null); }}
               onFound={(found, name) => {
                 setNamed({ name, page: found.text });

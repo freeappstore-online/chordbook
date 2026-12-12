@@ -1,25 +1,32 @@
-import { useEffect, useId, useRef, useState } from "react";
-import { Heart, Search, X } from "lucide-react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { Heart, Search, Sparkles, X } from "lucide-react";
 import {
+  CATALOG,
   catalogSong,
   filterCatalog,
   identity,
-  normalizeSearch,
   type CatalogEntry,
 } from "./catalog";
+import type { SongName } from "./find-song";
 import type { Song } from "./song";
+import { searchText, songKeys } from "./song-names";
+import { matchTitles, useTitles } from "./song-titles";
 const LIMIT = 8;
-// One search over the library and the catalog, in the top bar (#55).
+// One search, in the top bar (#55): the library, then the catalog, then names
+// of other songs for AI to find (#113).
 export default function SearchBar({
   songs,
   choose,
   open,
+  find,
 }: {
   songs: Song[];
   // Open a library song.
   choose: (s: Song) => void;
   // Open a catalog song that isn't in the library yet.
   open: (s: Song) => void;
+  // Have AI find a song that is not here.
+  find: (name: SongName) => void;
 }) {
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState(false);
@@ -27,13 +34,13 @@ export default function SearchBar({
   const box = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const id = useId();
-  const terms = normalizeSearch(query).split(" ").filter(Boolean);
+  const terms = searchText(query).split(" ").filter(Boolean);
   const inLibrary = new Set(songs.map((s) => identity(s.title, s.artist)));
   const library = terms.length
     ? songs
         .filter((s) =>
           terms.every((t) =>
-            normalizeSearch(
+            searchText(
               `${s.title} ${s.artist} ${s.labels?.join(" ") ?? ""}`,
             ).includes(t),
           ),
@@ -46,11 +53,23 @@ export default function SearchBar({
       )
     : [];
   const catalog = catalogAll.slice(0, LIMIT);
+  const all = useTitles(expanded);
+  const here = useMemo(
+    () => new Set([...songs, ...CATALOG].flatMap((s) => songKeys(s.title, s.artist))),
+    [songs],
+  );
+  const titles = matchTitles(all, query, LIMIT, (t) =>
+    songKeys(t.title, t.artist).some((key) => here.has(key)),
+  );
   const results = [
     ...library.map((s) => ({ key: `l-${s.id}`, pick: () => choose(s) })),
     ...catalog.map((e) => ({
       key: `c-${e.id}`,
       pick: () => open(catalogSong(e)),
+    })),
+    ...titles.map((t) => ({
+      key: `t-${t.title}-${t.artist}`,
+      pick: () => find({ title: t.title, artist: t.artist }),
     })),
   ];
   const showing = expanded && terms.length > 0;
@@ -196,6 +215,36 @@ export default function SearchBar({
                         {e.artist} · {e.genre}
                       </small>
                     </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          {titles.length > 0 && (
+            <div role="group" aria-labelledby={`${id}-find`}>
+              <p className="search-group" id={`${id}-find`} role="presentation">
+                Find with AI
+              </p>
+              {titles.map((t, j) => {
+                const i = library.length + catalog.length + j;
+                return (
+                  <div
+                    key={results[i].key}
+                    id={option(i)}
+                    role="option"
+                    aria-selected={active === i}
+                    className={`search-result ${active === i ? "active" : ""}`}
+                    onPointerDown={(ev) => ev.preventDefault()}
+                    onClick={() => pick(i)}
+                    onPointerEnter={() => setActive(i)}
+                  >
+                    <span>
+                      <strong>{t.title}</strong>
+                      <small>
+                        {t.artist} · {t.year}
+                      </small>
+                    </span>
+                    <Sparkles size={14} aria-hidden="true" />
                   </div>
                 );
               })}

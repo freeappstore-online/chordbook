@@ -22,7 +22,7 @@ import SearchBar from "./SearchBar";
 import { newSong, type Song } from "./song";
 import { isSettings, resolveSong, songRoute } from "./song-routes";
 import SongCollections from "./SongCollections";
-import { wantedSong } from "./find-song";
+import { wantedSong, type SongName } from "./find-song";
 import { LIBRARY_UNREADABLE, useLibrary } from "./use-library";
 import { useSongPlayback } from "./use-song-playback";
 // Opened on demand: keeps the first load small.
@@ -67,7 +67,7 @@ export default function App() {
       : DEFAULT_PREFS,
   );
   const [draft, setDraft] = useState<Song | null>(null);
-  const [aiImport, setAIImport] = useState<{ song: Song; chart?: ChartContext; baseline?: Song; owner?: string | null } | null>(null);
+  const [aiImport, setAIImport] = useState<{ song: Song; chart?: ChartContext; baseline?: Song; owner?: string | null; name?: SongName } | null>(null);
   const membershipNotice = useRef("");
   const lookupActivity = (activity: LookupActivity) => {
     // A fresh storage error is useful; an older collection/import success must
@@ -235,10 +235,10 @@ export default function App() {
     membershipNotice.current = collectionMessage(action, result);
     setNotice(membershipNotice.current);
   };
-  const openAIImport = (target: Song, chart?: ChartContext) => {
+  const openAIImport = (target: Song, chart?: ChartContext, name?: SongName) => {
     setNotice("");
     setPlaying(false);
-    setAIImport({ song: { ...target }, chart, baseline: collectionMember(songsRef.current, target) });
+    setAIImport({ song: { ...target }, chart, name, baseline: collectionMember(songsRef.current, target) });
   };
   // replace: the user chose to save over a library copy that changed while
   // the import was open (#98).
@@ -287,7 +287,8 @@ export default function App() {
       headerAppearance={false}
       headerActions={
         !onSettings && <HeaderActions
-          search={<SearchBar songs={songs} choose={choose} open={openPreview} />}
+          search={<SearchBar songs={songs} choose={choose} open={openPreview}
+            find={(name) => openAIImport(newSong(), undefined, name)} />}
           title={song?.title}
           songOpen={mobileSheet}
           back={() => {
@@ -411,7 +412,7 @@ export default function App() {
           </Suspense>
         )}
         {aiImport && <Suspense fallback={null}><AIPasteDialog song={aiImport.song} chart={aiImport.chart} initialOwner={aiImport.owner}
-          find={aiImport.song.title ? undefined : { songs, open: known => { setAIImport(null); openPreview(known); } }}
+          find={aiImport.song.title ? undefined : { songs, name: aiImport.name, open: known => { setAIImport(null); openPreview(known); } }}
           onOwner={owner => setAIImport(current => current ? { ...current, owner } : null)} onLookupActivity={lookupActivity} onSave={saveAIImport} onClose={() => setAIImport(null)} /></Suspense>}
       </div>
       <Suspense fallback={null}><DesktopSongBridge snapshot={{ songs, selected: song, playback }} settingsSlot={desktopAccessSlot} /></Suspense>

@@ -115,3 +115,34 @@ it("does not add a song found for an account that signed out meanwhile", async (
   await act(async () => { await new Promise((r) => setTimeout(r, 4000)); });
   expect(saved()).toHaveLength(0);
 });
+
+it("suggests songs while the name is typed and fills in both fields", async () => {
+  await start(); await openDialog();
+  await type(0, "espresso sab");
+  await until(() => expect(host.querySelector(".find-song [role=option]")?.textContent).toContain("Sabrina Carpenter"));
+  await act(async () => host.querySelector<HTMLElement>(".find-song [role=option]")!.click());
+  expect([...host.querySelectorAll<HTMLInputElement>(".find-song input")].map((field) => field.value)).toEqual(["Espresso", "Sabrina Carpenter"]);
+  expect(host.querySelector(".find-song [role=listbox]")).toBeNull();
+});
+
+it("searches the library, then the catalog, then titles that open Find and add", async () => {
+  await start();
+  const field = host.querySelector<HTMLInputElement>('[aria-label="Search all songs"]')!;
+  const search = (value: string) => act(async () => {
+    field.focus();
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(field, value);
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  const groups = () => [...host.querySelectorAll(".toolbar-search .search-group")].map((group) => group.textContent!.split(" ·")[0]);
+  await search("love");
+  await until(() => expect(groups()).toEqual(["Your library", "Discover", "Find with AI"]));
+  // Already in the catalog: not suggested a second time.
+  await search("hey jude beatles");
+  await until(() => expect(groups()).toEqual(["Discover"]));
+  await search("espresso sabrina");
+  await until(() => expect(groups()).toEqual(["Find with AI"]));
+  await act(async () => host.querySelector<HTMLElement>(".toolbar-search [role=option]")!.click());
+  await until(() => expect(host.querySelector(".find-song")).toBeTruthy());
+  expect([...host.querySelectorAll<HTMLInputElement>(".find-song input")].map((input) => input.value)).toEqual(["Espresso", "Sabrina Carpenter"]);
+  expect(created).toBe(0);
+});

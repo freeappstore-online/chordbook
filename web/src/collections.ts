@@ -1,4 +1,5 @@
-import { identity, normalizeSearch, songSlug } from "./catalog";
+import { identity, songSlug } from "./catalog";
+import { normalizeSearch } from "./song-names";
 import type { Song } from "./song";
 
 export type CollectionChange = "library" | "setlist" | "remove-setlist";

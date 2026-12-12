@@ -4,6 +4,7 @@ import { CATALOG_DATA } from "./catalog-data";
 import { sheetGenre } from "./catalog-genres";
 import { LIBRARY, POPULAR, popularStarter, type PopularSong } from "./library";
 import { newSong, type Song } from "./song";
+import { normalizeSearch, searchText } from "./song-names";
 export type CatalogKind = "sheet" | "chart" | "starter" | "reference";
 export interface CatalogEntry {
   id: string;
@@ -14,14 +15,6 @@ export interface CatalogEntry {
   song?: Song;
   starter?: PopularSong;
   chart?: Chart;
-}
-export function normalizeSearch(text: string) {
-  return text
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
-    .trim();
 }
 export function identity(title: string, artist: string) {
   return `${normalizeSearch(artist)}:${normalizeSearch(title)}`;
@@ -109,13 +102,13 @@ export function filterCatalog(
   kind: CatalogKind | "all",
   sort: string,
 ): CatalogEntry[] {
-  const terms = normalizeSearch(query).split(" ").filter(Boolean);
+  const terms = searchText(query).split(" ").filter(Boolean);
   const entries = CATALOG.filter(
     (s) =>
       (genre === "all" || s.genre === genre) &&
       (kind === "all" || s.kind === kind) &&
       terms.every((t) =>
-        normalizeSearch(`${s.title} ${s.artist} ${s.genre}`).includes(t),
+        searchText(`${s.title} ${s.artist} ${s.genre}`).includes(t),
       ),
   );
   if (sort === "featured") {
