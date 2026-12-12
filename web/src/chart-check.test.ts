@@ -40,6 +40,8 @@ it("refuses lyrics, unknown chords, unreadable lines and missing details", () =>
 it("refuses a song that already has a chart, however it is written", () => {
   const hey = example.replace("Paper Boats", "Hey Jude (Remastered)").replace("Example Song", "Beatles");
   expect(checkChart(hey).errors.join()).toContain("Hey Jude by The Beatles is already in the app");
+  const traditional = example.replace("Paper Boats", "Down in the Valley").replace("Example Song", "Traditional");
+  expect(checkChart(traditional).errors.join()).toContain("Down in the Valley by Traditional · Public domain is already in the app");
 });
 
 it("keeps almost every chart already in the app within the same limits", () => {

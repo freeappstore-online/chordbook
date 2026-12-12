@@ -20,7 +20,7 @@ export function plainTitle(title: string) {
   return plain || title;
 }
 
-const CREDITS = /\s*(?:[,/&+]|\band\b|\bfeat(?:uring|\.)?|\bft\.?|\bwith\b|\bx\b)\s*/i;
+const CREDITS = /\s*(?:[,/&+·]|\band\b|\bfeat(?:uring|\.)?|\bft\.?|\bwith\b|\bx\b)\s*/i;
 // One key per credited artist: songs that share a key are the same song by the same artist.
 export function songKeys(title: string, artist: string): string[] {
   const song = searchText(plainTitle(title));
