@@ -31,7 +31,7 @@ The AI popup offers agent lookup and paste-with-AI from both standard charts and
 The searchable catalog contains **1,188 entries** across classic rock, rock and roll, pop, indie, country, folk, soul, blues, reggae, sea shanties, carols, opera and more:
 
 - **364 traditional lyric selections with practice chords** (not necessarily every verse).
-- **337 practice charts**: the song's sections and chords bar by bar, with a cue above the bar where each lyric line starts (up to three words for a section's first line, one word for every other line, plus in some charts the one word each chord lands on, shown under it), for bar-accurate play-along. Written from music knowledge, never copied from chord sites; keys and voicings are practice settings.
+- **337 practice charts** ([song outlines](docs/song-outline.md)): the song's sections and chords bar by bar, with a cue above the bar where each lyric line starts (up to three words for a section's first line, one word for every other line, plus in some charts the one word each chord lands on, shown under it), for bar-accurate play-along. Written from music knowledge, never copied from chord sites; keys and voicings are practice settings.
 - **87 simplified chord practice starters** for modern songs, without copyrighted lyrics. Key/capo values are practice settings, not verified recording keys; palettes are not full transcriptions.
 - **400 chart references** that open with search links to Ultimate Guitar, Songsterr, Chordify, E-Chords, Chordie and Google, plus two ways to bring the song in: paste the whole page for AI to import (your own Anthropic key) or copy it in yourself. No chords or keys are inferred for these entries.
 
