@@ -73,6 +73,11 @@ describe("guitar chord sheets", () => {
       fromChordPro("{capo: 99}\n{tempo: -1}\n{key: banana}\n[C]Hello").capo,
     ).toBe(0);
   });
+  it("imports a tempo outside the song range at the nearest allowed tempo", () => {
+    expect(fromChordPro("{tempo: 20}\n[C]Hello").bpm).toBe(30);
+    expect(fromChordPro("{tempo: 438}\n[C]Hello").bpm).toBe(240);
+    expect(fromChordPro("{tempo: -1}\n[C]Hello").bpm).toBe(90);
+  });
   it("reads a bar's chords and the word its chord lands on", () => {
     expect(bars("| [Am] | [C] late | [G] [D] | [C] find [G] times |")).toEqual([
       { chords: ["Am"], words: [""] },

@@ -1,6 +1,7 @@
 import { fas } from "./App";
 import { chordTimeline, countingPulse, KEY_RE, ticksPerPulse, type Song } from "./music";
 import type { ChartContext } from "./chart-context";
+import { MAX_RATE, MIN_RATE } from "./playback";
 import { PREPARED_CHARTS } from "./prepared-charts";
 import { catalogBySlug } from "./catalog";
 import { VALIDATION_CODES } from "./ai-validation";
@@ -40,7 +41,7 @@ const contextProjection = (context: DiagnosticContext): DiagnosticContext => ({
   bpm: number(context.bpm, 30, 240), capo: number(context.capo, 0, 12), key: typeof context.key === "string" && KEY_RE.test(context.key) ? context.key : undefined,
   meters: Array.isArray(context.meters) ? context.meters.filter(meter => typeof meter === "string" && /^\d{1,2}\/\d{1,4}$/.test(meter)).slice(0, 4) : undefined,
   metersComplete: typeof context.metersComplete === "boolean" ? context.metersComplete && Array.isArray(context.meters) && context.meters.length <= 4 && context.meters.every(meter => /^\d{1,2}\/\d{1,4}$/.test(meter)) : undefined,
-  shift: number(context.shift, -11, 11), rate: number(context.rate, 50, 150), displayedPulse: number(context.displayedPulse, 1, 12),
+  shift: number(context.shift, -11, 11), rate: number(context.rate, MIN_RATE, MAX_RATE), displayedPulse: number(context.displayedPulse, 1, 12),
 });
 export function createDiagnosticAttempt(song: Song, chart?: ChartContext, view?: LookupViewContext, legacy = false): DiagnosticAttempt {
   const context: DiagnosticContext = { build: "unknown", prompt: "unknown", protocol: "unknown", validation: "unknown", source: "unknown", lesson: "unknown" };

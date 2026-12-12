@@ -42,10 +42,10 @@ it("uses a stable identity when a catalog preview is recreated or added to the l
 
 it("rejects corrupt preference shapes and out-of-range playback values", () => {
   for (const value of [null, [], { song: null }, { song: { shift: 12, rate: 100 } },
-    { song: { shift: 0.5, rate: 100 } }, { song: { shift: 0, rate: 49 } },
-    { song: { shift: 0, rate: 151 } }, { song: { shift: 0, rate: "100" } }])
+    { song: { shift: 0.5, rate: 100 } }, { song: { shift: 0, rate: 24 } },
+    { song: { shift: 0, rate: 201 } }, { song: { shift: 0, rate: "100" } }])
     expect(validPlayback(value)).toBe(false);
-  expect(validPlayback({ song: { shift: -11, rate: 51 } })).toBe(true);
+  for (const rate of [25, 200]) expect(validPlayback({ song: { shift: -11, rate } })).toBe(true);
 });
 
 it("remembers source choices per song while accepting older shift/rate preferences", () => {

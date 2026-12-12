@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Minus, Plus, X } from "lucide-react";
 import { bassPitch, chordSymbol, chordTimeline, countingPulse, countUnit, safePulseGroups, transpose, type Song } from "./music";
-import { playbackDefaults, type PlaybackPrefs } from "./playback";
+import { MAX_RATE, MIN_RATE, playbackDefaults, type PlaybackPrefs } from "./playback";
 import { ChordDiagram } from "./Sheet";
 
 // Native modal provides focus trapping, Escape and focus return to its trigger.
@@ -70,14 +70,14 @@ export default function PlaybackControls({ song, playback, meter, restore, flats
         </div>
         <div className="playback-option" role="group" aria-label="Tempo">
           <span>Tempo</span>
-          <button type="button" aria-label="Slower tempo" disabled={rate <= 50} onClick={() => change({ ...playback, rate: Math.max(50, rate - 5) })}>
+          <button type="button" aria-label="Slower tempo" disabled={rate <= MIN_RATE} onClick={() => change({ ...playback, rate: Math.max(MIN_RATE, rate - 5) })}>
             <Minus size={18} />
           </button>
           <output aria-live="polite">
             <strong>{Math.round(Math.round(song.bpm * rate / 100) / pulse)} BPM</strong>
             <small>{rate}% of {Math.round(song.bpm / pulse)} BPM{pulse > 1 ? ` · ${unit} beats` : ""}</small>
           </output>
-          <button type="button" aria-label="Faster tempo" disabled={rate >= 150} onClick={() => change({ ...playback, rate: Math.min(150, rate + 5) })}>
+          <button type="button" aria-label="Faster tempo" disabled={rate >= MAX_RATE} onClick={() => change({ ...playback, rate: Math.min(MAX_RATE, rate + 5) })}>
             <Plus size={18} />
           </button>
         </div>

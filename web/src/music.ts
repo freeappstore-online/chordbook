@@ -375,7 +375,8 @@ export function fromChordPro(text: string): Song {
         if (k === "key" && KEY_RE.test(value)) song.key = value;
         if (k === "capo" && /^\d+$/.test(value) && +value <= 12)
           song.capo = +value;
-        if (k === "tempo" && +value >= 30 && +value <= 240) song.bpm = +value;
+        // A song exported while slowed down or sped up can be outside the range.
+        if (k === "tempo" && +value > 0) song.bpm = Math.min(240, Math.max(30, +value));
         return "";
       },
     )

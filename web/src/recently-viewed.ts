@@ -5,7 +5,8 @@ import type { Song } from "./music";
 
 export interface RecentView { id: string; viewedAt: number }
 export const RECENT_LIMIT = 30;
-export const recentPreferenceKey = (account?: string) => `recent.${account ? `user.${account}` : "guest"}`;
+// Account ids look like "gh:123", and SDK preference keys cannot hold a colon.
+export const recentPreferenceKey = (account?: string) => `recent.${account ? `user.${account.replace(":", ".")}` : "guest"}`;
 export function validRecentViews(value: unknown): value is RecentView[] {
   return Array.isArray(value) && value.length <= RECENT_LIMIT && value.every((item) =>
     item && typeof item === "object" && typeof item.id === "string" &&

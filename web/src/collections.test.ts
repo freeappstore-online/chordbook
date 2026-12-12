@@ -34,3 +34,12 @@ it("matches normalized title and artist while keeping different artists separate
   expect(collectionMember([own], { ...own, id: "other", artist: "Different artist" })).toBeUndefined();
   expect(collectionChange([], preview, "remove-setlist").songs).toEqual([]);
 });
+
+it("keeps songs with non-Latin titles apart and never matches a blank new song", () => {
+  const first = { ...preview, id: "first", title: "Катюша", artist: "" };
+  const second = { ...preview, id: "second", title: "Калинка", artist: "" };
+  expect(collectionChange([first], second, "library").songs).toEqual([first, second]);
+  expect(collectionMember([first], { ...first, id: "copy", title: "КАТЮША" })).toBe(first);
+  const symbols = { ...preview, id: "symbols", title: "???", artist: "" };
+  expect(collectionMember([first, symbols], { ...preview, id: "new", title: "", artist: "" })).toBeUndefined();
+});

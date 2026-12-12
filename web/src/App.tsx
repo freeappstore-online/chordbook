@@ -83,7 +83,7 @@ const KIND_LABELS: Record<Song["kind"], string> = {
 // Each song has its own address, so a reload or a home-screen link opens it.
 const songRoute = (path: string) => {
   const m = path.match(/^\/song\/([^/?#]+)/);
-  return m ? decodeURIComponent(m[1]) : null;
+  return m ? m[1] : null;
 };
 // The library song or catalog preview a song address points at.
 function resolveSong(path: string, songs: Song[]) {
@@ -485,7 +485,7 @@ export default function App() {
               setPrefs(next);
               setPreference("chordbook", "reader", next, validPrefs);
             }}
-            back={() => navigate(`/song/${songSlug(saved)}`)}
+            back={() => navigate(saved ? `/song/${songSlug(saved)}` : "/")}
           /></Suspense>
         </ProfilePage>
       )}

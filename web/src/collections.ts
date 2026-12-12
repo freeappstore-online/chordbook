@@ -1,10 +1,13 @@
-import { identity, songSlug } from "./catalog";
+import { identity, normalizeSearch, songSlug } from "./catalog";
 import type { Song } from "./music";
 
 export function collectionMember(songs: Song[], candidate: Song): Song | undefined {
   return songs.find((song) => song.id === candidate.id)
     ?? songs.find((song) => songSlug(song) === songSlug(candidate))
-    ?? songs.find((song) => identity(song.title, song.artist) === identity(candidate.title, candidate.artist));
+    // A new song has no title yet: it is not the same song as any other.
+    ?? (normalizeSearch(candidate.title)
+      ? songs.find((song) => identity(song.title, song.artist) === identity(candidate.title, candidate.artist))
+      : undefined);
 }
 
 // Adding a catalog preview must never replace a personal arrangement already

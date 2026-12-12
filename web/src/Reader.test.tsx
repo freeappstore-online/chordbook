@@ -143,14 +143,14 @@ it("applies popup transpose/tempo immediately, resets to saved defaults, and cla
     expect(host.querySelector(".tempo-readout")?.textContent).toContain("95");
     await click("Reset to song defaults");
     expect(playback).toEqual({ shift: 2, rate: 100 });
-    playback = { shift: 0, rate: 51 };
+    playback = { shift: 0, rate: 26 };
     await act(render);
     await click("Slower tempo");
-    expect(playback.rate).toBe(50);
-    playback = { shift: 0, rate: 149 };
+    expect(playback.rate).toBe(25);
+    playback = { shift: 0, rate: 199 };
     await act(render);
     await click("Faster tempo");
-    expect(playback.rate).toBe(150);
+    expect(playback.rate).toBe(200);
     await click("Close transpose and tempo");
     expect(host.querySelector("dialog")).toBeNull();
     expect(document.activeElement).toBe(host.querySelector(".playback-summary"));

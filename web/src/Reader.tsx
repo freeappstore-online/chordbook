@@ -21,7 +21,7 @@ import {
 } from "./music";
 import { Sheet } from "./Sheet";
 import type { ReaderPrefs } from "./Settings";
-import type { PlaybackPrefs } from "./playback";
+import { MAX_RATE, MIN_RATE, type PlaybackPrefs } from "./playback";
 import type { BeatLesson } from "./beat-lessons";
 import { copyText, displayedSong, songCopyText } from "./song-copy";
 import SongInfo from "./SongInfo";
@@ -73,7 +73,7 @@ export default function Reader({
   const readingId = beatChart ? `${song.id}:${standardView ? "beats" : "saved"}` : song.id;
   const { shift, rate } = playback,
     { size, flats, wake, bass, metronome } = prefs;
-  const setRate = (rate: number) => setPlayback({ ...playback, rate: Math.max(50, Math.min(150, rate)) });
+  const setRate = (rate: number) => setPlayback({ ...playback, rate: Math.max(MIN_RATE, Math.min(MAX_RATE, rate)) });
   const [controls, setControls] = useState(false);
   const [information, setInformation] = useState(false);
   const controlsTrigger = useRef<HTMLButtonElement>(null);
@@ -315,7 +315,7 @@ export default function Reader({
     );
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${song.title.replace(/[^a-z0-9]/gi, "-")}.cho`;
+    a.download = `${song.title.replace(/[^\p{L}\p{M}\p{N}]/gu, "-")}.cho`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     notify("ChordPro file exported with your current transpose and capo.");
@@ -416,7 +416,7 @@ export default function Reader({
         <div className="tempo-rate" role="group" aria-label="Playback tempo">
           <button
             aria-label="Slower"
-            disabled={rate <= 50}
+            disabled={rate <= MIN_RATE}
             onClick={() => setRate(rate - 5)}
           >
             <Minus size={16} />
@@ -438,7 +438,7 @@ export default function Reader({
           </button>
           <button
             aria-label="Faster"
-            disabled={rate >= 150}
+            disabled={rate >= MAX_RATE}
             onClick={() => setRate(rate + 5)}
           >
             <Plus size={16} />
