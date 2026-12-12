@@ -88,7 +88,8 @@ export function buildRequest(text: string, chart?: string, cueOnly = false, song
   const system = chart ? PLACEMENT_RULES : SONG_RULES;
   return {
     model: AI_MODEL,
-    max_tokens: 8000,
+    // A chord sheet's reply lists every line and chord, so it can be long.
+    max_tokens: chart ? 8000 : 16000,
     system: system + (identity ? "\nThe <selected_song> data identifies the song selected in the app. Use that title and artist when absent from the paste; it supplies no lyrics and does not authorize extra words." : ""),
     messages: [
       {

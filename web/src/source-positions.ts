@@ -24,10 +24,11 @@ type Position = number | string;
 function offset(text: string, words: Word[], value: unknown): number {
   if (typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= words.length)
     return value === words.length ? text.length : words[value].start;
-  const inside = typeof value === "string" ? /^(\d+)\+(\d+)$/.exec(value) : null;
+  const inside = typeof value === "string" ? /^(\d+)(?:\+(\d+))?$/.exec(value) : null;
   const word = inside ? words[Number(inside[1])] : undefined;
-  const chars = inside ? Number(inside[2]) : 0;
-  if (!word || chars < 1 || word.start + chars >= word.end) throw new ArrangementValidationError("placement_position", "The AI pointed outside the source text. Your saved song was not changed.");
+  const chars = Number(inside?.[2] ?? 0);
+  // Right after a word's last letter is where a chord past the line's end sits.
+  if (!word || word.start + chars > word.end) throw new ArrangementValidationError("placement_position", "The AI pointed outside the source text. Your saved song was not changed.");
   return word.start + chars;
 }
 const isPosition = (value: unknown): value is Position => typeof value === "number" || typeof value === "string";

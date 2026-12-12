@@ -22,6 +22,7 @@ import SearchBar from "./SearchBar";
 import { newSong, type Song } from "./song";
 import { isSettings, resolveSong, songRoute } from "./song-routes";
 import SongCollections from "./SongCollections";
+import { wantedSong } from "./find-song";
 import { LIBRARY_UNREADABLE, useLibrary } from "./use-library";
 import { useSongPlayback } from "./use-song-playback";
 // Opened on demand: keeps the first load small.
@@ -141,7 +142,7 @@ export default function App() {
   useEffect(() => {
     const result = takeConnectResult();
     if (result === "connected")
-      setNotice("ProAgentStore connected. Tap Get lyrics from my agent.");
+      setNotice(wantedSong() ? "ProAgentStore connected. Open Add with AI to find your song." : "ProAgentStore connected. Tap Get lyrics from my agent.");
     else if (result)
       setNotice(
         result === "denied"
@@ -241,7 +242,7 @@ export default function App() {
   };
   // replace: the user chose to save over a library copy that changed while
   // the import was open (#98).
-  const saveAIImport = (next: Song, owner: string | null, replace = false): AIImportSaveResult => {
+  const saveAIImport = (next: Song, owner: string | null, replace = false, notice = AI_SAVED_NOTICE): AIImportSaveResult => {
     if (!aiImport || aiImport.owner === undefined || owner !== aiImport.owner || owner !== (fas.auth.user?.id ?? null)) {
       setNotice("Your sign-in changed. The AI result was not saved.");
       return { failed: "account_changed" };
@@ -262,7 +263,7 @@ export default function App() {
     choose(merged.song);
     changePlayback(merged.song, { ...playbackFor(merged.song), source: "saved" });
     setAIImport(null);
-    setNotice(AI_SAVED_NOTICE);
+    setNotice(notice);
     return true;
   };
   const importFile = async (file?: File) => {
@@ -410,6 +411,7 @@ export default function App() {
           </Suspense>
         )}
         {aiImport && <Suspense fallback={null}><AIPasteDialog song={aiImport.song} chart={aiImport.chart} initialOwner={aiImport.owner}
+          find={aiImport.song.title ? undefined : { songs, open: known => { setAIImport(null); openPreview(known); } }}
           onOwner={owner => setAIImport(current => current ? { ...current, owner } : null)} onLookupActivity={lookupActivity} onSave={saveAIImport} onClose={() => setAIImport(null)} /></Suspense>}
       </div>
       <Suspense fallback={null}><DesktopSongBridge snapshot={{ songs, selected: song, playback }} settingsSlot={desktopAccessSlot} /></Suspense>

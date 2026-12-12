@@ -10,6 +10,8 @@ import { fas } from "./fas";
 import type { AIImportSaveResult } from "./ai-diagnostic-state";
 import { recordDiagnostic, type LookupDiagnostics } from "./ai-diagnostics";
 import LookupPanel from "./LookupPanel";
+import FindSongPanel from "./FindSongPanel";
+import { bodyChords, keepPageChords, pageCapo, pageChords, sameName, shapeKey, type SongName } from "./find-song";
 import { lookupNote, type LookupActivity } from "./lookup-state";
 
 type History = { past: Song[]; current: Song | null; future: Song[] };
@@ -17,7 +19,7 @@ const unchanged = (a: Song, b: Song) => a.body === b.body && a.key === b.key && 
 
 // The one AI pop-up (#100): agent lookup, site links, paste, and review of the
 // result. Manual song creation remains in Editor; AI never saves until review is done.
-export default function AIPasteDialog({ song, chart, initialResult, initialOwner, initialText, note: initialNote, diagnostics: initialDiagnostics, onOwner, onLookupActivity, onSave, onClose }: {
+export default function AIPasteDialog({ song, chart, initialResult, initialOwner, initialText, note: initialNote, diagnostics: initialDiagnostics, find, onOwner, onLookupActivity, onSave, onClose }: {
   song: Song;
   chart?: ChartContext;
   initialResult?: Song;
@@ -27,15 +29,22 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
   // Where the text came from, kept on the saved song.
   note?: string;
   diagnostics?: LookupDiagnostics;
+  // Adding a new song: what is here already, and how to open it.
+  find?: { songs: Song[]; open: (song: Song) => void };
   onOwner?: (owner: string | null) => void;
   onLookupActivity?: (activity: LookupActivity) => void;
-  onSave: (song: Song, owner: string | null, replace?: boolean) => AIImportSaveResult;
+  onSave: (song: Song, owner: string | null, replace?: boolean, notice?: string) => AIImportSaveResult;
   onClose: () => void;
 }) {
   const arrangement = chart ?? chartContext(song);
   // Text your agent copied replaces the paste box and is populated straight away.
-  const [fetched, setFetched] = useState({ run: 0, text: initialText, note: initialNote, diagnostics: initialDiagnostics });
+  const [fetched, setFetched] = useState<{ run: number; text?: string; note?: string; source?: string; diagnostics?: LookupDiagnostics }>(
+    { run: 0, text: initialText, note: initialNote, diagnostics: initialDiagnostics });
   const { note, diagnostics } = fetched;
+  // The song the user named, with the page their agent copied; saved by itself
+  // once parsed with chords, unless they edit that text first.
+  const [named, setNamed] = useState<{ name: SongName; page: string } | null>(null);
+  const [autoSave, setAutoSave] = useState(false);
   const reviewOpened = useRef(Boolean(initialResult));
   useEffect(() => { if (initialResult) recordDiagnostic(diagnostics, "review_opened", {}, true); }, [diagnostics, initialResult]);
   const [history, setHistory] = useState<History>({ past: [], current: initialResult ?? null, future: [] });
@@ -66,7 +75,7 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
   latest.current = { song, current: history.current };
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
-  const save = (replace: boolean) => {
+  const save = (replace: boolean, notice?: string) => {
     if (owner === undefined || owner !== (fas.auth.user?.id ?? null)) {
       setFailure("Your sign-in changed. The result was not saved; your original text and result were kept.");
       return;
@@ -75,7 +84,7 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
     const saveAttempt = diagnostics ? (diagnostics.attempt.saveAttempt ?? 0) + 1 : undefined;
     if (diagnostics) diagnostics.attempt.saveAttempt = saveAttempt;
     recordDiagnostic(diagnostics, "save_attempted", { saveAttempt });
-    const result = onSave(history.current, owner, replace);
+    const result = notice ? onSave(history.current, owner, replace, notice) : onSave(history.current, owner, replace);
     setConflict(false); setFailure("");
     if (result === true) recordDiagnostic(diagnostics, "saved", { saveAttempt });
     else {
@@ -85,6 +94,13 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
       else setFailure("The result could not be saved. Your original text and result are still here.");
     }
   };
+  useEffect(() => {
+    if (!autoSave || !history.current) return;
+    setAutoSave(false);
+    const chords = bodyChords(history.current.body).size;
+    const site = fetched.source && new URL(fetched.source).hostname.replace(/^www\./, "");
+    save(false, `Added “${history.current.title}” with ${chords} chord${chords === 1 ? "" : "s"}${site ? ` from ${site}` : ""}. Play it through to check it.`);
+  }, [autoSave]); // After the result and its owner are in place.
   let model: ReturnType<typeof readLyricReview> | null = null;
   try { if (history.current) model = readLyricReview(history.current.body); }
   catch { /* An uncharted result remains editable as plain song text. */ }
@@ -101,7 +117,7 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
   closeCurrent.current = close;
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
-    dialog.current?.querySelector<HTMLTextAreaElement>("textarea")?.focus();
+    dialog.current?.querySelector<HTMLElement>(find ? ".find-song input" : "textarea")?.focus();
     const keydown = (event: KeyboardEvent) => {
       if (event.key === "Escape") { event.preventDefault(); closeCurrent.current(); }
       if (event.key !== "Tab") return;
@@ -150,7 +166,7 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
   return <div className="modal-backdrop ai-import-backdrop">
     <div ref={dialog} className="editor-dialog ai-import-dialog" role="dialog" aria-modal="true" aria-labelledby="ai-import-title">
       <header className="editor-header">
-        <h2 id="ai-import-title">Import with AI</h2>
+        <h2 id="ai-import-title">{find ? "Add a song with AI" : "Import with AI"}</h2>
         <button type="button" className="icon-button" aria-label="Close AI import" onClick={close}><X size={22} /></button>
       </header>
       <div className="ai-import-tabs" role="tablist" aria-label="AI import view">
@@ -169,7 +185,19 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
               setSourceRevision(value => value + 1); setPane("original");
               return true;
             }} />}
-          <CleanupPanel key={fetched.run} standalone open initialText={fetched.text} songIdentity={{ title: song.title, artist: song.artist }}
+          {find && <>
+            <FindSongPanel songs={find.songs} open={find.open} disabled={busy || accountChanged} onActivity={onLookupActivity}
+              onDirtyChange={value => { dirty.current = value; setNamed(null); }}
+              onFound={(found, name) => {
+                setNamed({ name, page: found.text });
+                setFetched(old => ({ run: old.run + 1, text: found.text, source: found.sources[0],
+                  note: lookupNote(found, pageChords(found.text).size ? "Chords and lyrics" : "Lyrics"),
+                  diagnostics: found.diagnostics ? { attempt: found.diagnostics.attempt, owner: found.diagnostics.owner } : undefined }));
+                setSourceRevision(value => value + 1);
+              }} />
+            <h4 className="mt-4">Or paste a song you copied</h4>
+          </>}
+          <CleanupPanel key={fetched.run} standalone open initialText={fetched.text} songIdentity={named?.name ?? { title: song.title, artist: song.artist }}
             disabled={accountChanged} beforeRun={() => {
               if (owner === undefined || owner === (fas.auth.user?.id ?? null)) return true;
               setFailure("Your sign-in changed. This import belongs to the previous account; start another import separately.");
@@ -178,7 +206,7 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
             chart={arrangement?.body} wordCues={arrangement?.wordCues}
             cueOnly={arrangement?.cueOnly} onsetAnchors={arrangement?.onsetAnchors}
             chartFirst={Boolean(chart) || song.kind === "chart"} onDirtyChange={(value) => { dirty.current = value; }}
-            onRequestChange={() => { setSourceRevision(value => value + 1); setRequestFailed(false); }}
+            onRequestChange={() => { setNamed(null); setSourceRevision(value => value + 1); setRequestFailed(false); }}
             onBusyChange={(working) => { if (working) requestOwner.current = fas.auth.user?.id ?? null; setBusy(working); }} onFailure={() => setRequestFailed(true)}
             onResult={(result, usedChart) => {
               const currentAccount = fas.auth.user?.id ?? null;
@@ -188,13 +216,20 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
                 return false;
               }
               if (!unchanged(latest.current.song, song) || latest.current.current !== history.current) return false;
-              commit({ ...latest.current.song, kind: "original", body: result.body, ...(note ? { note } : {}),
+              // Chords the copied page does not show are not kept.
+              const capo = named ? pageCapo(named.page) : 0;
+              const body = named ? keepPageChords(result.body, named.page) : result.body;
+              commit({ ...latest.current.song, kind: "original", body, ...(note ? { note } : {}),
                 ...(usedChart ? { key: arrangement!.key, bpm: arrangement!.bpm } : {
                   title: song.title.trim() || result.title, artist: song.artist.trim() || result.artist || "", key: result.key ?? song.key,
                 }),
+                // The page's spelling of the name, if it is the same song.
+                ...(named && !sameName({ title: result.title, artist: result.artist ?? "" }, named.name) ? named.name : {}),
+                ...(named ? { capo, key: shapeKey(result.key ?? song.key, capo, bodyChords(body)) } : {}),
               });
               setCheck(result.check ?? []);
               setSelected(null); setPane("result"); setDetails(!song.title.trim() && !result.title.trim());
+              setAutoSave(Boolean(named && bodyChords(body).size));
               setResultRevision(sourceRevision); setRequestFailed(false);
               setOwner(currentAccount); onOwner?.(currentAccount);
               if (!reviewOpened.current) { reviewOpened.current = true; recordDiagnostic(diagnostics, "review_opened", {}, true); }
@@ -217,6 +252,9 @@ export default function AIPasteDialog({ song, chart, initialResult, initialOwner
               <label>Song title<input maxLength={160} value={history.current.title} onChange={event => commit({ ...history.current!, title: event.target.value })} /></label>
               <label>Artist<input maxLength={160} value={history.current.artist} onChange={event => commit({ ...history.current!, artist: event.target.value })} /></label>
             </div>}
+            {named && !model?.occurrences.length && <p className="field-error" role="alert">
+              Only lyrics were found, without chords, so the song was not added. Save it as it is, or paste a page with chords under Original.
+            </p>}
             {model?.occurrences.length ? <>
               {check.length > 0 && <p className="ai-alignment-hint" role="status">
                 These lyrics differ from the chart's phrases here. Check the words at{" "}

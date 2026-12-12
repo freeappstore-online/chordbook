@@ -58,9 +58,9 @@ export function setPending(key: string, pending: Pending | null) {
 }
 
 // Kept on the saved song: where the copied lyrics came from.
-export const lookupNote = (found: Lookup) => found.sources.length
-  ? `Lyrics copied by your agent from: ${found.sources.join(" ")}`
-  : "Lyrics copied by your agent from the web.";
+export const lookupNote = (found: Lookup, what = "Lyrics") => found.sources.length
+  ? `${what} copied by your agent from: ${found.sources.join(" ")}`
+  : `${what} copied by your agent from the web.`;
 
 export type ConnectResult = "connected" | "denied" | "error";
 

@@ -6,7 +6,7 @@ import { PROVIDER, type Lookup } from "./lookup-state";
 export { PROVIDER, getPending, lookupNote, pendingKey, setPending, takeConnectResult } from "./lookup-state";
 export type { Lookup, Pending } from "./lookup-state";
 import type { Song } from "./song";
-import { AVOID_LYRIC_SITES, lyricPages, lyricSourceHints } from "./lyric-sources";
+import { AVOID_CHORD_SITES, AVOID_LYRIC_SITES, chordSearches, lyricPages, lyricSourceHints } from "./lyric-sources";
 import { diagnosticReceipt, recordDiagnostic, type DiagnosticFields, type LookupDiagnostics } from "./ai-diagnostics";
 
 // "Get lyrics from my agent": a web.extract copy-mode task on the user's own
@@ -32,6 +32,18 @@ export function buildTask(song: Pick<Song, "title" | "artist">) {
     (pages.length ? ` Open these pages directly, in this order, and use the first one that shows the complete lyrics: ${pages.map((page, i) => `${i + 1}) ${page.url}`).join(" ")}. Do not reach AZLyrics through a search result: its search links go through a redirect that blocks.` : "") +
     (hints.length ? ` Start with this previously checked page: ${hints.join(" ")}.` : "") +
     ` If none of them works, search the web; good sources are elyrics.net, lyrics.az and lyrics.com, and hymnary.org or hymnal.net for hymns. Skip ${AVOID_LYRIC_SITES.join(", ")}: they block automated visitors or no longer exist.`;
+  return { type: "web.extract", input: { mode: "copy", instruction } };
+}
+
+// "Find and add" (#112): the same verbatim copy, from a page with chords.
+export function buildChordTask(song: Pick<Song, "title" | "artist">) {
+  const name = `"${song.title}"${song.artist ? ` by ${song.artist}` : ""}`;
+  const searches = chordSearches(song);
+  const instruction = `Find a web page that shows the guitar chords together with the complete lyrics of the song ${name}: each chord line stands above its lyric line. Verify the song title and artist on the page itself: a search snippet or a page for another song does not count.` +
+    ` Open this search, then open a result of type Chords by the right artist, preferring the best rated: ${searches[0]} . If that fails, use this search the same way: ${searches[1]} . Skip results that are tablature only, bass, drums, Pro or Official: they do not show a plain chord sheet.` +
+    ` Point at the one element that holds the whole chord sheet, chords and lyrics together, including any key or capo line directly above it. Leave out menus, comments, chord diagrams and ratings.` +
+    ` Skip ${AVOID_CHORD_SITES.join(", ")}: they block automated visitors.` +
+    ` Only if no page with chords works, find a page with the complete lyrics instead${lyricPages(song).length ? `: ${lyricPages(song).map(page => page.url).join(" ")}` : ""} and copy those.`;
   return { type: "web.extract", input: { mode: "copy", instruction } };
 }
 
@@ -193,11 +205,12 @@ export async function ensureConnected(): Promise<boolean> {
 export async function startLookup(
   song: Pick<Song, "title" | "artist">,
   diagnostics?: LookupDiagnostics,
+  task = buildTask(song),
 ): Promise<string> {
   const res = await call(TASKS, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(buildTask(song)),
+    body: JSON.stringify(task),
   }, diagnostics);
   if (!res.ok) throw await responseError(res, diagnostics);
   const body = (await res.json().catch(() => null)) as { id?: unknown } | null;

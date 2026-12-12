@@ -36,7 +36,7 @@ describe("AI clean-up parsing", () => {
     ["a backwards range", reply(JSON.stringify({ title: "T", lines: [{ from: 6, to: 4, chords: [] }] }))],
     ["a chord outside its line", reply(JSON.stringify({ title: "T", lines: [{ from: 4, to: 6, chords: [{ at: 7, chord: "G" }] }] }))],
     ["a chord that is not a chord", reply(JSON.stringify({ title: "T", lines: [{ from: 4, to: 6, chords: [{ at: 4, chord: "Hello" }] }] }))],
-    ["a split past the word", reply(JSON.stringify({ title: "T", lines: [{ from: 4, to: 6, chords: [{ at: "4+7", chord: "G" }] }] }))],
+    ["a split past the word", reply(JSON.stringify({ title: "T", lines: [{ from: 4, to: 6, chords: [{ at: "4+8", chord: "G" }] }] }))],
     ["truncated", reply(JSON.stringify(ok), "max_tokens")],
     ["no content", { content: [] }],
     ["null", null],

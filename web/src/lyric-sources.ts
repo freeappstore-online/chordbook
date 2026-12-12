@@ -36,6 +36,18 @@ export function lyricPages(song: Pick<Song, "title" | "artist">): { label: strin
   ];
 }
 
+// Searches whose result pages show chords above the lyrics, best first (#112).
+// Checked 2026-12-12: both load for an automated visitor and keep the layout.
+export function chordSearches(song: Pick<Song, "title" | "artist">): string[] {
+  const title = encodeURIComponent(song.title.trim());
+  return [
+    `https://www.ultimate-guitar.com/search.php?search_type=title&value=${title}`,
+    `https://www.guitaretab.com/fetch/?type=tab&query=${title}`,
+  ];
+}
+// Chord sites that refused every automated visit.
+export const AVOID_CHORD_SITES = ["chordify.net", "songsterr.com", "cifraclub.com", "azchords.com", "e-chords.com"];
+
 // Sites that answered every agent visit with a bot check, or no longer exist.
 export const AVOID_LYRIC_SITES = ["genius.com", "songlyrics.com", "letras.com", "lyricstranslate.com", "e-chords.com", "lyrics.fandom.com"];
 

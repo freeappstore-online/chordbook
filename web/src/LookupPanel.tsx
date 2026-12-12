@@ -8,6 +8,7 @@ import {
   lookupDiagnosticFields,
   PROVIDER,
   awaitLookup,
+  buildChordTask,
   ensureConnected,
   getPending,
   pendingKey,
@@ -19,7 +20,8 @@ import {
 import type { ChartContext } from "./ai-chart";
 import type { Song } from "./song";
 import type { LookupApplyResult, LookupActivity } from "./lookup-state";
-import { createDiagnosticAttempt, recordDiagnostic, validDiagnosticAttempt, type LookupDiagnostics, type LookupViewContext } from "./ai-diagnostics";
+import { findKey } from "./find-song";
+import { CHORD_LOOKUP_PROMPT_REVISION, createDiagnosticAttempt, recordDiagnostic, validDiagnosticAttempt, type LookupDiagnostics, type LookupViewContext } from "./ai-diagnostics";
 
 // One tap: the user's ProAgentStore agent looks the song up on the web and the
 // result opens for review. Saving is a separate, explicit action.
@@ -30,6 +32,8 @@ export default function LookupPanel({
   chart,
   diagnosticView,
   active = true,
+  find = false,
+  onBusyChange,
 }: {
   song: Song;
   onResult: (found: Lookup) => LookupApplyResult;
@@ -37,6 +41,9 @@ export default function LookupPanel({
   chart?: ChartContext;
   diagnosticView?: LookupViewContext;
   active?: boolean;
+  // Look for a new song's chords and lyrics, not for this song's lyrics (#112).
+  find?: boolean;
+  onBusyChange?: (busy: boolean) => void;
 }) {
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<LookupError | null>(null);
@@ -50,7 +57,8 @@ export default function LookupPanel({
   const latest = useRef({ song, onResult, chart, diagnosticView, active, onActivity });
   latest.current = { song, onResult, chart, diagnosticView, active, onActivity };
   const inFlightDiagnostic = useRef<{ key: string; diagnostics: LookupDiagnostics } | null>(null);
-  const key = pendingKey(song, user?.id);
+  useEffect(() => onBusyChange?.(busy), [busy, onBusyChange]);
+  const key = find ? findKey(song, user?.id) : pendingKey(song, user?.id);
   const currentKey = useRef(key);
   currentKey.current = key;
   useEffect(() => fas.auth.onChange((next) => {
@@ -118,12 +126,17 @@ export default function LookupPanel({
     if (!active || !user?.id || !fas.auth.token) return;
     const pending = memory.current.get(key) ?? getPending(key);
     if (pending) void follow(pending);
-    else if (getPending(pendingKey(song))) setFailure(new LookupError("legacy_pending"));
+    else if (!find && getPending(pendingKey(song))) setFailure(new LookupError("legacy_pending"));
     return () => abort.current?.abort();
     // A source switch must not restart a request with a different chart.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, user?.id, active]);
 
+  const newAttempt = (from: typeof latest.current) => {
+    const attempt = createDiagnosticAttempt(from.song, from.chart, from.diagnosticView);
+    if (find) attempt.context.prompt = CHORD_LOOKUP_PROMPT_REVISION;
+    return attempt;
+  };
   const start = async () => {
     if (starting.current) return;
     setFailure(null);
@@ -135,7 +148,7 @@ export default function LookupPanel({
     latest.current.onActivity?.("working");
     let diagnostics: LookupDiagnostics | undefined;
     if (!memory.current.get(requestKey) && !getPending(requestKey)) {
-      diagnostics = { attempt: createDiagnosticAttempt(snapshot.song, snapshot.chart, snapshot.diagnosticView), owner: user.id,
+      diagnostics = { attempt: newAttempt(snapshot), owner: user.id,
         canRecord: () => revision.current === generation && currentKey.current === requestKey };
       inFlightDiagnostic.current = { key: requestKey, diagnostics };
       recordDiagnostic(diagnostics, "request_started", {}, true);
@@ -145,11 +158,11 @@ export default function LookupPanel({
       if (revision.current !== generation || currentKey.current !== requestKey || !latest.current.active) return;
       const pending = memory.current.get(requestKey) ?? getPending(requestKey);
       if (pending) { await follow(pending, requestKey, generation); return; }
-      diagnostics ??= { attempt: createDiagnosticAttempt(snapshot.song, snapshot.chart, snapshot.diagnosticView), owner: user.id, canRecord: () => revision.current === generation && currentKey.current === requestKey };
+      diagnostics ??= { attempt: newAttempt(snapshot), owner: user.id, canRecord: () => revision.current === generation && currentKey.current === requestKey };
       inFlightDiagnostic.current = { key: requestKey, diagnostics };
       recordDiagnostic(diagnostics, "request_started", {}, true);
       const { title, artist } = snapshot.song;
-      const taskId = await startLookup({ title, artist }, diagnostics);
+      const taskId = await startLookup({ title, artist }, diagnostics, find ? buildChordTask({ title, artist }) : undefined);
       diagnostics.attempt.taskId = taskId;
       recordDiagnostic(diagnostics, "task_created", {}, true);
       if ((cancelled.current.get(requestKey) ?? -1) >= generation) return;
@@ -192,12 +205,11 @@ export default function LookupPanel({
   const connect = connected === false;
   return (
     <div className="flex flex-col gap-2 text-xs">
-      <SignInPrompt app={fas} action="ask your agent for lyrics" />
+      <SignInPrompt app={fas} action={find ? "let your agent find songs" : "ask your agent for lyrics"} />
       {busy ? (
         <div className="flex flex-wrap items-center gap-3" role="status">
           <span className="inline-flex items-center gap-1.5">
-            <Loader2 size={15} className="animate-spin" /> Your agent is
-            fetching…
+            <Loader2 size={15} className="animate-spin" /> {find ? "Your agent is looking for the chords… This can take a minute or two." : "Your agent is fetching…"}
           </span>
           <button type="button" className="secondary" onClick={cancel}>
             Cancel
@@ -207,23 +219,23 @@ export default function LookupPanel({
         <div>
           <button
             type="button"
-            className="secondary inline-flex items-center gap-1.5"
+            className={`${find ? "primary" : "secondary"} inline-flex items-center gap-1.5`}
             disabled={!user || !active || failure?.kind === "provider_content_filter"}
             onClick={start}
           >
             <Bot size={15} />
-            {failure?.kind === "review_failed" ? "Retry opening fetched result" : failure?.kind === "timeout" || failure?.kind === "check_failed" ? "Check existing lookup" : connect ? "Connect ProAgentStore" : "Get lyrics from my agent"}
+            {failure?.kind === "review_failed" ? "Retry opening fetched result" : failure?.kind === "timeout" || failure?.kind === "check_failed" ? "Check existing lookup" : connect ? "Connect ProAgentStore" : find ? "Find and add" : "Get lyrics from my agent"}
           </button>
         </div>
       )}
       <p className="text-[0.625rem] text-[var(--cb-muted)]">
-        Your own ProAgentStore agent finds the song on the web and copies its
-        lyrics into the box below.
+        {find ? "Your own ProAgentStore agent copies the page as it is. No AI writes lyrics or chords."
+          : "Your own ProAgentStore agent finds the song on the web and copies its lyrics into the box below."}
       </p>
       <div role="status" aria-live="polite">
         {failure && (
           <p className="field-error">
-            No lyrics were imported. {LOOKUP_MESSAGES[failure.kind]}
+            {find ? "The song was not added." : "No lyrics were imported."} {LOOKUP_MESSAGES[failure.kind]}
             {failure.detail && <> ({failure.detail})</>}{" "}
             {(failure.kind === "not_connected" || failure.kind === "no_grant") && (
               <button
@@ -234,7 +246,7 @@ export default function LookupPanel({
                 Connect ProAgentStore
               </button>
             )}
-            {failure.kind !== "provider_content_filter" && "You can paste the lyrics below instead."}
+            {failure.kind !== "provider_content_filter" && (find ? "You can paste the song below instead." : "You can paste the lyrics below instead.")}
           </p>
         )}
       </div>

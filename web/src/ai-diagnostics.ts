@@ -11,6 +11,7 @@ export { validDiagnosticAttempt } from "./ai-diagnostic-state";
 export type { DiagnosticAttempt, DiagnosticContext, DiagnosticFields, LookupDiagnostics, LookupViewContext } from "./ai-diagnostic-state";
 
 export const LOOKUP_PROMPT_REVISION = "lookup-2";
+export const CHORD_LOOKUP_PROMPT_REVISION = "lookup-3";
 export const LOOKUP_VALIDATION_REVISION = "arrangement-1";
 // Account-bound @freeappstore/sdk 0.22.3 is pinned and verified (FAS #960, #504).
 export const DIAGNOSTICS_CLOUD_ENABLED = true;
