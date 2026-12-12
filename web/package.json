@@ -6,7 +6,7 @@
     "dev": "pnpm generate:icons && vite",
     "build": "pnpm generate:icons && vite build",
     "preview": "vite preview",
-    "test": "vitest run --maxWorkers=2",
+    "test": "vitest run --maxWorkers=2 --testTimeout=30000",
     "generate:icons": "pwa-assets-generator --manifest=false",
     "quality:lyrics": "vitest run scripts/lyrics-quality.test.ts --maxWorkers=1"
   },

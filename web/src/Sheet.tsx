@@ -5,8 +5,10 @@ import {
   bars,
   chordTimeline,
   chordSymbol,
+  commentText,
   meterOf,
   parseLine,
+  sectionName,
   transpose,
   ticksPerPulse,
   countingPulse,
@@ -162,14 +164,10 @@ export function Sheet({
   return (
     <div className="sheet-lines">
       {body.split("\n").map((line, i) => {
-        if (hideComments && /^\{(?:comment|c)(?::|\s).*\}\s*$/i.test(line.trim())) return null;
-        const section = line.match(
-          /^\{(?:section|comment|c|start_of_chorus|soc|start_of_verse|sov):?\s*(.*?)\}$/i,
-        );
-        if (section) {
+        const name = sectionName(line) ?? (hideComments ? undefined : commentText(line));
+        if (name) {
           // Tapping a section's name plays from its first chord.
           const from = index + 1;
-          const name = section[1] || "Chorus";
           return (
             <h3 className="sheet-section" key={i}>
               {onSeek ? (
@@ -187,8 +185,6 @@ export function Sheet({
             </h3>
           );
         }
-        if (/^\{(?:end_of_chorus|eoc|end_of_verse|eov)\}$/.test(line))
-          return null;
         // A change from the meter in force shows like a heading.
         const meter = meterOf(line);
         if (meter) {
@@ -200,8 +196,8 @@ export function Sheet({
             </h3>
           ) : null;
         }
-        if (/^\{(?:time|beats|pickup|pulse|key|tempo|capo|title|artist)\s*:/i.test(line.trim()))
-          return null;
+        // Timing, metadata and any other directive is not sheet text.
+        if (/^\s*\{.*\}\s*$/.test(line)) return null;
         // A chart cue: the first words of a section, ending in "…".
         if (/…\s*$/.test(line) && !line.includes("["))
           return (

@@ -1,5 +1,5 @@
 import { preserveChartTiming } from "./ai-chart";
-import { chordTimeline } from "./music";
+import { chordTimeline, sectionName } from "./music";
 
 export interface ReviewOccurrence { id: number; chord: string; text: string; section: string }
 export interface LyricReview {
@@ -26,8 +26,7 @@ export function readLyricReview(body: string): LyricReview {
   };
   for (const line of reference.split("\n")) {
     if (line.trim().startsWith("{")) {
-      const heading = line.match(/^\s*\{(?:section|start_of_chorus|soc|start_of_verse|sov):?\s*(.*?)\}\s*$/i);
-      if (heading) section = heading[1] || "Chorus";
+      section = sectionName(line) ?? section;
       // Clock directives describe the old physical rows. Recreate them from
       // the reference after editing so Join lines can actually remove a row.
       if (!/^\s*\{(?:time|beats|pickup|pulse|tempo|key|capo|title|artist)\s*:/i.test(line))

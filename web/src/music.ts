@@ -55,8 +55,6 @@ const PITCH: Record<string, number> = {
   B: 11,
   Cb: 11,
 };
-export const CHORD_RE =
-  /^[A-G](?:#|b)?(?:m|maj|min|dim|aug|sus|add)?\d{0,2}(?:sus[24]|add\d{1,2})?(?:\/[A-G](?:#|b)?)?$/;
 const CHORD_TOKEN =
   /^[A-G][#b]?(?:maj|min|dim|aug|sus|add|m|M|\+|°)?\d*(?:(?:sus|add|maj|[#b+-])\d+|sus)*(?:\([^)]+\))?(?:\/[A-G][#b]?)?$/;
 // Parentheses around an entire valid symbol mark an optional harmony. Inner
@@ -86,6 +84,18 @@ export function bassPitch(chord: string): number | undefined {
   const m = chordSymbol(chord).name.match(/^([A-G][#b]?)(?:[^/]*\/([A-G][#b]?))?/);
   return m ? PITCH[m[2] ?? m[1]] : undefined;
 }
+const SECTION_DIRECTIVE =
+  /^\s*\{(section|start_of_chorus|soc|chorus|start_of_verse|sov|start_of_bridge|sob)(?:[:\s]\s*(.*?))?\}\s*$/i;
+// The heading a section directive shows: its label, else its own kind.
+export function sectionName(line: string): string | undefined {
+  const m = line.match(SECTION_DIRECTIVE);
+  if (!m) return;
+  const kind = m[1].toLowerCase();
+  return m[2] || (/verse|sov/.test(kind) ? "Verse" : /bridge|sob/.test(kind) ? "Bridge" : /chorus|soc/.test(kind) ? "Chorus" : "Section");
+}
+// The text of a {comment: ...} or {c: ...} line.
+export const commentText = (line: string) =>
+  line.match(/^\s*\{(?:comment|c)(?::|\s)\s*(.*?)\}\s*$/i)?.[1];
 export interface Piece {
   chord: string;
   text: string;
@@ -250,7 +260,7 @@ export function chordsIn(body: string): string[] {
     ...new Set(
       [...body.matchAll(/\[([^\]]+)\]/g)]
         .map((m) => chordSymbol(m[1]).name)
-        .filter((c) => CHORD_RE.test(c)),
+        .filter(isChordToken),
     ),
   ];
 }
@@ -307,7 +317,6 @@ export function validSongs(value: unknown): value is Song[] {
 export function toChordPro(song: Song) {
   return `{title: ${song.title}}\n{artist: ${song.artist}}\n{key: ${song.key}}\n{capo: ${song.capo}}\n{tempo: ${song.bpm}}\n\n${song.body}`;
 }
-// Looser than CHORD_RE: recognises chords such as Dm7b5 or E7#9 on a chord line.
 const FILLER = /^(?:\|+|-+|%|\(?x\d+\)?|N\.?C\.?)$/i;
 const SECTION =
   /^(?:\[([^\]]+)\]|((?:intro|verse|pre-?chorus|chorus|bridge|outro|solo|instrumental|interlude|refrain)(?: ?\d+)?):?)$/i;
@@ -364,7 +373,7 @@ export function fromChordPro(text: string): Song {
   // In a ChordPro file sections are {section} directives, so a lyric line
   // that reads "Intro" or "Chorus" stays a lyric line.
   const chordPro = /^\s*\{[a-z_]+\s*:/im.test(text);
-  song.body = inlineChords(text, !chordPro)
+  song.body = inlineChords(chordPro ? text.replace(/^#.*\r?\n?/gm, "") : text, !chordPro)
     .replace(
       /\{(title|t|artist|subtitle|st|key|capo|tempo):\s*([^}]*)\}/gi,
       (_, tag: string, value: string) => {

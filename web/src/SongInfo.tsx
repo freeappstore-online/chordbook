@@ -1,14 +1,13 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Info, X } from "lucide-react";
-import type { Song } from "./music";
+import { commentText, type Song } from "./music";
 
-const COMMENT = /^\{(?:comment|c)(?::|\s)\s*(.*?)\}\s*$/i;
 const URL = /(https?:\/\/[^\s<>]*[^\s<>.,;:!?)'\"])/;
 
 export function songComments(body: string) {
   return [...new Set(body.split("\n").flatMap((line) => {
-    const match = line.trim().match(COMMENT);
-    return match?.[1].trim() ? [match[1].trim()] : [];
+    const comment = commentText(line)?.trim();
+    return comment ? [comment] : [];
   }))];
 }
 

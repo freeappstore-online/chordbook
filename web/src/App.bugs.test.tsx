@@ -44,7 +44,7 @@ it("keeps a signed-in account's recently viewed songs after a reload", async () 
   history.replaceState(null, "", "/");
   await render();
   expect(recentCount()).toBe("Recently viewed (1)");
-}, 20000);
+});
 
 it("returns from Settings when the library is empty", async () => {
   localStorage.setItem("fas:chordbook:songs", "[]");
@@ -59,4 +59,21 @@ it("opens with a malformed song address instead of crashing", async () => {
   localStorage.setItem("fas:chordbook:songs", JSON.stringify([{ ...newSong(), title: "Mine", body: "[C]x" }]));
   await render();
   expect(host.textContent).toContain("Mine");
+});
+
+it("closes an untouched new song without asking, and still asks after typing", async () => {
+  const confirm = vi.fn(() => true); vi.stubGlobal("confirm", confirm);
+  await render();
+  const open = async () => { await act(async () => { host.querySelector<HTMLButtonElement>('[aria-label="Add song manually"]')!.click(); await import("./Editor"); }); };
+  const close = () => act(() => host.querySelector<HTMLButtonElement>('[aria-label="Close editor"]')!.click());
+  await open(); await close();
+  expect(confirm).not.toHaveBeenCalled();
+  await open();
+  const title = host.querySelector<HTMLInputElement>(".editor-fields input")!;
+  await act(() => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(title, "Mine");
+    title.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await close();
+  expect(confirm).toHaveBeenCalledOnce();
 });

@@ -691,15 +691,7 @@ export default function App() {
             song={draft}
             onChange={setDraft}
             onSave={save}
-            onClose={() => {
-              if (
-                JSON.stringify(draft) !==
-                  JSON.stringify(songs.find((s) => s.id === draft.id)) &&
-                !window.confirm("Discard this unsaved draft?")
-              )
-                return;
-              setDraft(null);
-            }}
+            onClose={() => setDraft(null)}
             onDelete={() => {
               if (
                 window.confirm(`Delete “${draft.title}” from this device?`) &&

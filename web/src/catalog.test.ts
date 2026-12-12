@@ -7,7 +7,7 @@ import {
   identity,
   songSlug,
 } from "./catalog";
-import { CHORD_RE, chordsIn, validSongs } from "./music";
+import { chordsIn, isChordToken, validSongs } from "./music";
 describe("expanded catalog", () => {
   it("contains a large unique collection with real playable sheets and practice palettes", () => {
     expect(CATALOG.length).toBeGreaterThan(750);
@@ -36,7 +36,7 @@ describe("expanded catalog", () => {
     for (const entry of CATALOG) {
       const song = catalogSong(entry);
       for (const chord of chordsIn(song.body))
-        expect(CHORD_RE.test(chord)).toBe(true);
+        expect(isChordToken(chord)).toBe(true);
       if (entry.kind === "reference")
         expect(chordsIn(song.body)).toHaveLength(0);
       else expect(chordsIn(song.body).length).toBeGreaterThan(0);

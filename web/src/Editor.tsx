@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, Check, Edit3, Plus, Trash2, X } from "lucide-react";
-import { CHORD_RE, MAX_BODY, SHARPS, inlineChords, type Song } from "./music";
+import { MAX_BODY, SHARPS, inlineChords, isChordToken, type Song } from "./music";
 import { Sheet } from "./Sheet";
 import { useGrowingTextarea } from "./use-growing-textarea";
 const KEYS = [
@@ -31,8 +31,12 @@ export default function Editor({
   existing: boolean;
 }) {
   const [tempoText, setTempoText] = useState(String(song.bpm));
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
+  const opened = useRef(JSON.stringify(song));
+  const close = () => {
+    if (JSON.stringify(song) === opened.current || window.confirm("Discard this unsaved draft?")) onClose();
+  };
+  const closeRef = useRef(close);
+  closeRef.current = close;
   const area = useRef<HTMLTextAreaElement>(null),
     dialog = useRef<HTMLDivElement>(null);
   const selection = useRef({ start: 0, end: 0 });
@@ -95,7 +99,7 @@ export default function Editor({
     });
   };
   const addCustom = () => {
-    if (CHORD_RE.test(custom)) {
+    if (isChordToken(custom)) {
       insert(`[${custom}]`);
       setCustom("");
       setError("");
@@ -122,7 +126,7 @@ export default function Editor({
           <button
             className="icon-button"
             aria-label="Close editor"
-            onClick={onClose}
+            onClick={close}
           >
             <X size={22} />
           </button>
@@ -333,7 +337,7 @@ export default function Editor({
             <span className="draft-note">Your song stays on this device.</span>
           )}
           <div>
-            <button className="secondary" onClick={onClose}>
+            <button className="secondary" onClick={close}>
               Cancel
             </button>
             <button className="primary" onClick={() => onSave(song)}>
